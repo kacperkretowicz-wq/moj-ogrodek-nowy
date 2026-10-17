@@ -1,10 +1,7 @@
 fileFormatVersion: 2
 guid: 7c9b72e18f1d7c03a4c318e0f1db83e7
 TextureImporter:
-  internalIDToNameTable:
-  - first:
-      213: 7793899738154700809
-    second: rama_rabata-16_0
+  internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -139,45 +136,23 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites:
-    - serializedVersion: 2
-      name: rama_rabata-16_0
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 162
-        height: 98
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 90098bb948e792c60800000000000000
-      internalID: 7793899738154700809
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
+    sprites: []
     outline: []
-    customData: 
+    customData:
     physicsShape: []
     bones: []
     spriteID: 58b0fa85aab75823c8a671da715af114
     internalID: 0
     vertices: []
-    indices: 
+    indices:
     edges: []
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
     nameFileIdTable: {}
-  mipmapLimitGroupName: 
+  mipmapLimitGroupName:
   pSDRemoveMatte: 0
   userData: '|EmberMapaV1'
-  assetBundleName: 
-  assetBundleVariant: 
+  assetBundleName:
+  assetBundleVariant:

@@ -1,6 +1,7 @@
 # Przekazanie: mapa wg zdjęcia jako ekran gry (stan 17.10.2026, wieczór)
 
 > Dla następnego agenta. Czytaj razem z `Tools/Mapa/README.md` i wpisami z 17.10 w `Docs/STAN_PROJEKTU.md`.
+> **Zapis sesji, plan, lista „do zrobienia” i wytyczne pracy z Unity (CLI, batchmode, MCP): `Docs/Handoff/MAPA_SESJA_2026-10-17.md`.**
 
 ## Zlecenie właściciela (Kacper, 17.10.2026)
 

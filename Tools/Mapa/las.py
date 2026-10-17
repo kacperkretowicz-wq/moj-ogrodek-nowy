@@ -19,6 +19,8 @@ SKLAD = [('swierk_01', 3), ('swierk_02', 3), ('swierk_03', 3), ('swierk_04', 3),
          ('drzewo_lisciaste_02', 3), ('drzewo_lisciaste_03', 2), ('drzewo_lisciaste_01', 2),
          ('jablon_01', 0.3), ('drzewo_kwitnace_rozowe', 0.3)]
 PAD = 4
+# Kolejność rysowania rzędu przykrywającego górną krawędź zdjęcia (ponad drzewami z podstawą do ~wiersza 200).
+PRZYKRYCIE = 200
 
 
 def podloze(w, h, seed, sciezka=None):
@@ -113,26 +115,27 @@ def main():
     wts /= wts.sum()
     drzewa = []
 
-    def dodaj(x, y, odl):
+    def dodaj(x, y, odl, przykrywa=False):
         if not wolne(x, y):
             return
         n = names[rng.choice(len(names), p=wts)]
-        s = float(rng.uniform(0.85, 1.15))
+        s = float(rng.uniform(1.05, 1.25) if przykrywa else rng.uniform(0.85, 1.15))
         ton = float(np.clip(1.0 - 0.0006 * odl, 0.82, 1.0))
         drzewa.append({'sprite': n, 'x': round(float(x), 1), 'y': round(float(y), 1), 'skala': round(s, 3),
-                       'odbicie': bool(rng.random() < 0.5), 'ton': round(ton, 3)})
+                       'odbicie': bool(rng.random() < 0.5), 'ton': round(ton, 3), 'przykrywa': przykrywa})
 
     dx, dy = 44, 30
-    # Góra i dół: podstawy od krawędzi zdjęcia na zewnątrz; pierwszy rząd lekko wchodzi
-    # w zdjęcie, żeby zakryć proste cięcie koron/pni na krawędzi.
-    for j, yy in enumerate(np.arange(18, -GORA, -dy)):
+    # Góra i dół: podstawy od krawędzi zdjęcia na zewnątrz. Pierwszy rząd (y = 30) wchodzi w zdjęcie
+    # i rysuje się PRZED uciętymi koronami górnego rzędu zdjęcia (kolejność PRZYKRYCIE), więc zakrywa
+    # proste cięcie na krawędzi (drzewa tylko na roślinności, nie na drodze/wodzie/konstrukcjach).
+    for j, yy in enumerate(np.arange(30, -GORA, -dy)):
         for xx in np.arange(-10 + (j % 2) * dx / 2, W1 + 10, dx):
-            dodaj(xx + rng.uniform(-12, 12), yy + rng.uniform(-8, 8), max(0, -yy))
+            dodaj(xx + rng.uniform(-12, 12), yy + rng.uniform(-6, 6), max(0, -yy), przykrywa=(j == 0))
     for j, yy in enumerate(np.arange(H1 + 26, H1 + DOL + 90, dy)):
         for xx in np.arange(-10 + (j % 2) * dx / 2, W1 + 10, dx):
             dodaj(xx + rng.uniform(-12, 12), yy + rng.uniform(-8, 8), yy - H1)
     for d in drzewa:
-        d['kolejnosc'] = int(round(d['y']))
+        d['kolejnosc'] = PRZYKRYCIE + int(round(d['y'])) if d.pop('przykrywa') else int(round(d['y']))
     save_json(WORK / 'las.json', {'sprite': sprites, 'arkusz': [sheet_w, sheet_h], 'pasy': pasy, 'drzewa': drzewa,
                                   'granice_px': [0, -GORA, W1, H1 + GORA + DOL]})
     print('drzewa lasu:', len(drzewa), 'arkusz', sheet_w, sheet_h)

@@ -983,7 +983,7 @@ def main():
 """)
     kam_id = sc.mono(cam_go, sg['MapaKamera'],
                      rect_yaml('granice', granice) + rect_yaml('ogrod', ogrod) +
-                     "  najblizej: 1.2\n  czasPrzejscia: 0.45\n  startWOgrodzie: 1\n")
+                     "  najblizej: 2.6\n  czasPrzejscia: 0.45\n  startWOgrodzie: 1\n")
 
     root = sc.go('MapaOgrodu')
     g_pusta = guid('Assets/Art/Mapa/Biblioteka/tabliczka_pusta.png')

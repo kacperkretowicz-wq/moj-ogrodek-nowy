@@ -202,6 +202,11 @@ namespace Ember.Mapa
                 if (b.gameObject.scene == scena) b.gameObject.SetActive(false);
             foreach (var a in FindObjectsByType<AudioSource>(FindObjectsInactive.Include, FindObjectsSortMode.None))
                 if (a.gameObject.scene == scena) a.spatialBlend = 0f;
+            // Ukryte postacie starego świata nie liczą animacji (oszczędność CPU na telefonie);
+            // animacja konewki zostaje, bo pielęgnacja czeka na koniec jej klipu.
+            var konewka = ogrod.careEffects ? ogrod.careEffects.animator : null;
+            foreach (var an in FindObjectsByType<Animator>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                if (an.gameObject.scene == scena && an != konewka && an.gameObject.layer == WarstwaUkryta) an.cullingMode = AnimatorCullingMode.CullCompletely;
         }
 
         static void Ukryj(Transform t, HashSet<Transform> zostaw)

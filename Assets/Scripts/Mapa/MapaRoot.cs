@@ -69,6 +69,14 @@ namespace Ember.Mapa
             }
         }
 
+        void Update()
+        {
+            // Panele HUD ogrodu (sklep, kronika, rozmowa) mają pierwszeństwo przed przyciskami mapy.
+            bool arkusz = gra && gra.Gotowa && gra.Ogrod && gra.Ogrod.sheet && gra.Ogrod.sheet.activeSelf;
+            if (przelacz && przelacz.gameObject.activeSelf == arkusz) przelacz.gameObject.SetActive(!arkusz);
+            if (arkusz && panel && panel.gameObject.activeSelf) Pokaz(null);
+        }
+
         void OnDestroy()
         {
             if (kamera) kamera.Dotknieto -= Dotkniecie;
@@ -229,8 +237,8 @@ namespace Ember.Mapa
             przelacz = Przycisk("Przełącz kadr", safe, new Vector2(1, 0.5f), new Vector2(-24, 120), new Vector2(190, 110), "Mapa", out przelaczTekst);
             przelacz.onClick.AddListener(Przelacz);
 
-            // Panel miejsca: pod górnymi kapsułami HUD.
-            panel = Panel("Informacja", safe, new Vector2(0.5f, 1), new Vector2(0, -330), new Vector2(980, 380), Krem);
+            // Panel miejsca: pod górnymi kapsułami i dymkiem statusu HUD.
+            panel = Panel("Informacja", safe, new Vector2(0.5f, 1), new Vector2(0, -430), new Vector2(980, 380), Krem);
             tytulPanelu = Napis("Nazwa", panel, "", 46, Braz, TextAnchor.UpperLeft);
             Ustaw(tytulPanelu.rectTransform, new Vector2(34, -24), new Vector2(-110, -84));
             stanPanelu = Napis("Stan", panel, "", 34, Braz, TextAnchor.UpperLeft);
@@ -290,7 +298,8 @@ namespace Ember.Mapa
             t.color = kolor;
             t.alignment = wyrownanie;
             t.horizontalOverflow = HorizontalWrapMode.Wrap;
-            t.verticalOverflow = VerticalWrapMode.Truncate;
+            // Overflow: wysoka czcionka (Baloo 2) nie znika w niskim polu jednowierszowym.
+            t.verticalOverflow = VerticalWrapMode.Overflow;
             t.raycastTarget = false;
             t.text = tekst;
             return t;

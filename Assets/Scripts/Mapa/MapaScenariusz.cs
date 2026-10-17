@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
+using Unity.Profiling;
 using UnityEngine;
 
 namespace Ember.Mapa
@@ -58,6 +59,23 @@ namespace Ember.Mapa
             for (int i = 0; i < 6; i++) Sprawdz(gra.Rabata(i).ziemia.enabled && gra.Rabata(i).ziemia.sprite, $"rabata {i}: ziemia z assetów gry ({gra.Rabata(i).ziemia.sprite?.name})");
             yield return new WaitForSeconds(1.5f);
             Kadr(cam, "01-start");
+
+            // Ruch bez dotyku: wiatr w koronach i nurt wody zmieniają piksele między klatkami.
+            var a = Piksele(cam);
+            yield return new WaitForSeconds(0.45f);
+            var b = Piksele(cam);
+            float ruch = Zmiana(a, b, 0, szerokosc, (int)(wysokosc * 0.22f), (int)(wysokosc * 0.78f));
+            Sprawdz(ruch > 0.002f && ruch < 0.35f, $"Mapa żyje bez dotyku: {ruch * 100f:F1}% pikseli kadru zmienia się w 0,45 s (wiatr, woda, motyle, NPC)");
+            kam.PokazPunkt(new Vector2(3.6f, -1.6f), 1.4f);
+            yield return new WaitForSeconds(0.6f);
+            a = Piksele(cam);
+            yield return new WaitForSeconds(0.45f);
+            b = Piksele(cam);
+            float woda = Zmiana(a, b, 0, szerokosc, (int)(wysokosc * 0.22f), (int)(wysokosc * 0.78f));
+            Sprawdz(woda > 0.002f, $"Strumień płynie: {woda * 100f:F1}% pikseli zmienia się nad wodą w 0,45 s");
+            Kadr(cam, "01b-strumien-i-lodka");
+            kam.UstawOgrod(true);
+            yield return new WaitForSeconds(0.3f);
 
             // Dotyk rabaty 0: wybór, bujnięcie, dymek akcji.
             var r0 = gra.Rabata(0);
@@ -139,8 +157,33 @@ namespace Ember.Mapa
             Sprawdz(trafione && g.state.coins == monety + dotyk.monetyZaJablko, $"Jabłoń: potrząśnięcie i jabłko (+{g.state.coins - monety} monet)");
 
             // Postacie.
+            MapaNpc halina = null;
             foreach (var n in FindObjectsByType<MapaNpc>(FindObjectsSortMode.None))
+            {
                 Sprawdz(n.Postac, "Postać na mapie: " + n.wzor);
+                if (n.otwieraRozmowe) halina = n;
+            }
+            // Panel miejsca (tabliczka 4: od stopnia 4).
+            MapaMiejsce m04 = null;
+            foreach (var m in FindObjectsByType<MapaMiejsce>(FindObjectsSortMode.None)) if (m.id == "m04") m04 = m;
+            kam.PokazPunkt(new Vector2(-0.1f, -3.8f), 2.6f);
+            yield return new WaitForSeconds(0.6f);
+            root.Pokaz(m04);
+            Sprawdz(m04 && m04.Stan == MapaStan.Zablokowane, "Miejsce 4 zamknięte do stopnia 4: " + (m04 ? m04.Etykieta() : ""));
+            yield return null;
+            Kadr(cam, "10-panel-miejsca");
+            root.Pokaz(null);
+            // Rozmowa z Haliną: dotyk postaci otwiera jej panel w HUD ogrodu.
+            if (halina && halina.Postac)
+            {
+                kam.PokazPunkt(halina.Postac.position, 1.6f);
+                yield return new WaitForSeconds(0.6f);
+                bool rozmowa = dotyk.Obsluz((Vector2)halina.Postac.position + Vector2.up * 0.1f);
+                yield return new WaitForSeconds(0.3f);
+                Sprawdz(rozmowa && g.sheet.activeSelf, "Dotyk Haliny: powitanie i rozmowa w HUD");
+                Kadr(cam, "11-halina");
+                g.CloseSheet();
+            }
 
             // Deszcz z systemu pogody.
             kam.UstawOgrod(true);
@@ -162,13 +205,27 @@ namespace Ember.Mapa
             kam.UstawMape(true);
             yield return new WaitForSeconds(0.5f);
             Kadr(cam, "09-mapa");
-            // Wydajność (Edytor, nie telefon): czas klatki i liczba rendererów.
-            kam.UstawOgrod(true);
-            int klatki = 0; float t0 = Time.realtimeSinceStartup;
-            while (klatki < 120) { klatki++; yield return null; }
-            float ms = (Time.realtimeSinceStartup - t0) * 1000f / klatki;
+            // Wydajność (Edytor na tym PC, nie telefon): czas klatki bez limitu 60 FPS i statystyki renderu.
             int sr = FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None).Length;
-            raport.AppendLine($"czas klatki {ms:F2} ms (Edytor batchmode), SpriteRenderer {sr}");
+            int limitFps = Application.targetFrameRate, vsync = QualitySettings.vSyncCount;
+            Application.targetFrameRate = -1;
+            QualitySettings.vSyncCount = 0;
+            foreach (bool ogrodKadr in new[] { true, false })
+            {
+                if (ogrodKadr) kam.UstawOgrod(true); else kam.UstawMape(true);
+                var batche = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Batches Count");
+                var setpass = ProfilerRecorder.StartNew(ProfilerCategory.Render, "SetPass Calls Count");
+                var draw = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Draw Calls Count");
+                for (int i = 0; i < 10; i++) yield return null;
+                int klatki = 0; float t0 = Time.realtimeSinceStartup;
+                while (klatki < 180) { klatki++; yield return null; }
+                float ms = (Time.realtimeSinceStartup - t0) * 1000f / klatki;
+                raport.AppendLine($"{(ogrodKadr ? "kadr Ogród" : "kadr Mapa")}: {ms:F2} ms/klatkę bez limitu (Edytor), batche {batche.LastValue}, setPass {setpass.LastValue}, draw calls {draw.LastValue}, SpriteRenderer {sr}");
+                batche.Dispose(); setpass.Dispose(); draw.Dispose();
+            }
+            Application.targetFrameRate = limitFps;
+            QualitySettings.vSyncCount = vsync;
+            kam.UstawOgrod(true);
             Koniec();
         }
 
@@ -181,6 +238,34 @@ namespace Ember.Mapa
         }
 
         RenderTexture ekran;
+
+        Color32[] Piksele(Camera cam)
+        {
+            cam.Render();
+            var akt = RenderTexture.active;
+            RenderTexture.active = ekran;
+            var tex = new Texture2D(szerokosc, wysokosc, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0, 0, szerokosc, wysokosc), 0, 0);
+            RenderTexture.active = akt;
+            var px = tex.GetPixels32();
+            Destroy(tex);
+            return px;
+        }
+
+        // Udział pikseli (pas y0..y1, bez HUD u góry i u dołu), które zmieniły się wyraźnie.
+        float Zmiana(Color32[] a, Color32[] b, int x0, int x1, int y0, int y1)
+        {
+            int zm = 0, n = 0;
+            for (int y = y0; y < y1; y += 2)
+            for (int x = x0; x < x1; x += 2)
+            {
+                int i = y * szerokosc + x;
+                int d = Mathf.Abs(a[i].r - b[i].r) + Mathf.Abs(a[i].g - b[i].g) + Mathf.Abs(a[i].b - b[i].b);
+                if (d > 24) zm++;
+                n++;
+            }
+            return n > 0 ? zm / (float)n : 0f;
+        }
 
         // Kadr ekranu telefonu (świat + HUD) z tekstury, do której renderuje kamera.
         void Kadr(Camera cam, string nazwa)
