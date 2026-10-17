@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Mapa/MapaOgrodu.unity
+    guid: fbe33ce4f48e4182ed41ba611f287c39
+  - enabled: 1
     path: Assets/Scenes/MojOgrodekSprite.unity
     guid: 2f0eaffb69d529f46abc4f1c3163db42
   m_configObjects:

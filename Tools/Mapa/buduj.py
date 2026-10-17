@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+"""Budowa assetów mapy (2x): podłoże, atlasy obiektów, układ dla sceny.
+
+Wejście: WORK/etykiety.npy, WORK/obiekty_seg.json (segmentuj.py), zdjęcie wzorca.
+Wyjście:
+  Assets/Art/Mapa/Podloze/mapa_podloze.png      — trawa/ścieżki/woda, pod obiektami wypełnione
+  Assets/Art/Mapa/Obiekty/mapa_obiekty_N.png    — atlasy sprite'ów (Sprite Mode: Multiple)
+  WORK/uklad.json                                — sprite'y, prostokąty, pivoty, pozycje świata
+"""
+import hashlib
+
+import cv2
+import numpy as np
+from scipy import ndimage
+
+from common import ART, PPU, SCALE, WORK, ensure, load_json, load_ref, save_json, upscale
+
+PAGE = 4096
+PAD = 4
+
+
+def upscaled_image():
+    cache = WORK / 'wzorzec_2x.png'
+    if cache.exists():
+        return cv2.imread(str(cache), cv2.IMREAD_COLOR)
+    up = upscale(load_ref())
+    cv2.imwrite(str(cache), up)
+    return up
+
+
+def labels_2x(L):
+    """Etykiety 2x: najbliższy sąsiad + filtr dominanty 3x3 (gładsze brzegi, nadal partycja)."""
+    Lz = cv2.resize(L, (L.shape[1] * SCALE, L.shape[0] * SCALE), interpolation=cv2.INTER_NEAREST)
+    pad = np.pad(Lz, 1, mode='edge')
+    stack = np.stack([pad[dy:dy + Lz.shape[0], dx:dx + Lz.shape[1]] for dy in range(3) for dx in range(3)])
+    center = stack[4]
+    # Dominanta: piksel przejmuje etykietę, jeśli ma ją >=6 z 9 sąsiadów.
+    best, bestc = center.copy(), np.zeros_like(center)
+    for k in range(9):
+        c = (stack == stack[k]).sum(0)
+        better = c > bestc
+        best[better], bestc[better] = stack[k][better], c[better]
+    return np.where(bestc >= 6, best, center)
+
+
+def push_pull(img, known):
+    """Wypełnienie nieznanych pikseli średnią wieloskalową (gładko, bez smug)."""
+    img = img.astype(np.float32)
+    w = known.astype(np.float32)
+    levels = []
+    cur, cw = img * w[..., None], w
+    while min(cur.shape[:2]) > 4:
+        levels.append((cur, cw))
+        cur = cv2.pyrDown(cur)
+        cw = cv2.pyrDown(cw)
+    filled = cur / np.maximum(cw[..., None], 1e-6)
+    for cur, cw in reversed(levels):
+        up = cv2.resize(filled, (cur.shape[1], cur.shape[0]), interpolation=cv2.INTER_LINEAR)
+        a = np.clip(cw * 4, 0, 1)[..., None]
+        filled = a * (cur / np.maximum(cw[..., None], 1e-6)) + (1 - a) * up
+    return filled
+
+
+def ground_layer(img, Lz, gmask):
+    """Piksele podłoża ze zdjęcia; pod obiektami — gładka mieszanka klas
+    (trawa / ścieżka / woda) z tonem klasy i łagodną fakturą."""
+    known = Lz == 0
+    H, W = Lz.shape
+    base = push_pull(img, known)
+    cls = np.zeros(Lz.shape, np.uint8)  # 0 trawa, 1 ścieżka, 2 woda
+    p = cv2.resize(gmask['sciezka'].astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST)
+    wtr = cv2.resize(gmask['woda'].astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST)
+    cls[p > 0] = 1
+    cls[wtr > 0] = 2
+    onehot = np.dstack([(cls == c).astype(np.float32) for c in range(3)])
+    prob = push_pull(onehot * 255, known) / 255
+    # Wyostrz granice klas (bez kolców najbliższego sąsiada).
+    prob = np.clip(prob, 1e-4, None) ** 3
+    prob /= prob.sum(-1, keepdims=True)
+    rng = np.random.default_rng(17)
+    noise = rng.normal(0, 1, (H // 4 + 1, W // 4 + 1)).astype(np.float32)
+    noise = cv2.resize(cv2.GaussianBlur(noise, (0, 0), 1.2), (W, H), interpolation=cv2.INTER_CUBIC)[:H, :W]
+    fine = cv2.GaussianBlur(rng.normal(0, 1, (H, W)).astype(np.float32), (0, 0), 0.8)
+    fill = np.zeros((H, W, 3), np.float32)
+    for c, amp in zip(range(3), (6.0, 4.0, 5.0)):
+        vis = known & (cls == c)
+        tone = np.median(img[vis].reshape(-1, 3), axis=0).astype(np.float32) if vis.sum() > 100 else np.zeros(3, np.float32)
+        fill += prob[..., c:c + 1] * (tone + (noise * amp + fine * 3.0)[..., None])
+    # Przy krawędzi widocznego podłoża łagodne przejście do jego pikseli.
+    d = ndimage.distance_transform_edt(~known).astype(np.float32)
+    w = np.clip(d / 10.0, 0, 1)[..., None]
+    out = (1 - w) * base + w * fill
+    out[known] = img[known]
+    return np.clip(out, 0, 255).astype(np.uint8)
+
+
+class Packer:
+    """Prosty pakowacz półkowy (sortowanie po wysokości), wiele stron."""
+
+    def __init__(self, size):
+        self.size = size
+        self.pages = []  # list of shelves per page: [ [y, h, x_cursor], ... ]
+
+    def add(self, w, h):
+        w, h = w + 2 * PAD, h + 2 * PAD
+        for pi, shelves in enumerate(self.pages):
+            for sh in shelves:
+                if h <= sh[1] and sh[2] + w <= self.size:
+                    x = sh[2]
+                    sh[2] += w
+                    return pi, x + PAD, sh[0] + PAD
+            top = shelves[-1][0] + shelves[-1][1] if shelves else 0
+            if top + h <= self.size:
+                shelves.append([top, h, w])
+                return pi, PAD, top + PAD
+        self.pages.append([[0, h, w]])
+        return len(self.pages) - 1, PAD, PAD
+
+
+def stable_id(text):
+    """Deterministyczny internalID (int64) i spriteID dla Unity z nazwy."""
+    h = hashlib.sha256(text.encode()).digest()
+    v = int.from_bytes(h[:8], 'little', signed=True)
+    if v == 0:
+        v = 1
+    return v
+
+
+def main():
+    ensure(WORK)
+    img = upscaled_image()
+    L = np.load(WORK / 'etykiety.npy')
+    meta = load_json(WORK / 'obiekty_seg.json')
+    gmask = np.load(WORK / 'podloze.npz')
+    Lz = labels_2x(L)
+    H, W = Lz.shape
+
+    # Podłoże.
+    gdir = ensure(ART / 'Podloze')
+    ground = ground_layer(img, Lz, gmask)
+    cv2.imwrite(str(gdir / 'mapa_podloze.png'), ground, [cv2.IMWRITE_PNG_COMPRESSION, 9])
+
+    # Obiekty: wycinki z alfą. Otoczka 1 px podłoża z alfą 0.5 wygładza brzeg
+    # (w złożeniu daje dokładnie piksel zdjęcia, bo podłoże ma tam ten sam piksel).
+    known = Lz == 0
+    objs = []
+    slices = ndimage.find_objects(Lz)
+    for k, o in enumerate(meta, start=1):
+        sl = slices[k - 1]
+        if sl is None:
+            continue
+        ys, xs = sl
+        y0, y1 = max(0, ys.start - 1), min(H, ys.stop + 1)
+        x0, x1 = max(0, xs.start - 1), min(W, xs.stop + 1)
+        y0, y1 = max(0, ys.start - 3), min(H, ys.stop + 3)
+        x0, x1 = max(0, xs.start - 3), min(W, xs.stop + 3)
+        sub = Lz[y0:y1, x0:x1]
+        m = sub == k
+        # Zakładka 2 px na sąsiednie obiekty (te same piksele zdjęcia) — bez szczelin
+        # przy filtrowaniu/mipmapach w Unity; złożenie nadal równe zdjęciu.
+        over = cv2.dilate(m.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool) & ~m & (sub > 0)
+        halo = cv2.dilate(m.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool) & ~m & known[y0:y1, x0:x1]
+        alpha = np.zeros(m.shape, np.uint8)
+        alpha[m | over] = 255
+        alpha[halo] = 128
+        rgba = np.dstack([img[y0:y1, x0:x1], alpha])
+        rgba[alpha == 0, :3] = 0
+        yy, xx = np.nonzero(alpha)
+        ty0, ty1, tx0, tx1 = yy.min(), yy.max() + 1, xx.min(), xx.max() + 1
+        rgba = rgba[ty0:ty1, tx0:tx1]
+        y0, x0 = y0 + ty0, x0 + tx0
+        bx, by = o['podstawa']
+        objs.append(dict(o, rgba=rgba, x0=x0, y0=y0, base2=(bx * SCALE + SCALE / 2, by * SCALE)))
+
+    packer = Packer(PAGE)
+    order = sorted(range(len(objs)), key=lambda i: -objs[i]['rgba'].shape[0])
+    for i in order:
+        o = objs[i]
+        h, w = o['rgba'].shape[:2]
+        o['page'], o['ax'], o['ay'] = packer.add(w, h)
+    pages = [np.zeros((PAGE, PAGE, 4), np.uint8) for _ in packer.pages]
+    for o in objs:
+        h, w = o['rgba'].shape[:2]
+        pages[o['page']][o['ay']:o['ay'] + h, o['ax']:o['ax'] + w] = o['rgba']
+    odir = ensure(ART / 'Obiekty')
+    for old in odir.glob('mapa_obiekty_*.png'):
+        old.unlink()
+    used_h = []
+    for pi, page in enumerate(pages):
+        ys = np.nonzero(page[..., 3].any(1))[0]
+        hh = int(ys.max()) + 1 + PAD
+        hh = 1 << (hh - 1).bit_length()  # potęga dwójki — przyjazna kompresji
+        used_h.append(min(PAGE, hh))
+        bgra = page[:used_h[-1]]
+        cv2.imwrite(str(odir / f'mapa_obiekty_{pi}.png'), bgra, [cv2.IMWRITE_PNG_COMPRESSION, 9])
+
+    # Układ: współrzędne świata (1 px zdjęcia = 0.01 j., środek mapy w (0,0)).
+    cx, cy = W / 2, H / 2
+    sprites = []
+    for o in objs:
+        h, w = o['rgba'].shape[:2]
+        page_h = used_h[o['page']]
+        bx, by = o['base2']
+        rect = {'x': o['ax'], 'y': page_h - (o['ay'] + h), 'w': w, 'h': h}  # Unity: y od dołu
+        pivot = {'x': round((bx - o['x0']) / w, 6), 'y': round((o['y0'] + h - by) / h, 6)}
+        sprites.append({
+            'id': o['id'], 'typ': o['typ'], 'kategoria': o['kategoria'], 'miejsce': o['miejsce'],
+            'zrodlo': o['zrodlo'], 'nazwa': o.get('nazwa'), 'liczba': o.get('liczba'),
+            'chroniony': bool(o.get('chroniony')), 'przod': bool(o.get('przod')),
+            'strona': o['page'], 'rect': rect, 'pivot': pivot,
+            'internalID': stable_id('mapa/' + o['id']),
+            'pozycja': [round((bx - cx) / PPU, 4), round((cy - by) / PPU, 4)],
+            'kolejnosc': int(round(by / SCALE)) + (2000 if o.get('przod') else 0),
+            'box_zdjecie': o['box'],
+        })
+    save_json(WORK / 'uklad.json', {
+        'ppu': PPU, 'skala': SCALE, 'rozmiar_2x': [W, H], 'strony': used_h,
+        'swiat': {'szerokosc': W / PPU, 'wysokosc': H / PPU},
+        'sprite': sprites,
+    })
+    print('strony atlasu:', len(pages), used_h, 'sprite:', len(sprites))
+
+
+if __name__ == '__main__':
+    main()

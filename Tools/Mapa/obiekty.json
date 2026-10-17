@@ -1,0 +1,900 @@
+{
+ "opis": "Obiekty konstrukcyjne zdjęcia (współrzędne pikseli zdjęcia 941x1672, box=[x0,y0,x1,y1]). Roślinność wycina się automatycznie (segmentuj.py). keep_green: zieleń w ramce należy do obiektu (rabaty, pole kwiatów). przod: rysowany przed sąsiadami niezależnie od podstawy (tabliczki).",
+ "miejsca": {
+  "rdzen": {
+   "nazwa": "Ogród gracza",
+   "katalog": [],
+   "stopien": 0,
+   "opis": "Dom, przybudówka, szopa i 6 rabat z kwiatami. Tu sadzisz, podlewasz i zbierasz."
+  },
+  "m01": {
+   "nazwa": "Rabaty 7–8",
+   "katalog": [
+    "para-08"
+   ],
+   "stopien": 1,
+   "opis": "Dwie nowe grządki tuż przy ogrodzie."
+  },
+  "m04": {
+   "nazwa": "Rabaty 9–10",
+   "katalog": [
+    "para-10"
+   ],
+   "stopien": 4,
+   "opis": "Kolejna para grządek przy ławce."
+  },
+  "m05": {
+   "nazwa": "Łowisko z tunelem foliowym",
+   "katalog": [
+    "szklarnia-1",
+    "lowisko"
+   ],
+   "stopien": 5,
+   "opis": "Tunel foliowy (1. szklarnia), domek rybaka, pomost i łódka nad stawem."
+  },
+  "m08": {
+   "nazwa": "Łąka sąsiadki",
+   "katalog": [
+    "parcela-2"
+   ],
+   "stopien": 8,
+   "opis": "Ogrodzona działka do zagospodarowania."
+  },
+  "m09": {
+   "nazwa": "Drewniana szklarnia ze straganem",
+   "katalog": [
+    "szklarnia-2"
+   ],
+   "stopien": 9,
+   "wymaga": [
+    "m05"
+   ],
+   "opis": "Druga szklarnia i stragan do sprzedaży plonów. Wymaga tunelu foliowego (5)."
+  },
+  "m10": {
+   "nazwa": "Pole kwiatów na bukiety",
+   "katalog": [
+    "para-12"
+   ],
+   "stopien": 10,
+   "opis": "Rabaty 11–12 przy polu kwiatów."
+  },
+  "m12": {
+   "nazwa": "Pasieka w sadzie Haliny",
+   "katalog": [
+    "pasieka"
+   ],
+   "stopien": 12,
+   "wymaga": [
+    "m08"
+   ],
+   "opis": "Dom sąsiadki Haliny, sad jabłoni i ule. Wymaga Łąki sąsiadki (8)."
+  },
+  "m15": {
+   "nazwa": "Oranżeria wiktoriańska",
+   "katalog": [
+    "szklarnia-3",
+    "para-16"
+   ],
+   "stopien": 15,
+   "wymaga": [
+    "m09"
+   ],
+   "opis": "Trzecia szklarnia i Rabaty 15–16. Wymaga drewnianej szklarni (9)."
+  },
+  "zagroda": {
+   "nazwa": "Zagroda zwierząt",
+   "katalog": [
+    "w2-K",
+    "w2-KR",
+    "w2-OW"
+   ],
+   "stopien": -1,
+   "opis": "Kurnik, klatka i wiata. Zwierzęta — wkrótce."
+  },
+  "wies": {
+   "nazwa": "Droga do wsi",
+   "katalog": [],
+   "stopien": -1,
+   "opis": "Most na wschód, do wsi i targu. Wyprawy — wkrótce."
+  },
+  "las": {
+   "nazwa": "Las",
+   "katalog": [],
+   "stopien": 0
+  },
+  "szlak-zachod": {
+   "nazwa": "Leśny szlak na zachód",
+   "katalog": [],
+   "stopien": -1,
+   "opis": "Ścieżka w głąb lasu. Wyprawy — wkrótce."
+  },
+  "szlak-poludnie": {
+   "nazwa": "Leśny szlak na południe",
+   "katalog": [],
+   "stopien": -1,
+   "opis": "Ścieżka do dalszych polan. Wyprawy — wkrótce."
+  }
+ },
+ "obiekty": [
+  {
+   "id": "tab-12",
+   "typ": "tabliczka",
+   "box": [616, 88, 694, 192],
+   "miejsce": "m12",
+   "przod": true,
+   "liczba": "12"
+  },
+  {
+   "id": "dom-haliny",
+   "typ": "dom",
+   "box": [618, 118, 837, 288],
+   "miejsce": "m12",
+   "nazwa": "Dom Haliny",
+   "poly": [
+    [620, 214],
+    [650, 200],
+    [656, 166],
+    [690, 146],
+    [746, 120],
+    [766, 136],
+    [770, 134],
+    [787, 136],
+    [787, 152],
+    [800, 160],
+    [835, 186],
+    [833, 248],
+    [800, 262],
+    [780, 266],
+    [760, 262],
+    [700, 268],
+    [698, 284],
+    [624, 286],
+    [620, 270]
+   ]
+  },
+  {
+   "id": "ul-1",
+   "typ": "ul",
+   "box": [538, 110, 578, 156],
+   "miejsce": "m12"
+  },
+  {
+   "id": "ul-2",
+   "typ": "ul",
+   "box": [588, 248, 636, 304],
+   "miejsce": "m12"
+  },
+  {
+   "id": "ul-3",
+   "typ": "ul",
+   "box": [728, 308, 768, 350],
+   "miejsce": "m12"
+  },
+  {
+   "id": "plot-12a",
+   "typ": "plot",
+   "box": [520, 270, 602, 316],
+   "miejsce": "m12"
+  },
+  {
+   "id": "plot-12b",
+   "typ": "plot",
+   "box": [596, 310, 692, 374],
+   "miejsce": "m12"
+  },
+  {
+   "id": "plot-12c",
+   "typ": "plot",
+   "box": [824, 198, 936, 264],
+   "miejsce": "m12"
+  },
+  {
+   "id": "plot-12d",
+   "typ": "plot",
+   "box": [866, 276, 928, 368],
+   "miejsce": "m12"
+  },
+  {
+   "id": "tab-9",
+   "typ": "tabliczka",
+   "box": [148, 276, 224, 374],
+   "miejsce": "m09",
+   "przod": true,
+   "liczba": "9"
+  },
+  {
+   "id": "szklarnia-drewniana",
+   "typ": "szklarnia",
+   "box": [174, 298, 364, 467],
+   "miejsce": "m09",
+   "nazwa": "Drewniana szklarnia",
+   "poly": [
+    [176, 372],
+    [225, 333],
+    [246, 322],
+    [290, 300],
+    [328, 302],
+    [360, 345],
+    [362, 400],
+    [330, 395],
+    [285, 405],
+    [282, 450],
+    [265, 465],
+    [232, 462],
+    [195, 440],
+    [178, 430]
+   ]
+  },
+  {
+   "id": "stragan-9",
+   "typ": "stragan",
+   "box": [280, 383, 398, 507],
+   "miejsce": "m09",
+   "nazwa": "Stragan",
+   "poly": [
+    [282, 415],
+    [300, 395],
+    [345, 385],
+    [377, 388],
+    [396, 405],
+    [396, 470],
+    [380, 500],
+    [340, 505],
+    [300, 490],
+    [282, 470]
+   ]
+  },
+  {
+   "id": "altanka-9",
+   "typ": "altanka",
+   "box": [400, 388, 465, 476],
+   "miejsce": "m09",
+   "poly": [
+    [402, 410],
+    [425, 390],
+    [445, 392],
+    [463, 410],
+    [463, 460],
+    [445, 474],
+    [410, 470],
+    [402, 455]
+   ]
+  },
+  {
+   "id": "beczki-9",
+   "typ": "beczki",
+   "box": [126, 376, 180, 444],
+   "miejsce": "m09"
+  },
+  {
+   "id": "lawka-9",
+   "typ": "lawka",
+   "box": [100, 442, 158, 478],
+   "miejsce": "m09"
+  },
+  {
+   "id": "plot-9a",
+   "typ": "plot",
+   "box": [112, 356, 186, 456],
+   "miejsce": "m09"
+  },
+  {
+   "id": "plot-9b",
+   "typ": "plot",
+   "box": [356, 360, 426, 420],
+   "miejsce": "m09"
+  },
+  {
+   "id": "drogowskaz-nw",
+   "typ": "drogowskaz",
+   "box": [30, 252, 84, 312],
+   "miejsce": "szlak-zachod",
+   "przod": true
+  },
+  {
+   "id": "kamien-nw1",
+   "typ": "kamien",
+   "box": [126, 188, 180, 250],
+   "miejsce": "las"
+  },
+  {
+   "id": "kamien-nw2",
+   "typ": "kamien",
+   "box": [220, 156, 264, 184],
+   "miejsce": "las"
+  },
+  {
+   "id": "tab-8",
+   "typ": "tabliczka",
+   "box": [652, 392, 728, 492],
+   "miejsce": "m08",
+   "przod": true,
+   "liczba": "8"
+  },
+  {
+   "id": "dzialka-8",
+   "typ": "ogrodzona_dzialka",
+   "box": [676, 484, 908, 608],
+   "miejsce": "m08",
+   "nazwa": "Ogrodzona działka"
+  },
+  {
+   "id": "plot-8",
+   "typ": "plot",
+   "box": [476, 498, 656, 604],
+   "miejsce": "m08"
+  },
+  {
+   "id": "kamien-w1",
+   "typ": "kamien",
+   "box": [38, 596, 102, 682],
+   "miejsce": "las"
+  },
+  {
+   "id": "kamien-w2",
+   "typ": "kamien",
+   "box": [108, 618, 154, 662],
+   "miejsce": "las"
+  },
+  {
+   "id": "tab-10",
+   "typ": "tabliczka",
+   "box": [106, 668, 184, 764],
+   "miejsce": "m10",
+   "przod": true,
+   "liczba": "10"
+  },
+  {
+   "id": "pole-kwiatow",
+   "typ": "pole_kwiatow",
+   "box": [22, 718, 282, 917],
+   "miejsce": "m10",
+   "keep_green": true,
+   "nazwa": "Pole kwiatów",
+   "poly": [
+    [26, 795],
+    [52, 772],
+    [100, 750],
+    [140, 735],
+    [182, 720],
+    [200, 730],
+    [240, 748],
+    [280, 765],
+    [280, 838],
+    [245, 846],
+    [200, 852],
+    [170, 868],
+    [118, 915],
+    [100, 915],
+    [60, 885],
+    [28, 860],
+    [24, 830]
+   ]
+  },
+  {
+   "id": "rabata-10a",
+   "typ": "rabata_warzywna",
+   "box": [138, 868, 218, 934],
+   "miejsce": "m10",
+   "keep_green": true
+  },
+  {
+   "id": "rabata-10b",
+   "typ": "rabata_warzywna",
+   "box": [198, 842, 266, 898],
+   "miejsce": "m10",
+   "keep_green": true
+  },
+  {
+   "id": "doniczka-10",
+   "typ": "doniczka",
+   "box": [210, 920, 236, 948],
+   "miejsce": "m10",
+   "keep_green": true
+  },
+  {
+   "id": "stodola",
+   "typ": "stodola",
+   "box": [344, 636, 486, 744],
+   "miejsce": "rdzen",
+   "nazwa": "Przybudówka",
+   "poly": [
+    [346, 688],
+    [380, 668],
+    [438, 638],
+    [484, 680],
+    [474, 705],
+    [472, 728],
+    [455, 740],
+    [412, 742],
+    [358, 740],
+    [350, 735]
+   ]
+  },
+  {
+   "id": "szopa",
+   "typ": "szopa",
+   "box": [298, 722, 370, 804],
+   "miejsce": "rdzen",
+   "nazwa": "Szopa",
+   "poly": [
+    [300, 752],
+    [322, 724],
+    [368, 756],
+    [366, 790],
+    [352, 802],
+    [305, 802],
+    [300, 790]
+   ]
+  },
+  {
+   "id": "dom-gracza",
+   "typ": "dom",
+   "box": [418, 681, 596, 834],
+   "miejsce": "rdzen",
+   "nazwa": "Dom gracza",
+   "chroniony": true,
+   "poly": [
+    [420, 762],
+    [450, 736],
+    [513, 705],
+    [513, 684],
+    [537, 683],
+    [537, 700],
+    [546, 697],
+    [594, 745],
+    [588, 760],
+    [588, 800],
+    [560, 812],
+    [520, 830],
+    [470, 832],
+    [436, 815],
+    [420, 800]
+   ]
+  },
+  {
+   "id": "beczka-rdzen",
+   "typ": "beczki",
+   "box": [392, 766, 424, 804],
+   "miejsce": "rdzen"
+  },
+  {
+   "id": "plot-rdzen",
+   "typ": "plot",
+   "box": [312, 696, 352, 740],
+   "miejsce": "rdzen"
+  },
+  {
+   "id": "rabata-1",
+   "typ": "rabata_kwiatowa",
+   "box": [336, 810, 436, 882],
+   "miejsce": "rdzen",
+   "keep_green": true,
+   "chroniony": true
+  },
+  {
+   "id": "rabata-2",
+   "typ": "rabata_kwiatowa",
+   "box": [270, 848, 368, 922],
+   "miejsce": "rdzen",
+   "keep_green": true,
+   "chroniony": true
+  },
+  {
+   "id": "rabata-3",
+   "typ": "rabata_kwiatowa",
+   "box": [408, 842, 508, 914],
+   "miejsce": "rdzen",
+   "keep_green": true,
+   "chroniony": true
+  },
+  {
+   "id": "rabata-4",
+   "typ": "rabata_kwiatowa",
+   "box": [343, 888, 443, 958],
+   "miejsce": "rdzen",
+   "keep_green": true,
+   "chroniony": true
+  },
+  {
+   "id": "rabata-5",
+   "typ": "rabata_kwiatowa",
+   "box": [481, 878, 582, 952],
+   "miejsce": "rdzen",
+   "keep_green": true,
+   "chroniony": true
+  },
+  {
+   "id": "rabata-6",
+   "typ": "rabata_kwiatowa",
+   "box": [408, 922, 518, 992],
+   "miejsce": "rdzen",
+   "keep_green": true,
+   "chroniony": true
+  },
+  {
+   "id": "kamien-rdzen",
+   "typ": "kamien",
+   "box": [586, 936, 614, 962],
+   "miejsce": "rdzen"
+  },
+  {
+   "id": "tab-wkrotce",
+   "typ": "tabliczka",
+   "box": [704, 712, 802, 834],
+   "miejsce": "zagroda",
+   "przod": true,
+   "liczba": "Wkrótce"
+  },
+  {
+   "id": "kurnik",
+   "typ": "kurnik",
+   "box": [616, 778, 702, 862],
+   "miejsce": "zagroda",
+   "poly": [
+    [618, 808],
+    [640, 795],
+    [673, 780],
+    [700, 802],
+    [697, 850],
+    [670, 860],
+    [625, 858],
+    [618, 840]
+   ]
+  },
+  {
+   "id": "klatka",
+   "typ": "klatka",
+   "box": [686, 810, 772, 894],
+   "miejsce": "zagroda"
+  },
+  {
+   "id": "wiata",
+   "typ": "wiata",
+   "box": [764, 784, 872, 880],
+   "miejsce": "zagroda"
+  },
+  {
+   "id": "skrzynie",
+   "typ": "skrzynie",
+   "box": [746, 868, 804, 922],
+   "miejsce": "zagroda"
+  },
+  {
+   "id": "plot-zagroda-a",
+   "typ": "plot",
+   "box": [596, 750, 780, 832],
+   "miejsce": "zagroda"
+  },
+  {
+   "id": "plot-zagroda-b",
+   "typ": "plot",
+   "box": [586, 878, 884, 954],
+   "miejsce": "zagroda"
+  },
+  {
+   "id": "plot-zagroda-c",
+   "typ": "plot",
+   "box": [836, 760, 892, 900],
+   "miejsce": "zagroda"
+  },
+  {
+   "id": "drogowskaz-e",
+   "typ": "drogowskaz",
+   "box": [882, 948, 940, 1012],
+   "miejsce": "wies",
+   "przod": true
+  },
+  {
+   "id": "most",
+   "typ": "most",
+   "box": [836, 983, 927, 1054],
+   "miejsce": "wies",
+   "nazwa": "Most",
+   "poly": [
+    [838, 1000],
+    [850, 985],
+    [870, 987],
+    [915, 1005],
+    [925, 1022],
+    [905, 1040],
+    [893, 1052],
+    [884, 1052],
+    [860, 1036],
+    [840, 1035]
+   ],
+   "z_podlozem": true
+  },
+  {
+   "id": "kamienie-rzeka",
+   "typ": "kamien",
+   "box": [856, 684, 904, 724],
+   "miejsce": "las"
+  },
+  {
+   "id": "tab-1",
+   "typ": "tabliczka",
+   "box": [128, 1002, 200, 1098],
+   "miejsce": "m01",
+   "przod": true,
+   "liczba": "1"
+  },
+  {
+   "id": "rabata-7",
+   "typ": "rabata_warzywna",
+   "box": [133, 1096, 242, 1172],
+   "miejsce": "m01",
+   "keep_green": true
+  },
+  {
+   "id": "rabata-8",
+   "typ": "rabata_warzywna",
+   "box": [188, 1120, 292, 1198],
+   "miejsce": "m01",
+   "keep_green": true
+  },
+  {
+   "id": "plot-1a",
+   "typ": "plot",
+   "box": [90, 1104, 182, 1196],
+   "miejsce": "m01"
+  },
+  {
+   "id": "plot-1b",
+   "typ": "plot",
+   "box": [246, 1082, 322, 1136],
+   "miejsce": "m01"
+  },
+  {
+   "id": "kamien-1",
+   "typ": "kamien",
+   "box": [260, 1046, 286, 1068],
+   "miejsce": "m01"
+  },
+  {
+   "id": "tab-4",
+   "typ": "tabliczka",
+   "box": [393, 1114, 466, 1208],
+   "miejsce": "m04",
+   "przod": true,
+   "liczba": "4"
+  },
+  {
+   "id": "rabata-9",
+   "typ": "rabata_warzywna",
+   "box": [383, 1232, 494, 1304],
+   "miejsce": "m04",
+   "keep_green": true
+  },
+  {
+   "id": "rabata-10",
+   "typ": "rabata_warzywna",
+   "box": [440, 1198, 553, 1270],
+   "miejsce": "m04",
+   "keep_green": true
+  },
+  {
+   "id": "plot-4a",
+   "typ": "plot",
+   "box": [476, 1246, 582, 1338],
+   "miejsce": "m04"
+  },
+  {
+   "id": "plot-4b",
+   "typ": "plot",
+   "box": [512, 1130, 548, 1168],
+   "miejsce": "m04"
+  },
+  {
+   "id": "lawka-4",
+   "typ": "lawka",
+   "box": [466, 1106, 502, 1142],
+   "miejsce": "m04"
+  },
+  {
+   "id": "skrzynka-4",
+   "typ": "skrzynie",
+   "box": [542, 1112, 574, 1152],
+   "miejsce": "m04"
+  },
+  {
+   "id": "tab-5",
+   "typ": "tabliczka",
+   "box": [647, 1004, 718, 1100],
+   "miejsce": "m05",
+   "przod": true,
+   "liczba": "5"
+  },
+  {
+   "id": "domek-rybaka",
+   "typ": "dom",
+   "box": [700, 1014, 850, 1152],
+   "miejsce": "m05",
+   "nazwa": "Domek rybaka",
+   "poly": [
+    [702, 1062],
+    [735, 1035],
+    [755, 1022],
+    [787, 1030],
+    [787, 1016],
+    [803, 1016],
+    [805, 1038],
+    [828, 1040],
+    [830, 1060],
+    [848, 1078],
+    [848, 1135],
+    [820, 1146],
+    [790, 1150],
+    [760, 1135],
+    [745, 1128],
+    [720, 1103],
+    [708, 1100]
+   ]
+  },
+  {
+   "id": "tunel-foliowy",
+   "typ": "tunel",
+   "box": [626, 1094, 785, 1216],
+   "miejsce": "m05",
+   "nazwa": "Tunel foliowy",
+   "poly": [
+    [628, 1135],
+    [640, 1110],
+    [660, 1100],
+    [690, 1096],
+    [720, 1102],
+    [745, 1115],
+    [765, 1132],
+    [779, 1150],
+    [783, 1175],
+    [782, 1195],
+    [760, 1205],
+    [725, 1214],
+    [700, 1210],
+    [660, 1200],
+    [635, 1188],
+    [628, 1165]
+   ]
+  },
+  {
+   "id": "pomost",
+   "typ": "pomost",
+   "box": [834, 1148, 929, 1212],
+   "miejsce": "m05",
+   "poly": [
+    [836, 1160],
+    [842, 1150],
+    [870, 1155],
+    [905, 1160],
+    [925, 1170],
+    [927, 1190],
+    [915, 1205],
+    [885, 1210],
+    [850, 1203],
+    [838, 1190]
+   ],
+   "z_podlozem": true
+  },
+  {
+   "id": "lodka",
+   "typ": "lodka",
+   "box": [798, 1198, 878, 1250],
+   "miejsce": "m05"
+  },
+  {
+   "id": "wiadro",
+   "typ": "wiadro",
+   "box": [858, 1212, 884, 1252],
+   "miejsce": "m05"
+  },
+  {
+   "id": "tab-15",
+   "typ": "tabliczka",
+   "box": [596, 1280, 668, 1374],
+   "miejsce": "m15",
+   "przod": true,
+   "liczba": "15"
+  },
+  {
+   "id": "oranzeria",
+   "typ": "oranzeria",
+   "box": [621, 1313, 827, 1505],
+   "miejsce": "m15",
+   "nazwa": "Oranżeria wiktoriańska",
+   "poly": [
+    [623, 1398],
+    [640, 1378],
+    [668, 1358],
+    [680, 1335],
+    [697, 1315],
+    [714, 1335],
+    [728, 1355],
+    [745, 1360],
+    [760, 1372],
+    [782, 1368],
+    [790, 1385],
+    [823, 1415],
+    [825, 1478],
+    [790, 1495],
+    [765, 1503],
+    [740, 1495],
+    [700, 1480],
+    [680, 1474],
+    [660, 1470],
+    [626, 1458]
+   ]
+  },
+  {
+   "id": "rabata-15",
+   "typ": "rabata_warzywna",
+   "box": [603, 1472, 682, 1534],
+   "miejsce": "m15",
+   "keep_green": true
+  },
+  {
+   "id": "rabata-16",
+   "typ": "rabata_warzywna",
+   "box": [662, 1502, 742, 1560],
+   "miejsce": "m15",
+   "keep_green": true
+  },
+  {
+   "id": "plot-15a",
+   "typ": "plot",
+   "box": [550, 1398, 602, 1500],
+   "miejsce": "m15"
+  },
+  {
+   "id": "plot-15b",
+   "typ": "plot",
+   "box": [793, 1392, 892, 1458],
+   "miejsce": "m15"
+  },
+  {
+   "id": "plot-15c",
+   "typ": "plot",
+   "box": [772, 1496, 828, 1548],
+   "miejsce": "m15"
+  },
+  {
+   "id": "donice-15a",
+   "typ": "doniczka",
+   "box": [696, 1474, 744, 1504],
+   "miejsce": "m15",
+   "keep_green": true
+  },
+  {
+   "id": "donice-15b",
+   "typ": "doniczka",
+   "box": [748, 1498, 786, 1546],
+   "miejsce": "m15",
+   "keep_green": true
+  },
+  {
+   "id": "drogowskaz-sw",
+   "typ": "drogowskaz",
+   "box": [64, 1422, 122, 1504],
+   "miejsce": "szlak-poludnie",
+   "przod": true
+  },
+  {
+   "id": "kamien-s",
+   "typ": "kamien",
+   "box": [370, 1470, 450, 1528],
+   "miejsce": "las"
+  },
+  {
+   "id": "kamienie-sw",
+   "typ": "kamien",
+   "box": [148, 1306, 210, 1352],
+   "miejsce": "las"
+  },
+  {
+   "id": "kamien-sw2",
+   "typ": "kamien",
+   "box": [232, 1302, 262, 1328],
+   "miejsce": "las"
+  }
+ ]
+}

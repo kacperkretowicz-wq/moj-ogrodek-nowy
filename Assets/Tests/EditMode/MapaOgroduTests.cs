@@ -1,0 +1,88 @@
+using System.Linq;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+// Mapa wg zdjęcia właściciela (Tools/Mapa). Typy Ember.Mapa leżą w Assembly-CSharp,
+// więc test sprawdza je po nazwie, jak T02ProtectedGardenTests.
+public class MapaOgroduTests
+{
+    const string ScenaPath = "Assets/Scenes/Mapa/MapaOgrodu.unity";
+    Scene previous, opened;
+    GameObject[] roots;
+
+    [SetUp]
+    public void SetUp()
+    {
+        previous = SceneManager.GetActiveScene();
+        var scene = SceneManager.GetSceneByPath(ScenaPath);
+        if (!scene.IsValid() || !scene.isLoaded) scene = opened = EditorSceneManager.OpenScene(ScenaPath, OpenSceneMode.Additive);
+        roots = scene.GetRootGameObjects();
+    }
+
+    [TearDown]
+    public void TearDown()
+    {
+        if (previous.IsValid() && previous.isLoaded) SceneManager.SetActiveScene(previous);
+        if (opened.IsValid()) EditorSceneManager.CloseScene(opened, true);
+    }
+
+    MonoBehaviour[] Komponenty(string typ) =>
+        roots.SelectMany(r => r.GetComponentsInChildren<MonoBehaviour>(true)).Where(m => m && m.GetType().Name == typ).ToArray();
+
+    [Test]
+    public void KazdyObiektMapyMaSpriteZAtlasu()
+    {
+        var obiekty = Komponenty("MapaObiekt");
+        Assert.That(obiekty.Length, Is.EqualTo(763), "Liczba obiektów wyciętych ze zdjęcia");
+        foreach (var o in obiekty)
+        {
+            var sr = o.GetComponent<SpriteRenderer>();
+            Assert.That(sr && sr.sprite, Is.True, o.name + " bez sprite'a");
+            Assert.That(sr.sprite.pixelsPerUnit, Is.EqualTo(200f).Within(0.001f), o.name);
+        }
+        var drzewaLasu = roots.SelectMany(r => r.GetComponentsInChildren<SpriteRenderer>(true)).Count(s => s.transform.parent && s.transform.parent.name == "Las poza zdjęciem" && s.sprite);
+        Assert.That(drzewaLasu, Is.GreaterThan(400), "Las nad i pod zdjęciem");
+    }
+
+    [Test]
+    public void MiejscaMajaTabliczkiIStopnieZKatalogu()
+    {
+        var miejsca = Komponenty("MapaMiejsce");
+        Assert.That(miejsca.Length, Is.EqualTo(13));
+        var oczekiwane = new System.Collections.Generic.Dictionary<string, int>
+        {
+            {"m01", 1}, {"m04", 4}, {"m05", 5}, {"m08", 8}, {"m09", 9}, {"m10", 10}, {"m12", 12}, {"m15", 15}, {"zagroda", -1}, {"rdzen", 0},
+        };
+        foreach (var m in miejsca)
+        {
+            var t = m.GetType();
+            string id = (string)t.GetField("id").GetValue(m);
+            int stopien = (int)t.GetField("stopien").GetValue(m);
+            if (oczekiwane.TryGetValue(id, out var s)) Assert.That(stopien, Is.EqualTo(s), id);
+            var tab = (SpriteRenderer)t.GetField("tabliczka").GetValue(m);
+            if (id.StartsWith("m") || id == "zagroda") Assert.That(tab, Is.Not.Null, id + " bez tabliczki");
+        }
+    }
+
+    [Test]
+    public void MapaJestPierwszaSceną_OgrodZostajeWBuildzie()
+    {
+        var sceny = EditorBuildSettings.scenes;
+        Assert.That(sceny[0].path, Is.EqualTo(ScenaPath));
+        Assert.That(sceny.Any(s => s.path == "Assets/Scenes/MojOgrodekSprite.unity" && s.enabled), Is.True);
+    }
+
+    [Test]
+    public void KameraStartujeWKadrzeOgroduWGranicachMapy()
+    {
+        var kamera = Komponenty("MapaKamera").Single();
+        var t = kamera.GetType();
+        var granice = (Rect)t.GetField("granice").GetValue(kamera);
+        var ogrod = (Rect)t.GetField("ogrod").GetValue(kamera);
+        Assert.That(granice.Contains(ogrod.min) && granice.Contains(ogrod.max), Is.True);
+        Assert.That(granice.width, Is.EqualTo(9.41f).Within(0.01f));
+    }
+}

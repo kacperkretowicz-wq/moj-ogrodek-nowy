@@ -1,0 +1,72 @@
+# Mapa ogrodu 1:1 wg zdjęcia właściciela (17.10.2026)
+
+Wzorzec: `ArtDirection/References/Mapa_2026-10-17/wzorzec_mapy.png` (941×1672, kopia oryginału `.webp`).
+Cel: ekran gracza i mapa wyglądają **dokładnie** jak zdjęcie, a każdy element (dom, rabata, drzewo,
+tabliczka, płot, most…) jest osobnym obiektem Unity z własnym sprite'em.
+
+## Jak to działa
+
+1. `segmentuj.py` rozkłada zdjęcie na **podłoże** (trawa, ścieżki, woda) i **obiekty**.
+   Konstrukcje opisuje `obiekty.json` (ramki, kontury budynków, przypisanie do miejsc katalogu);
+   roślinność (≈650 drzew, krzewów, trzcin) dzieli się automatycznie (SLIC + klasyfikacja koloru).
+   Maski tworzą **rozbicie** pikseli, więc złożone warstwy dają zdjęcie co do piksela.
+2. `buduj.py` — powiększenie 2× z odszumieniem, warstwa podłoża (pod obiektami gładko uzupełniona,
+   żeby po usunięciu drzewa nie było dziury), atlas obiektów 4096² (763 sprite'y, pivot u podstawy),
+   2 px zakładki między sąsiadami (bez szczelin przy mipmapach).
+3. `biblioteka.py` — czyste drzewa do ponownego użycia (świerki, liściaste, jabłonie, kwitnące).
+4. `las.py` — las nad i pod zdjęciem (463 drzewa z biblioteki, drogi przedłużone w las), żeby
+   na wysokich telefonach nie było pustki.
+5. `unity.py` — `.meta` (deterministyczne GUID), `Assets/Art/Mapa/mapa_uklad.json`, biblioteka
+   pojedynczych sprite'ów, scena `Assets/Scenes/Mapa/MapaOgrodu.unity` (YAML Unity 6) i wpis
+   w Build Settings (mapa = pierwsza scena, ogród `MojOgrodekSprite` zostaje w buildzie).
+6. `podglad.py`, `ui_podglad.py` — złożenie jak w Unity i porównanie ze zdjęciem
+   (`Docs/Evidence/Mapa/`), kadry telefonu 1080×2340 i 1080×1920.
+7. `sprawdz_unity.py` — kontrola offline: YAML, fileID, hierarchia, sprite'y w atlasie, pola skryptów.
+
+```bash
+PYTHONUTF8=1 python Tools/Mapa/wszystko.py      # całość od zera, ~2,5 min
+```
+
+Wyniki pośrednie: `Library/MapaWork/` (poza repo). Zależności: numpy, opencv, scikit-image, scipy,
+Pillow, PyYAML (bez pobierania modeli, bez kredytów).
+
+## Unity
+
+- Scena **MapaOgrodu**: kamera startuje w kadrze „Ogród” (dom + 6 rabat — ekran gracza),
+  przycisk „Mapa” pokazuje całość; przeciąganie przesuwa, szczypanie/kółko przybliża.
+- Dotknięcie miejsca otwiera panel: nazwa, stan (Twój ogród / od stopnia N · cena / Do kupienia /
+  Wkrótce), opis; z ogrodu — „Wejdź do ogrodu” (scena `MojOgrodekSprite`, a w niej przycisk
+  „Mapa” powrotu — dodawany w kodzie tylko po wejściu z mapy).
+- Stopień gracza czytany z zapisu Unity (`GardenSaveRepository`, tylko odczyt). Dostępne miejsca
+  dostają złotą kropkę nad tabliczką. Odblaski na wodzie (`MapaWoda`).
+- Menu Edytora: **Tools/Ember/Mapa/Sprawdź assety mapy**, **Przebuduj scenę MapaOgrodu**
+  (to samo co `unity.py`, natywnym API), **Ustaw mapę jako pierwszą scenę**.
+- Test EditMode: `Assets/Tests/EditMode/MapaOgroduTests.cs`.
+
+## Logika miejsc (liczba na tabliczce = stopień z katalogu odblokowań r8)
+
+| Tabliczka | Miejsce | Wpisy katalogu |
+|---|---|---|
+| — | Ogród gracza (dom, przybudówka, szopa, 6 rabat) | rdzeń |
+| 1 | Rabaty 7–8 | `para-08` (40) |
+| 4 | Rabaty 9–10 | `para-10` (80) |
+| 5 | Łowisko z tunelem foliowym (domek rybaka, pomost, łódka) | `szklarnia-1` (420), `lowisko` |
+| 8 | Łąka sąsiadki (ogrodzona działka) | `parcela-2` (900) |
+| 9 | Drewniana szklarnia ze straganem | `szklarnia-2` (950) |
+| 10 | Pole kwiatów na bukiety + Rabaty 11–12 | `para-12` (120) |
+| 12 | Pasieka w sadzie Haliny (dom sąsiadki, ule, jabłonie) | `pasieka` (800) |
+| 15 | Oranżeria wiktoriańska + Rabaty 15–16 | `szklarnia-3` (2400), `para-16` (200) |
+| Wkrótce | Zagroda zwierząt (kurnik, klatka, wiata) | `w2-K`, `w2-KR`, `w2-OW` (T31) |
+| ⇄ | Droga do wsi (most), leśne szlaki W i S | wyprawy — wkrótce |
+
+Liczby ze zdjęcia zgadzają się z progami katalogu, więc układ zdjęcia zostaje bez zmian.
+Kolejność szklarni (5 → 9 → 15) odpowiada kolejnym ulepszeniom z katalogu; pasieka stoi przy
+domu sąsiadki Haliny, zgodnie z zasadą „Halina = sąsiadka i mentorka”.
+
+## Ograniczenia (stan 17.10.2026)
+
+- Unity **nie było uruchamiane** na tym PC (brak Edytora); C# nie był kompilowany. Pliki sprawdzono
+  offline (`sprawdz_unity.py` PASS). Pierwsze otwarcie projektu zaimportuje 23 MB tekstur.
+- Grafika pochodzi z obrazu 941×1672 powiększonego 2× — przy największym przybliżeniu jest
+  miękka; ostrzejsza wersja wymaga zdjęcia w wyższej rozdzielczości (pipeline przyjmie je bez zmian).
+- Rabaty na mapie są grafiką; sadzenie/podlewanie działa w scenie ogrodu (`MojOgrodekSprite`).
