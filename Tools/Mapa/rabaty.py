@@ -12,12 +12,15 @@ jest sama rama. Skrypt dla każdej rabaty:
      na wnętrze rabaty i 6 miejsc na rośliny (siatka 3x2 w układzie rabaty).
 Wynik: WORK/rabaty.json (czyta go unity.py) i podgląd Docs/Evidence/Mapa/rabaty-wnetrza.png.
 Kolejność rabat = indeksy NativeGarden.beds (zapis gracza): 0–5 ogród, potem pary katalogu.
+Rabaty 13–14 (indeksy 12–13) stoją na leśnej polanie pod zdjęciem (polana.py): wnętrze i rama
+jak u rabat 15–16, przesunięte o „przesuniecie” z obiekty.json.
 """
 import json
 
 import cv2
 import numpy as np
 
+import polana
 from common import ART, EVIDENCE, PPU, ROOT, TOOLS, WORK, ensure, load_json, save_json
 
 # Indeks rabaty w zapisie gracza → obiekt zdjęcia. Ogród (0–5) w kolejności rabat sceny
@@ -27,6 +30,7 @@ KOLEJNOSC = {
     6: 'rabata-7', 7: 'rabata-8',        # para-08, tabliczka 1
     8: 'rabata-9', 9: 'rabata-10',       # para-10, tabliczka 4
     10: 'rabata-10a', 11: 'rabata-10b',  # para-12, tabliczka 10 (pole kwiatów)
+    12: 'rabata-13', 13: 'rabata-14',    # para-14, tabliczka 13 (leśna polana pod zdjęciem)
     14: 'rabata-15', 15: 'rabata-16',    # para-16, tabliczka 15 (oranżeria)
 }
 SOIL = ROOT / 'Assets/ImportedEmber/bed-soil-ok.png'
@@ -136,7 +140,7 @@ def main():
     uklad = load_json(WORK / 'uklad.json')
     img = cv2.imread(str(WORK / 'wzorzec_2x.png'), cv2.IMREAD_COLOR)
     hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
-    sprites = {s['id']: s for s in uklad['sprite']}
+    sprites = {s['id']: s for s in uklad['sprite'] + polana.dodatki(uklad)}
     adnot = {o['id']: o for o in spec['obiekty']}
     pages = {}
     soil_q, soil_w, soil_h = romb_ziemi()
@@ -147,13 +151,15 @@ def main():
     podglad = img.copy()
     for indeks, oid in sorted(KOLEJNOSC.items()):
         s = sprites[oid]
-        o = adnot[oid]
-        box2 = [v * 2 for v in s['box_zdjecie']]
+        # Rabata polany: geometria wzoru ze zdjęcia przesunięta na polanę.
+        wzor = sprites[s.get('wzor', oid)]
+        o = adnot[wzor['id']]
+        box2 = [v * 2 for v in wzor['box_zdjecie']]
         if o.get('wnetrze'):
             q = np.array(o['wnetrze'], np.float64) * 2
         else:
             q = wykryj(img, hsv, box2)
-        q = rownoleglobok(rog_lgpd(q))
+        q = rownoleglobok(rog_lgpd(q)) + np.array(s.get('przesuniecie', [0, 0]), np.float64) * 2
         # Rama: wycinek atlasu z przezroczystym wnętrzem (wnętrze zwężone o 1 px pod deskę).
         p = s['strona']
         if p not in pages:

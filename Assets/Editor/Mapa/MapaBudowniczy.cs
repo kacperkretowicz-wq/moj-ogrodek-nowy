@@ -1,16 +1,21 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
 using System.Linq;
+using System.Text;
 using Ember.Mapa;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Debug = UnityEngine.Debug;
 
 namespace Ember.Mapa.Edytor
 {
-    // Scena MapaOgrodu powstaje skryptem Tools/Mapa/scena.py (YAML). To narzędzie odbudowuje
-    // ją natywnym API Unity z tego samego układu (Assets/Art/Mapa/mapa_uklad.json) i sprawdza assety.
+    // Scena MapaOgrodu powstaje wyłącznie z pipeline'u Tools/Mapa (unity.py zapisuje YAML sceny razem
+    // z logiką gry: rabaty NativeGarden, wiatr, życie, NPC, leśna polana). To narzędzie sprawdza assety
+    // z układu Assets/Art/Mapa/mapa_uklad.json i uruchamia ten sam pipeline z menu Edytora.
     public static class MapaBudowniczy
     {
         public const string UkladPath = "Assets/Art/Mapa/mapa_uklad.json";
@@ -20,7 +25,8 @@ namespace Ember.Mapa.Edytor
         [Serializable] public class Prost { public float x, y, w, h; public Rect R => new Rect(x, y, w, h); }
         [Serializable] public class Punkt { public float x, y; }
         [Serializable] public class Miejsce { public string id, nazwa, opis, tabliczka; public int stopien, monety; public string[] katalog; public Prost obszar; public bool rdzen; }
-        [Serializable] public class Obiekt { public string id, typ, kategoria, miejsce; public int strona, kolejnosc; public float x, y; public bool chroniony, przod; }
+        // sprite: nazwa w atlasie, gdy inna niż id (kopie na leśnej polanie); tekstura: osobny plik (strona -1).
+        [Serializable] public class Obiekt { public string id, typ, kategoria, miejsce, sprite, tekstura; public int strona, kolejnosc; public float x, y; public bool chroniony, przod; }
         [Serializable] public class Pas { public string nazwa, tekstura; public float x, y; }
         [Serializable] public class Drzewo { public string sprite; public float x, y, skala, ton; public bool odbicie; public int kolejnosc; }
         [Serializable] public class Las { public string arkusz; public Pas[] pasy; public Drzewo[] drzewa; }
@@ -56,117 +62,71 @@ namespace Ember.Mapa.Edytor
             var atlasy = Atlasy(u);
             int brak = 0;
             foreach (var o in u.obiekty)
-                if (o.strona < 0 || o.strona >= atlasy.Length || !atlasy[o.strona].ContainsKey(o.id)) { brak++; Debug.LogError("Mapa: brak sprite'a " + o.id); }
+            {
+                bool jest = !string.IsNullOrEmpty(o.tekstura)
+                    ? AssetDatabase.LoadAssetAtPath<Sprite>(o.tekstura) != null
+                    : o.strona >= 0 && o.strona < atlasy.Length && atlasy[o.strona].ContainsKey(string.IsNullOrEmpty(o.sprite) ? o.id : o.sprite);
+                if (!jest) { brak++; Debug.LogError("Mapa: brak sprite'a " + o.id); }
+            }
             var podloze = AssetDatabase.LoadAssetAtPath<Sprite>(u.podloze);
             if (!podloze) { brak++; Debug.LogError("Mapa: brak podłoża " + u.podloze); }
             foreach (var m in u.miejsca)
                 if (!string.IsNullOrEmpty(m.tabliczka) && !u.obiekty.Any(o => o.id == m.tabliczka)) { brak++; Debug.LogError("Mapa: miejsce " + m.id + " bez tabliczki " + m.tabliczka); }
             var scena = AssetDatabase.LoadAssetAtPath<SceneAsset>(ScenaPath);
             if (!scena) { brak++; Debug.LogError("Mapa: brak sceny " + ScenaPath); }
-            string wynik = $"Mapa: obiekty {u.obiekty.Length}, miejsca {u.miejsca.Length}, punkty wody {u.woda.Length}, błędy {brak}";
+            int polana = u.obiekty.Count(o => !string.IsNullOrEmpty(o.sprite) || !string.IsNullOrEmpty(o.tekstura));
+            string wynik = $"Mapa: obiekty {u.obiekty.Length} (zdjęcie {u.obiekty.Length - polana}, polana {polana}), miejsca {u.miejsca.Length}, punkty wody {u.woda.Length}, błędy {brak}";
             if (brak == 0) Debug.Log(wynik + " — PASS"); else Debug.LogError(wynik + " — FAIL");
         }
 
-        [MenuItem("Tools/Ember/Mapa/Przebuduj scenę MapaOgrodu")]
+        // Przebudowa = pipeline Tools/Mapa (jedno źródło sceny gry). Dawna odbudowa natywnym API rysowała
+        // samą warstwę zdjęcia bez logiki gry i nadpisywała nią scenę — usunięta 17.10.2026 (kopia w historii git).
+        // Z gotowymi danymi pośrednimi (Library/MapaWork) wystarczy unity.py; bez nich pełne wszystko.py (~3 min).
+        [MenuItem("Tools/Ember/Mapa/Przebuduj scenę MapaOgrodu (Tools/Mapa)")]
         public static void Przebuduj()
         {
-            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
-            var u = Wczytaj();
-            var atlasy = Atlasy(u);
-            var scena = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-
-            var camGo = new GameObject("Kamera mapy", typeof(Camera), typeof(AudioListener), typeof(MapaKamera));
-            camGo.tag = "MainCamera";
-            camGo.transform.position = new Vector3(u.ogrod.R.center.x, u.ogrod.R.center.y, -10);
-            var cam = camGo.GetComponent<Camera>();
-            cam.orthographic = true;
-            cam.orthographicSize = 3.5f;
-            cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = new Color(0.47f, 0.66f, 0.29f, 1f);
-            cam.nearClipPlane = 0.1f;
-            cam.farClipPlane = 50f;
-            var kam = camGo.GetComponent<MapaKamera>();
-            kam.granice = u.granice.R;
-            kam.ogrod = u.ogrod.R;
-            kam.najblizej = 3.2f;
-
-            var root = new GameObject("MapaOgrodu", typeof(MapaRoot));
-            var mr = root.GetComponent<MapaRoot>();
-            mr.kamera = kam;
-            mr.czcionka = AssetDatabase.LoadAssetAtPath<Font>(CzcionkaPath);
-
-            var pod = new GameObject("Podłoże", typeof(SpriteRenderer));
-            pod.transform.SetParent(root.transform, false);
-            var psr = pod.GetComponent<SpriteRenderer>();
-            psr.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(u.podloze);
-            psr.sortingOrder = -1000;
-
-            var grupy = new Dictionary<string, MapaMiejsce>();
-            var miejscaRoot = new GameObject("Miejsca").transform;
-            miejscaRoot.SetParent(root.transform, false);
-            foreach (var m in u.miejsca)
+            string projekt = Path.GetDirectoryName(Application.dataPath);
+            bool praca = File.Exists(Path.Combine(projekt, "Library", "MapaWork", "uklad.json"));
+            string skrypt = praca ? "unity.py" : "wszystko.py";
+            if (!Application.isBatchMode && !EditorUtility.DisplayDialog("Mapa",
+                    $"Przebudować scenę MapaOgrodu skryptem Tools/Mapa/{skrypt}?" + (praca ? "" : "\nPierwsza przebudowa (segmentacja zdjęcia) trwa ok. 3 min."),
+                    "Przebuduj", "Anuluj"))
+                return;
+            if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            var psi = new ProcessStartInfo("python", skrypt)
             {
-                var go = new GameObject(m.nazwa, typeof(MapaMiejsce));
-                go.transform.SetParent(miejscaRoot, false);
-                var mm = go.GetComponent<MapaMiejsce>();
-                mm.id = m.id; mm.nazwa = m.nazwa; mm.opis = m.opis; mm.stopien = m.stopien; mm.monety = m.monety;
-                mm.katalog = m.katalog ?? new string[0]; mm.obszar = m.obszar.R; mm.rdzen = m.rdzen;
-                grupy[m.id] = mm;
-            }
-            var obiekty = new Dictionary<string, SpriteRenderer>();
-            foreach (var o in u.obiekty)
+                WorkingDirectory = Path.Combine(projekt, "Tools", "Mapa"),
+                UseShellExecute = false, CreateNoWindow = true,
+                RedirectStandardOutput = true, RedirectStandardError = true,
+            };
+            psi.EnvironmentVariables["PYTHONUTF8"] = "1";
+            var log = new StringBuilder();
+            int kod;
+            try
             {
-                var go = new GameObject(o.id, typeof(SpriteRenderer), typeof(MapaObiekt));
-                go.transform.SetParent(grupy.TryGetValue(o.miejsce, out var g) ? g.transform : miejscaRoot, false);
-                go.transform.position = new Vector3(o.x, o.y, 0);
-                var sr = go.GetComponent<SpriteRenderer>();
-                atlasy[o.strona].TryGetValue(o.id, out var sp);
-                sr.sprite = sp;
-                sr.sortingOrder = o.kolejnosc;
-                var mo = go.GetComponent<MapaObiekt>();
-                mo.id = o.id; mo.typ = o.typ; mo.kategoria = o.kategoria; mo.miejsce = o.miejsce;
-                mo.chroniony = o.chroniony; mo.przod = o.przod; mo.obraz = sr;
-                obiekty[o.id] = sr;
+                using var proc = Process.Start(psi);
+                proc.OutputDataReceived += (_, e) => { if (e.Data != null) lock (log) log.AppendLine(e.Data); };
+                proc.ErrorDataReceived += (_, e) => { if (e.Data != null) lock (log) log.AppendLine(e.Data); };
+                proc.BeginOutputReadLine();
+                proc.BeginErrorReadLine();
+                float t0 = (float)EditorApplication.timeSinceStartup;
+                while (!proc.WaitForExit(250))
+                    if (!Application.isBatchMode)
+                        EditorUtility.DisplayProgressBar("Mapa", $"Tools/Mapa/{skrypt} … {(float)EditorApplication.timeSinceStartup - t0:F0} s", 0.5f);
+                proc.WaitForExit();
+                kod = proc.ExitCode;
             }
-            foreach (var m in u.miejsca)
-                if (!string.IsNullOrEmpty(m.tabliczka) && obiekty.TryGetValue(m.tabliczka, out var t)) grupy[m.id].tabliczka = t;
-
-            if (u.las != null)
+            catch (Exception e)
             {
-                var lasRoot = new GameObject("Las poza zdjęciem").transform;
-                lasRoot.SetParent(root.transform, false);
-                foreach (var pas in u.las.pasy)
-                {
-                    var go = new GameObject("Runo " + pas.nazwa, typeof(SpriteRenderer));
-                    go.transform.SetParent(lasRoot, false);
-                    go.transform.position = new Vector3(pas.x, pas.y, 0);
-                    var sr = go.GetComponent<SpriteRenderer>();
-                    sr.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(pas.tekstura);
-                    sr.sortingOrder = -1000;
-                }
-                var drzewa = AssetDatabase.LoadAllAssetsAtPath(u.las.arkusz).OfType<Sprite>().ToDictionary(s => s.name);
-                for (int i = 0; i < u.las.drzewa.Length; i++)
-                {
-                    var d = u.las.drzewa[i];
-                    var go = new GameObject($"{d.sprite} {i:000}", typeof(SpriteRenderer));
-                    go.transform.SetParent(lasRoot, false);
-                    go.transform.position = new Vector3(d.x, d.y, 0);
-                    go.transform.localScale = new Vector3(d.odbicie ? -d.skala : d.skala, d.skala, 1);
-                    var sr = go.GetComponent<SpriteRenderer>();
-                    drzewa.TryGetValue(d.sprite, out var sp);
-                    sr.sprite = sp;
-                    sr.sortingOrder = d.kolejnosc;
-                    sr.color = new Color(d.ton, d.ton, d.ton, 1);
-                }
+                Debug.LogError("Mapa: nie udało się uruchomić Pythona (python w PATH, pakiety z Tools/Mapa/README.md): " + e.Message);
+                return;
             }
-
-            var woda = new GameObject("Woda", typeof(MapaWoda));
-            woda.transform.SetParent(root.transform, false);
-            woda.GetComponent<MapaWoda>().punkty = u.woda.Select(p => new Vector2(p.x, p.y)).ToArray();
-
-            EditorSceneManager.SaveScene(scena, ScenaPath);
-            DodajDoBuildu();
-            Debug.Log($"Mapa: zbudowano {ScenaPath} ({u.obiekty.Length} obiektów).");
+            finally { EditorUtility.ClearProgressBar(); }
+            if (kod != 0) { Debug.LogError($"Mapa: Tools/Mapa/{skrypt} zakończony kodem {kod}\n{log}"); return; }
+            Debug.Log($"Mapa: Tools/Mapa/{skrypt} — scena przebudowana.\n{log}");
+            AssetDatabase.Refresh();
+            if (!Application.isBatchMode && SceneManager.GetActiveScene().path == ScenaPath) EditorSceneManager.OpenScene(ScenaPath);
+            Sprawdz();
         }
 
         [MenuItem("Tools/Ember/Mapa/Ustaw mapę jako pierwszą scenę")]

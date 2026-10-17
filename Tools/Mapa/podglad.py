@@ -9,6 +9,7 @@ import sys
 import cv2
 import numpy as np
 
+import polana
 from common import ART, EVIDENCE, PPU, ROOT, WORK, ensure, load_json, load_ref, save_json
 
 
@@ -123,9 +124,12 @@ def compose_ze_lasem(uklad):
     atlas = cv2.imread(str(ART / 'Obiekty/mapa_obiekty_0.png'), cv2.IMREAD_UNCHANGED)
     sheet = cv2.imread(str(ART / 'Las/mapa_las.png'), cv2.IMREAD_UNCHANGED)
     items = []
-    for s in uklad['sprite']:
+    # Zdjęcie + leśna polana pod nim (kopie rabat 15–16, tabliczka 13 z własnej tekstury).
+    for s in uklad['sprite'] + polana.dodatki(uklad):
         r = s['rect']; y_top = atlas.shape[0] - (r['y'] + r['h'])
         spr = atlas[y_top:y_top + r['h'], r['x']:r['x'] + r['w']]
+        if s.get('tekstura'):
+            spr = cv2.imread(str(ROOT / s['tekstura']), cv2.IMREAD_UNCHANGED)
         px = s['pozycja'][0] * PPU + W / 2; py = H / 2 - s['pozycja'][1] * PPU + off
         items.append((s['kolejnosc'], 0, spr, px, py, s['pivot']['x'], s['pivot']['y'], 1.0, False, 1.0))
     las_spr = {s['nazwa']: s for s in las['sprite']}

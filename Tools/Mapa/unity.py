@@ -16,6 +16,7 @@ from scipy import ndimage
 
 from pathlib import Path
 
+import polana
 from common import ART, PPU, ROOT, SCALE, SCENE_DIR, TOOLS, WORK, ensure, load_json, save_json
 
 FONT_GUID = 'abe5dd6e88c71484b946fcd91fbb5429'  # Assets/Fonts/Baloo2-Bold.ttf
@@ -679,9 +680,9 @@ NativeFormatImporter:
   assetBundleVariant:
 """
 
-# Oferty miejsc (kolejność zakupu). Rabaty 13–14 (para-14, stopień 13) nie mają miejsca na zdjęciu;
-# sprzedaje je Oranżeria (15) przed Rabatami 15–16, bo para-16 wymaga para-14 (rozbudowa po kolei).
-OFERTY = {'m15': ['para-14', 'para-16', 'szklarnia-3']}
+# Oferty miejsc (kolejność zakupu). Oranżeria (15) sprzedaje najpierw Rabaty 15–16, potem budynek.
+# Rabaty 13–14 (para-14) ma Leśna polana (13) pod zdjęciem — polana.py.
+OFERTY = {'m15': ['para-16', 'szklarnia-3']}
 
 NPC = {
     'halina': {'powitanie': '', 'rozmowa': True, 'wysokosc': 0.27},
@@ -828,7 +829,7 @@ def main():
 
     # Foldery.
     for folder in ['Assets/Art/Mapa', 'Assets/Art/Mapa/Podloze', 'Assets/Art/Mapa/Obiekty', 'Assets/Art/Mapa/Biblioteka', 'Assets/Art/Mapa/Las',
-                   'Assets/Scenes/Mapa', 'Assets/Scripts/Mapa', 'Assets/Editor/Mapa']:
+                   'Assets/Art/Mapa/Polana', 'Assets/Scenes/Mapa', 'Assets/Scripts/Mapa', 'Assets/Editor/Mapa']:
         ensure(ROOT / folder)
         write(ROOT / (folder + '.meta'), FOLDER_META.format(g=guid(folder)))
     # Skrypty.
@@ -867,8 +868,23 @@ def main():
         write(ART / 'Biblioteka' / (e['nazwa'] + '.png.meta'), texture_meta(g, 1, pivot=tuple(e['pivot']), alignment=9, size=2048))
         lib.append((e['nazwa'], {'x': e['pivot'][0], 'y': e['pivot'][1]}))
 
+    # Leśna polana pod zdjęciem (polana.py): kopie rabat 15–16 i tabliczka „13” z własnej tekstury.
+    dod = polana.dodatki(uklad)
+    g_dod = {}
+    page0 = cv2.imread(str(ART / 'Obiekty/mapa_obiekty_0.png'), cv2.IMREAD_UNCHANGED)
+    for s in dod:
+        if not s.get('tekstura'):
+            continue
+        r = s['rect']
+        y_top = page0.shape[0] - (r['y'] + r['h'])
+        rgba = page0[y_top:y_top + r['h'], r['x']:r['x'] + r['w']].copy()
+        rgba[rgba[..., 3] < 255] = 0
+        cv2.imwrite(str(ROOT / s['tekstura']), polana.tabliczka(rgba, s['liczba']), [cv2.IMWRITE_PNG_COMPRESSION, 9])
+        g_dod[s['id']] = guid(s['tekstura'])
+        write(ROOT / (s['tekstura'] + '.meta'), texture_meta(g_dod[s['id']], 1, pivot=(s['pivot']['x'], s['pivot']['y']), alignment=9, size=256))
+
     # Miejsca: obszar dotyku = suma ramek konstrukcji miejsca; cena = suma wpisów katalogu.
-    struct = [s for s in uklad['sprite'] if s['zrodlo'] == 'adnotacja']
+    struct = [s for s in uklad['sprite'] if s['zrodlo'] == 'adnotacja'] + dod
     miejsca = []
     for mid, m in spec['miejsca'].items():
         if mid == 'las':
@@ -899,6 +915,12 @@ def main():
     obiekty = [{'id': s['id'], 'typ': s['typ'], 'kategoria': s['kategoria'], 'miejsce': s['miejsce'],
                 'strona': s['strona'], 'x': s['pozycja'][0], 'y': s['pozycja'][1], 'kolejnosc': s['kolejnosc'],
                 'chroniony': s['chroniony'], 'przod': s['przod']} for s in uklad['sprite']]
+    # Obiekty polany: sprite wzoru z atlasu (rabaty) albo własna tekstura (tabliczka, strona -1).
+    for s in dod:
+        obiekty.append({'id': s['id'], 'typ': s['typ'], 'kategoria': s['kategoria'], 'miejsce': s['miejsce'],
+                        'strona': -1 if s.get('tekstura') else s['strona'], 'x': s['pozycja'][0], 'y': s['pozycja'][1],
+                        'kolejnosc': s['kolejnosc'], 'chroniony': False, 'przod': s['przod'],
+                        'sprite': s['wzor'], 'tekstura': s.get('tekstura', '')})
     unity_uklad = {
         'wersja': 1,
         'zrodlo': 'ArtDirection/References/Mapa_2026-10-17/wzorzec_mapy.png',
@@ -1008,6 +1030,19 @@ def main():
                 f"  id: {ystr(s['id'])}\n  typ: {ystr(s['typ'])}\n  kategoria: {ystr(s['kategoria'])}\n"
                 f"  miejsce: {ystr(s['miejsce'])}\n  chroniony: {int(s['chroniony'])}\n  przod: {int(s['przod'])}\n"
                 f"  obraz: {{fileID: {sr}}}\n")
+    for s in dod:
+        g = sc.go(s['id'], parent=place_go[s['miejsce']], pos=(s['pozycja'][0], s['pozycja'][1], 0))
+        if s.get('tekstura'):
+            ref = f"{{fileID: 21300000, guid: {g_dod[s['id']]}, type: 3}}"
+        else:
+            ref = f"{{fileID: {s['internalID']}, guid: {g_pages[s['strona']]}, type: 3}}"
+        sr = sc.sprite(g, ref, s['kolejnosc'], s['rect']['w'] / PPU, s['rect']['h'] / PPU)
+        sr_ids[s['id']] = sr
+        obj_go[s['id']] = g
+        mo_ids[s['id']] = sc.mono(g, sg['MapaObiekt'],
+                f"  id: {ystr(s['id'])}\n  typ: {ystr(s['typ'])}\n  kategoria: {ystr(s['kategoria'])}\n"
+                f"  miejsce: {ystr(s['miejsce'])}\n  chroniony: 0\n  przod: {int(s['przod'])}\n"
+                f"  obraz: {{fileID: {sr}}}\n")
     wpisy = {w['id']: w for w in katalog['wpisy']}
     for m in miejsca:
         kat = ''.join(f"  - {ystr(k)}\n" for k in m['katalog'])
@@ -1051,7 +1086,7 @@ def main():
         entry = f"  - enabled: 1\n    path: {SCENE_PATH}\n    guid: {g_scene}\n"
         t = t.replace('  m_Scenes:\n', '  m_Scenes:\n' + entry, 1)
         bs.write_text(t, encoding='utf-8', newline='\n')
-    print('scena:', SCENE_PATH, 'obiekty:', len(uklad['sprite']), 'miejsca:', len(miejsca),
+    print('scena:', SCENE_PATH, 'obiekty:', len(uklad['sprite']), '+ polana', len(dod), 'miejsca:', len(miejsca),
           'woda:', len(punkty), 'biblioteka:', len(lib))
 
 

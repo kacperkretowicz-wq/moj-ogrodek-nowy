@@ -1,7 +1,34 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
-> Ostatnia aktualizacja: 17.10.2026 (wieczór) — Mapa wg zdjęcia jest ekranem gry: działające rabaty (logika NativeGarden), wiatr, woda, życie, NPC, zakupy miejsc. **Sprawdzone w Unity 6000.6.6f1 (batchmode)**: kompilacja 0 błędów, EditMode 10/10, PlayMode scenariusz gracza PASS (26 kontroli).
+> Ostatnia aktualizacja: 17.10.2026 (noc) — Mapa: Rabaty 13–14 na leśnej polanie pod zdjęciem (tabliczka 13), przebudowa sceny z menu Edytora przez pipeline, poprawki lasu i panelu potwierdzone w Unity. **Sprawdzone w Unity 6000.6.6f1 (batchmode)**: EditMode 11/11, PlayMode scenariusz gracza PASS (35 kontroli), render PASS.
+
+## 17.10.2026 (noc) — Mapa: leśna polana z Rabatami 13–14, przebudowa przez pipeline (Claude, `claude/mapa-wg-zdjecia`)
+
+- **Poprawki z poprzedniej sesji potwierdzone w Unity:** górny pas lasu bez prostej krawędzi, strumień wypływa spod drzew
+  (`Docs/Evidence/Mapa/unity/unity-mapa-1080x2340.jpg`); panel miejsca nie nachodzi na dymek statusu HUD (`play/10-panel-miejsca.png`).
+- **Rabaty 13–14 (para-14, stopień 13):** zdjęcie nie ma na nie miejsca (sprawdzone maską wolnej trawy: żaden wolny skrawek
+  nie mieści dwóch rabat, podwórko ogrodu i plac oranżerii są pełne). Decyzja: **leśna polana w lesie dorysowanym pod
+  zdjęciem**, na końcu drogi na południe, z własną tabliczką „13” (liczba = stopień z katalogu, jak na pozostałych tabliczkach).
+  Kadr zdjęcia zostaje 1:1 (`roznica.json` max 0). Nowe miejsce `m13` „Leśna polana” sprzedaje para-14 (160 monet);
+  Oranżeria (15) sprzedaje już tylko Rabaty 15–16 i budynek. Rabaty to kopie rabat 15–16 (sprite atlasu + rama), tabliczka
+  to tabliczka 4 z liczbą 13 w czcionce gry (Baloo 2). Runo: jasna trawa, piaszczysty plac, droga ze zdjęcia doprowadzona
+  do placu, przejście bez szwu. Na telefonie 1080×2340 polana jest widoczna w widoku całej mapy; na 1080×1920 po przesunięciu.
+  Pliki: `Tools/Mapa/polana.py` (nowy moduł), pole `polana` i miejsce `m13` w `obiekty.json`, zmiany w `las.py`, `rabaty.py`,
+  `unity.py`, `podglad.py`, `sprawdz_unity.py`.
+- **`MapaBudowniczy`:** dawna odbudowa sceny natywnym API (sama warstwa zdjęcia, bez logiki gry — mogła nadpisać scenę gry)
+  usunięta; menu **Tools/Ember/Mapa/Przebuduj scenę MapaOgrodu (Tools/Mapa)** uruchamia pipeline Pythona (`unity.py`, bez
+  `Library/MapaWork` — `wszystko.py`). „Sprawdź assety” obsługuje obiekty polany.
+- **Sprawdzone w Unity (batchmode):** EditMode `MapaOgroduTests` 5/5 (nowy test: każda rabata zapisu 0–15 ma rabatę na mapie)
+  + `T02ProtectedGardenTests` 6/6; „Sprawdź assety” PASS (766 obiektów = 763 ze zdjęcia + 3 polany, 14 miejsc); PlayMode
+  `MapaGraTests` PASS — 35 kontroli, w tym polana: panel „Od stopnia 13 · Rabaty 13–14 · 160 monet”, zakup par 9–10, 11–12
+  i 13–14 przez `MapaGra.Kup`, ziemia gry na polanie, tabliczka z zielonym znakiem, sadzenie na rabacie 13
+  (`play/12-polana-panel.png`, `play/13-polana-kupiona.png`). Offline: `sprawdz_unity.py` PASS.
+- Wydajność w Edytorze (nie telefon): kadr Ogród 8,6 ms / 67 draw calls, cała mapa 17,8 ms / 116 draw calls, 1644 SpriteRenderery.
+- **Nie zrobione / blokery:** pomiar FPS na telefonie — na tym PC nie ma modułu Android (Unity 6000.6.6f1 ma tylko Web)
+  ani adb/telefonu. Materiały katalogu: z wpisów mapy wymagają ich tylko `parcela-2` (Łąka sąsiadki, stopień 8:
+  3 deski, 2 kamienie, 1 sznurek) i `pasieka` (po premierze); w grze nie ma źródła materiałów — decyzja właściciela.
+  Sesja Claude nie ma podłączonego serwera Unity MCP (praca przez Unity CLI i batchmode).
 
 ## 17.10.2026 (wieczór) — Mapa jako ekran gry: działające rabaty, życie, odblokowania (Claude, `claude/mapa-wg-zdjecia`)
 

@@ -36,7 +36,10 @@ public class MapaOgroduTests
     public void KazdyObiektMapyMaSpriteZAtlasu()
     {
         var obiekty = Komponenty("MapaObiekt");
-        Assert.That(obiekty.Length, Is.EqualTo(763), "Liczba obiektów wyciętych ze zdjęcia");
+        // 763 wycinki zdjęcia + leśna polana pod zdjęciem (Rabaty 13–14 i tabliczka 13, miejsce m13).
+        var polana = obiekty.Where(o => (string)o.GetType().GetField("miejsce").GetValue(o) == "m13").ToArray();
+        Assert.That(obiekty.Length - polana.Length, Is.EqualTo(763), "Liczba obiektów wyciętych ze zdjęcia");
+        Assert.That(polana.Length, Is.EqualTo(3), "Obiekty leśnej polany");
         foreach (var o in obiekty)
         {
             var sr = o.GetComponent<SpriteRenderer>();
@@ -51,10 +54,10 @@ public class MapaOgroduTests
     public void MiejscaMajaTabliczkiIStopnieZKatalogu()
     {
         var miejsca = Komponenty("MapaMiejsce");
-        Assert.That(miejsca.Length, Is.EqualTo(13));
+        Assert.That(miejsca.Length, Is.EqualTo(14));
         var oczekiwane = new System.Collections.Generic.Dictionary<string, int>
         {
-            {"m01", 1}, {"m04", 4}, {"m05", 5}, {"m08", 8}, {"m09", 9}, {"m10", 10}, {"m12", 12}, {"m15", 15}, {"zagroda", -1}, {"rdzen", 0},
+            {"m01", 1}, {"m04", 4}, {"m05", 5}, {"m08", 8}, {"m09", 9}, {"m10", 10}, {"m12", 12}, {"m13", 13}, {"m15", 15}, {"zagroda", -1}, {"rdzen", 0},
         };
         foreach (var m in miejsca)
         {
@@ -64,6 +67,22 @@ public class MapaOgroduTests
             if (oczekiwane.TryGetValue(id, out var s)) Assert.That(stopien, Is.EqualTo(s), id);
             var tab = (SpriteRenderer)t.GetField("tabliczka").GetValue(m);
             if (id.StartsWith("m") || id == "zagroda") Assert.That(tab, Is.Not.Null, id + " bez tabliczki");
+        }
+    }
+
+    [Test]
+    public void KazdaRabataZapisuMaRabateNaMapie()
+    {
+        // Indeksy NativeGarden.beds 0–15 (ogród + pary 8, 10, 12, 14, 16); 12–13 stoją na leśnej polanie.
+        var rabaty = Komponenty("MapaRabata");
+        var indeksy = rabaty.Select(r => (int)r.GetType().GetField("indeks").GetValue(r)).OrderBy(i => i).ToArray();
+        Assert.That(indeksy, Is.EqualTo(Enumerable.Range(0, 16).ToArray()));
+        foreach (var r in rabaty)
+        {
+            int i = (int)r.GetType().GetField("indeks").GetValue(r);
+            if (i == 12 || i == 13) Assert.That((string)r.GetType().GetField("miejsce").GetValue(r), Is.EqualTo("m13"));
+            var rama = (Object)r.GetType().GetField("rama").GetValue(r);
+            Assert.That(rama != null, Is.True, "rama rabaty " + i);
         }
     }
 

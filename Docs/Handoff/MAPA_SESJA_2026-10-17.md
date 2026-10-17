@@ -114,18 +114,23 @@ Drugi commit sesji (po `3c63cb7`) zawiera poprawki:
 Wydajność w Edytorze waha się między przebiegami (PC współdzielony z Edytorem właściciela): kadr Ogród 7,8–11,3 ms,
 68 draw calls; cała mapa 17–26 ms, 101–115 draw calls; ~1660 SpriteRendererów. To nie jest pomiar telefonu.
 
+**Aktualizacja — druga sesja tego dnia (17.10.2026, noc), szczegóły w `Docs/STAN_PROJEKTU.md`:**
+- render w Unity po poprawkach: górny pas lasu i panel miejsca — **PASS w Unity**;
+- Rabaty 13–14 — **zrobione**: leśna polana pod zdjęciem z tabliczką 13 (`Tools/Mapa/polana.py`, miejsce `m13`),
+  zakup i sadzenie sprawdzone w PlayMode (35 kontroli PASS, kadry `play/12-polana-panel.png`, `play/13-polana-kupiona.png`);
+- `MapaBudowniczy` — **zrobione**: menu przebudowy uruchamia pipeline Pythona, natywna odbudowa usunięta;
+- EditMode 11/11 (nowy test: rabaty zapisu 0–15 mają rabaty na mapie).
+
 Do zrobienia (kolejność wg wartości):
-1. **Telefon:** build Android i pomiar FPS na urządzeniu. Moduł Android: sprawdź `unity editors` / Hub; bez telefonu
-   nie ma pomiaru — nie zgaduj. Jeśli mało FPS: mniej kropli deszczu, łączenie lasu w większe sprite'y, statyczny atlas.
-2. **Rabaty 13–14** (para-14): zdjęcie ich nie ma. Zaproponuj miejsce (np. przy oranżerii 15), dodaj klony ram
-   w `rabaty.py` (`KOLEJNOSC` 12, 13). Dziś para-14 kupiona przy tabliczce 15 działa w logice, bez obrazka.
-3. Render w Unity po ostatnich poprawkach (szew lasu, panel miejsca) — patrz wyżej.
-4. **Materiały katalogu** (deski, kamienie, sznurki) — w grze brak ich ekonomii; zakupy biorą tylko monety.
-5. `MapaBudowniczy.Przebuduj` buduje tylko warstwę zdjęcia — zrównać z `unity.py` albo usunąć z menu.
-6. Kury w zagrodzie po odblokowaniu (zagroda jest „Wkrótce”, więc świadomie pominięte).
-7. Polerka: pole `poly` w `obiekty.json` dla dziwnie pociętych drzew/płotów; ostrzejsze zdjęcie od właściciela →
+1. **Telefon:** build Android i pomiar FPS na urządzeniu. Na tym PC Unity 6000.6.6f1 ma tylko moduł Web — potrzebny
+   moduł Android (instalacja przez Hub/`unity install-modules`, za zgodą właściciela) i telefon z adb. Bez tego nie zgaduj.
+2. **Materiały katalogu:** z miejsc mapy wymagają ich tylko `parcela-2` (Łąka sąsiadki, 3 deski, 2 kamienie, 1 sznurek)
+   i `pasieka` (po premierze). Gra nie ma źródła materiałów — najpierw decyzja właściciela (np. nagrody z zamówień
+   sąsiadów/wypraw albo zakup za monety), potem ekonomia w NativeGarden (jeden właściciel zapisu).
+3. Kury w zagrodzie po odblokowaniu (zagroda jest „Wkrótce”, więc świadomie pominięte).
+4. Polerka: pole `poly` w `obiekty.json` dla dziwnie pociętych drzew/płotów; ostrzejsze zdjęcie od właściciela →
    `Tools/Mapa/wszystko.py`.
-8. PR do `main` dopiero z zielonym CI (CI w repo testuje na Linux/6000.6.5f1 — sprawdź, czy nowe testy przechodzą).
+5. PR do `main` dopiero z zielonym CI (CI w repo testuje na Linux/6000.6.5f1 — sprawdź, czy nowe testy przechodzą).
 
 ## 5. Wytyczne dla następcy — jak pracować z Unity na tym PC
 

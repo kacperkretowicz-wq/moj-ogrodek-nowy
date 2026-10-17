@@ -70,6 +70,14 @@
    ],
    "opis": "Dom sąsiadki Haliny, sad jabłoni i ule. Wymaga Łąki sąsiadki (8)."
   },
+  "m13": {
+   "nazwa": "Leśna polana",
+   "katalog": [
+    "para-14"
+   ],
+   "stopien": 13,
+   "opis": "Rabaty 13–14 na polanie na końcu drogi na południe."
+  },
   "m15": {
    "nazwa": "Oranżeria wiktoriańska",
    "katalog": [
@@ -902,6 +910,18 @@
    "miejsce": "las"
   }
  ],
+ "polana": {
+  "opis": "Rabaty 13–14 (para-14) poza kadrem zdjęcia: polana w lesie pod zdjęciem na końcu drogi na południe (polana.py). Piksele zdjęcia 1x, y > 1672 = pod zdjęciem. Rabaty = kopie rabat 15–16 przesunięte o „przesuniecie”, tabliczka = tabliczka 4 (najczystszy wycinek) z liczbą 13. Górny brzeg polany zostaje pod pierwszym rzędem drzew lasu, który zakrywa dolne cięcie zdjęcia.",
+  "miejsce": "m13",
+  "srodek": [650, 1800],
+  "promien": [190, 75],
+  "plac": [650, 1792, 118, 52],
+  "rabaty": [
+   {"id": "rabata-13", "wzor": "rabata-15", "indeks": 12, "przesuniecie": [-22, 268]},
+   {"id": "rabata-14", "wzor": "rabata-16", "indeks": 13, "przesuniecie": [-22, 268]}
+  ],
+  "tabliczka": {"id": "tab-13", "wzor": "tab-4", "liczba": "13", "przesuniecie": [317, 553]}
+ },
  "npc": [
   {"id": "halina", "wzor": "Pani Halina", "punkty": [[600, 330], [470, 560], [400, 805]]},
   {"id": "basia", "wzor": "Basia", "punkty": [[330, 815], [300, 520]]},

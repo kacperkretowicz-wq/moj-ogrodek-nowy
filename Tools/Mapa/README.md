@@ -23,6 +23,12 @@ tabliczka, płot, most…) jest osobnym obiektem Unity z własnym sprite'em.
    rama bez wnętrza (`Assets/Art/Mapa/Rabaty`), dopasowanie ziemi gry i miejsca 6 roślin (`WORK/rabaty.json`).
 5b. `zycie.py` — kominy (`kominy`), trasy NPC po ścieżkach (`npc`), jabłko ze zdjęcia, maska i nurt wody
    (`Assets/Art/Mapa/Zycie`, `WORK/zycie.json`). `unity.py` dokłada z tych danych logikę gry do sceny.
+5c. `polana.py` (moduł, nie krok) — **leśna polana pod zdjęciem** z Rabatami 13–14 (para-14) i tabliczką „13”
+   (pole `polana` w `obiekty.json`, miejsce `m13`). Zdjęcie nie ma miejsca na tę parę, więc stoi ona w lesie
+   dorysowanym pod zdjęciem, na końcu drogi na południe; kadr zdjęcia zostaje 1:1. Używają go `las.py`
+   (jasna trawa, plac, droga do placu, bez drzew, płynne przejście runa ze zdjęcia), `rabaty.py` (kopie
+   wnętrz rabat 15–16), `unity.py` (obiekty, tekstura `Assets/Art/Mapa/Polana/tabliczka_13.png` z tabliczki 4
+   i czcionki gry Baloo 2) i `podglad.py`.
 6. `podglad.py`, `ui_podglad.py` — złożenie jak w Unity i porównanie ze zdjęciem
    (`Docs/Evidence/Mapa/`), kadry telefonu 1080×2340 i 1080×1920.
 7. `sprawdz_unity.py` — kontrola offline: YAML, fileID, hierarchia, sprite'y w atlasie, pola skryptów.
@@ -43,8 +49,10 @@ Pillow, PyYAML (bez pobierania modeli, bez kredytów).
   „Mapa” powrotu — dodawany w kodzie tylko po wejściu z mapy).
 - Stopień gracza czytany z zapisu Unity (`GardenSaveRepository`, tylko odczyt). Dostępne miejsca
   dostają złotą kropkę nad tabliczką. Odblaski na wodzie (`MapaWoda`).
-- Menu Edytora: **Tools/Ember/Mapa/Sprawdź assety mapy**, **Przebuduj scenę MapaOgrodu**
-  (to samo co `unity.py`, natywnym API), **Ustaw mapę jako pierwszą scenę**.
+- Menu Edytora: **Tools/Ember/Mapa/Sprawdź assety mapy**, **Przebuduj scenę MapaOgrodu (Tools/Mapa)**
+  (uruchamia ten pipeline: `unity.py`, a bez `Library/MapaWork` pełne `wszystko.py`; wymaga Pythona
+  z pakietami jak wyżej), **Ustaw mapę jako pierwszą scenę**. Dawna odbudowa natywnym API rysowała samą
+  warstwę zdjęcia bez logiki gry i została usunięta (17.10.2026).
 - Test EditMode: `Assets/Tests/EditMode/MapaOgroduTests.cs`.
 
 ## Logika miejsc (liczba na tabliczce = stopień z katalogu odblokowań r8)
@@ -59,11 +67,13 @@ Pillow, PyYAML (bez pobierania modeli, bez kredytów).
 | 9 | Drewniana szklarnia ze straganem | `szklarnia-2` (950) |
 | 10 | Pole kwiatów na bukiety + Rabaty 11–12 | `para-12` (120) |
 | 12 | Pasieka w sadzie Haliny (dom sąsiadki, ule, jabłonie) | `pasieka` (800) |
+| 13 | Leśna polana pod zdjęciem + Rabaty 13–14 (poza kadrem zdjęcia, `polana.py`) | `para-14` (160) |
 | 15 | Oranżeria wiktoriańska + Rabaty 15–16 | `szklarnia-3` (2400), `para-16` (200) |
 | Wkrótce | Zagroda zwierząt (kurnik, klatka, wiata) | `w2-K`, `w2-KR`, `w2-OW` (T31) |
 | ⇄ | Droga do wsi (most), leśne szlaki W i S | wyprawy — wkrótce |
 
 Liczby ze zdjęcia zgadzają się z progami katalogu, więc układ zdjęcia zostaje bez zmian.
+Jedyny brakujący próg rabat (para-14, stopień 13) ma tabliczkę „13” na polanie pod zdjęciem.
 Kolejność szklarni (5 → 9 → 15) odpowiada kolejnym ulepszeniom z katalogu; pasieka stoi przy
 domu sąsiadki Haliny, zgodnie z zasadą „Halina = sąsiadka i mentorka”.
 

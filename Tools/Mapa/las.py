@@ -4,12 +4,14 @@ całe zdjęcie było widoczne 1:1 (wyższe ekrany pokazują więcej lasu zamiast
 
 Drzewa = czyste egzemplarze z biblioteki (biblioteka.py) na wspólnym arkuszu
 Assets/Art/Mapa/Las/mapa_las.png (jedna tekstura -> batching). Podłoże pasów:
-Assets/Art/Mapa/Las/las_{gora,dol,lewo,prawo}.png.
+Assets/Art/Mapa/Las/las_{gora,dol,lewo,prawo}.png. Pod zdjęciem leży leśna polana z Rabatami 13–14
+(polana.py, pole „polana” w obiekty.json): jasna trawa, droga ze zdjęcia doprowadzona do placu, bez drzew.
 Wynik: WORK/las.json (pozycje w pikselach zdjęcia, skala, odbicie, odcień, kolejność).
 """
 import cv2
 import numpy as np
 
+import polana
 from common import ART, PPU, SCALE, WORK, ensure, load_json, save_json
 
 GORA, DOL, BOK = 280, 280, 0            # pasy w pikselach zdjęcia (boki zbędne: telefon pokazuje pełną szerokość)
@@ -87,15 +89,47 @@ def main():
 
     dg, dd = droga(1), droga(H1 - 2)
     pasy = {'gora': (0, -GORA, W1, GORA), 'dol': (0, H1, W1, DOL)}
-    cv2.imwrite(str(out_dir / 'las_gora.png'), podloze(W1, GORA, 30, dg and (dg[0], dg[1], dg[2], True)), [cv2.IMWRITE_PNG_COMPRESSION, 9])
-    cv2.imwrite(str(out_dir / 'las_dol.png'), podloze(W1, DOL, 31, dd and (dd[0], dd[1], dd[2], False)), [cv2.IMWRITE_PNG_COMPRESSION, 9])
     L = np.load(WORK / 'etykiety.npy')
+    # Leśna polana pod zdjęciem (Rabaty 13–14): droga ze zdjęcia dochodzi do jej placu.
+    pol = polana.spec()
+    pol_box = polana.obszar(load_json(WORK / 'uklad.json'), pol) if pol else None
+    cv2.imwrite(str(out_dir / 'las_gora.png'), podloze(W1, GORA, 30, dg and (dg[0], dg[1], dg[2], True)), [cv2.IMWRITE_PNG_COMPRESSION, 9])
+    dol = podloze(W1, DOL, 31, None if pol else dd and (dd[0], dd[1], dd[2], False))
+    if pol:
+        trawa = g['trawa'] & (L == 0)
+        trawa[:H1 // 2] = False
+        kolor_trawy = np.median(ref[np.repeat(np.repeat(trawa, SCALE, 0), SCALE, 1)].reshape(-1, 3), axis=0)
+        dol = polana.maluj(dol, H1, kolor_trawy, dd[2], dd and (dd[0], dd[1]), pol, SCALE)
+        # Bez szwu na styku ze zdjęciem (polana odsłania krawędź przy drodze): pierwsze wiersze runa
+        # przechodzą płynnie z przedłużenia ostatniego wiersza (lustro dawałoby „jodełkę” na skośnej krawędzi
+        # drogi). Nad polaną widać prawdziwe piksele zdjęcia (także trawę z wycinków obiektów), więc tam
+        # przedłużenie bierze zdjęcie, dalej — podłoże.
+        pz = cv2.imread(str(ART / 'Podloze/mapa_podloze.png'), cv2.IMREAD_COLOR)
+        R = 24 * SCALE
+        xs = np.arange(pz.shape[1], dtype=np.float32) / SCALE
+        zz = np.clip(1 - (np.abs(xs - pol['srodek'][0]) - pol['promien'][0]) / 30.0, 0, 1)[:, None]
+        wiersz = ref[-1].astype(np.float32) * zz + pz[-1].astype(np.float32) * (1 - zz)
+        odb = np.repeat(wiersz[None], R, axis=0)
+        w = np.linspace(1, 0, R, dtype=np.float32)
+        w = (w * w * (3 - 2 * w))[:, None, None]
+        dol[:R] = np.clip(odb * w + dol[:R].astype(np.float32) * (1 - w), 0, 255).astype(np.uint8)
+    cv2.imwrite(str(out_dir / 'las_dol.png'), dol, [cv2.IMWRITE_PNG_COMPRESSION, 9])
     meta = load_json(WORK / 'obiekty_seg.json')
     roslina = np.array([False] + [o['zrodlo'] == 'segmentacja' for o in meta])
 
     def wolne(x, y):
         """Drzewo nie stoi na drodze (w zdjęciu i na jej przedłużeniu) ani na konstrukcji."""
         xi = int(round(x))
+        if pol and y > H1:
+            if polana.bez_drzew(x, y, pol, pol_box):
+                return False
+            # Droga do placu polany: łuk od krawędzi zdjęcia do środka placu (jak w polana.maluj).
+            px, py = pol['plac'][0], pol['plac'][1]
+            t_ = float(np.clip((y - H1) / max(1.0, py - H1), 0, 1))
+            t_ = t_ * t_ * (3 - 2 * t_)
+            c = (dd[0] + dd[1]) / 2 * (1 - t_) + px * t_
+            half = (dd[1] - dd[0]) / 2 * (1 - 0.15 * t_)
+            return not (y <= py and abs(xi - c) < half + 10)
         for d_, za in ((dg, y < 0), (dd, y > H1)):
             if d_ and za:
                 glab = -y if y < 0 else y - H1

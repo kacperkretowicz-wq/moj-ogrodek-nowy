@@ -225,6 +225,46 @@ namespace Ember.Mapa
             }
             Application.targetFrameRate = limitFps;
             QualitySettings.vSyncCount = vsync;
+
+            // Leśna polana pod zdjęciem (tabliczka 13, Rabaty 13–14). Pary kupowane po kolei tą samą ścieżką
+            // co dotyk „Kup” (MapaGra.Kup); stopień 13 i monety ustawione w profilu walidacyjnym.
+            var miejsca = new Dictionary<string, MapaMiejsce>();
+            foreach (var m in FindObjectsByType<MapaMiejsce>(FindObjectsSortMode.None)) miejsca[m.id] = m;
+            miejsca.TryGetValue("m13", out var m13);
+            Sprawdz(m13 && m13.tabliczka && gra.Rabata(12) && gra.Rabata(13) && !gra.Rabata(12).Aktywna,
+                "Leśna polana: tabliczka 13 i Rabaty 13–14 na mapie (" + (m13 ? m13.Etykieta() : "brak") + ")");
+            if (m13 && gra.Rabata(12) && gra.Rabata(13))
+            {
+                kam.PokazPunkt(m13.obszar.center, 2.6f);
+                yield return new WaitForSeconds(0.6f);
+                root.Pokaz(m13);
+                yield return null;
+                Kadr(cam, "12-polana-panel");
+                root.Pokaz(null);
+                g.state.wisdom = Mathf.Max(g.state.wisdom, 1500);
+                g.state.coins = Mathf.Max(g.state.coins, 1000);
+                root.OdswiezMiejsca();
+                Sprawdz(m13.Stan == MapaStan.DoKupienia, "Polana na stopniu 13: " + m13.Etykieta());
+                foreach (var id in new[] { "m04", "m10", "m13" })
+                {
+                    string wynikZakupu = "brak miejsca";
+                    if (miejsca.TryGetValue(id, out var m)) { gra.Kup(m, out wynikZakupu); root.OdswiezMiejsca(); gra.Odblokowano(m); }
+                    raport.AppendLine($"zakup {id}: {wynikZakupu}");
+                    yield return null;
+                }
+                var r12 = gra.Rabata(12);
+                Sprawdz(g.beds.Length == 14 && r12.Aktywna && gra.Rabata(13).Aktywna && g.beds[12].soil == r12.ziemia && g.beds[13].soil == gra.Rabata(13).ziemia,
+                    $"Zakup Rabat 13–14: rabaty {g.beds.Length}, ziemia gry na polanie");
+                Sprawdz(m13.Stan == MapaStan.Odblokowane, "Polana po zakupie: " + m13.Etykieta());
+                gra.ObsluzDotyk(r12.Srodek);
+                yield return null;
+                gra.ObsluzDotyk(r12.Srodek);
+                yield return null;
+                Sprawdz(g.SelectedBed == 12 && g.state.plants[12].planted, "Sadzenie na rabacie 13 (polana)");
+                kam.PokazPunkt(m13.obszar.center, 2.6f);
+                yield return new WaitForSeconds(1.2f);
+                Kadr(cam, "13-polana-kupiona");
+            }
             kam.UstawOgrod(true);
             Koniec();
         }

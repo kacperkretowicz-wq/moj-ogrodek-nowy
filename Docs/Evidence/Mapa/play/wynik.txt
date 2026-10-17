@@ -9,8 +9,8 @@ PASS rabata 2: ziemia z assetów gry (bed-soil-dry)
 PASS rabata 3: ziemia z assetów gry (bed-soil-dry)
 PASS rabata 4: ziemia z assetów gry (bed-soil-dry)
 PASS rabata 5: ziemia z assetów gry (bed-soil-dry)
-PASS Mapa żyje bez dotyku: 3,8% pikseli kadru zmienia się w 0,45 s (wiatr, woda, motyle, NPC)
-PASS Strumień płynie: 2,6% pikseli zmienia się nad wodą w 0,45 s
+PASS Mapa żyje bez dotyku: 3,9% pikseli kadru zmienia się w 0,45 s (wiatr, woda, motyle, NPC)
+PASS Strumień płynie: 3,0% pikseli zmienia się nad wodą w 0,45 s
 PASS Dotyk rabaty wybiera ją w NativeGarden
 PASS Sucha roślina pokazuje sprite -weak gatunku (rose-weak)
 PASS Podlewanie: wilgotność 8 → 38
@@ -30,6 +30,14 @@ PASS Miejsce 4 zamknięte do stopnia 4: Od stopnia 4 · Rabaty 9–10 · 80 mone
 PASS Dotyk Haliny: powitanie i rozmowa w HUD
 PASS Deszcz włączony z HUD
 PASS Królik z deszczu na mapie: dotyk daje prezent (+12)
-kadr Ogród: 11,29 ms/klatkę bez limitu (Edytor), batche 0, setPass 59, draw calls 68, SpriteRenderer 1661
-kadr Mapa: 25,67 ms/klatkę bez limitu (Edytor), batche 0, setPass 109, draw calls 115, SpriteRenderer 1661
+kadr Ogród: 8,64 ms/klatkę bez limitu (Edytor), batche 0, setPass 58, draw calls 67, SpriteRenderer 1644
+kadr Mapa: 17,80 ms/klatkę bez limitu (Edytor), batche 0, setPass 110, draw calls 116, SpriteRenderer 1644
+PASS Leśna polana: tabliczka 13 i Rabaty 13–14 na mapie (Od stopnia 13 · Rabaty 13–14 · 160 monet)
+PASS Polana na stopniu 13: Do kupienia: Rabaty 13–14 · 160 monet
+zakup m04: Dodano dwie puste rabatki za 80 monet. Ogród ma teraz 10 rabatek.
+zakup m10: Dodano dwie puste rabatki za 120 monet. Ogród ma teraz 12 rabatek.
+zakup m13: Dodano dwie puste rabatki za 160 monet. Ogród ma teraz 14 rabatek.
+PASS Zakup Rabat 13–14: rabaty 14, ziemia gry na polanie
+PASS Polana po zakupie: Odblokowane
+PASS Sadzenie na rabacie 13 (polana)
 WYNIK: PASS

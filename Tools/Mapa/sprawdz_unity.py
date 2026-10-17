@@ -121,6 +121,8 @@ def main():
     single = {guid_of(m) for m in (ART / 'Podloze').glob('*.png.meta')} | {guid_of(m) for m in (ART / 'Biblioteka').glob('*.png.meta')}         | {guid_of(m) for m in (ART / 'Las').glob('las_*.png.meta')}
     # Rabaty z logiką i życie mapy (17.10.2026): ramy, jabłko, nurt; sprite'y roślin gry (ImportedEmber).
     single |= {guid_of(m) for m in (ART / 'Rabaty').glob('*.png.meta')} | {guid_of(m) for m in (ART / 'Zycie').glob('*.png.meta')}
+    # Leśna polana pod zdjęciem (polana.py): tabliczka „13”.
+    single |= {guid_of(m) for m in (ART / 'Polana').glob('*.png.meta')}
     single |= {guid_of(m) for m in (ROOT / 'Assets/ImportedEmber').glob('*.png.meta')}
     materialy = {guid_of(m) for m in ART.glob('*.mat.meta')}
     for m in ART.glob('*.mat'):

@@ -40,7 +40,8 @@ Unity przy imporcie normalizuje część `.meta` (Biblioteka, Las, Podłoże, `A
   flowers = 6 roślin mapy). Rozbudowa (`GardenExpansion.Expand`) klonuje rabatę-wzór starego świata, dlatego
   `MapaGra.Kup` na czas zakupu przywraca stare rabaty, a potem przepina wszystko z powrotem.
 - Indeksy rabat (= zapis gracza): 0–5 ogród (rabata-1…6), 6–7 tabliczka 1, 8–9 tabliczka 4, 10–11 tabliczka 10
-  (rabata-10a/b), **12–13 brak miejsca na zdjęciu**, 14–15 tabliczka 15. Mapowanie: `Tools/Mapa/rabaty.py` (`KOLEJNOSC`).
+  (rabata-10a/b), **12–13 leśna polana pod zdjęciem** (rabata-13/14, tabliczka 13, miejsce `m13`), 14–15 tabliczka 15.
+  Mapowanie: `Tools/Mapa/rabaty.py` (`KOLEJNOSC`); polana: `Tools/Mapa/polana.py` i pole `polana` w `obiekty.json`.
 - Wspólne skrypty dostały tylko pola `skala` (domyślnie 1 → stara scena działa identycznie): GardenCareEffects,
   GardenWaterSplash, GardenActionReactions, GardenButterfly; `GardenAudioFeedback.Touch()`; `UnityGardenSave.mapUnlocks`.
 
@@ -59,6 +60,7 @@ Unity przy imporcie normalizuje część `.meta` (Biblioteka, Las, Podłoże, `A
 | `Assets/Shaders/MapaStrumien.shader` | płynąca woda (maska i nurt `Assets/Art/Mapa/Zycie/strumien.png`) |
 | `MapaScenariusz` (tylko Edytor/development) + `Assets/Tests/PlayMode/MapaGraTests.cs` | scenariusz gracza i kadry dowodowe |
 | `Assets/Editor/Mapa/MapaNarzedzia.cs` | batchmode: sprawdzenie assetów, zrzut parametrów ogrodu, rendery kadrów |
+| `Assets/Editor/Mapa/MapaBudowniczy.cs` | „Sprawdź assety mapy” (też obiekty polany) i „Przebuduj scenę (Tools/Mapa)” = uruchomienie pipeline'u Pythona |
 
 Wiatr: batching sprite'ów przelicza wierzchołki do świata, więc „object space” nie przeżywa łączenia. Shader dostaje
 Y podstawy obiektu (R,G = 16 bit), jasność (B) i fazę (A, 0 = nie kołysze) w kolorze wierzchołka (`MapaWiatr.Koduj`).
@@ -74,22 +76,24 @@ przez `MapaWiatr.UstawJasnosc`.
   jabłko wycięte ze zdjęcia, maska i nurt wody → `WORK/zycie.json`, `Assets/Art/Mapa/Zycie`, podgląd `trasy-npc.png`.
 - `unity.py`: dokłada komponenty gry (MapaGra, MapaWiatr, MapaDotyk, MapaZycie, NPC, rabaty z dziećmi, strumień),
   materiały `Assets/Art/Mapa/MapaWiatr.mat`, `MapaStrumien.mat`, oferty miejsc z katalogu r8, sprite'y `-weak`.
-  **Scenę zmieniaj wyłącznie przez `unity.py`.** `MapaBudowniczy.Przebuduj` (Edytor) buduje tylko warstwę zdjęcia —
-  nie używaj go do sceny gry, dopóki nie dostanie tych samych komponentów.
+  **Scenę zmieniaj wyłącznie przez `unity.py`.** Menu Edytora „Przebuduj scenę MapaOgrodu (Tools/Mapa)” uruchamia
+  ten sam pipeline (`unity.py`, bez `Library/MapaWork` — `wszystko.py`); dawna odbudowa natywnym API usunięta.
+- `polana.py` (moduł): leśna polana z Rabatami 13–14 i tabliczką „13” pod zdjęciem — runo i brak drzew w `las.py`,
+  wnętrza w `rabaty.py`, obiekty/miejsce `m13`/tekstura tabliczki w `unity.py`, podgląd w `podglad.py telefon`.
 
 ## Wyniki (stan tego commitu)
 
-- Unity (batchmode): kompilacja 0 błędów; Sprawdź assety PASS; EditMode 10/10; PlayMode `MapaGraTests` PASS
-  (`Docs/Evidence/Mapa/play/wynik.txt` i kadry 01–09).
+- Unity (batchmode, 17.10 noc): kompilacja 0 błędów; Sprawdź assety PASS (766 obiektów: 763 ze zdjęcia + 3 polany,
+  14 miejsc); EditMode 11/11; PlayMode `MapaGraTests` PASS — 35 kontroli (`Docs/Evidence/Mapa/play/wynik.txt`, kadry 01–13).
 - Offline: `sprawdz_unity.py` PASS; złożenie zdjęcia bez zmian (`roznica.json` max 0 — atlas i pozycje nietknięte).
 
 ## Co dalej (kolejność wg wartości)
 
-1. **Telefon:** build Android i pomiar FPS (Edytor: 16,6 ms przy limicie 60, ~1560 SpriteRendererów). Jeśli wolno:
-   statyczny atlas lasu/łączenie drzew, mniej kropli deszczu, `CullCompletely` już włączone dla NPC.
-2. **Rabaty 13–14:** zdjęcie ich nie ma. Zaproponuj miejsce (np. przy oranżerii) i dodaj w `rabaty.py` sklonowane ramy;
-   do tego czasu para-14 kupiona przy tabliczce 15 działa w logice, ale nie ma obrazka na mapie.
-3. **Górny pas lasu:** prosta krawędź i urwany strumień na styku ze zdjęciem (`las.py`).
-4. **Materiały katalogu** (deski, kamienie, sznurki) — w grze nie ma ich ekonomii; dziś zakupy biorą tylko monety.
-5. `MapaBudowniczy` (Edytor) do zrównania z `unity.py` albo usunięcia menu „Przebuduj scenę”.
-6. Poprawki `obiekty.json` (pole `poly`) dla dziwnie pociętych drzew/płotów; większa rozdzielczość zdjęcia, gdy właściciel ją prześle.
+1. **Telefon:** build Android i pomiar FPS (Edytor: Ogród 8,6 ms, cała mapa 17,8 ms bez limitu, ~1640 SpriteRendererów).
+   Na tym PC brak modułu Android i adb. Jeśli wolno: statyczny atlas lasu/łączenie drzew, mniej kropli deszczu.
+2. **Materiały katalogu** (deski, kamienie, sznurki): na mapie tylko `parcela-2` i `pasieka`; gra nie ma ich źródła —
+   decyzja właściciela przed kodem.
+3. Poprawki `obiekty.json` (pole `poly`) dla dziwnie pociętych drzew/płotów; większa rozdzielczość zdjęcia, gdy właściciel ją prześle.
+
+Zrobione 17.10 (noc): Rabaty 13–14 na leśnej polanie (`polana.py`), górny pas lasu (render w Unity PASS),
+`MapaBudowniczy` → przebudowa przez pipeline.
