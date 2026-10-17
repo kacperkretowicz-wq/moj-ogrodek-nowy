@@ -89,8 +89,8 @@ przez `MapaWiatr.UstawJasnosc`.
 
 ## Co dalej (kolejność wg wartości)
 
-1. **Telefon:** build Android i pomiar FPS (Edytor: Ogród 8,6 ms, cała mapa 17,8 ms bez limitu, ~1640 SpriteRendererów).
-   Na tym PC brak modułu Android i adb. Jeśli wolno: statyczny atlas lasu/łączenie drzew, mniej kropli deszczu.
+1. **Telefon:** zmierzone 17.10 — HUAWEI P30 Pro 60 FPS stałe (720p przez Huawei APS); build: `MapaBuildAndroid`,
+   pomiar: `MapaPomiarFps`, instrukcja w `MAPA_SESJA_2026-10-17.md`. Otwarte: pełna rozdzielczość, słabszy telefon, zapas CPU.
 2. **Materiały katalogu** (deski, kamienie, sznurki): na mapie tylko `parcela-2` i `pasieka`; gra nie ma ich źródła —
    decyzja właściciela przed kodem.
 3. Poprawki `obiekty.json` (pole `poly`) dla dziwnie pociętych drzew/płotów; większa rozdzielczość zdjęcia, gdy właściciel ją prześle.

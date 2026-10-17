@@ -1,7 +1,24 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
-> Ostatnia aktualizacja: 17.10.2026 (noc) — Mapa: Rabaty 13–14 na leśnej polanie pod zdjęciem (tabliczka 13), przebudowa sceny z menu Edytora przez pipeline, poprawki lasu i panelu potwierdzone w Unity. **Sprawdzone w Unity 6000.6.6f1 (batchmode)**: EditMode 11/11, PlayMode scenariusz gracza PASS (35 kontroli), render PASS.
+> Ostatnia aktualizacja: 17.10.2026 (noc) — **Pomiar na telefonie: HUAWEI P30 Pro — stałe 60 FPS** w Ogrodzie, na całej mapie, w deszczu i przy przesuwaniu (build Android IL2CPP/ARM64). Wcześniej: Rabaty 13–14 na leśnej polanie, EditMode 11/11, PlayMode 35 kontroli PASS.
+
+## 17.10.2026 (noc, 2) — Pomiar FPS na telefonie: HUAWEI P30 Pro (Claude, `claude/mapa-wg-zdjecia`)
+
+- Za zgodą właściciela (licencje Unity i Android SDK) zainstalowany moduł Android dla Unity 6000.6.6f1 (Android Build
+  Support, OpenJDK 17, SDK/NDK r27c; ~2,5 GB, 6 min). Nowe narzędzia: `Assets/Editor/Mapa/MapaBuildAndroid.cs`
+  (menu/batchmode „Build Android (pomiar FPS)”: APK IL2CPP/ARM64, release, pakiet `com.emberisles.mojogrodek`, ustawienia
+  gracza tylko na czas buildu) i `Assets/Scripts/Mapa/MapaPomiarFps.cs` (tylko z define `MAPA_POMIAR_FPS`). Pierwszy build
+  33,7 min, kolejny 4,3 min; APK 83 MB w `Desktop/Nowy folder (4)/builds-android/` (poza repo).
+- **Wynik na urządzeniu** (HUAWEI P30 Pro VOG-L29, Kirin 980, Mali-G76, Vulkan, Android 10, ekran 1080×2340 @ 60 Hz,
+  bateria 9% w ładowaniu, nowa gra: 6 rabat, 1534 SpriteRenderery), po 15 s pomiaru na fazę:
+  Ogród 60,5 FPS (p99 16,5 ms, klatki > 20 ms 0,1%), cała mapa 60,5 FPS (p99 16,5 ms, 0,1%), Ogród + deszcz 60,5 FPS
+  (p99 16,6 ms, 0%), przesuwanie przybliżonej mapy 60,5 FPS (p99 17,0 ms, 0%). Pojedyncze najdłuższe klatki 28–31 ms
+  (tuż po zmianie kadru). Dowody: `Docs/Evidence/Mapa/telefon/pomiar-fps-p30pro.txt`, `p30pro-wynik.png`.
+- **Zastrzeżenia (nie zgadujemy):** Huawei APS (oszczędzanie energii w grach) rozpoznał aplikację jako grę i renderuje ją
+  w 720×1560 skalowanym do ekranu (`sys.aps.game.pkgname`, `mCompatFrame 720x1560`) — tak dostaje ją każdy gracz z tym
+  ustawieniem; pełne 1080×2340 nie było mierzone. Zapas ponad 60 FPS nieznany: ekran ma 60 Hz, czas CPU z FrameTiming
+  zawiera czekanie na vsync, a Mali/Vulkan nie podaje czasu GPU. Pomiar przy 9% baterii (możliwe dławienie — mimo to 60 FPS).
 
 ## 17.10.2026 (noc) — Mapa: leśna polana z Rabatami 13–14, przebudowa przez pipeline (Claude, `claude/mapa-wg-zdjecia`)
 

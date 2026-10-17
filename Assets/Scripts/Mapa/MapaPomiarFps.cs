@@ -36,6 +36,8 @@ namespace Ember.Mapa
 
         IEnumerator Start()
         {
+            // Ekran nie gaśnie w czasie pomiaru (domyślne 30 s w telefonie przerwałoby fazy); tylko ten build.
+            Screen.sleepTimeout = SleepTimeout.NeverSleep;
             float limit = Time.realtimeSinceStartup + 90f;
             while ((!MapaGra.Instancja || !MapaGra.Instancja.Gotowa) && Time.realtimeSinceStartup < limit) yield return null;
             var gra = MapaGra.Instancja;
@@ -43,6 +45,7 @@ namespace Ember.Mapa
             Linia($"urządzenie: {SystemInfo.deviceModel} | {SystemInfo.processorType} x{SystemInfo.processorCount} | RAM {SystemInfo.systemMemorySize} MB | Android: {SystemInfo.operatingSystem}");
             Linia($"grafika: {SystemInfo.graphicsDeviceName} | {SystemInfo.graphicsDeviceType} | ekran {Screen.width}x{Screen.height} @ {Screen.currentResolution.refreshRateRatio.value:F0} Hz");
             Linia($"limit klatek gry: {Application.targetFrameRate} | vSync {QualitySettings.vSyncCount} | FrameTiming CPU/GPU: {(FrameTimingManager.IsFeatureEnabled() ? "tak" : "nie")} | start gry {Time.realtimeSinceStartup:F1} s");
+            Linia($"bateria: {SystemInfo.batteryLevel * 100f:F0}% ({SystemInfo.batteryStatus})");
             if (!gra || !gra.Gotowa || !kam)
             {
                 Linia("BŁĄD: mapa nie wystartowała w 90 s");

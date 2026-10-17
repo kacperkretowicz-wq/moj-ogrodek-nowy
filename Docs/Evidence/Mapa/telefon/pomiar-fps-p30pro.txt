@@ -1,0 +1,10 @@
+urządzenie: HUAWEI VOG-L29 | ARM64 FP ASIMD AES x8 | RAM 5608 MB | Android: Android OS 10 / API-29 (HUAWEIVOG-L29/10.1.0.150C431)
+grafika: Mali-G76 | Vulkan | ekran 720x1510 @ 60 Hz
+limit klatek gry: 60 | vSync 1 | FrameTiming CPU/GPU: tak | start gry 3,1 s
+bateria: 9% (Charging)
+SpriteRenderer w scenie: 1534, rabaty 6
+Ogród (ekran gracza): 60,5 FPS (średnio 16,54 ms) | p50 16,5 ms, p95 16,5 ms, p99 16,5 ms, max 30,5 ms | klatki > 20 ms: 0,1% | CPU 16,54 ms, GPU – ms | klatek 907
+Mapa (całość): 60,5 FPS (średnio 16,54 ms) | p50 16,5 ms, p95 16,5 ms, p99 16,5 ms, max 28,5 ms | klatki > 20 ms: 0,1% | CPU 16,54 ms, GPU – ms | klatek 908
+Ogród + deszcz: 60,5 FPS (średnio 16,53 ms) | p50 16,5 ms, p95 16,5 ms, p99 16,6 ms, max 18,5 ms | klatki > 20 ms: 0,0% | CPU 16,53 ms, GPU – ms | klatek 908
+Mapa: przesuwanie palcem: 60,5 FPS (średnio 16,52 ms) | p50 16,5 ms, p95 16,5 ms, p99 17,0 ms, max 17,3 ms | klatki > 20 ms: 0,0% | CPU 16,52 ms, GPU – ms | klatek 908
+KONIEC POMIARU

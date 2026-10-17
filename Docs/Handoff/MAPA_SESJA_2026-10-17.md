@@ -122,8 +122,10 @@ Wydajność w Edytorze waha się między przebiegami (PC współdzielony z Edyto
 - EditMode 11/11 (nowy test: rabaty zapisu 0–15 mają rabaty na mapie).
 
 Do zrobienia (kolejność wg wartości):
-1. **Telefon:** build Android i pomiar FPS na urządzeniu. Na tym PC Unity 6000.6.6f1 ma tylko moduł Web — potrzebny
-   moduł Android (instalacja przez Hub/`unity install-modules`, za zgodą właściciela) i telefon z adb. Bez tego nie zgaduj.
+1. **Telefon — zrobione 17.10 (noc):** HUAWEI P30 Pro, stałe 60 FPS we wszystkich fazach (`Docs/Evidence/Mapa/telefon/`).
+   Do dopisania, jeśli potrzebny zapas: czas pracy wątku głównego/renderu (`FrameTiming.cpuMainThreadFrameTime`,
+   `cpuRenderThreadFrameTime`) i pomiar w pełnej rozdzielczości (na Huawei wyłączyć dla gry „inteligentną rozdzielczość”/APS),
+   najlepiej przy baterii > 50% i na drugim, słabszym telefonie.
 2. **Materiały katalogu:** z miejsc mapy wymagają ich tylko `parcela-2` (Łąka sąsiadki, 3 deski, 2 kamienie, 1 sznurek)
    i `pasieka` (po premierze). Gra nie ma źródła materiałów — najpierw decyzja właściciela (np. nagrody z zamówień
    sąsiadów/wypraw albo zakup za monety), potem ekonomia w NativeGarden (jeden właściciel zapisu).
