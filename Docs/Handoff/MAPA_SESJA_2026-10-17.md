@@ -160,6 +160,27 @@ PYTHONUTF8=1 python rabaty.py && PYTHONUTF8=1 python zycie.py && PYTHONUTF8=1 py
 - Kadry z gry: tylko przez `MapaScenariusz` (kamera renderuje do tekstury 1080×2340, HUD na tej samej kamerze).
   Dodając funkcję, dopisz do scenariusza kontrolę `Sprawdz(...)` i kadr `Kadr(cam, "NN-nazwa")`.
 
+### Build Android i pomiar FPS na telefonie (od 17.10.2026)
+
+Moduł Android jest zainstalowany (`unity install-modules -e 6000.6.6f1 -m android android-open-jdk-17.0.18+8
+android-sdk-ndk-tools --cm`, zgoda właściciela na licencje). adb: `<Editor>/Data/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb.exe`.
+
+```bash
+# APK do pomiaru (IL2CPP, ARM64, release + define MAPA_POMIAR_FPS) → ..\builds-android\MojOgrodek-pomiar-fps.apk
+"$U" -batchmode -quit -buildTarget Android -projectPath "$P" -logFile "$P\\Logs\\UnityBatch\\android.log" -executeMethod Ember.Mapa.Edytor.MapaBuildAndroid.PomiarFps
+ADB="/c/Program Files/Unity/Hub/Editor/6000.6.6f1/Editor/Data/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb.exe"
+"$ADB" install -r "../builds-android/MojOgrodek-pomiar-fps.apk"
+"$ADB" logcat -c && "$ADB" shell monkey -p com.emberisles.mojogrodek -c android.intent.category.LAUNCHER 1
+"$ADB" logcat -s Unity | grep MAPA_FPS          # wyniki faz; plik: /sdcard/Android/data/com.emberisles.mojogrodek/files/pomiar-fps.txt
+```
+
+- `MapaPomiarFps` (kompilowany tylko z `MAPA_POMIAR_FPS`) po starcie przechodzi: Ogród, cała mapa, Ogród + deszcz,
+  przesuwanie przybliżonej mapy i (na ekranach > 60 Hz) mapę z wyższym limitem. Każda faza to 3 s rozgrzewki + 15 s
+  pomiaru: FPS, p50/p95/p99, klatki > 20 ms, czasy CPU/GPU (FrameTimingManager). Wynik jest też na ekranie telefonu.
+- `MapaBuildAndroid` zmienia ustawienia gracza (IL2CPP, ARM64, pakiet `com.emberisles.mojogrodek`, FrameTiming) tylko na czas
+  buildu. Pierwszy build na tym PC: import pod Androida ~10 min + IL2CPP/C++ ~40 min. Worktree zostaje potem na platformie
+  Android; następne testy batchmode przełączą go z powrotem (`-buildTarget StandaloneWindows64`, jeśli trzeba).
+
 ### Unity CLI i MCP (narzędzia „w aplikacji”)
 - `C:\Users\Zdalny\AppData\Local\Unity\bin\unity.exe` (Unity CLI 1.0.0-beta.13): `unity status` (połączone Edytory),
   `unity test`, `unity run`, `unity open <projekt>`, `unity command …` / `unity list` (komendy pakietu
