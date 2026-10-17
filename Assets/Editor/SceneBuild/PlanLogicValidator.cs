@@ -369,6 +369,8 @@ namespace Ember.SceneBuild
             // W2 is a separate scene: coordinator r7 explicitly requires the west road.
             // Keep the W1 NE contract and all its thresholds unchanged for every other plan.
             if((string)c.Root["w2_budowa"]?["kontrakt"]=="W2-r7-zachod") { WestStall(c); return; }
+            // W2 r17 (mapa wg zdjęcia właściciela 17.10): plac targowy przy drodze ze wsi, z dala od domu.
+            if((string)c.Root["w2_budowa"]?["kontrakt"]=="W2-r17-wg-zdjecia") { VillageMarket(c); return; }
             var stall=c.Bodies.FirstOrDefault(b=>(b.Obj.Name??"").StartsWith("Stragan")); var house=c.Bodies.FirstOrDefault(b=>b.Obj.Id=="G01");
             if(stall==null||house==null) { if(c.State=="start") Add(c,"Stragan","G03",false,"brak straganu albo domu w planie"); return; }
             if(stall.Obj.Type=="odblokowanie")
@@ -439,6 +441,34 @@ namespace Ember.SceneBuild
             Add(c,"Stragan","W2 zachodnia droga",contract&&gate!=null&&branch&&cl!=null&&ky>=s.Y1-.05&&road.Length>0&&road.Min(r=>UToRect(c,kx,ky,r.X0,r.Y0,r.X1,r.Y1))<=c.Registry.HouseWidth/4&&
                 (r10||U(c,s.Cx,s.Cy,gate.Feet.X,gate.Feet.Y)<=c.Registry.HouseWidth),
                 "klient przed ladą, odnoga P-stall przy zapisanej zachodniej drodze",s.Cx,s.Cy);
+        }
+
+        // W2 r17: duży plac targowy przy drodze do wsi (most), z dala od domu; klient przed ladą na ścieżce.
+        static void VillageMarket(Ctx c)
+        {
+            var s=c.Bodies.FirstOrDefault(b=>b.Obj.Id=="S"); var h=c.Bodies.FirstOrDefault(b=>b.Obj.Id=="G01");
+            if(s==null||h==null) { Add(c,"Stragan","r17 S/G01",false,"brak straganu lub domu"); return; }
+            var reservation=s.Obj.Raw?["rezerwacja_W4"];
+            var footprint=reservation?["footprint"] as JArray;
+            Add(c,"Stragan","r17 rezerwacja W4",footprint!=null&&footprint.Count==2&&Math.Abs((double)footprint[0]-s.Obj.W)<1e-6&&Math.Abs((double)footprint[1]-s.Obj.H)<1e-6&&(string)reservation["front"]=="+y",
+                "podstawa W4 i front +y muszą być zapisane jawnie",s.Cx,s.Cy);
+            double houseDistance=U(c,s.Cx,s.Cy,h.Cx,h.Cy);
+            Add(c,"Stragan","r17 z dala od domu",houseDistance>=2*c.Registry.HouseWidth,
+                "plac targowy co najmniej 2 D od domu (stragan z dala od domu, 16.10 22:36)",s.Cx,s.Cy);
+            var cl=s.Obj.Raw?["klient"] as JArray;
+            if(cl==null||cl.Count!=2) { Add(c,"Stragan","r17 klient",false,"brak punktu klienta"); return; }
+            double kx=(double)cl[0],ky=(double)cl[1];
+            double path=UToPaths(c,kx,ky);
+            Add(c,"Stragan","r17 klient",ky>=s.Y1-.05&&path<=ReachU,ky<s.Y1-.05?"klient nie stoi przed ladą (strona +y)":$"klient {path:0.##} u od ścieżki",kx,ky);
+            string roadId=(string)reservation?["droga"];
+            var road=c.Ribbons.Where(r=>roadId!=null&&r.Edge.Id.StartsWith(roadId+"/",StringComparison.Ordinal)).ToArray();
+            double roadDistance=road.Length==0?double.PositiveInfinity:road.Min(r=>UToRect(c,s.Cx,s.Cy,r.X0,r.Y0,r.X1,r.Y1));
+            Add(c,"Stragan","r17 droga do wsi",roadDistance<=1.5*c.Registry.HouseWidth,
+                $"stragan przy drodze {roadId} ({roadDistance:0.##} u), którą przychodzą klienci ze wsi",s.Cx,s.Cy);
+            var market=c.Root["strefa_targu"];
+            bool locked=(bool?)market?["zablokowana_od_startu"]==true&&(int?)market?["poziom"]==1&&
+                c.Plan.Objects.Any(o=>o.Draw&&(string)o.Raw?["rola_slotu"]=="tabliczka_targu"&&(string)o.Raw?["parent"]=="S");
+            Add(c,"Targ","r17 zamkniety plac",locked,"plac zamknięty od startu, tabliczka z poziomem 1 (10 monet, decyzja 16.10 23:40)",s.Cx,s.Cy);
         }
 
         // ---------- L3/L7: no two standing objects share ground ----------

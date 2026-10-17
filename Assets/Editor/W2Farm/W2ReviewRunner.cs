@@ -68,15 +68,19 @@ namespace Ember.W2Farm
         static void ReviewScenes(string output)
         {
             object beforeCamera=null,savedCamera=null;
+            int expectedNumbers=21;
             using(var built=W2FarmGenerator.Build())
             {
+                bool r17=W2R17.IsBuilt(built);
+                if(r17) expectedNumbers=W2R17.ExpectedSignNumbers(built).Length;
                 var layout=W2LayoutValidator.Check(built);File.WriteAllText(Path.Combine(output,"LayoutValidator.json"),layout.ToJson());
                 if(!layout.Pass) throw new InvalidOperationException(layout.ToText());
                 var camera=built.Root.phoneCamera;
                 beforeCamera=CameraState(camera);
                 var coverage=Coverage(built);
                 Json(Path.Combine(output,"gestosc.json"),coverage);
-                if(!coverage.pass) throw new InvalidOperationException("Pusta trawa poza 45–60%: "+coverage);
+                // r17 (mapa wg zdjęcia): las wypełnia mapę jak na zdjęciu właściciela; pokrycie tylko raportujemy.
+                if(!coverage.pass&&!r17) throw new InvalidOperationException("Pusta trawa poza 45–60%: "+coverage);
                 using(var image=new Captured(Render(camera,1080,2340)))
                 {
                     File.WriteAllBytes(Path.Combine(output,"telefon.png"),image.Texture.EncodeToPNG());
@@ -144,7 +148,7 @@ namespace Ember.W2Farm
                     var prefabCamera=instance.GetComponent<W2FarmRoot>().phoneCamera;
                     SaveFrame(prefabCamera,Path.Combine(output,"telefon-prefab.png"));
                     int numbers=a.Count(i=>i.levelNumber),prefabNumbers=b.Count(i=>i.levelNumber);
-                    if(numbers!=21||prefabNumbers!=21||root.GetComponentsInChildren<TextMesh>(true).Length!=0||instance.GetComponentsInChildren<TextMesh>(true).Length!=0)
+                    if(numbers!=expectedNumbers||prefabNumbers!=expectedNumbers||root.GetComponentsInChildren<TextMesh>(true).Length!=0||instance.GetComponentsInChildren<TextMesh>(true).Length!=0)
                         throw new InvalidOperationException("Reload sceny/prefabu zmienił liczby lub zachował etykiety tekstowe");
                     Json(Path.Combine(output,"reload.json"),new { pass=true,sceneItems=a.Length,prefabItems=b.Length,flowers=36,
                         numbers,prefabNumbers,costs,prefabCosts,beforeCamera,savedCamera,reloadedCamera,prefabCamera=CameraState(prefabCamera) });

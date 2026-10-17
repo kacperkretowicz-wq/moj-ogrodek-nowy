@@ -1,5 +1,8 @@
 * text=auto
 
+# Dane kompozycji W2: LF na każdej platformie (build.json przechowuje SHA-256 bajtów planu i rejestru)
+Tools/SceneLoop/W2/Composition/**/*.json text eol=lf
+
 # Unity YAML (text, smart merge)
 *.unity     text eol=lf merge=unityyamlmerge
 *.prefab    text eol=lf merge=unityyamlmerge

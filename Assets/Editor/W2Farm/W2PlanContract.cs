@@ -12,7 +12,9 @@ namespace Ember.W2Farm
         public const int PhoneMarginPixels=18;
         public static LogicReport Validate(string text,AssetRegistry registry)
         {
-            var p=JObject.Parse(text);var objects=(JArray)p["layout_ogrodu"]["obiekty"];
+            var p=JObject.Parse(text);
+            if(W2R17.Is(p)) return W2R17Contract.Validate(p,registry);
+            var objects=(JArray)p["layout_ogrodu"]["obiekty"];
             var source=JObject.Parse(File.ReadAllText("Tools/SceneLoop/W2/Source/r8/PLAN-r8.json"));
             var schedule=JObject.Parse(File.ReadAllText("Tools/SceneLoop/W2/Source/r8/harmonogram-r8.json"));
             var catalogue=JObject.Parse(File.ReadAllText("Tools/SceneLoop/W2/Source/r8/katalog-odblokowan-r8.json"));

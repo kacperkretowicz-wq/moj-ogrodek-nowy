@@ -1,7 +1,16 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
-> Ostatnia aktualizacja: 17.10.2026 — W2 r16b po odbiorze 75/81: naprawiony margines krzewu; offline Python 99/99, C# 76/76, geometria 584/584. Nowy odbiór Unity do koordynatora.
+> Ostatnia aktualizacja: 17.10.2026 — W2 r17: mapa przebudowana wg zdjęcia właściciela (polany w lesie, strumień z mostem, staw, miejsca z katalogu z numerami poziomów). Offline 0 FAIL; Unity nie uruchamiane.
+
+## 17.10.2026 — W2 r17: mapa wg zdjęcia właściciela (Claude, gałąź `claude/mapa-wg-zdjecia`)
+
+- Zlecenie Kacpra 17.10 (czat): mapa i sceneria jak na przesłanym zdjęciu, na naszych assetach, z poprawą tego, co na zdjęciu nielogiczne. Baza: `codex/w2-budowa` @`784900d` (WIP 17.10, zawiera W1-r9).
+- Nowy układ: rdzeń W1 bez zmian w środku (dom, 24 miejsca rabat, 36 kwiatów, stół Basi, bramy); wokół gęsty las z polanami, strumień po prawej z mostem (droga do wsi), staw z pomostem i łódką, kręte ścieżki. Kierunki jak na makiecie v3. Miejsca z katalogu odblokowań z numerami = `stopien`: plac targowy 1, pary rabat 1 i 4, tunel 5, Łowisko 5, Łąka sąsiadki 8, Bukiety 10, Pasieka 12, Pole 13, Sad 15, Herbaciarnia 16, Zagajnik 19, Polana 20, Przystań 24, Młyn 30, Wzgórze 35, Oranżeria 45; zagroda „Wkrótce” (T31).
+- Poprawki logiki zdjęcia: szklarnie 5/9/15 to ulepszenia jednego GH (tunel w rdzeniu); plac targowy przy drodze ze wsi, z dala od domu; Pasieka i Herbaciarnia na Łące sąsiadki (parcela 2) obok domu Haliny; Oranżeria w Zagajniku (parcela 4); Przystań/Łowisko przy Polu (parcela 3); zagroda poza rdzeniem.
+- Assety: tylko oryginały projektu (bajtowe kopie dla skal, z mipmapami); dorysowane kodem tylko powierzchnie (łąka, runo, strumień, staw, ścieżki, bruk, bruzdy, most, pomosty, łódki).
+- C#: `W2R17Contract` (dane + scena), gałęzie r17 w `W2PlanContract`, `W2LayoutValidator`, `W2FarmGenerator` (bez rombów działek i proceduralnego płotu; numery z `poziom_tabliczki`), `W2ReviewRunner`, `PlanLogicValidator.VillageMarket`. Testy `W2R17Tests`; `W2FarmGeneratorTests` (r16) `[Ignore]`.
+- Offline: `verify17.py` 0 błędów; port L3/L4/L8 0 FAIL; `scene_logic_lint` — tylko stare reguły straganu W1 (r17 ma gałąź C#). **Unity nie uruchamiano, C# nie kompilowano**; `W2Farma.unity`/prefab do przebudowy generatorem. Podgląd PIL: `Docs/Evidence/W2-r17/`. Bez merge.
 
 ## 17.10.2026 — W2 r16b: przyczyna sześciu FAIL naprawiona offline
 

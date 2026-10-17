@@ -88,6 +88,8 @@ namespace Ember.W2Farm
                 built.Root=root;root.seed=72026;root.sourcePlanSha256=(string)manifest["source_plan_sha256"];
                 root.compositionSha256=(string)manifest["plan_sha256"];
                 var painter=new W2SurfaceBuilder(built);
+                // r17: polany w lesie i płot z przęseł-sprite'ów; bez wypełnionych rombów i linii proceduralnych.
+                bool r17=W2R17.Is(built.Plan);
                 painter.Ground();
                 var roads=manifest["roads"];
                 var roadContact=Sprite(root.transform,"Drogi W2 — mikrostyk",(string)roads["asset"],V(roads["center"])+new Vector2(.025f,-.02f),V(roads["size_u"]),PlanSceneBuilder.PathOrder-1);
@@ -99,7 +101,7 @@ namespace Ember.W2Farm
                 foreach(var o in plan.Objects.Where(o=>o.Type=="odblokowanie"))
                 {
                     var item=Item(root.transform,o,registry);item.locked=true;
-                    painter.Parcel(item.transform,o);
+                    if(!r17) painter.Parcel(item.transform,o);
                 }
                 foreach(var o in plan.Objects.Where(o=>o.Draw)) Place(built,o);
                 // Preserve all 36 protected identities, attached to their original beds.
@@ -109,7 +111,7 @@ namespace Ember.W2Farm
                     var plant=Place(built,o);plant.transform.SetParent(parent.transform,true);
                     plant.gameObject.SetActive(false);
                 }
-                painter.Boundary(plan);
+                if(!r17) painter.Boundary(plan);
                 root.phoneCamera=CameraFor(root.transform,built.Plan);
                 root.ConfigurePhoneCamera();
                 FinalizeWorldSorting(root);
@@ -210,7 +212,13 @@ namespace Ember.W2Farm
             item.shadowCast=V(spec["cast"]);item.shadowContact=(Vector2)item.transform.position+V(spec["contact"]);
             // Keep shadows with hidden plants; they can be enabled by a future planting compositor.
             if(o.Type=="roslina") shadow.transform.SetParent(item.transform,true);
-            if(o.Raw?["rola_slotu"]?.ToString()=="tabliczka_lock_sign"||o.Raw?["rola_slotu"]?.ToString()=="tabliczka_targu")
+            if(W2R17.HasLevel(o.Raw))
+            {
+                // r17: poziom z katalogu odblokowań zapisany na tabliczce (także pary rabat, tunel, „Wkrótce”).
+                item.proposedLevel=(int)o.Raw["poziom_tabliczki"];
+                item.levelNumber=Artwork(item.transform,"Numer poziomu",W2R17.LevelAsset(o.Raw),e,registry,2);
+            }
+            else if(o.Raw?["rola_slotu"]?.ToString()=="tabliczka_lock_sign"||o.Raw?["rola_slotu"]?.ToString()=="tabliczka_targu")
             {
                 var lot=built.Plan["layout_ogrodu"]["obiekty"].Single(l=>(string)l["id"]==(string)o.Raw["parent"]);
                 int level=o.Raw?["rola_slotu"]?.ToString()=="tabliczka_targu"?2:(int)lot["poziom_propozycja_W7"];

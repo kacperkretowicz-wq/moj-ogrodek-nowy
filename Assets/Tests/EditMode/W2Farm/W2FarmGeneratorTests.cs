@@ -11,6 +11,7 @@ using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 using Object=UnityEngine.Object;
 
+[Ignore("W2 r16 (20 działek X7, 50 przeszkód, zachodni stragan) — zastąpione układem r17 wg zdjęcia właściciela 17.10; testy r17: W2R17Tests")]
 public sealed class W2FarmGeneratorTests
 {
     [Serializable] sealed class PlanSnapshot { public GardenSnapshot layout_ogrodu=null; }

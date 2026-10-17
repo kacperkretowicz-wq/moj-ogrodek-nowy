@@ -1,228 +1,166 @@
 {
   "font": "Assets/Fonts/Baloo2-Bold.ttf",
-  "font_sha256": "74eb39ca310bb6040addfc63660e51b443f855804c00bae7405afa6f85292f7a",
-  "board": "Assets/ImportedEmber/Inbox/Props/lock-sign.png",
-  "board_sha256": "fe0faec7d83626cb1ef071310aa6cda508c9e174b32e4ba308914e45ceef5cea",
-  "canvas": [
-    512,
-    512
-  ],
-  "centre_px": [
-    278,
-    278
-  ],
-  "glyph_height_px": 56,
   "levels": {
-    "2": {
-      "asset": "Assets/Scenes/W2/Generated/level-2.png",
-      "sha256": "40e7b133ec5b3677a401feb590d5cf01680788f0b4a505f97285aaff84c8046d",
+    "1": {
+      "asset": "Assets/Scenes/W2/Generated/level-1.png",
+      "sha256": "7967a733a1fc9d6e6f809c784727522d152dd46b94ca4fcf48b2eebc28d2936f",
       "alpha_bbox_px": [
-        250,
-        247,
-        305,
-        311
+        264,
+        245,
+        307,
+        316
+      ]
+    },
+    "4": {
+      "asset": "Assets/Scenes/W2/Generated/level-4.png",
+      "sha256": "32b11c52b0f191aad0eae0a957244ddf10ff07f1d76dda4d7cdcc7946d989740",
+      "alpha_bbox_px": [
+        242,
+        246,
+        310,
+        318
+      ]
+    },
+    "5": {
+      "asset": "Assets/Scenes/W2/Generated/level-5.png",
+      "sha256": "58d5cef060385d983fe2f2a7f89f641dd601ff9f0a64822bf888498c2c7367f8",
+      "alpha_bbox_px": [
+        243,
+        238,
+        314,
+        314
       ]
     },
     "8": {
       "asset": "Assets/Scenes/W2/Generated/level-8.png",
-      "sha256": "6df7b30951eeb7f4d6fa86eee0e3d938a3b538e184f0567ea36cfab544e07a17",
+      "sha256": "d673d012e223ee680ff0fa48d410756b3686ffc376223fee46d0f3a0a29b3345",
       "alpha_bbox_px": [
-        250,
-        248,
-        306,
-        309
-      ]
-    },
-    "9": {
-      "asset": "Assets/Scenes/W2/Generated/level-9.png",
-      "sha256": "899ecd494de583d1881dbc02c58a7e9f438ecd0fa3951e9e164183500a63e0a9",
-      "alpha_bbox_px": [
-        249,
-        247,
-        304,
-        307
+        244,
+        242,
+        310,
+        314
       ]
     },
     "10": {
       "asset": "Assets/Scenes/W2/Generated/level-10.png",
-      "sha256": "1b2a99152304b8c055cc1e4ac38caf38c3b31e3a46ab466f159b4b7656e87edf",
+      "sha256": "89ff485a1ab0a9873b65677524d714a7015e7f2b89b4a8f15e9b6ecd88fbf5e1",
       "alpha_bbox_px": [
-        240,
-        239,
-        322,
-        316
-      ]
-    },
-    "11": {
-      "asset": "Assets/Scenes/W2/Generated/level-11.png",
-      "sha256": "c9a7c6c178fdd51ef1accf8202310c71dcfb21766d35cb1321b4e09d91c522f0",
-      "alpha_bbox_px": [
-        251,
-        242,
-        318,
-        316
+        233,
+        231,
+        330,
+        323
       ]
     },
     "12": {
       "asset": "Assets/Scenes/W2/Generated/level-12.png",
-      "sha256": "6a3a16fa9ab5aff85c907a0f1e9d0cf14364f9a1be4c5899d1799a54c52698a3",
+      "sha256": "7ce7c392dc19082af11e0a14015b587a81f2222feaecd2505bd3802adbab4b9f",
       "alpha_bbox_px": [
-        243,
-        240,
-        320,
-        318
+        237,
+        232,
+        328,
+        328
       ]
     },
     "13": {
       "asset": "Assets/Scenes/W2/Generated/level-13.png",
-      "sha256": "a22cde5c9c04f8e982fe28e5b7676d8938f80d7025af5d15ba07d6de95e686ad",
+      "sha256": "6a791fe4a5fd74e756baec32765562734e6fcc64c2cdee757c3a4472a710e43f",
       "alpha_bbox_px": [
-        243,
-        240,
-        320,
-        316
-      ]
-    },
-    "14": {
-      "asset": "Assets/Scenes/W2/Generated/level-14.png",
-      "sha256": "cc4148fcb44f5c328f120dcb1f08a0ca4c162c58f6f091ed4a749aaad68b2d1c",
-      "alpha_bbox_px": [
-        239,
-        237,
-        321,
-        319
+        238,
+        233,
+        328,
+        323
       ]
     },
     "15": {
       "asset": "Assets/Scenes/W2/Generated/level-15.png",
-      "sha256": "4ae3925e096a387dfb3966441f43dbfc12c4f4104a4410f7b5571225c8378832",
+      "sha256": "86a9016a356423c34538a559476653ed16d7314ee40168ab226b27cd82413468",
       "alpha_bbox_px": [
-        244,
-        239,
-        323,
-        316
+        236,
+        232,
+        333,
+        323
       ]
     },
     "16": {
       "asset": "Assets/Scenes/W2/Generated/level-16.png",
-      "sha256": "8c04c34e8ed283ec4afdb2c65c06b16d3a360d6b80a510699879c044cedaf59e",
+      "sha256": "7772bb56d9e5d65d0a6533d854818797b628bd4a699361a0a4dcf7540d436587",
       "alpha_bbox_px": [
-        241,
-        239,
-        322,
-        317
-      ]
-    },
-    "17": {
-      "asset": "Assets/Scenes/W2/Generated/level-17.png",
-      "sha256": "8db57c6ebcc71a1e49d45835ed39ce4ebcb4a56e50a9b629929d69889ab9c684",
-      "alpha_bbox_px": [
-        243,
-        239,
-        324,
-        312
-      ]
-    },
-    "18": {
-      "asset": "Assets/Scenes/W2/Generated/level-18.png",
-      "sha256": "6faedd6b528c4065f8b212663300af3d3b40c8dcb865847cfb2d23c9e90e4bd7",
-      "alpha_bbox_px": [
-        241,
-        239,
-        321,
-        317
+        235,
+        231,
+        331,
+        324
       ]
     },
     "19": {
       "asset": "Assets/Scenes/W2/Generated/level-19.png",
-      "sha256": "04b30aa703072044c778758ded5a3fac7f141396aeb2b6b53db3a0407ee4064a",
+      "sha256": "664e218fa57da7870b7e5a031e9dd809bb5a6306e04dd3caba1fa749259566f9",
       "alpha_bbox_px": [
-        241,
-        239,
-        320,
-        315
+        236,
+        233,
+        329,
+        322
       ]
     },
     "20": {
       "asset": "Assets/Scenes/W2/Generated/level-20.png",
-      "sha256": "cb83bbe2a650c9547ee53c833db139050414804e369f1e0c33b22803e02f392c",
+      "sha256": "a62cdecb259c568f490ce263aa518705ec6b01335c39065d1f3673758030a691",
       "alpha_bbox_px": [
+        215,
         227,
-        235,
-        326,
-        318
-      ]
-    },
-    "21": {
-      "asset": "Assets/Scenes/W2/Generated/level-21.png",
-      "sha256": "be61c313ca40065fe1cd42e134f990d88e30a5ae1e904496f5f6360f7fb18ed1",
-      "alpha_bbox_px": [
-        236,
-        240,
-        321,
-        318
-      ]
-    },
-    "22": {
-      "asset": "Assets/Scenes/W2/Generated/level-22.png",
-      "sha256": "676d55aa260d7361aedcd1ce59c91eae4ddd2153180bbed71cf7f9f50e7f5303",
-      "alpha_bbox_px": [
-        229,
-        237,
-        324,
-        321
-      ]
-    },
-    "23": {
-      "asset": "Assets/Scenes/W2/Generated/level-23.png",
-      "sha256": "68c5a34fa2e5733a66cfdb93a7efc5592e274e6966c8ac805da8ebfef8e9ea37",
-      "alpha_bbox_px": [
-        228,
-        237,
-        325,
-        319
+        335,
+        326
       ]
     },
     "24": {
       "asset": "Assets/Scenes/W2/Generated/level-24.png",
-      "sha256": "2b0a061785e3471ec86afe4f61123be38f18f62d00cccf468a97762b38cee323",
+      "sha256": "aebe356d874095d7de4a50d4fb7337725cd6e17c695860cd45d69e31f36c2ef1",
       "alpha_bbox_px": [
+        212,
+        225,
+        333,
+        330
+      ]
+    },
+    "30": {
+      "asset": "Assets/Scenes/W2/Generated/level-30.png",
+      "sha256": "57067b0d5561867dec4f5a8996786c54fa554c65f29a9fd13d337bfec9ee802b",
+      "alpha_bbox_px": [
+        214,
         227,
-        235,
-        324,
-        320
+        336,
+        327
       ]
     },
-    "25": {
-      "asset": "Assets/Scenes/W2/Generated/level-25.png",
-      "sha256": "a374a3436c0db6c88deed347fc2b0392091475ad69ff2d3654f682da9ea6d900",
+    "35": {
+      "asset": "Assets/Scenes/W2/Generated/level-35.png",
+      "sha256": "4c25c16344ee5f68e320ea3ab2e3409cdf0fb714ea3ce62b06cb85363f4c1ef7",
       "alpha_bbox_px": [
-        228,
-        237,
-        327,
-        318
+        218,
+        227,
+        337,
+        326
       ]
     },
-    "26": {
-      "asset": "Assets/Scenes/W2/Generated/level-26.png",
-      "sha256": "3d2ab38229d823d85c13fe5af19c62216ef34fbdb2f8ae7472619d50f9986c71",
+    "45": {
+      "asset": "Assets/Scenes/W2/Generated/level-45.png",
+      "sha256": "2f1cd33b8c0464671322b325e71eb5b9a9dc47567311cce72ae43811d9aea2c1",
       "alpha_bbox_px": [
-        228,
-        236,
-        327,
-        319
+        219,
+        233,
+        342,
+        329
       ]
     },
-    "27": {
-      "asset": "Assets/Scenes/W2/Generated/level-27.png",
-      "sha256": "14d110a9f4b19d8aade22df0ae3c23aa377c82648e9bcb1f2459c749b6474166",
+    "wkrotce": {
+      "asset": "Assets/Scenes/W2/Generated/level-wkrotce.png",
+      "sha256": "2cb098a232733438b98aa5fa4ecd9fc9f749168c541de4852f35bc89197eb616",
       "alpha_bbox_px": [
-        229,
-        237,
-        326,
-        314
+        163,
+        207,
+        359,
+        334
       ]
     }
   },
-  "note": "Unikalny proponowany poziom r10 na desce W4; minimum katalogu r8, odległość w kratkach od środka rdzenia; brak nazw, L i gwiazdki."
+  "note": "r17: poziomy z katalogu odblokowań; „Wkrótce” dla zagrody (T31)."
 }

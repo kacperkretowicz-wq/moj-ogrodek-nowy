@@ -17,6 +17,7 @@ namespace Ember.W2Farm
         });
         public static LogicReport Check(W2Build built)
         {
+            if(W2R17.Is(built.Plan)) return W2R17Contract.Layout(built);
             var report=W2PlanContract.Validate(built.Plan.ToString(),built.Registry);
             void Check(string id,bool ok,string message)=>report.Findings.Add(new LogicFinding { Rule="LayoutValidator-W2",Id=id,Pass=ok,Message=message,State="start" });
             var items=built.Items.ToArray();var plan=(JArray)built.Plan["layout_ogrodu"]["obiekty"];
