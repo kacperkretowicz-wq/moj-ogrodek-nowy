@@ -10,6 +10,7 @@
 - Nowe: pipeline `Tools/Mapa` (README) rozkłada zdjęcie na podłoże + **763 osobne obiekty** (85 konstrukcji z `obiekty.json`, ~680 roślin automatycznie), atlas 4096², las nad/pod zdjęciem (463 drzewa z biblioteki czystych drzew), biblioteka 109 pojedynczych sprite'ów do ponownego użycia. Złożenie = zdjęcie co do piksela (`Docs/Evidence/Mapa/roznica.json`: max 0).
 - Unity: scena `Assets/Scenes/Mapa/MapaOgrodu.unity` (pierwsza w Build Settings; `MojOgrodekSprite` zostaje). Skrypty `Assets/Scripts/Mapa` (kamera Ogród/Mapa, miejsca z katalogu r8 z tabliczkami 1/4/5/8/9/10/12/15/Wkrótce, panel, odczyt stopnia z zapisu — tylko odczyt, odblaski wody, powrót z ogrodu na mapę), Editor `Tools/Ember/Mapa/*`, test `MapaOgroduTests`.
 - Logika: numery tabliczek zdjęcia = progi katalogu (para-08 1, para-10 4, szklarnia-1/łowisko 5, parcela-2 8, szklarnia-2 9, para-12 10, pasieka 12, szklarnia-3 15), zagroda „Wkrótce” (T31), drogowskazy = wyprawy „Wkrótce”. Chronione 6 rabat / 36 kwiatów / stół Basi w scenie ogrodu **bez zmian**.
+- Przekazanie dla następcy: `Docs/Handoff/MAPA_PRZEKAZANIE.md`.
 - Kontrole: `sprawdz_unity.py` PASS (YAML, 4511 bloków, fileID, hierarchia, sprite'y w atlasie, pola skryptów, GUID bez kolizji). **Unity nie uruchamiano, C# nie kompilowano** (brak Edytora na tym PC) — odbiór: otworzyć projekt, `Tools/Ember/Mapa/Sprawdź assety mapy`, EditMode `MapaOgroduTests`, Play na `MapaOgrodu`.
 
 ## 17.10.2026 — W2 r17: mapa wg zdjęcia właściciela (Claude, gałąź `claude/mapa-wg-zdjecia`)
