@@ -10469,4169 +10469,4385 @@
    {
     "sprite": "swierk_04",
     "x": -4.882,
-    "y": 8.158,
-    "skala": 0.961,
+    "y": 8.043,
+    "skala": 1.124,
     "odbicie": true,
     "ton": 1.0,
-    "kolejnosc": 20
+    "kolejnosc": 232
    },
    {
     "sprite": "swierk_02",
     "x": -4.295,
-    "y": 8.115,
-    "skala": 1.046,
+    "y": 8.011,
+    "skala": 1.181,
     "odbicie": true,
     "ton": 1.0,
-    "kolejnosc": 24
+    "kolejnosc": 235
    },
    {
     "sprite": "swierk_07",
     "x": -3.813,
-    "y": 8.113,
-    "skala": 1.076,
+    "y": 8.01,
+    "skala": 1.201,
     "odbicie": false,
     "ton": 1.0,
-    "kolejnosc": 25
+    "kolejnosc": 235
    },
    {
     "sprite": "swierk_03",
     "x": -3.407,
-    "y": 8.188,
-    "skala": 0.933,
+    "y": 8.066,
+    "skala": 1.106,
     "odbicie": true,
     "ton": 1.0,
-    "kolejnosc": 17
+    "kolejnosc": 229
    },
    {
     "sprite": "swierk_07",
     "x": -3.039,
-    "y": 8.191,
-    "skala": 0.854,
+    "y": 8.068,
+    "skala": 1.053,
     "odbicie": true,
     "ton": 1.0,
-    "kolejnosc": 17
+    "kolejnosc": 229
    },
    {
     "sprite": "swierk_06",
     "x": -2.637,
-    "y": 8.229,
-    "skala": 0.981,
+    "y": 8.097,
+    "skala": 1.137,
     "odbicie": true,
     "ton": 1.0,
-    "kolejnosc": 13
+    "kolejnosc": 226
    },
    {
     "sprite": "drzewo_lisciaste_02",
     "x": -2.235,
-    "y": 8.12,
-    "skala": 1.032,
+    "y": 8.015,
+    "skala": 1.171,
     "odbicie": true,
     "ton": 1.0,
-    "kolejnosc": 24
+    "kolejnosc": 234
    },
    {
     "sprite": "swierk_04",
     "x": -1.618,
-    "y": 8.17,
-    "skala": 1.12,
+    "y": 8.052,
+    "skala": 1.23,
     "odbicie": true,
     "ton": 1.0,
-    "kolejnosc": 19
+    "kolejnosc": 231
    },
    {
     "sprite": "swierk_03",
     "x": -1.238,
-    "y": 8.21,
-    "skala": 1.06,
+    "y": 8.082,
+    "skala": 1.19,
     "odbicie": true,
     "ton": 1.0,
-    "kolejnosc": 15
+    "kolejnosc": 228
    },
    {
     "sprite": "swierk_02",
     "x": -0.847,
-    "y": 8.167,
-    "skala": 1.069,
+    "y": 8.05,
+    "skala": 1.196,
     "odbicie": false,
     "ton": 1.0,
-    "kolejnosc": 19
+    "kolejnosc": 231
    },
    {
     "sprite": "swierk_04",
     "x": -0.376,
-    "y": 8.2,
-    "skala": 0.998,
+    "y": 8.075,
+    "skala": 1.149,
     "odbicie": true,
     "ton": 1.0,
-    "kolejnosc": 16
+    "kolejnosc": 228
    },
    {
     "sprite": "swierk_04",
     "x": 0.077,
-    "y": 8.168,
-    "skala": 0.851,
+    "y": 8.051,
+    "skala": 1.05,
     "odbicie": false,
     "ton": 1.0,
-    "kolejnosc": 19
+    "kolejnosc": 231
    },
    {
     "sprite": "swierk_06",
     "x": 0.48,
-    "y": 8.208,
-    "skala": 0.878,
+    "y": 8.081,
+    "skala": 1.069,
     "odbicie": false,
     "ton": 1.0,
-    "kolejnosc": 15
+    "kolejnosc": 228
    },
    {
-    "sprite": "swierk_04",
-    "x": 1.75,
-    "y": 8.169,
-    "skala": 1.082,
-    "odbicie": false,
+    "sprite": "swierk_03",
+    "x": 1.033,
+    "y": 8.113,
+    "skala": 1.196,
+    "odbicie": true,
     "ton": 1.0,
-    "kolejnosc": 19
+    "kolejnosc": 225
    },
    {
     "sprite": "swierk_02",
     "x": 2.328,
-    "y": 8.161,
-    "skala": 1.134,
+    "y": 8.045,
+    "skala": 1.239,
     "odbicie": true,
     "ton": 1.0,
-    "kolejnosc": 20
+    "kolejnosc": 232
    },
    {
     "sprite": "swierk_07",
     "x": 2.626,
-    "y": 8.215,
-    "skala": 0.996,
+    "y": 8.086,
+    "skala": 1.147,
     "odbicie": true,
     "ton": 1.0,
-    "kolejnosc": 14
+    "kolejnosc": 227
    },
    {
     "sprite": "swierk_06",
     "x": 2.998,
-    "y": 8.163,
-    "skala": 1.03,
+    "y": 8.047,
+    "skala": 1.17,
     "odbicie": false,
     "ton": 1.0,
-    "kolejnosc": 20
+    "kolejnosc": 231
    },
    {
     "sprite": "swierk_02",
     "x": 3.649,
-    "y": 8.113,
-    "skala": 1.133,
+    "y": 8.01,
+    "skala": 1.238,
     "odbicie": false,
     "ton": 1.0,
-    "kolejnosc": 25
+    "kolejnosc": 235
    },
    {
     "sprite": "swierk_06",
     "x": 4.028,
-    "y": 8.154,
-    "skala": 1.125,
+    "y": 8.041,
+    "skala": 1.233,
     "odbicie": true,
     "ton": 1.0,
-    "kolejnosc": 21
+    "kolejnosc": 232
    },
    {
     "sprite": "swierk_02",
     "x": 4.459,
-    "y": 8.13,
-    "skala": 1.035,
+    "y": 8.022,
+    "skala": 1.173,
     "odbicie": true,
     "ton": 1.0,
-    "kolejnosc": 23
+    "kolejnosc": 234
    },
    {
     "sprite": "swierk_06",
     "x": -4.521,
-    "y": 8.549,
+    "y": 8.412,
     "skala": 1.107,
     "odbicie": false,
-    "ton": 0.993,
-    "kolejnosc": -19
+    "ton": 1.0,
+    "kolejnosc": -5
    },
    {
     "sprite": "swierk_03",
     "x": -4.188,
-    "y": 8.455,
+    "y": 8.341,
     "skala": 1.051,
     "odbicie": true,
-    "ton": 0.993,
-    "kolejnosc": -10
+    "ton": 1.0,
+    "kolejnosc": 2
    },
    {
     "sprite": "swierk_01",
     "x": -3.758,
-    "y": 8.555,
+    "y": 8.416,
     "skala": 1.016,
     "odbicie": true,
-    "ton": 0.993,
-    "kolejnosc": -20
+    "ton": 1.0,
+    "kolejnosc": -6
    },
    {
     "sprite": "drzewo_lisciaste_03",
     "x": -3.261,
-    "y": 8.454,
+    "y": 8.341,
     "skala": 0.957,
     "odbicie": true,
-    "ton": 0.993,
-    "kolejnosc": -9
+    "ton": 1.0,
+    "kolejnosc": 2
    },
    {
     "sprite": "swierk_07",
     "x": -2.87,
-    "y": 8.541,
+    "y": 8.406,
     "skala": 1.096,
     "odbicie": true,
-    "ton": 0.993,
-    "kolejnosc": -18
+    "ton": 1.0,
+    "kolejnosc": -5
    },
    {
     "sprite": "drzewo_lisciaste_02",
     "x": -2.371,
-    "y": 8.407,
+    "y": 8.305,
     "skala": 1.074,
     "odbicie": false,
-    "ton": 0.993,
-    "kolejnosc": -5
+    "ton": 1.0,
+    "kolejnosc": 6
    },
    {
     "sprite": "drzewo_lisciaste_02",
     "x": -2.013,
-    "y": 8.456,
+    "y": 8.342,
     "skala": 1.103,
     "odbicie": true,
-    "ton": 0.993,
-    "kolejnosc": -10
+    "ton": 1.0,
+    "kolejnosc": 2
    },
    {
     "sprite": "swierk_04",
     "x": -1.46,
-    "y": 8.463,
+    "y": 8.347,
     "skala": 0.881,
     "odbicie": true,
-    "ton": 0.993,
-    "kolejnosc": -10
+    "ton": 1.0,
+    "kolejnosc": 1
    },
    {
     "sprite": "swierk_01",
     "x": -0.954,
-    "y": 8.525,
+    "y": 8.394,
     "skala": 0.96,
     "odbicie": true,
-    "ton": 0.993,
-    "kolejnosc": -16
+    "ton": 1.0,
+    "kolejnosc": -3
    },
    {
     "sprite": "swierk_03",
     "x": -0.681,
-    "y": 8.414,
+    "y": 8.31,
     "skala": 1.026,
     "odbicie": true,
-    "ton": 0.993,
-    "kolejnosc": -5
+    "ton": 1.0,
+    "kolejnosc": 5
    },
    {
     "sprite": "drzewo_lisciaste_02",
     "x": -0.145,
-    "y": 8.54,
+    "y": 8.405,
     "skala": 0.977,
     "odbicie": true,
-    "ton": 0.993,
-    "kolejnosc": -18
+    "ton": 1.0,
+    "kolejnosc": -4
    },
    {
     "sprite": "swierk_04",
     "x": 0.317,
-    "y": 8.471,
+    "y": 8.353,
     "skala": 0.922,
     "odbicie": false,
-    "ton": 0.993,
-    "kolejnosc": -11
+    "ton": 1.0,
+    "kolejnosc": 1
    },
    {
     "sprite": "swierk_02",
     "x": 1.484,
-    "y": 8.485,
+    "y": 8.364,
     "skala": 0.951,
     "odbicie": false,
-    "ton": 0.993,
-    "kolejnosc": -12
+    "ton": 1.0,
+    "kolejnosc": 0
    },
    {
     "sprite": "swierk_01",
     "x": 2.125,
-    "y": 8.41,
+    "y": 8.308,
     "skala": 1.106,
     "odbicie": true,
-    "ton": 0.993,
-    "kolejnosc": -5
+    "ton": 1.0,
+    "kolejnosc": 5
    },
    {
     "sprite": "drzewo_lisciaste_02",
     "x": 2.53,
-    "y": 8.513,
+    "y": 8.384,
     "skala": 1.066,
     "odbicie": false,
-    "ton": 0.993,
-    "kolejnosc": -15
+    "ton": 1.0,
+    "kolejnosc": -2
    },
    {
     "sprite": "swierk_07",
     "x": 3.01,
-    "y": 8.516,
+    "y": 8.387,
     "skala": 1.072,
     "odbicie": true,
-    "ton": 0.993,
-    "kolejnosc": -16
+    "ton": 1.0,
+    "kolejnosc": -3
    },
    {
     "sprite": "swierk_02",
     "x": 3.374,
-    "y": 8.509,
+    "y": 8.381,
     "skala": 1.015,
     "odbicie": true,
-    "ton": 0.993,
-    "kolejnosc": -15
+    "ton": 1.0,
+    "kolejnosc": -2
    },
    {
     "sprite": "swierk_06",
     "x": 3.793,
-    "y": 8.457,
+    "y": 8.343,
     "skala": 1.122,
     "odbicie": true,
-    "ton": 0.993,
-    "kolejnosc": -10
+    "ton": 1.0,
+    "kolejnosc": 2
    },
    {
     "sprite": "drzewo_lisciaste_02",
     "x": 4.164,
-    "y": 8.503,
+    "y": 8.377,
     "skala": 1.046,
     "odbicie": true,
-    "ton": 0.993,
-    "kolejnosc": -14
+    "ton": 1.0,
+    "kolejnosc": -2
    },
    {
     "sprite": "drzewo_lisciaste_02",
     "x": 4.714,
-    "y": 8.437,
+    "y": 8.327,
     "skala": 0.874,
     "odbicie": true,
-    "ton": 0.993,
-    "kolejnosc": -8
+    "ton": 1.0,
+    "kolejnosc": 3
    },
    {
     "sprite": "swierk_02",
     "x": -4.71,
-    "y": 8.719,
+    "y": 8.614,
     "skala": 1.015,
     "odbicie": true,
-    "ton": 0.975,
-    "kolejnosc": -36
+    "ton": 0.982,
+    "kolejnosc": -25
    },
    {
     "sprite": "swierk_03",
     "x": -4.385,
-    "y": 8.857,
+    "y": 8.717,
     "skala": 0.931,
     "odbicie": false,
-    "ton": 0.975,
-    "kolejnosc": -50
+    "ton": 0.982,
+    "kolejnosc": -36
    },
    {
     "sprite": "swierk_04",
     "x": -3.904,
-    "y": 8.832,
+    "y": 8.699,
     "skala": 0.998,
     "odbicie": false,
-    "ton": 0.975,
-    "kolejnosc": -47
+    "ton": 0.982,
+    "kolejnosc": -34
    },
    {
     "sprite": "swierk_03",
     "x": -3.477,
-    "y": 8.793,
+    "y": 8.669,
     "skala": 1.022,
     "odbicie": false,
-    "ton": 0.975,
-    "kolejnosc": -43
+    "ton": 0.982,
+    "kolejnosc": -31
    },
    {
     "sprite": "swierk_01",
     "x": -3.032,
-    "y": 8.718,
+    "y": 8.614,
     "skala": 0.911,
     "odbicie": false,
-    "ton": 0.975,
-    "kolejnosc": -36
+    "ton": 0.982,
+    "kolejnosc": -25
    },
    {
     "sprite": "swierk_04",
     "x": -2.588,
-    "y": 8.782,
+    "y": 8.661,
     "skala": 0.939,
     "odbicie": false,
-    "ton": 0.975,
-    "kolejnosc": -42
+    "ton": 0.982,
+    "kolejnosc": -30
    },
    {
     "sprite": "drzewo_lisciaste_02",
     "x": -2.197,
-    "y": 8.79,
+    "y": 8.668,
     "skala": 1.134,
     "odbicie": false,
-    "ton": 0.975,
-    "kolejnosc": -43
+    "ton": 0.982,
+    "kolejnosc": -31
    },
    {
     "sprite": "swierk_01",
     "x": -1.729,
-    "y": 8.838,
+    "y": 8.703,
     "skala": 0.998,
     "odbicie": true,
-    "ton": 0.975,
-    "kolejnosc": -48
+    "ton": 0.982,
+    "kolejnosc": -34
    },
    {
     "sprite": "drzewo_kwitnace_rozowe",
     "x": -1.377,
-    "y": 8.822,
+    "y": 8.692,
     "skala": 0.899,
     "odbicie": true,
-    "ton": 0.975,
-    "kolejnosc": -46
+    "ton": 0.982,
+    "kolejnosc": -33
    },
    {
     "sprite": "drzewo_lisciaste_02",
     "x": -0.745,
-    "y": 8.76,
+    "y": 8.645,
     "skala": 0.956,
     "odbicie": false,
-    "ton": 0.975,
-    "kolejnosc": -40
+    "ton": 0.982,
+    "kolejnosc": -28
    },
    {
     "sprite": "jablon_01",
     "x": -0.291,
-    "y": 8.771,
+    "y": 8.653,
     "skala": 1.002,
     "odbicie": true,
-    "ton": 0.975,
-    "kolejnosc": -41
+    "ton": 0.982,
+    "kolejnosc": -29
    },
    {
     "sprite": "swierk_02",
     "x": 0.104,
-    "y": 8.757,
+    "y": 8.643,
     "skala": 1.004,
     "odbicie": true,
-    "ton": 0.975,
-    "kolejnosc": -40
+    "ton": 0.982,
+    "kolejnosc": -28
    },
    {
     "sprite": "swierk_01",
     "x": 0.565,
-    "y": 8.773,
+    "y": 8.655,
     "skala": 1.131,
     "odbicie": false,
-    "ton": 0.975,
-    "kolejnosc": -41
+    "ton": 0.982,
+    "kolejnosc": -30
    },
    {
     "sprite": "swierk_01",
     "x": 1.377,
-    "y": 8.858,
+    "y": 8.719,
     "skala": 0.949,
     "odbicie": true,
-    "ton": 0.975,
-    "kolejnosc": -50
+    "ton": 0.982,
+    "kolejnosc": -36
    },
    {
     "sprite": "swierk_01",
     "x": 1.856,
-    "y": 8.833,
+    "y": 8.7,
     "skala": 1.059,
     "odbicie": false,
-    "ton": 0.975,
-    "kolejnosc": -47
+    "ton": 0.982,
+    "kolejnosc": -34
    },
    {
     "sprite": "jablon_01",
     "x": 2.326,
-    "y": 8.741,
+    "y": 8.631,
     "skala": 1.007,
     "odbicie": false,
-    "ton": 0.975,
-    "kolejnosc": -38
+    "ton": 0.982,
+    "kolejnosc": -27
    },
    {
     "sprite": "drzewo_lisciaste_01",
     "x": 2.655,
-    "y": 8.803,
+    "y": 8.678,
     "skala": 0.979,
     "odbicie": false,
-    "ton": 0.975,
-    "kolejnosc": -44
+    "ton": 0.982,
+    "kolejnosc": -32
    },
    {
     "sprite": "swierk_02",
     "x": 3.114,
-    "y": 8.842,
+    "y": 8.707,
     "skala": 1.003,
     "odbicie": false,
-    "ton": 0.975,
-    "kolejnosc": -48
+    "ton": 0.982,
+    "kolejnosc": -35
    },
    {
     "sprite": "swierk_01",
     "x": 3.613,
-    "y": 8.806,
+    "y": 8.68,
     "skala": 1.01,
     "odbicie": true,
-    "ton": 0.975,
-    "kolejnosc": -45
+    "ton": 0.982,
+    "kolejnosc": -32
    },
    {
     "sprite": "swierk_04",
     "x": 3.952,
-    "y": 8.769,
+    "y": 8.652,
     "skala": 0.988,
     "odbicie": true,
-    "ton": 0.975,
-    "kolejnosc": -41
+    "ton": 0.982,
+    "kolejnosc": -29
    },
    {
     "sprite": "swierk_06",
     "x": 4.359,
-    "y": 8.725,
+    "y": 8.619,
     "skala": 1.116,
     "odbicie": false,
-    "ton": 0.975,
-    "kolejnosc": -36
+    "ton": 0.982,
+    "kolejnosc": -26
    },
    {
     "sprite": "swierk_06",
     "x": -4.659,
-    "y": 9.096,
+    "y": 8.972,
     "skala": 0.879,
     "odbicie": true,
-    "ton": 0.957,
-    "kolejnosc": -74
+    "ton": 0.964,
+    "kolejnosc": -61
    },
    {
     "sprite": "swierk_04",
     "x": -4.063,
-    "y": 9.028,
+    "y": 8.921,
     "skala": 1.062,
     "odbicie": false,
-    "ton": 0.957,
-    "kolejnosc": -67
+    "ton": 0.964,
+    "kolejnosc": -56
    },
    {
     "sprite": "swierk_04",
     "x": -3.646,
-    "y": 9.11,
+    "y": 8.982,
     "skala": 1.118,
     "odbicie": false,
-    "ton": 0.957,
-    "kolejnosc": -75
+    "ton": 0.964,
+    "kolejnosc": -62
    },
    {
     "sprite": "swierk_04",
     "x": -3.311,
-    "y": 9.019,
+    "y": 8.914,
     "skala": 1.055,
     "odbicie": false,
-    "ton": 0.957,
-    "kolejnosc": -66
+    "ton": 0.964,
+    "kolejnosc": -55
    },
    {
     "sprite": "swierk_04",
     "x": -2.849,
-    "y": 9.028,
+    "y": 8.921,
     "skala": 1.138,
     "odbicie": false,
-    "ton": 0.957,
-    "kolejnosc": -67
+    "ton": 0.964,
+    "kolejnosc": -56
    },
    {
     "sprite": "swierk_02",
     "x": -2.289,
-    "y": 9.015,
+    "y": 8.911,
     "skala": 1.045,
     "odbicie": false,
-    "ton": 0.957,
-    "kolejnosc": -66
+    "ton": 0.964,
+    "kolejnosc": -55
    },
    {
     "sprite": "swierk_02",
     "x": -1.938,
-    "y": 9.075,
+    "y": 8.956,
     "skala": 0.898,
     "odbicie": false,
-    "ton": 0.957,
-    "kolejnosc": -72
+    "ton": 0.964,
+    "kolejnosc": -60
    },
    {
     "sprite": "swierk_01",
     "x": -1.589,
-    "y": 9.043,
+    "y": 8.933,
     "skala": 0.974,
     "odbicie": true,
-    "ton": 0.957,
-    "kolejnosc": -68
+    "ton": 0.964,
+    "kolejnosc": -57
    },
    {
     "sprite": "swierk_04",
     "x": -1.027,
-    "y": 9.113,
+    "y": 8.985,
     "skala": 0.936,
     "odbicie": false,
-    "ton": 0.957,
-    "kolejnosc": -75
+    "ton": 0.964,
+    "kolejnosc": -62
    },
    {
     "sprite": "drzewo_lisciaste_02",
     "x": -0.587,
-    "y": 9.133,
+    "y": 9.0,
     "skala": 1.085,
     "odbicie": false,
-    "ton": 0.957,
-    "kolejnosc": -77
+    "ton": 0.964,
+    "kolejnosc": -64
    },
    {
     "sprite": "swierk_01",
     "x": -0.214,
-    "y": 9.02,
+    "y": 8.915,
     "skala": 1.148,
     "odbicie": true,
-    "ton": 0.957,
-    "kolejnosc": -66
+    "ton": 0.964,
+    "kolejnosc": -56
    },
    {
     "sprite": "drzewo_lisciaste_03",
     "x": 0.225,
-    "y": 9.145,
+    "y": 9.009,
     "skala": 0.996,
     "odbicie": false,
-    "ton": 0.957,
-    "kolejnosc": -78
+    "ton": 0.964,
+    "kolejnosc": -65
    },
    {
     "sprite": "swierk_03",
     "x": 0.61,
-    "y": 9.017,
+    "y": 8.913,
     "skala": 0.921,
     "odbicie": false,
-    "ton": 0.957,
-    "kolejnosc": -66
+    "ton": 0.964,
+    "kolejnosc": -55
    },
    {
     "sprite": "swierk_04",
     "x": 1.569,
-    "y": 9.152,
+    "y": 9.014,
     "skala": 0.941,
     "odbicie": true,
-    "ton": 0.957,
-    "kolejnosc": -79
+    "ton": 0.964,
+    "kolejnosc": -65
    },
    {
     "sprite": "swierk_02",
     "x": 2.118,
-    "y": 9.064,
+    "y": 8.948,
     "skala": 1.077,
     "odbicie": true,
-    "ton": 0.957,
-    "kolejnosc": -70
+    "ton": 0.964,
+    "kolejnosc": -59
    },
    {
     "sprite": "swierk_07",
     "x": 2.479,
-    "y": 9.099,
+    "y": 8.974,
     "skala": 1.055,
     "odbicie": true,
-    "ton": 0.957,
-    "kolejnosc": -74
+    "ton": 0.964,
+    "kolejnosc": -61
    },
    {
     "sprite": "swierk_06",
     "x": 2.974,
-    "y": 9.061,
+    "y": 8.946,
     "skala": 0.915,
     "odbicie": true,
-    "ton": 0.957,
-    "kolejnosc": -70
+    "ton": 0.964,
+    "kolejnosc": -59
    },
    {
     "sprite": "swierk_01",
     "x": 3.31,
-    "y": 9.155,
+    "y": 9.016,
     "skala": 1.049,
     "odbicie": true,
-    "ton": 0.957,
-    "kolejnosc": -80
+    "ton": 0.964,
+    "kolejnosc": -66
    },
    {
     "sprite": "drzewo_lisciaste_02",
     "x": 3.828,
-    "y": 9.148,
+    "y": 9.011,
     "skala": 0.914,
     "odbicie": false,
-    "ton": 0.957,
-    "kolejnosc": -79
+    "ton": 0.964,
+    "kolejnosc": -65
    },
    {
     "sprite": "swierk_04",
     "x": 4.313,
-    "y": 9.05,
+    "y": 8.937,
     "skala": 0.858,
     "odbicie": false,
-    "ton": 0.957,
-    "kolejnosc": -69
+    "ton": 0.964,
+    "kolejnosc": -58
    },
    {
     "sprite": "swierk_06",
     "x": 4.67,
-    "y": 9.147,
+    "y": 9.01,
     "skala": 0.852,
     "odbicie": true,
-    "ton": 0.957,
-    "kolejnosc": -79
+    "ton": 0.964,
+    "kolejnosc": -65
    },
    {
     "sprite": "swierk_03",
     "x": -4.778,
-    "y": 9.332,
+    "y": 9.224,
     "skala": 0.92,
     "odbicie": true,
-    "ton": 0.939,
-    "kolejnosc": -97
+    "ton": 0.946,
+    "kolejnosc": -86
    },
    {
     "sprite": "drzewo_lisciaste_03",
     "x": -4.471,
-    "y": 9.311,
+    "y": 9.208,
     "skala": 1.031,
     "odbicie": true,
-    "ton": 0.939,
-    "kolejnosc": -95
+    "ton": 0.946,
+    "kolejnosc": -85
    },
    {
     "sprite": "swierk_02",
     "x": -4.025,
-    "y": 9.311,
+    "y": 9.208,
     "skala": 0.894,
     "odbicie": false,
-    "ton": 0.939,
-    "kolejnosc": -95
+    "ton": 0.946,
+    "kolejnosc": -85
    },
    {
     "sprite": "swierk_04",
     "x": -3.533,
-    "y": 9.394,
+    "y": 9.271,
     "skala": 1.06,
     "odbicie": true,
-    "ton": 0.939,
-    "kolejnosc": -103
+    "ton": 0.946,
+    "kolejnosc": -91
    },
    {
     "sprite": "swierk_03",
     "x": -2.97,
-    "y": 9.381,
+    "y": 9.26,
     "skala": 0.908,
     "odbicie": false,
-    "ton": 0.939,
-    "kolejnosc": -102
+    "ton": 0.946,
+    "kolejnosc": -90
    },
    {
     "sprite": "swierk_06",
     "x": -2.672,
-    "y": 9.363,
+    "y": 9.247,
     "skala": 1.139,
     "odbicie": true,
-    "ton": 0.939,
-    "kolejnosc": -100
+    "ton": 0.946,
+    "kolejnosc": -89
    },
    {
     "sprite": "swierk_03",
     "x": -2.235,
-    "y": 9.354,
+    "y": 9.241,
     "skala": 0.889,
     "odbicie": false,
-    "ton": 0.939,
-    "kolejnosc": -99
+    "ton": 0.946,
+    "kolejnosc": -88
    },
    {
     "sprite": "swierk_01",
     "x": -1.669,
-    "y": 9.424,
+    "y": 9.293,
     "skala": 1.103,
     "odbicie": false,
-    "ton": 0.939,
-    "kolejnosc": -106
+    "ton": 0.946,
+    "kolejnosc": -93
    },
    {
     "sprite": "swierk_02",
     "x": -1.182,
-    "y": 9.377,
+    "y": 9.258,
     "skala": 0.89,
     "odbicie": true,
-    "ton": 0.939,
-    "kolejnosc": -102
+    "ton": 0.946,
+    "kolejnosc": -90
    },
    {
     "sprite": "swierk_04",
     "x": -0.801,
-    "y": 9.459,
+    "y": 9.319,
     "skala": 0.971,
     "odbicie": false,
-    "ton": 0.939,
-    "kolejnosc": -110
+    "ton": 0.946,
+    "kolejnosc": -96
    },
    {
     "sprite": "swierk_03",
     "x": -0.478,
-    "y": 9.32,
+    "y": 9.215,
     "skala": 1.098,
     "odbicie": false,
-    "ton": 0.939,
-    "kolejnosc": -96
+    "ton": 0.946,
+    "kolejnosc": -86
    },
    {
     "sprite": "drzewo_lisciaste_03",
     "x": 0.127,
-    "y": 9.419,
+    "y": 9.289,
     "skala": 0.919,
     "odbicie": true,
-    "ton": 0.939,
-    "kolejnosc": -106
+    "ton": 0.946,
+    "kolejnosc": -93
    },
    {
     "sprite": "swierk_01",
     "x": 0.398,
-    "y": 9.383,
+    "y": 9.262,
     "skala": 1.137,
     "odbicie": true,
-    "ton": 0.939,
-    "kolejnosc": -102
+    "ton": 0.946,
+    "kolejnosc": -90
    },
    {
     "sprite": "swierk_06",
     "x": 1.267,
-    "y": 9.364,
+    "y": 9.248,
     "skala": 1.077,
     "odbicie": false,
-    "ton": 0.939,
-    "kolejnosc": -100
+    "ton": 0.946,
+    "kolejnosc": -89
    },
    {
     "sprite": "swierk_06",
     "x": 1.873,
-    "y": 9.333,
+    "y": 9.225,
     "skala": 0.955,
     "odbicie": true,
-    "ton": 0.939,
-    "kolejnosc": -97
+    "ton": 0.946,
+    "kolejnosc": -86
    },
    {
     "sprite": "swierk_03",
     "x": 2.154,
-    "y": 9.321,
+    "y": 9.215,
     "skala": 1.118,
     "odbicie": true,
-    "ton": 0.939,
-    "kolejnosc": -96
+    "ton": 0.946,
+    "kolejnosc": -86
    },
    {
     "sprite": "swierk_04",
     "x": 2.569,
-    "y": 9.414,
+    "y": 9.285,
     "skala": 0.881,
     "odbicie": true,
-    "ton": 0.939,
-    "kolejnosc": -105
+    "ton": 0.946,
+    "kolejnosc": -92
    },
    {
     "sprite": "swierk_06",
     "x": 3.187,
-    "y": 9.394,
+    "y": 9.27,
     "skala": 1.15,
     "odbicie": true,
-    "ton": 0.939,
-    "kolejnosc": -103
+    "ton": 0.946,
+    "kolejnosc": -91
    },
    {
     "sprite": "swierk_06",
     "x": 3.566,
-    "y": 9.302,
+    "y": 9.201,
     "skala": 1.027,
     "odbicie": false,
-    "ton": 0.939,
-    "kolejnosc": -94
+    "ton": 0.946,
+    "kolejnosc": -84
    },
    {
     "sprite": "drzewo_lisciaste_01",
     "x": 3.903,
-    "y": 9.345,
+    "y": 9.234,
     "skala": 1.128,
     "odbicie": false,
-    "ton": 0.939,
-    "kolejnosc": -98
+    "ton": 0.946,
+    "kolejnosc": -87
    },
    {
     "sprite": "drzewo_lisciaste_01",
     "x": 4.4,
-    "y": 9.352,
+    "y": 9.239,
     "skala": 1.143,
     "odbicie": true,
-    "ton": 0.939,
-    "kolejnosc": -99
+    "ton": 0.946,
+    "kolejnosc": -88
    },
    {
     "sprite": "drzewo_lisciaste_03",
     "x": -4.48,
-    "y": 9.643,
+    "y": 9.532,
     "skala": 0.9,
     "odbicie": false,
-    "ton": 0.921,
-    "kolejnosc": -128
+    "ton": 0.928,
+    "kolejnosc": -117
    },
    {
     "sprite": "swierk_06",
     "x": -4.084,
-    "y": 9.733,
+    "y": 9.6,
     "skala": 0.883,
     "odbicie": false,
-    "ton": 0.921,
-    "kolejnosc": -137
+    "ton": 0.928,
+    "kolejnosc": -124
    },
    {
     "sprite": "drzewo_lisciaste_03",
     "x": -3.682,
-    "y": 9.667,
+    "y": 9.551,
     "skala": 1.081,
     "odbicie": true,
-    "ton": 0.921,
-    "kolejnosc": -131
+    "ton": 0.928,
+    "kolejnosc": -119
    },
    {
     "sprite": "swierk_02",
     "x": -3.202,
-    "y": 9.673,
+    "y": 9.555,
     "skala": 0.954,
     "odbicie": false,
-    "ton": 0.921,
-    "kolejnosc": -131
+    "ton": 0.928,
+    "kolejnosc": -120
    },
    {
     "sprite": "swierk_01",
     "x": -2.739,
-    "y": 9.619,
+    "y": 9.514,
     "skala": 0.983,
     "odbicie": false,
-    "ton": 0.921,
-    "kolejnosc": -126
+    "ton": 0.928,
+    "kolejnosc": -115
    },
    {
     "sprite": "swierk_06",
     "x": -2.36,
-    "y": 9.623,
+    "y": 9.517,
     "skala": 0.917,
     "odbicie": false,
-    "ton": 0.921,
-    "kolejnosc": -126
+    "ton": 0.928,
+    "kolejnosc": -116
    },
    {
     "sprite": "swierk_03",
     "x": -1.941,
-    "y": 9.617,
+    "y": 9.513,
     "skala": 0.92,
     "odbicie": false,
-    "ton": 0.921,
-    "kolejnosc": -126
+    "ton": 0.928,
+    "kolejnosc": -115
    },
    {
     "sprite": "jablon_01",
     "x": -1.524,
-    "y": 9.683,
+    "y": 9.562,
     "skala": 1.052,
     "odbicie": false,
-    "ton": 0.921,
-    "kolejnosc": -132
+    "ton": 0.928,
+    "kolejnosc": -120
    },
    {
     "sprite": "drzewo_lisciaste_01",
     "x": -0.961,
-    "y": 9.645,
+    "y": 9.534,
     "skala": 1.04,
     "odbicie": false,
-    "ton": 0.921,
-    "kolejnosc": -128
+    "ton": 0.928,
+    "kolejnosc": -117
    },
    {
     "sprite": "swierk_06",
     "x": -0.677,
-    "y": 9.723,
+    "y": 9.592,
     "skala": 0.868,
     "odbicie": true,
-    "ton": 0.921,
-    "kolejnosc": -136
+    "ton": 0.928,
+    "kolejnosc": -123
    },
    {
     "sprite": "swierk_01",
     "x": -0.135,
-    "y": 9.651,
+    "y": 9.539,
     "skala": 0.899,
     "odbicie": false,
-    "ton": 0.921,
-    "kolejnosc": -129
+    "ton": 0.928,
+    "kolejnosc": -118
    },
    {
     "sprite": "swierk_02",
     "x": 0.233,
-    "y": 9.666,
+    "y": 9.549,
     "skala": 1.109,
     "odbicie": true,
-    "ton": 0.921,
-    "kolejnosc": -131
+    "ton": 0.928,
+    "kolejnosc": -119
    },
    {
     "sprite": "swierk_06",
     "x": 0.665,
-    "y": 9.688,
+    "y": 9.566,
     "skala": 1.144,
     "odbicie": true,
-    "ton": 0.921,
-    "kolejnosc": -133
+    "ton": 0.928,
+    "kolejnosc": -121
    },
    {
     "sprite": "drzewo_lisciaste_01",
     "x": 1.641,
-    "y": 9.699,
+    "y": 9.574,
     "skala": 0.87,
     "odbicie": false,
-    "ton": 0.921,
-    "kolejnosc": -134
+    "ton": 0.928,
+    "kolejnosc": -121
    },
    {
     "sprite": "swierk_04",
     "x": 2.077,
-    "y": 9.679,
+    "y": 9.559,
     "skala": 1.093,
     "odbicie": false,
-    "ton": 0.921,
-    "kolejnosc": -132
+    "ton": 0.928,
+    "kolejnosc": -120
    },
    {
     "sprite": "swierk_06",
     "x": 2.553,
-    "y": 9.722,
+    "y": 9.591,
     "skala": 1.04,
     "odbicie": false,
-    "ton": 0.921,
-    "kolejnosc": -136
+    "ton": 0.928,
+    "kolejnosc": -123
    },
    {
     "sprite": "swierk_07",
     "x": 2.797,
-    "y": 9.631,
+    "y": 9.523,
     "skala": 1.108,
     "odbicie": false,
-    "ton": 0.921,
-    "kolejnosc": -127
+    "ton": 0.928,
+    "kolejnosc": -116
    },
    {
     "sprite": "swierk_03",
     "x": 3.324,
-    "y": 9.633,
+    "y": 9.524,
     "skala": 0.867,
     "odbicie": false,
-    "ton": 0.921,
-    "kolejnosc": -127
+    "ton": 0.928,
+    "kolejnosc": -116
    },
    {
     "sprite": "swierk_04",
     "x": 3.85,
-    "y": 9.627,
+    "y": 9.521,
     "skala": 1.07,
     "odbicie": false,
-    "ton": 0.921,
-    "kolejnosc": -127
+    "ton": 0.928,
+    "kolejnosc": -116
    },
    {
     "sprite": "drzewo_lisciaste_01",
     "x": 4.164,
-    "y": 9.638,
+    "y": 9.528,
     "skala": 0.956,
     "odbicie": true,
-    "ton": 0.921,
-    "kolejnosc": -128
+    "ton": 0.928,
+    "kolejnosc": -117
    },
    {
     "sprite": "swierk_06",
     "x": 4.675,
-    "y": 9.62,
+    "y": 9.515,
     "skala": 1.141,
     "odbicie": false,
-    "ton": 0.921,
-    "kolejnosc": -126
+    "ton": 0.928,
+    "kolejnosc": -116
    },
    {
     "sprite": "swierk_02",
     "x": -4.754,
-    "y": 9.947,
+    "y": 9.835,
     "skala": 0.952,
     "odbicie": false,
-    "ton": 0.903,
-    "kolejnosc": -159
+    "ton": 0.91,
+    "kolejnosc": -148
    },
    {
     "sprite": "swierk_01",
     "x": -4.389,
-    "y": 10.024,
+    "y": 9.893,
     "skala": 0.917,
     "odbicie": false,
-    "ton": 0.903,
-    "kolejnosc": -166
+    "ton": 0.91,
+    "kolejnosc": -153
    },
    {
     "sprite": "drzewo_lisciaste_02",
     "x": -3.823,
-    "y": 9.997,
+    "y": 9.873,
     "skala": 0.889,
     "odbicie": false,
-    "ton": 0.903,
-    "kolejnosc": -164
+    "ton": 0.91,
+    "kolejnosc": -151
    },
    {
     "sprite": "swierk_04",
     "x": -3.382,
-    "y": 9.98,
+    "y": 9.86,
     "skala": 1.122,
     "odbicie": true,
-    "ton": 0.903,
-    "kolejnosc": -162
+    "ton": 0.91,
+    "kolejnosc": -150
    },
    {
     "sprite": "drzewo_lisciaste_01",
     "x": -2.944,
-    "y": 9.913,
+    "y": 9.81,
     "skala": 1.117,
     "odbicie": false,
-    "ton": 0.903,
-    "kolejnosc": -155
+    "ton": 0.91,
+    "kolejnosc": -145
    },
    {
     "sprite": "swierk_03",
     "x": -2.561,
-    "y": 9.975,
+    "y": 9.856,
     "skala": 1.147,
     "odbicie": true,
-    "ton": 0.903,
-    "kolejnosc": -162
+    "ton": 0.91,
+    "kolejnosc": -150
    },
    {
     "sprite": "drzewo_lisciaste_01",
     "x": -2.225,
-    "y": 9.911,
+    "y": 9.809,
     "skala": 0.934,
     "odbicie": false,
-    "ton": 0.903,
-    "kolejnosc": -155
+    "ton": 0.91,
+    "kolejnosc": -145
    },
    {
     "sprite": "swierk_06",
     "x": -1.65,
-    "y": 9.936,
+    "y": 9.827,
     "skala": 0.968,
     "odbicie": true,
-    "ton": 0.903,
-    "kolejnosc": -158
+    "ton": 0.91,
+    "kolejnosc": -147
    },
    {
     "sprite": "swierk_01",
     "x": -1.317,
-    "y": 10.0,
+    "y": 9.875,
     "skala": 0.875,
     "odbicie": true,
-    "ton": 0.903,
-    "kolejnosc": -164
+    "ton": 0.91,
+    "kolejnosc": -152
    },
    {
     "sprite": "swierk_06",
     "x": -0.846,
-    "y": 9.936,
+    "y": 9.827,
     "skala": 1.012,
     "odbicie": false,
-    "ton": 0.903,
-    "kolejnosc": -158
+    "ton": 0.91,
+    "kolejnosc": -147
    },
    {
     "sprite": "swierk_06",
     "x": -0.321,
-    "y": 9.99,
+    "y": 9.867,
     "skala": 1.126,
     "odbicie": true,
-    "ton": 0.903,
-    "kolejnosc": -163
+    "ton": 0.91,
+    "kolejnosc": -151
    },
    {
     "sprite": "swierk_04",
     "x": 0.061,
-    "y": 9.936,
+    "y": 9.827,
     "skala": 1.075,
     "odbicie": false,
-    "ton": 0.903,
-    "kolejnosc": -158
+    "ton": 0.91,
+    "kolejnosc": -147
    },
    {
     "sprite": "drzewo_lisciaste_02",
     "x": 0.538,
-    "y": 9.974,
+    "y": 9.856,
     "skala": 1.063,
     "odbicie": true,
-    "ton": 0.903,
-    "kolejnosc": -161
+    "ton": 0.91,
+    "kolejnosc": -150
    },
    {
     "sprite": "swierk_03",
     "x": 1.347,
-    "y": 10.012,
+    "y": 9.884,
     "skala": 0.97,
     "odbicie": false,
-    "ton": 0.903,
-    "kolejnosc": -165
+    "ton": 0.91,
+    "kolejnosc": -152
    },
    {
     "sprite": "swierk_01",
     "x": 1.799,
-    "y": 9.999,
+    "y": 9.874,
     "skala": 1.144,
     "odbicie": true,
-    "ton": 0.903,
-    "kolejnosc": -164
+    "ton": 0.91,
+    "kolejnosc": -151
    },
    {
     "sprite": "swierk_06",
     "x": 2.336,
-    "y": 10.055,
+    "y": 9.916,
     "skala": 1.086,
     "odbicie": false,
-    "ton": 0.903,
-    "kolejnosc": -170
+    "ton": 0.91,
+    "kolejnosc": -156
    },
    {
     "sprite": "drzewo_lisciaste_03",
     "x": 2.724,
-    "y": 10.044,
+    "y": 9.908,
     "skala": 1.045,
     "odbicie": false,
-    "ton": 0.903,
-    "kolejnosc": -168
+    "ton": 0.91,
+    "kolejnosc": -155
    },
    {
     "sprite": "drzewo_lisciaste_02",
     "x": 3.234,
-    "y": 9.939,
+    "y": 9.829,
     "skala": 1.138,
     "odbicie": false,
-    "ton": 0.903,
-    "kolejnosc": -158
+    "ton": 0.91,
+    "kolejnosc": -147
    },
    {
     "sprite": "swierk_06",
     "x": 3.582,
-    "y": 9.976,
+    "y": 9.857,
     "skala": 1.042,
     "odbicie": false,
-    "ton": 0.903,
-    "kolejnosc": -162
+    "ton": 0.91,
+    "kolejnosc": -150
    },
    {
     "sprite": "swierk_04",
     "x": 3.875,
-    "y": 10.036,
+    "y": 9.902,
     "skala": 0.936,
     "odbicie": false,
-    "ton": 0.903,
-    "kolejnosc": -168
+    "ton": 0.91,
+    "kolejnosc": -154
    },
    {
     "sprite": "drzewo_lisciaste_02",
     "x": 4.553,
-    "y": 10.017,
+    "y": 9.888,
     "skala": 0.961,
     "odbicie": false,
-    "ton": 0.903,
-    "kolejnosc": -166
+    "ton": 0.91,
+    "kolejnosc": -153
    },
    {
     "sprite": "swierk_06",
     "x": -4.684,
-    "y": 10.26,
+    "y": 10.145,
     "skala": 1.099,
     "odbicie": true,
-    "ton": 0.885,
-    "kolejnosc": -190
+    "ton": 0.892,
+    "kolejnosc": -178
    },
    {
     "sprite": "drzewo_lisciaste_02",
     "x": -4.14,
-    "y": 10.222,
+    "y": 10.116,
     "skala": 0.898,
     "odbicie": false,
-    "ton": 0.885,
-    "kolejnosc": -186
+    "ton": 0.892,
+    "kolejnosc": -176
    },
    {
     "sprite": "swierk_01",
     "x": -3.77,
-    "y": 10.348,
+    "y": 10.211,
     "skala": 1.085,
     "odbicie": false,
-    "ton": 0.885,
-    "kolejnosc": -199
+    "ton": 0.892,
+    "kolejnosc": -185
    },
    {
     "sprite": "drzewo_lisciaste_03",
     "x": -3.174,
-    "y": 10.239,
+    "y": 10.129,
     "skala": 1.128,
     "odbicie": false,
-    "ton": 0.885,
-    "kolejnosc": -188
+    "ton": 0.892,
+    "kolejnosc": -177
    },
    {
     "sprite": "swierk_06",
     "x": -2.793,
-    "y": 10.207,
+    "y": 10.106,
     "skala": 0.922,
     "odbicie": false,
-    "ton": 0.885,
-    "kolejnosc": -185
+    "ton": 0.892,
+    "kolejnosc": -175
    },
    {
     "sprite": "drzewo_lisciaste_01",
     "x": -2.493,
-    "y": 10.267,
+    "y": 10.15,
     "skala": 1.073,
     "odbicie": false,
-    "ton": 0.885,
-    "kolejnosc": -191
+    "ton": 0.892,
+    "kolejnosc": -179
    },
    {
     "sprite": "swierk_06",
     "x": -1.948,
-    "y": 10.316,
+    "y": 10.187,
     "skala": 1.072,
     "odbicie": false,
-    "ton": 0.885,
-    "kolejnosc": -196
+    "ton": 0.892,
+    "kolejnosc": -183
    },
    {
     "sprite": "swierk_07",
     "x": -1.441,
-    "y": 10.205,
+    "y": 10.104,
     "skala": 1.062,
     "odbicie": false,
-    "ton": 0.885,
-    "kolejnosc": -184
+    "ton": 0.892,
+    "kolejnosc": -174
    },
    {
     "sprite": "drzewo_lisciaste_02",
     "x": -1.052,
-    "y": 10.314,
+    "y": 10.185,
     "skala": 1.097,
     "odbicie": false,
-    "ton": 0.885,
-    "kolejnosc": -195
+    "ton": 0.892,
+    "kolejnosc": -182
    },
    {
     "sprite": "swierk_01",
     "x": -0.74,
-    "y": 10.279,
+    "y": 10.159,
     "skala": 0.999,
     "odbicie": true,
-    "ton": 0.885,
-    "kolejnosc": -192
+    "ton": 0.892,
+    "kolejnosc": -180
    },
    {
     "sprite": "drzewo_lisciaste_02",
     "x": -0.252,
-    "y": 10.2,
+    "y": 10.1,
     "skala": 0.966,
     "odbicie": false,
-    "ton": 0.885,
-    "kolejnosc": -184
+    "ton": 0.892,
+    "kolejnosc": -174
    },
    {
     "sprite": "drzewo_lisciaste_02",
     "x": 0.194,
-    "y": 10.314,
+    "y": 10.186,
     "skala": 1.059,
     "odbicie": false,
-    "ton": 0.885,
-    "kolejnosc": -195
+    "ton": 0.892,
+    "kolejnosc": -183
    },
    {
     "sprite": "swierk_04",
     "x": 0.668,
-    "y": 10.33,
+    "y": 10.198,
     "skala": 1.072,
     "odbicie": false,
-    "ton": 0.885,
-    "kolejnosc": -197
+    "ton": 0.892,
+    "kolejnosc": -184
    },
    {
     "sprite": "swierk_03",
     "x": 1.232,
-    "y": 10.201,
+    "y": 10.101,
     "skala": 1.101,
     "odbicie": false,
-    "ton": 0.885,
-    "kolejnosc": -184
+    "ton": 0.892,
+    "kolejnosc": -174
    },
    {
     "sprite": "swierk_02",
     "x": 1.522,
-    "y": 10.359,
+    "y": 10.219,
     "skala": 1.083,
     "odbicie": false,
-    "ton": 0.885,
-    "kolejnosc": -200
+    "ton": 0.892,
+    "kolejnosc": -186
    },
    {
     "sprite": "swierk_02",
     "x": 1.957,
-    "y": 10.21,
+    "y": 10.107,
     "skala": 1.069,
     "odbicie": true,
-    "ton": 0.885,
-    "kolejnosc": -185
+    "ton": 0.892,
+    "kolejnosc": -175
    },
    {
     "sprite": "swierk_06",
     "x": 2.517,
-    "y": 10.352,
+    "y": 10.214,
     "skala": 0.955,
     "odbicie": false,
-    "ton": 0.885,
-    "kolejnosc": -199
+    "ton": 0.892,
+    "kolejnosc": -185
    },
    {
     "sprite": "drzewo_lisciaste_01",
     "x": 2.988,
-    "y": 10.308,
+    "y": 10.181,
     "skala": 0.986,
     "odbicie": true,
-    "ton": 0.885,
-    "kolejnosc": -195
+    "ton": 0.892,
+    "kolejnosc": -182
    },
    {
     "sprite": "swierk_01",
     "x": 3.264,
-    "y": 10.351,
+    "y": 10.213,
     "skala": 1.105,
     "odbicie": true,
-    "ton": 0.885,
-    "kolejnosc": -199
+    "ton": 0.892,
+    "kolejnosc": -185
    },
    {
     "sprite": "swierk_06",
     "x": 3.811,
-    "y": 10.262,
+    "y": 10.147,
     "skala": 0.988,
     "odbicie": true,
-    "ton": 0.885,
-    "kolejnosc": -190
+    "ton": 0.892,
+    "kolejnosc": -179
    },
    {
     "sprite": "drzewo_lisciaste_03",
     "x": 4.141,
-    "y": 10.249,
+    "y": 10.137,
     "skala": 0.995,
     "odbicie": true,
-    "ton": 0.885,
-    "kolejnosc": -189
+    "ton": 0.892,
+    "kolejnosc": -178
    },
    {
     "sprite": "swierk_06",
     "x": 4.735,
-    "y": 10.354,
+    "y": 10.215,
     "skala": 1.141,
     "odbicie": true,
-    "ton": 0.885,
-    "kolejnosc": -199
+    "ton": 0.892,
+    "kolejnosc": -186
    },
    {
     "sprite": "swierk_06",
     "x": -4.853,
-    "y": 10.6,
+    "y": 10.475,
     "skala": 1.115,
     "odbicie": false,
-    "ton": 0.867,
-    "kolejnosc": -224
+    "ton": 0.874,
+    "kolejnosc": -212
    },
    {
     "sprite": "swierk_07",
     "x": -4.403,
-    "y": 10.599,
+    "y": 10.474,
     "skala": 1.038,
     "odbicie": true,
-    "ton": 0.867,
-    "kolejnosc": -224
+    "ton": 0.874,
+    "kolejnosc": -211
    },
    {
     "sprite": "swierk_02",
     "x": -3.907,
-    "y": 10.54,
+    "y": 10.43,
     "skala": 1.083,
     "odbicie": true,
-    "ton": 0.867,
-    "kolejnosc": -218
+    "ton": 0.874,
+    "kolejnosc": -207
    },
    {
     "sprite": "drzewo_lisciaste_02",
     "x": -3.584,
-    "y": 10.571,
+    "y": 10.453,
     "skala": 1.035,
     "odbicie": false,
-    "ton": 0.867,
-    "kolejnosc": -221
+    "ton": 0.874,
+    "kolejnosc": -209
    },
    {
     "sprite": "swierk_06",
     "x": -3.143,
-    "y": 10.567,
+    "y": 10.451,
     "skala": 0.854,
     "odbicie": false,
-    "ton": 0.867,
-    "kolejnosc": -221
+    "ton": 0.874,
+    "kolejnosc": -209
    },
    {
     "sprite": "swierk_04",
     "x": -2.672,
-    "y": 10.586,
+    "y": 10.464,
     "skala": 1.054,
     "odbicie": false,
-    "ton": 0.867,
-    "kolejnosc": -223
+    "ton": 0.874,
+    "kolejnosc": -210
    },
    {
     "sprite": "swierk_02",
     "x": -2.098,
-    "y": 10.626,
+    "y": 10.495,
     "skala": 0.979,
     "odbicie": true,
-    "ton": 0.867,
-    "kolejnosc": -227
+    "ton": 0.874,
+    "kolejnosc": -214
    },
    {
     "sprite": "swierk_04",
     "x": -1.672,
-    "y": 10.572,
+    "y": 10.454,
     "skala": 1.031,
     "odbicie": true,
-    "ton": 0.867,
-    "kolejnosc": -221
+    "ton": 0.874,
+    "kolejnosc": -209
    },
    {
     "sprite": "drzewo_lisciaste_02",
     "x": -1.199,
-    "y": 10.54,
+    "y": 10.43,
     "skala": 1.147,
     "odbicie": false,
-    "ton": 0.867,
-    "kolejnosc": -218
+    "ton": 0.874,
+    "kolejnosc": -207
    },
    {
     "sprite": "swierk_07",
     "x": -0.809,
-    "y": 10.537,
+    "y": 10.428,
     "skala": 1.137,
     "odbicie": true,
-    "ton": 0.867,
-    "kolejnosc": -218
+    "ton": 0.874,
+    "kolejnosc": -207
    },
    {
     "sprite": "drzewo_lisciaste_01",
     "x": -0.436,
-    "y": 10.646,
+    "y": 10.51,
     "skala": 0.875,
     "odbicie": false,
-    "ton": 0.867,
-    "kolejnosc": -229
+    "ton": 0.874,
+    "kolejnosc": -215
    },
    {
     "sprite": "swierk_02",
     "x": 0.0,
-    "y": 10.501,
+    "y": 10.401,
     "skala": 0.923,
     "odbicie": false,
-    "ton": 0.867,
-    "kolejnosc": -214
+    "ton": 0.874,
+    "kolejnosc": -204
    },
    {
     "sprite": "swierk_02",
     "x": 0.448,
-    "y": 10.589,
+    "y": 10.467,
     "skala": 0.897,
     "odbicie": false,
-    "ton": 0.867,
-    "kolejnosc": -223
+    "ton": 0.874,
+    "kolejnosc": -211
    },
    {
     "sprite": "swierk_04",
     "x": 0.937,
-    "y": 10.534,
+    "y": 10.426,
     "skala": 0.996,
     "odbicie": false,
-    "ton": 0.867,
-    "kolejnosc": -217
+    "ton": 0.874,
+    "kolejnosc": -207
    },
    {
     "sprite": "swierk_07",
     "x": 1.452,
-    "y": 10.565,
+    "y": 10.449,
     "skala": 0.872,
     "odbicie": true,
-    "ton": 0.867,
-    "kolejnosc": -220
+    "ton": 0.874,
+    "kolejnosc": -209
    },
    {
     "sprite": "swierk_03",
     "x": 1.811,
-    "y": 10.589,
+    "y": 10.467,
     "skala": 1.061,
     "odbicie": true,
-    "ton": 0.867,
-    "kolejnosc": -223
+    "ton": 0.874,
+    "kolejnosc": -211
    },
    {
     "sprite": "drzewo_lisciaste_02",
     "x": 2.333,
-    "y": 10.627,
+    "y": 10.495,
     "skala": 0.998,
     "odbicie": false,
-    "ton": 0.867,
-    "kolejnosc": -227
+    "ton": 0.874,
+    "kolejnosc": -214
    },
    {
     "sprite": "swierk_07",
     "x": 2.652,
-    "y": 10.603,
+    "y": 10.478,
     "skala": 1.139,
     "odbicie": false,
-    "ton": 0.867,
-    "kolejnosc": -224
+    "ton": 0.874,
+    "kolejnosc": -212
    },
    {
     "sprite": "swierk_02",
     "x": 2.999,
-    "y": 10.655,
+    "y": 10.516,
     "skala": 0.956,
     "odbicie": true,
-    "ton": 0.867,
-    "kolejnosc": -230
+    "ton": 0.874,
+    "kolejnosc": -216
    },
    {
     "sprite": "swierk_04",
     "x": 3.664,
-    "y": 10.617,
+    "y": 10.488,
     "skala": 0.892,
     "odbicie": true,
-    "ton": 0.867,
-    "kolejnosc": -226
+    "ton": 0.874,
+    "kolejnosc": -213
    },
    {
     "sprite": "swierk_01",
     "x": 4.006,
-    "y": 10.593,
+    "y": 10.47,
     "skala": 1.074,
     "odbicie": false,
-    "ton": 0.867,
-    "kolejnosc": -223
+    "ton": 0.874,
+    "kolejnosc": -211
    },
    {
     "sprite": "drzewo_lisciaste_02",
     "x": 4.372,
-    "y": 10.625,
+    "y": 10.493,
     "skala": 0.986,
     "odbicie": true,
-    "ton": 0.867,
-    "kolejnosc": -226
+    "ton": 0.874,
+    "kolejnosc": -213
    },
    {
     "sprite": "drzewo_lisciaste_02",
     "x": -4.693,
-    "y": 10.803,
+    "y": 10.702,
     "skala": 1.005,
     "odbicie": true,
-    "ton": 0.849,
-    "kolejnosc": -244
+    "ton": 0.856,
+    "kolejnosc": -234
    },
    {
     "sprite": "swierk_03",
     "x": -4.047,
-    "y": 10.9,
+    "y": 10.775,
     "skala": 1.087,
     "odbicie": false,
-    "ton": 0.849,
-    "kolejnosc": -254
+    "ton": 0.856,
+    "kolejnosc": -242
    },
    {
     "sprite": "swierk_03",
     "x": -3.82,
-    "y": 10.872,
+    "y": 10.754,
     "skala": 1.141,
     "odbicie": true,
-    "ton": 0.849,
-    "kolejnosc": -251
+    "ton": 0.856,
+    "kolejnosc": -239
    },
    {
     "sprite": "drzewo_lisciaste_01",
     "x": -3.313,
-    "y": 10.855,
+    "y": 10.741,
     "skala": 1.043,
     "odbicie": false,
-    "ton": 0.849,
-    "kolejnosc": -250
+    "ton": 0.856,
+    "kolejnosc": -238
    },
    {
     "sprite": "drzewo_lisciaste_02",
     "x": -2.916,
-    "y": 10.919,
+    "y": 10.789,
     "skala": 0.891,
     "odbicie": false,
-    "ton": 0.849,
-    "kolejnosc": -256
+    "ton": 0.856,
+    "kolejnosc": -243
    },
    {
     "sprite": "swierk_03",
     "x": -2.278,
-    "y": 10.858,
+    "y": 10.743,
     "skala": 1.127,
     "odbicie": false,
-    "ton": 0.849,
-    "kolejnosc": -250
+    "ton": 0.856,
+    "kolejnosc": -238
    },
    {
     "sprite": "swierk_07",
     "x": -1.888,
-    "y": 10.937,
+    "y": 10.803,
     "skala": 1.095,
     "odbicie": true,
-    "ton": 0.849,
-    "kolejnosc": -258
+    "ton": 0.856,
+    "kolejnosc": -244
    },
    {
     "sprite": "drzewo_lisciaste_02",
     "x": -1.563,
-    "y": 10.888,
+    "y": 10.766,
     "skala": 0.879,
     "odbicie": false,
-    "ton": 0.849,
-    "kolejnosc": -253
+    "ton": 0.856,
+    "kolejnosc": -241
    },
    {
     "sprite": "swierk_02",
     "x": -1.047,
-    "y": 10.847,
+    "y": 10.735,
     "skala": 1.14,
     "odbicie": true,
-    "ton": 0.849,
-    "kolejnosc": -249
+    "ton": 0.856,
+    "kolejnosc": -238
    },
    {
     "sprite": "drzewo_lisciaste_02",
     "x": -0.547,
-    "y": 10.959,
+    "y": 10.819,
     "skala": 0.941,
     "odbicie": true,
-    "ton": 0.849,
-    "kolejnosc": -260
+    "ton": 0.856,
+    "kolejnosc": -246
    },
    {
     "sprite": "swierk_06",
     "x": -0.094,
-    "y": 10.897,
+    "y": 10.773,
     "skala": 1.035,
     "odbicie": true,
-    "ton": 0.849,
-    "kolejnosc": -254
+    "ton": 0.856,
+    "kolejnosc": -241
    },
    {
     "sprite": "swierk_04",
     "x": 0.301,
-    "y": 10.808,
+    "y": 10.706,
     "skala": 1.103,
     "odbicie": true,
-    "ton": 0.849,
-    "kolejnosc": -245
+    "ton": 0.856,
+    "kolejnosc": -235
    },
    {
     "sprite": "swierk_02",
     "x": 0.706,
-    "y": 10.921,
+    "y": 10.791,
     "skala": 1.041,
     "odbicie": true,
-    "ton": 0.849,
-    "kolejnosc": -256
+    "ton": 0.856,
+    "kolejnosc": -243
    },
    {
     "sprite": "swierk_03",
     "x": 1.253,
-    "y": 10.848,
+    "y": 10.736,
     "skala": 1.031,
     "odbicie": true,
-    "ton": 0.849,
-    "kolejnosc": -249
+    "ton": 0.856,
+    "kolejnosc": -238
    },
    {
     "sprite": "drzewo_lisciaste_02",
     "x": 1.615,
-    "y": 10.825,
+    "y": 10.719,
     "skala": 0.889,
     "odbicie": true,
-    "ton": 0.849,
-    "kolejnosc": -246
+    "ton": 0.856,
+    "kolejnosc": -236
    },
    {
     "sprite": "drzewo_lisciaste_01",
     "x": 2.053,
-    "y": 10.914,
+    "y": 10.786,
     "skala": 1.021,
     "odbicie": false,
-    "ton": 0.849,
-    "kolejnosc": -255
+    "ton": 0.856,
+    "kolejnosc": -243
    },
    {
     "sprite": "swierk_04",
     "x": 2.517,
-    "y": 10.819,
+    "y": 10.714,
     "skala": 1.019,
     "odbicie": true,
-    "ton": 0.849,
-    "kolejnosc": -246
+    "ton": 0.856,
+    "kolejnosc": -235
    },
    {
     "sprite": "swierk_01",
     "x": 2.997,
-    "y": 10.817,
+    "y": 10.713,
     "skala": 0.955,
     "odbicie": false,
-    "ton": 0.849,
-    "kolejnosc": -246
+    "ton": 0.856,
+    "kolejnosc": -235
    },
    {
     "sprite": "swierk_03",
     "x": 3.356,
-    "y": 10.909,
+    "y": 10.782,
     "skala": 1.049,
     "odbicie": false,
-    "ton": 0.849,
-    "kolejnosc": -255
+    "ton": 0.856,
+    "kolejnosc": -242
    },
    {
     "sprite": "drzewo_lisciaste_03",
     "x": 3.691,
-    "y": 10.888,
+    "y": 10.766,
     "skala": 1.1,
     "odbicie": false,
-    "ton": 0.849,
-    "kolejnosc": -253
+    "ton": 0.856,
+    "kolejnosc": -241
    },
    {
     "sprite": "drzewo_lisciaste_03",
     "x": 4.289,
-    "y": 10.85,
+    "y": 10.738,
     "skala": 0.957,
     "odbicie": true,
-    "ton": 0.849,
-    "kolejnosc": -249
+    "ton": 0.856,
+    "kolejnosc": -238
    },
    {
     "sprite": "swierk_01",
     "x": 4.558,
-    "y": 10.865,
+    "y": 10.749,
     "skala": 1.102,
     "odbicie": true,
-    "ton": 0.849,
-    "kolejnosc": -250
+    "ton": 0.856,
+    "kolejnosc": -239
    },
    {
     "sprite": "swierk_01",
     "x": -4.729,
-    "y": -8.597,
+    "y": 11.077,
     "skala": 0.961,
     "odbicie": true,
-    "ton": 0.984,
-    "kolejnosc": 1696
+    "ton": 0.838,
+    "kolejnosc": -272
    },
    {
     "sprite": "jablon_01",
     "x": -4.437,
-    "y": -8.563,
+    "y": 11.102,
     "skala": 0.98,
+    "odbicie": false,
+    "ton": 0.838,
+    "kolejnosc": -274
+   },
+   {
+    "sprite": "swierk_06",
+    "x": -4.032,
+    "y": 11.113,
+    "skala": 0.951,
+    "odbicie": true,
+    "ton": 0.838,
+    "kolejnosc": -275
+   },
+   {
+    "sprite": "drzewo_lisciaste_01",
+    "x": -3.566,
+    "y": 11.029,
+    "skala": 0.961,
+    "odbicie": true,
+    "ton": 0.838,
+    "kolejnosc": -267
+   },
+   {
+    "sprite": "swierk_03",
+    "x": -3.095,
+    "y": 11.099,
+    "skala": 1.097,
+    "odbicie": true,
+    "ton": 0.838,
+    "kolejnosc": -274
+   },
+   {
+    "sprite": "swierk_06",
+    "x": -2.528,
+    "y": 11.113,
+    "skala": 1.08,
+    "odbicie": true,
+    "ton": 0.838,
+    "kolejnosc": -275
+   },
+   {
+    "sprite": "swierk_07",
+    "x": -2.075,
+    "y": 11.029,
+    "skala": 0.958,
+    "odbicie": true,
+    "ton": 0.838,
+    "kolejnosc": -267
+   },
+   {
+    "sprite": "drzewo_lisciaste_03",
+    "x": -1.702,
+    "y": 11.096,
+    "skala": 1.114,
+    "odbicie": true,
+    "ton": 0.838,
+    "kolejnosc": -274
+   },
+   {
+    "sprite": "swierk_03",
+    "x": -1.239,
+    "y": 11.033,
+    "skala": 0.896,
+    "odbicie": true,
+    "ton": 0.838,
+    "kolejnosc": -267
+   },
+   {
+    "sprite": "swierk_07",
+    "x": -0.844,
+    "y": 11.037,
+    "skala": 0.867,
+    "odbicie": false,
+    "ton": 0.838,
+    "kolejnosc": -268
+   },
+   {
+    "sprite": "swierk_01",
+    "x": -0.476,
+    "y": 11.092,
+    "skala": 0.999,
+    "odbicie": false,
+    "ton": 0.838,
+    "kolejnosc": -273
+   },
+   {
+    "sprite": "drzewo_lisciaste_03",
+    "x": 0.074,
+    "y": 11.061,
+    "skala": 1.135,
+    "odbicie": false,
+    "ton": 0.838,
+    "kolejnosc": -270
+   },
+   {
+    "sprite": "swierk_01",
+    "x": 0.545,
+    "y": 11.002,
+    "skala": 1.026,
+    "odbicie": false,
+    "ton": 0.838,
+    "kolejnosc": -264
+   },
+   {
+    "sprite": "swierk_03",
+    "x": 0.926,
+    "y": 11.084,
+    "skala": 1.116,
+    "odbicie": false,
+    "ton": 0.838,
+    "kolejnosc": -272
+   },
+   {
+    "sprite": "drzewo_lisciaste_02",
+    "x": 1.268,
+    "y": 11.031,
+    "skala": 0.989,
+    "odbicie": true,
+    "ton": 0.838,
+    "kolejnosc": -267
+   },
+   {
+    "sprite": "swierk_04",
+    "x": 1.753,
+    "y": 11.034,
+    "skala": 1.053,
+    "odbicie": false,
+    "ton": 0.838,
+    "kolejnosc": -267
+   },
+   {
+    "sprite": "swierk_01",
+    "x": 2.35,
+    "y": 11.038,
+    "skala": 0.917,
+    "odbicie": false,
+    "ton": 0.838,
+    "kolejnosc": -268
+   },
+   {
+    "sprite": "swierk_03",
+    "x": 2.561,
+    "y": 11.066,
+    "skala": 0.904,
+    "odbicie": true,
+    "ton": 0.838,
+    "kolejnosc": -271
+   },
+   {
+    "sprite": "drzewo_lisciaste_01",
+    "x": 2.999,
+    "y": 11.1,
+    "skala": 0.948,
+    "odbicie": false,
+    "ton": 0.838,
+    "kolejnosc": -274
+   },
+   {
+    "sprite": "swierk_06",
+    "x": 3.459,
+    "y": 11.048,
+    "skala": 1.04,
+    "odbicie": false,
+    "ton": 0.838,
+    "kolejnosc": -269
+   },
+   {
+    "sprite": "swierk_02",
+    "x": 3.969,
+    "y": 11.04,
+    "skala": 1.086,
+    "odbicie": false,
+    "ton": 0.838,
+    "kolejnosc": -268
+   },
+   {
+    "sprite": "swierk_02",
+    "x": 4.334,
+    "y": 11.085,
+    "skala": 1.074,
+    "odbicie": true,
+    "ton": 0.838,
+    "kolejnosc": -272
+   },
+   {
+    "sprite": "swierk_04",
+    "x": -4.799,
+    "y": -8.638,
+    "skala": 1.146,
+    "odbicie": false,
+    "ton": 0.984,
+    "kolejnosc": 1700
+   },
+   {
+    "sprite": "swierk_04",
+    "x": -4.329,
+    "y": -8.564,
+    "skala": 0.964,
     "odbicie": false,
     "ton": 0.984,
     "kolejnosc": 1692
    },
    {
-    "sprite": "swierk_06",
-    "x": -4.032,
-    "y": -8.549,
-    "skala": 0.951,
+    "sprite": "drzewo_lisciaste_02",
+    "x": -4.025,
+    "y": -8.562,
+    "skala": 0.965,
     "odbicie": true,
     "ton": 0.984,
-    "kolejnosc": 1691
+    "kolejnosc": 1692
    },
    {
-    "sprite": "drzewo_lisciaste_01",
-    "x": -3.566,
-    "y": -8.661,
-    "skala": 0.961,
-    "odbicie": true,
-    "ton": 0.984,
-    "kolejnosc": 1702
-   },
-   {
-    "sprite": "swierk_03",
-    "x": -3.095,
-    "y": -8.568,
-    "skala": 1.097,
-    "odbicie": true,
-    "ton": 0.984,
-    "kolejnosc": 1693
-   },
-   {
-    "sprite": "swierk_06",
-    "x": -2.528,
-    "y": -8.549,
-    "skala": 1.08,
-    "odbicie": true,
-    "ton": 0.984,
-    "kolejnosc": 1691
-   },
-   {
-    "sprite": "swierk_07",
-    "x": -2.075,
-    "y": -8.662,
-    "skala": 0.958,
-    "odbicie": true,
-    "ton": 0.984,
-    "kolejnosc": 1702
-   },
-   {
-    "sprite": "drzewo_lisciaste_03",
-    "x": -1.702,
-    "y": -8.573,
-    "skala": 1.114,
-    "odbicie": true,
-    "ton": 0.984,
-    "kolejnosc": 1693
-   },
-   {
-    "sprite": "swierk_03",
-    "x": -1.239,
-    "y": -8.656,
-    "skala": 0.896,
-    "odbicie": true,
-    "ton": 0.984,
-    "kolejnosc": 1702
-   },
-   {
-    "sprite": "swierk_07",
-    "x": -0.844,
-    "y": -8.651,
-    "skala": 0.867,
+    "sprite": "swierk_04",
+    "x": -3.58,
+    "y": -8.554,
+    "skala": 0.988,
     "odbicie": false,
     "ton": 0.984,
-    "kolejnosc": 1701
+    "kolejnosc": 1691
    },
    {
-    "sprite": "swierk_01",
-    "x": -0.476,
-    "y": -8.577,
-    "skala": 0.999,
+    "sprite": "swierk_07",
+    "x": -3.006,
+    "y": -8.576,
+    "skala": 0.854,
     "odbicie": false,
     "ton": 0.984,
     "kolejnosc": 1694
    },
    {
-    "sprite": "drzewo_lisciaste_03",
-    "x": 0.074,
-    "y": -8.619,
-    "skala": 1.135,
+    "sprite": "drzewo_lisciaste_01",
+    "x": -2.65,
+    "y": -8.649,
+    "skala": 1.147,
+    "odbicie": false,
+    "ton": 0.984,
+    "kolejnosc": 1701
+   },
+   {
+    "sprite": "swierk_03",
+    "x": -2.268,
+    "y": -8.55,
+    "skala": 0.878,
+    "odbicie": true,
+    "ton": 0.984,
+    "kolejnosc": 1691
+   },
+   {
+    "sprite": "swierk_03",
+    "x": -1.632,
+    "y": -8.589,
+    "skala": 1.099,
+    "odbicie": false,
+    "ton": 0.984,
+    "kolejnosc": 1695
+   },
+   {
+    "sprite": "swierk_06",
+    "x": -1.328,
+    "y": -8.62,
+    "skala": 1.067,
+    "odbicie": true,
+    "ton": 0.984,
+    "kolejnosc": 1698
+   },
+   {
+    "sprite": "swierk_06",
+    "x": -0.784,
+    "y": -8.556,
+    "skala": 1.134,
+    "odbicie": true,
+    "ton": 0.984,
+    "kolejnosc": 1692
+   },
+   {
+    "sprite": "swierk_02",
+    "x": -0.339,
+    "y": -8.603,
+    "skala": 1.004,
+    "odbicie": true,
+    "ton": 0.984,
+    "kolejnosc": 1696
+   },
+   {
+    "sprite": "drzewo_lisciaste_02",
+    "x": 0.022,
+    "y": -8.634,
+    "skala": 1.094,
+    "odbicie": false,
+    "ton": 0.984,
+    "kolejnosc": 1699
+   },
+   {
+    "sprite": "drzewo_lisciaste_01",
+    "x": 0.472,
+    "y": -8.686,
+    "skala": 0.997,
+    "odbicie": true,
+    "ton": 0.984,
+    "kolejnosc": 1705
+   },
+   {
+    "sprite": "swierk_02",
+    "x": 1.882,
+    "y": -8.643,
+    "skala": 1.096,
+    "odbicie": false,
+    "ton": 0.984,
+    "kolejnosc": 1700
+   },
+   {
+    "sprite": "swierk_06",
+    "x": 2.201,
+    "y": -8.624,
+    "skala": 1.143,
     "odbicie": false,
     "ton": 0.984,
     "kolejnosc": 1698
    },
    {
     "sprite": "swierk_01",
-    "x": 0.545,
-    "y": -8.697,
-    "skala": 1.026,
+    "x": 2.621,
+    "y": -8.607,
+    "skala": 0.956,
     "odbicie": false,
     "ton": 0.984,
-    "kolejnosc": 1706
+    "kolejnosc": 1697
    },
    {
-    "sprite": "drzewo_lisciaste_02",
-    "x": 1.886,
-    "y": -8.562,
-    "skala": 1.06,
+    "sprite": "swierk_03",
+    "x": 3.092,
+    "y": -8.67,
+    "skala": 1.037,
     "odbicie": true,
     "ton": 0.984,
-    "kolejnosc": 1692
+    "kolejnosc": 1703
    },
    {
-    "sprite": "drzewo_lisciaste_02",
-    "x": 2.21,
-    "y": -8.592,
-    "skala": 0.986,
-    "odbicie": false,
+    "sprite": "drzewo_lisciaste_01",
+    "x": 3.467,
+    "y": -8.605,
+    "skala": 1.064,
+    "odbicie": true,
     "ton": 0.984,
-    "kolejnosc": 1695
+    "kolejnosc": 1696
    },
    {
     "sprite": "swierk_07",
-    "x": 2.723,
-    "y": -8.697,
-    "skala": 0.874,
-    "odbicie": true,
-    "ton": 0.984,
-    "kolejnosc": 1706
-   },
-   {
-    "sprite": "swierk_04",
-    "x": 3.136,
-    "y": -8.544,
-    "skala": 0.942,
-    "odbicie": true,
-    "ton": 0.984,
-    "kolejnosc": 1690
-   },
-   {
-    "sprite": "swierk_02",
-    "x": 3.446,
-    "y": -8.543,
-    "skala": 1.132,
-    "odbicie": true,
-    "ton": 0.984,
-    "kolejnosc": 1690
-   },
-   {
-    "sprite": "swierk_06",
-    "x": 4.1,
-    "y": -8.556,
-    "skala": 1.009,
+    "x": 3.946,
+    "y": -8.547,
+    "skala": 1.134,
     "odbicie": false,
     "ton": 0.984,
-    "kolejnosc": 1692
+    "kolejnosc": 1691
    },
    {
-    "sprite": "swierk_07",
-    "x": 4.518,
-    "y": -8.602,
-    "skala": 0.913,
+    "sprite": "drzewo_lisciaste_02",
+    "x": 4.496,
+    "y": -8.601,
+    "skala": 0.997,
     "odbicie": false,
     "ton": 0.984,
     "kolejnosc": 1696
    },
    {
-    "sprite": "swierk_03",
-    "x": -4.577,
-    "y": -8.853,
-    "skala": 0.89,
-    "odbicie": false,
-    "ton": 0.966,
-    "kolejnosc": 1721
-   },
-   {
-    "sprite": "swierk_06",
-    "x": -4.168,
-    "y": -8.924,
-    "skala": 0.962,
-    "odbicie": false,
-    "ton": 0.966,
-    "kolejnosc": 1728
-   },
-   {
     "sprite": "swierk_02",
-    "x": -3.644,
-    "y": -8.944,
-    "skala": 0.961,
-    "odbicie": true,
-    "ton": 0.966,
-    "kolejnosc": 1730
-   },
-   {
-    "sprite": "swierk_02",
-    "x": -3.216,
-    "y": -8.853,
-    "skala": 1.088,
-    "odbicie": true,
-    "ton": 0.966,
-    "kolejnosc": 1721
-   },
-   {
-    "sprite": "swierk_01",
-    "x": -2.873,
-    "y": -8.857,
-    "skala": 0.976,
-    "odbicie": true,
-    "ton": 0.966,
-    "kolejnosc": 1722
-   },
-   {
-    "sprite": "swierk_02",
-    "x": -2.272,
-    "y": -8.946,
-    "skala": 1.055,
+    "x": -4.643,
+    "y": -8.953,
+    "skala": 0.951,
     "odbicie": true,
     "ton": 0.966,
     "kolejnosc": 1731
    },
    {
-    "sprite": "swierk_07",
-    "x": -1.886,
-    "y": -8.89,
-    "skala": 1.137,
-    "odbicie": false,
-    "ton": 0.966,
-    "kolejnosc": 1725
-   },
-   {
-    "sprite": "swierk_01",
-    "x": -1.492,
-    "y": -8.851,
-    "skala": 0.931,
+    "sprite": "swierk_06",
+    "x": -4.16,
+    "y": -8.874,
+    "skala": 1.044,
     "odbicie": true,
     "ton": 0.966,
-    "kolejnosc": 1721
+    "kolejnosc": 1723
    },
    {
-    "sprite": "swierk_03",
-    "x": -1.116,
-    "y": -8.982,
-    "skala": 0.949,
+    "sprite": "drzewo_lisciaste_01",
+    "x": -3.64,
+    "y": -8.946,
+    "skala": 1.11,
     "odbicie": false,
+    "ton": 0.966,
+    "kolejnosc": 1731
+   },
+   {
+    "sprite": "jablon_01",
+    "x": -3.164,
+    "y": -8.985,
+    "skala": 1.137,
+    "odbicie": true,
     "ton": 0.966,
     "kolejnosc": 1734
    },
    {
-    "sprite": "swierk_06",
-    "x": -0.562,
-    "y": -8.892,
-    "skala": 1.018,
+    "sprite": "swierk_03",
+    "x": -2.913,
+    "y": -8.989,
+    "skala": 1.11,
     "odbicie": false,
+    "ton": 0.966,
+    "kolejnosc": 1735
+   },
+   {
+    "sprite": "swierk_07",
+    "x": -2.356,
+    "y": -8.886,
+    "skala": 1.103,
+    "odbicie": true,
     "ton": 0.966,
     "kolejnosc": 1725
    },
    {
-    "sprite": "swierk_01",
-    "x": -0.273,
-    "y": -8.961,
-    "skala": 1.026,
+    "sprite": "drzewo_lisciaste_01",
+    "x": -1.855,
+    "y": -8.955,
+    "skala": 0.954,
     "odbicie": false,
     "ton": 0.966,
     "kolejnosc": 1732
    },
    {
-    "sprite": "swierk_04",
-    "x": 0.176,
-    "y": -8.964,
-    "skala": 0.92,
-    "odbicie": false,
+    "sprite": "drzewo_lisciaste_01",
+    "x": -1.581,
+    "y": -8.956,
+    "skala": 1.016,
+    "odbicie": true,
     "ton": 0.966,
     "kolejnosc": 1732
    },
    {
-    "sprite": "swierk_06",
-    "x": 0.621,
-    "y": -8.911,
-    "skala": 1.081,
+    "sprite": "swierk_03",
+    "x": -0.954,
+    "y": -8.934,
+    "skala": 1.126,
     "odbicie": false,
+    "ton": 0.966,
+    "kolejnosc": 1729
+   },
+   {
+    "sprite": "swierk_02",
+    "x": -0.52,
+    "y": -8.944,
+    "skala": 1.029,
+    "odbicie": false,
+    "ton": 0.966,
+    "kolejnosc": 1730
+   },
+   {
+    "sprite": "swierk_03",
+    "x": -0.183,
+    "y": -8.842,
+    "skala": 0.931,
+    "odbicie": true,
+    "ton": 0.966,
+    "kolejnosc": 1720
+   },
+   {
+    "sprite": "swierk_07",
+    "x": 0.226,
+    "y": -8.912,
+    "skala": 1.006,
+    "odbicie": true,
     "ton": 0.966,
     "kolejnosc": 1727
    },
    {
     "sprite": "swierk_03",
-    "x": 2.012,
-    "y": -8.858,
-    "skala": 1.074,
-    "odbicie": false,
-    "ton": 0.966,
-    "kolejnosc": 1722
-   },
-   {
-    "sprite": "swierk_07",
-    "x": 2.38,
-    "y": -8.978,
-    "skala": 0.889,
-    "odbicie": false,
-    "ton": 0.966,
-    "kolejnosc": 1734
-   },
-   {
-    "sprite": "swierk_06",
-    "x": 2.899,
-    "y": -8.897,
-    "skala": 1.012,
-    "odbicie": false,
-    "ton": 0.966,
-    "kolejnosc": 1726
-   },
-   {
-    "sprite": "swierk_04",
-    "x": 3.379,
-    "y": -8.884,
-    "skala": 0.884,
+    "x": 0.61,
+    "y": -8.878,
+    "skala": 0.895,
     "odbicie": true,
     "ton": 0.966,
     "kolejnosc": 1724
    },
    {
     "sprite": "drzewo_lisciaste_02",
-    "x": 3.849,
-    "y": -8.905,
-    "skala": 0.944,
+    "x": 1.982,
+    "y": -8.901,
+    "skala": 1.08,
     "odbicie": false,
     "ton": 0.966,
     "kolejnosc": 1726
    },
    {
-    "sprite": "swierk_04",
-    "x": 4.113,
-    "y": -8.861,
-    "skala": 1.125,
+    "sprite": "drzewo_lisciaste_03",
+    "x": 2.475,
+    "y": -8.85,
+    "skala": 1.038,
+    "odbicie": false,
+    "ton": 0.966,
+    "kolejnosc": 1721
+   },
+   {
+    "sprite": "drzewo_lisciaste_01",
+    "x": 2.818,
+    "y": -8.859,
+    "skala": 0.945,
     "odbicie": false,
     "ton": 0.966,
     "kolejnosc": 1722
    },
    {
-    "sprite": "swierk_01",
-    "x": 4.588,
-    "y": -8.888,
-    "skala": 1.042,
+    "sprite": "swierk_07",
+    "x": 3.397,
+    "y": -8.876,
+    "skala": 0.952,
     "odbicie": false,
     "ton": 0.966,
-    "kolejnosc": 1725
+    "kolejnosc": 1724
    },
    {
-    "sprite": "swierk_04",
-    "x": -4.771,
-    "y": -9.261,
-    "skala": 1.084,
+    "sprite": "swierk_03",
+    "x": 3.809,
+    "y": -8.957,
+    "skala": 0.857,
+    "odbicie": true,
+    "ton": 0.966,
+    "kolejnosc": 1732
+   },
+   {
+    "sprite": "swierk_03",
+    "x": 4.267,
+    "y": -8.986,
+    "skala": 0.988,
+    "odbicie": false,
+    "ton": 0.966,
+    "kolejnosc": 1735
+   },
+   {
+    "sprite": "drzewo_lisciaste_03",
+    "x": 4.595,
+    "y": -8.949,
+    "skala": 1.039,
+    "odbicie": true,
+    "ton": 0.966,
+    "kolejnosc": 1731
+   },
+   {
+    "sprite": "swierk_03",
+    "x": -4.768,
+    "y": -9.147,
+    "skala": 1.115,
+    "odbicie": false,
+    "ton": 0.948,
+    "kolejnosc": 1751
+   },
+   {
+    "sprite": "swierk_06",
+    "x": -4.433,
+    "y": -9.251,
+    "skala": 1.093,
+    "odbicie": false,
+    "ton": 0.948,
+    "kolejnosc": 1761
+   },
+   {
+    "sprite": "swierk_01",
+    "x": -3.847,
+    "y": -9.257,
+    "skala": 0.992,
     "odbicie": true,
     "ton": 0.948,
     "kolejnosc": 1762
    },
    {
-    "sprite": "drzewo_lisciaste_02",
-    "x": -4.315,
-    "y": -9.181,
-    "skala": 0.92,
+    "sprite": "swierk_04",
+    "x": -3.536,
+    "y": -9.185,
+    "skala": 0.949,
     "odbicie": true,
     "ton": 0.948,
     "kolejnosc": 1754
    },
    {
+    "sprite": "swierk_04",
+    "x": -2.959,
+    "y": -9.149,
+    "skala": 1.043,
+    "odbicie": true,
+    "ton": 0.948,
+    "kolejnosc": 1751
+   },
+   {
+    "sprite": "drzewo_lisciaste_03",
+    "x": -2.615,
+    "y": -9.195,
+    "skala": 0.865,
+    "odbicie": true,
+    "ton": 0.948,
+    "kolejnosc": 1756
+   },
+   {
+    "sprite": "drzewo_lisciaste_03",
+    "x": -2.172,
+    "y": -9.253,
+    "skala": 1.002,
+    "odbicie": false,
+    "ton": 0.948,
+    "kolejnosc": 1761
+   },
+   {
+    "sprite": "drzewo_lisciaste_03",
+    "x": -1.684,
+    "y": -9.292,
+    "skala": 1.119,
+    "odbicie": true,
+    "ton": 0.948,
+    "kolejnosc": 1765
+   },
+   {
     "sprite": "swierk_02",
-    "x": -3.977,
-    "y": -9.21,
-    "skala": 1.031,
+    "x": -1.194,
+    "y": -9.245,
+    "skala": 0.875,
+    "odbicie": true,
+    "ton": 0.948,
+    "kolejnosc": 1760
+   },
+   {
+    "sprite": "swierk_04",
+    "x": -0.848,
+    "y": -9.151,
+    "skala": 0.899,
+    "odbicie": true,
+    "ton": 0.948,
+    "kolejnosc": 1751
+   },
+   {
+    "sprite": "drzewo_lisciaste_01",
+    "x": -0.499,
+    "y": -9.154,
+    "skala": 1.048,
+    "odbicie": false,
+    "ton": 0.948,
+    "kolejnosc": 1751
+   },
+   {
+    "sprite": "drzewo_lisciaste_01",
+    "x": 0.15,
+    "y": -9.229,
+    "skala": 1.046,
+    "odbicie": true,
+    "ton": 0.948,
+    "kolejnosc": 1759
+   },
+   {
+    "sprite": "swierk_02",
+    "x": 0.523,
+    "y": -9.209,
+    "skala": 0.867,
     "odbicie": false,
     "ton": 0.948,
     "kolejnosc": 1757
    },
    {
-    "sprite": "swierk_07",
-    "x": -3.55,
-    "y": -9.263,
-    "skala": 1.137,
+    "sprite": "swierk_04",
+    "x": 0.883,
+    "y": -9.274,
+    "skala": 0.87,
     "odbicie": false,
     "ton": 0.948,
-    "kolejnosc": 1762
-   },
-   {
-    "sprite": "drzewo_lisciaste_01",
-    "x": -2.938,
-    "y": -9.288,
-    "skala": 1.145,
-    "odbicie": false,
-    "ton": 0.948,
-    "kolejnosc": 1765
-   },
-   {
-    "sprite": "drzewo_lisciaste_01",
-    "x": -2.639,
-    "y": -9.161,
-    "skala": 0.944,
-    "odbicie": false,
-    "ton": 0.948,
-    "kolejnosc": 1752
-   },
-   {
-    "sprite": "swierk_03",
-    "x": -2.046,
-    "y": -9.239,
-    "skala": 1.049,
-    "odbicie": false,
-    "ton": 0.948,
-    "kolejnosc": 1760
-   },
-   {
-    "sprite": "drzewo_lisciaste_02",
-    "x": -1.804,
-    "y": -9.28,
-    "skala": 1.127,
-    "odbicie": true,
-    "ton": 0.948,
-    "kolejnosc": 1764
-   },
-   {
-    "sprite": "drzewo_lisciaste_02",
-    "x": -1.187,
-    "y": -9.169,
-    "skala": 1.129,
-    "odbicie": false,
-    "ton": 0.948,
-    "kolejnosc": 1753
-   },
-   {
-    "sprite": "swierk_06",
-    "x": -0.929,
-    "y": -9.294,
-    "skala": 0.933,
-    "odbicie": false,
-    "ton": 0.948,
-    "kolejnosc": 1765
-   },
-   {
-    "sprite": "swierk_07",
-    "x": -0.327,
-    "y": -9.29,
-    "skala": 0.916,
-    "odbicie": false,
-    "ton": 0.948,
-    "kolejnosc": 1765
+    "kolejnosc": 1763
    },
    {
     "sprite": "swierk_01",
-    "x": 0.037,
-    "y": -9.221,
-    "skala": 0.927,
+    "x": 1.769,
+    "y": -9.268,
+    "skala": 0.858,
     "odbicie": true,
     "ton": 0.948,
-    "kolejnosc": 1758
+    "kolejnosc": 1763
    },
    {
-    "sprite": "swierk_04",
-    "x": 0.376,
-    "y": -9.201,
-    "skala": 1.056,
-    "odbicie": false,
-    "ton": 0.948,
-    "kolejnosc": 1756
-   },
-   {
-    "sprite": "swierk_03",
-    "x": 2.212,
-    "y": -9.177,
-    "skala": 1.085,
+    "sprite": "swierk_06",
+    "x": 2.341,
+    "y": -9.184,
+    "skala": 0.967,
     "odbicie": true,
     "ton": 0.948,
     "kolejnosc": 1754
    },
    {
-    "sprite": "drzewo_lisciaste_02",
-    "x": 2.647,
-    "y": -9.265,
-    "skala": 1.065,
-    "odbicie": false,
-    "ton": 0.948,
-    "kolejnosc": 1762
-   },
-   {
-    "sprite": "swierk_07",
-    "x": 3.01,
-    "y": -9.278,
-    "skala": 1.132,
-    "odbicie": true,
-    "ton": 0.948,
-    "kolejnosc": 1764
-   },
-   {
-    "sprite": "swierk_03",
-    "x": 3.463,
-    "y": -9.284,
+    "sprite": "swierk_04",
+    "x": 2.593,
+    "y": -9.235,
     "skala": 1.138,
-    "odbicie": false,
-    "ton": 0.948,
-    "kolejnosc": 1764
-   },
-   {
-    "sprite": "swierk_03",
-    "x": 3.929,
-    "y": -9.24,
-    "skala": 1.096,
     "odbicie": false,
     "ton": 0.948,
     "kolejnosc": 1760
    },
    {
-    "sprite": "swierk_01",
-    "x": 4.49,
-    "y": -9.186,
-    "skala": 0.974,
+    "sprite": "swierk_04",
+    "x": 3.192,
+    "y": -9.151,
+    "skala": 0.851,
     "odbicie": false,
     "ton": 0.948,
-    "kolejnosc": 1755
+    "kolejnosc": 1751
    },
    {
-    "sprite": "swierk_04",
-    "x": -4.486,
-    "y": -9.489,
-    "skala": 1.114,
+    "sprite": "swierk_02",
+    "x": 3.496,
+    "y": -9.209,
+    "skala": 0.876,
+    "odbicie": false,
+    "ton": 0.948,
+    "kolejnosc": 1757
+   },
+   {
+    "sprite": "drzewo_lisciaste_02",
+    "x": 4.011,
+    "y": -9.214,
+    "skala": 0.997,
+    "odbicie": false,
+    "ton": 0.948,
+    "kolejnosc": 1757
+   },
+   {
+    "sprite": "swierk_06",
+    "x": 4.509,
+    "y": -9.144,
+    "skala": 0.861,
     "odbicie": true,
+    "ton": 0.948,
+    "kolejnosc": 1750
+   },
+   {
+    "sprite": "swierk_02",
+    "x": -4.616,
+    "y": -9.568,
+    "skala": 1.026,
+    "odbicie": true,
+    "ton": 0.93,
+    "kolejnosc": 1793
+   },
+   {
+    "sprite": "swierk_01",
+    "x": -4.067,
+    "y": -9.57,
+    "skala": 1.089,
+    "odbicie": true,
+    "ton": 0.93,
+    "kolejnosc": 1793
+   },
+   {
+    "sprite": "swierk_01",
+    "x": -3.667,
+    "y": -9.451,
+    "skala": 1.131,
+    "odbicie": false,
+    "ton": 0.93,
+    "kolejnosc": 1781
+   },
+   {
+    "sprite": "swierk_02",
+    "x": -3.275,
+    "y": -9.473,
+    "skala": 0.937,
+    "odbicie": true,
+    "ton": 0.93,
+    "kolejnosc": 1783
+   },
+   {
+    "sprite": "swierk_01",
+    "x": -2.929,
+    "y": -9.492,
+    "skala": 0.866,
+    "odbicie": false,
     "ton": 0.93,
     "kolejnosc": 1785
    },
    {
     "sprite": "swierk_07",
-    "x": -4.102,
-    "y": -9.581,
-    "skala": 0.885,
+    "x": -2.342,
+    "y": -9.562,
+    "skala": 0.945,
     "odbicie": false,
     "ton": 0.93,
-    "kolejnosc": 1794
+    "kolejnosc": 1792
    },
    {
-    "sprite": "drzewo_lisciaste_03",
-    "x": -3.815,
-    "y": -9.485,
-    "skala": 1.064,
+    "sprite": "swierk_04",
+    "x": -1.854,
+    "y": -9.588,
+    "skala": 1.115,
+    "odbicie": false,
+    "ton": 0.93,
+    "kolejnosc": 1795
+   },
+   {
+    "sprite": "swierk_03",
+    "x": -1.574,
+    "y": -9.53,
+    "skala": 0.913,
+    "odbicie": true,
+    "ton": 0.93,
+    "kolejnosc": 1789
+   },
+   {
+    "sprite": "swierk_03",
+    "x": -1.034,
+    "y": -9.444,
+    "skala": 0.966,
+    "odbicie": true,
+    "ton": 0.93,
+    "kolejnosc": 1780
+   },
+   {
+    "sprite": "swierk_06",
+    "x": -0.573,
+    "y": -9.476,
+    "skala": 1.098,
+    "odbicie": false,
+    "ton": 0.93,
+    "kolejnosc": 1784
+   },
+   {
+    "sprite": "swierk_03",
+    "x": -0.263,
+    "y": -9.476,
+    "skala": 0.952,
     "odbicie": true,
     "ton": 0.93,
     "kolejnosc": 1784
    },
    {
-    "sprite": "drzewo_lisciaste_02",
-    "x": -3.219,
-    "y": -9.532,
-    "skala": 1.052,
-    "odbicie": false,
-    "ton": 0.93,
-    "kolejnosc": 1789
-   },
-   {
-    "sprite": "swierk_04",
-    "x": -2.77,
-    "y": -9.453,
-    "skala": 0.868,
+    "sprite": "swierk_01",
+    "x": 0.304,
+    "y": -9.515,
+    "skala": 0.911,
     "odbicie": true,
     "ton": 0.93,
-    "kolejnosc": 1781
+    "kolejnosc": 1788
    },
    {
-    "sprite": "swierk_03",
-    "x": -2.438,
-    "y": -9.515,
-    "skala": 0.92,
+    "sprite": "swierk_01",
+    "x": 0.76,
+    "y": -9.461,
+    "skala": 1.04,
+    "odbicie": true,
+    "ton": 0.93,
+    "kolejnosc": 1782
+   },
+   {
+    "sprite": "swierk_01",
+    "x": 1.914,
+    "y": -9.552,
+    "skala": 1.076,
+    "odbicie": false,
+    "ton": 0.93,
+    "kolejnosc": 1791
+   },
+   {
+    "sprite": "drzewo_lisciaste_02",
+    "x": 2.385,
+    "y": -9.517,
+    "skala": 0.94,
     "odbicie": false,
     "ton": 0.93,
     "kolejnosc": 1788
    },
    {
-    "sprite": "swierk_07",
-    "x": -2.052,
-    "y": -9.514,
-    "skala": 0.907,
-    "odbicie": true,
-    "ton": 0.93,
-    "kolejnosc": 1787
-   },
-   {
-    "sprite": "swierk_01",
-    "x": -1.543,
-    "y": -9.578,
-    "skala": 0.868,
-    "odbicie": true,
-    "ton": 0.93,
-    "kolejnosc": 1794
-   },
-   {
-    "sprite": "swierk_06",
-    "x": -1.015,
-    "y": -9.58,
-    "skala": 1.139,
+    "sprite": "swierk_03",
+    "x": 2.782,
+    "y": -9.491,
+    "skala": 1.051,
     "odbicie": false,
     "ton": 0.93,
-    "kolejnosc": 1794
+    "kolejnosc": 1785
    },
    {
     "sprite": "drzewo_lisciaste_01",
-    "x": -0.516,
-    "y": -9.577,
-    "skala": 0.859,
+    "x": 3.379,
+    "y": -9.58,
+    "skala": 0.881,
     "odbicie": false,
     "ton": 0.93,
     "kolejnosc": 1794
    },
    {
-    "sprite": "swierk_01",
-    "x": -0.147,
-    "y": -9.463,
-    "skala": 0.885,
+    "sprite": "drzewo_lisciaste_03",
+    "x": 3.737,
+    "y": -9.491,
+    "skala": 1.009,
     "odbicie": true,
     "ton": 0.93,
-    "kolejnosc": 1782
+    "kolejnosc": 1785
    },
    {
-    "sprite": "swierk_02",
-    "x": 0.151,
-    "y": -9.507,
-    "skala": 0.863,
-    "odbicie": true,
-    "ton": 0.93,
-    "kolejnosc": 1787
-   },
-   {
-    "sprite": "swierk_07",
-    "x": 0.596,
-    "y": -9.584,
-    "skala": 1.042,
+    "sprite": "drzewo_lisciaste_03",
+    "x": 4.141,
+    "y": -9.558,
+    "skala": 1.05,
     "odbicie": false,
-    "ton": 0.93,
-    "kolejnosc": 1794
-   },
-   {
-    "sprite": "swierk_02",
-    "x": 2.063,
-    "y": -9.509,
-    "skala": 0.867,
-    "odbicie": false,
-    "ton": 0.93,
-    "kolejnosc": 1787
-   },
-   {
-    "sprite": "swierk_04",
-    "x": 2.423,
-    "y": -9.574,
-    "skala": 0.87,
-    "odbicie": false,
-    "ton": 0.93,
-    "kolejnosc": 1793
-   },
-   {
-    "sprite": "swierk_04",
-    "x": 2.796,
-    "y": -9.556,
-    "skala": 1.09,
-    "odbicie": true,
     "ton": 0.93,
     "kolejnosc": 1792
    },
    {
+    "sprite": "swierk_04",
+    "x": 4.561,
+    "y": -9.491,
+    "skala": 1.084,
+    "odbicie": true,
+    "ton": 0.93,
+    "kolejnosc": 1785
+   },
+   {
+    "sprite": "swierk_02",
+    "x": -4.875,
+    "y": -9.892,
+    "skala": 1.07,
+    "odbicie": true,
+    "ton": 0.912,
+    "kolejnosc": 1825
+   },
+   {
+    "sprite": "drzewo_lisciaste_02",
+    "x": -4.275,
+    "y": -9.751,
+    "skala": 1.135,
+    "odbicie": false,
+    "ton": 0.912,
+    "kolejnosc": 1811
+   },
+   {
+    "sprite": "drzewo_lisciaste_02",
+    "x": -3.958,
+    "y": -9.895,
+    "skala": 1.054,
+    "odbicie": true,
+    "ton": 0.912,
+    "kolejnosc": 1826
+   },
+   {
+    "sprite": "swierk_07",
+    "x": -3.424,
+    "y": -9.885,
+    "skala": 0.965,
+    "odbicie": false,
+    "ton": 0.912,
+    "kolejnosc": 1824
+   },
+   {
     "sprite": "drzewo_lisciaste_01",
-    "x": 3.221,
-    "y": -9.46,
-    "skala": 0.932,
-    "odbicie": false,
-    "ton": 0.93,
-    "kolejnosc": 1782
+    "x": -3.151,
+    "y": -9.791,
+    "skala": 1.036,
+    "odbicie": true,
+    "ton": 0.912,
+    "kolejnosc": 1815
+   },
+   {
+    "sprite": "drzewo_lisciaste_01",
+    "x": -2.59,
+    "y": -9.9,
+    "skala": 0.943,
+    "odbicie": true,
+    "ton": 0.912,
+    "kolejnosc": 1826
    },
    {
     "sprite": "swierk_02",
-    "x": 3.749,
-    "y": -9.475,
-    "skala": 1.028,
-    "odbicie": true,
-    "ton": 0.93,
-    "kolejnosc": 1784
-   },
-   {
-    "sprite": "drzewo_lisciaste_03",
-    "x": 4.325,
-    "y": -9.573,
-    "skala": 0.87,
-    "odbicie": true,
-    "ton": 0.93,
-    "kolejnosc": 1793
-   },
-   {
-    "sprite": "swierk_03",
-    "x": 4.536,
-    "y": -9.576,
-    "skala": 0.979,
-    "odbicie": true,
-    "ton": 0.93,
-    "kolejnosc": 1794
-   },
-   {
-    "sprite": "swierk_06",
-    "x": -4.904,
-    "y": -9.893,
-    "skala": 0.988,
+    "x": -2.221,
+    "y": -9.775,
+    "skala": 0.941,
     "odbicie": false,
     "ton": 0.912,
-    "kolejnosc": 1825
-   },
-   {
-    "sprite": "drzewo_lisciaste_02",
-    "x": -4.368,
-    "y": -9.875,
-    "skala": 0.857,
-    "odbicie": true,
-    "ton": 0.912,
-    "kolejnosc": 1824
-   },
-   {
-    "sprite": "swierk_04",
-    "x": -4.036,
-    "y": -9.802,
-    "skala": 1.09,
-    "odbicie": true,
-    "ton": 0.912,
-    "kolejnosc": 1816
+    "kolejnosc": 1814
    },
    {
     "sprite": "drzewo_lisciaste_03",
-    "x": -3.464,
-    "y": -9.815,
-    "skala": 1.094,
-    "odbicie": true,
-    "ton": 0.912,
-    "kolejnosc": 1818
-   },
-   {
-    "sprite": "swierk_07",
-    "x": -2.974,
-    "y": -9.764,
-    "skala": 0.87,
-    "odbicie": true,
-    "ton": 0.912,
-    "kolejnosc": 1812
-   },
-   {
-    "sprite": "swierk_04",
-    "x": -2.5,
-    "y": -9.878,
-    "skala": 0.913,
-    "odbicie": true,
-    "ton": 0.912,
-    "kolejnosc": 1824
-   },
-   {
-    "sprite": "swierk_01",
-    "x": -2.215,
-    "y": -9.796,
-    "skala": 0.948,
-    "odbicie": true,
-    "ton": 0.912,
-    "kolejnosc": 1816
-   },
-   {
-    "sprite": "swierk_07",
-    "x": -1.832,
-    "y": -9.879,
-    "skala": 1.079,
-    "odbicie": false,
-    "ton": 0.912,
-    "kolejnosc": 1824
-   },
-   {
-    "sprite": "drzewo_lisciaste_03",
-    "x": -1.329,
-    "y": -9.847,
-    "skala": 1.128,
-    "odbicie": true,
-    "ton": 0.912,
-    "kolejnosc": 1821
-   },
-   {
-    "sprite": "swierk_02",
-    "x": -0.753,
-    "y": -9.859,
-    "skala": 1.019,
-    "odbicie": true,
-    "ton": 0.912,
-    "kolejnosc": 1822
-   },
-   {
-    "sprite": "swierk_07",
-    "x": -0.475,
-    "y": -9.82,
-    "skala": 0.858,
-    "odbicie": true,
-    "ton": 0.912,
-    "kolejnosc": 1818
-   },
-   {
-    "sprite": "drzewo_lisciaste_02",
-    "x": 0.008,
+    "x": -1.718,
     "y": -9.776,
-    "skala": 0.918,
-    "odbicie": false,
-    "ton": 0.912,
-    "kolejnosc": 1814
-   },
-   {
-    "sprite": "swierk_02",
-    "x": 0.554,
-    "y": -9.888,
-    "skala": 0.918,
-    "odbicie": true,
-    "ton": 0.912,
-    "kolejnosc": 1825
-   },
-   {
-    "sprite": "drzewo_lisciaste_02",
-    "x": 0.877,
-    "y": -9.785,
-    "skala": 0.991,
+    "skala": 0.981,
     "odbicie": true,
     "ton": 0.912,
     "kolejnosc": 1814
    },
    {
     "sprite": "swierk_01",
-    "x": 1.86,
-    "y": -9.761,
-    "skala": 1.04,
+    "x": -1.254,
+    "y": -9.749,
+    "skala": 1.084,
     "odbicie": true,
     "ton": 0.912,
-    "kolejnosc": 1812
+    "kolejnosc": 1811
    },
    {
-    "sprite": "swierk_07",
-    "x": 2.284,
-    "y": -9.769,
-    "skala": 0.954,
-    "odbicie": true,
+    "sprite": "drzewo_kwitnace_rozowe",
+    "x": -0.816,
+    "y": -9.811,
+    "skala": 0.876,
+    "odbicie": false,
     "ton": 0.912,
-    "kolejnosc": 1813
+    "kolejnosc": 1817
    },
    {
-    "sprite": "drzewo_lisciaste_02",
-    "x": 2.723,
-    "y": -9.741,
-    "skala": 1.121,
+    "sprite": "swierk_02",
+    "x": -0.358,
+    "y": -9.9,
+    "skala": 0.938,
     "odbicie": true,
     "ton": 0.912,
-    "kolejnosc": 1810
+    "kolejnosc": 1826
    },
    {
     "sprite": "swierk_03",
-    "x": 3.111,
-    "y": -9.855,
-    "skala": 1.029,
-    "odbicie": true,
-    "ton": 0.912,
-    "kolejnosc": 1822
-   },
-   {
-    "sprite": "swierk_07",
-    "x": 3.512,
+    "x": 0.153,
     "y": -9.787,
-    "skala": 1.037,
+    "skala": 1.013,
     "odbicie": false,
     "ton": 0.912,
     "kolejnosc": 1815
    },
    {
-    "sprite": "swierk_01",
-    "x": 4.086,
-    "y": -9.89,
-    "skala": 1.041,
+    "sprite": "swierk_03",
+    "x": 0.486,
+    "y": -9.742,
+    "skala": 1.039,
     "odbicie": true,
     "ton": 0.912,
-    "kolejnosc": 1825
+    "kolejnosc": 1810
    },
    {
-    "sprite": "swierk_06",
-    "x": 4.391,
-    "y": -9.872,
-    "skala": 0.983,
+    "sprite": "swierk_04",
+    "x": 0.846,
+    "y": -9.796,
+    "skala": 0.853,
+    "odbicie": false,
+    "ton": 0.912,
+    "kolejnosc": 1816
+   },
+   {
+    "sprite": "swierk_03",
+    "x": 1.865,
+    "y": -9.804,
+    "skala": 1.022,
+    "odbicie": true,
+    "ton": 0.912,
+    "kolejnosc": 1816
+   },
+   {
+    "sprite": "swierk_04",
+    "x": 2.188,
+    "y": -9.87,
+    "skala": 1.139,
     "odbicie": true,
     "ton": 0.912,
     "kolejnosc": 1823
    },
    {
-    "sprite": "swierk_07",
-    "x": -4.527,
-    "y": -10.179,
-    "skala": 1.066,
+    "sprite": "drzewo_lisciaste_02",
+    "x": 2.612,
+    "y": -9.826,
+    "skala": 1.089,
+    "odbicie": true,
+    "ton": 0.912,
+    "kolejnosc": 1819
+   },
+   {
+    "sprite": "swierk_04",
+    "x": 3.042,
+    "y": -9.793,
+    "skala": 0.907,
+    "odbicie": true,
+    "ton": 0.912,
+    "kolejnosc": 1815
+   },
+   {
+    "sprite": "drzewo_lisciaste_01",
+    "x": 3.613,
+    "y": -9.789,
+    "skala": 1.01,
+    "odbicie": true,
+    "ton": 0.912,
+    "kolejnosc": 1815
+   },
+   {
+    "sprite": "swierk_04",
+    "x": 4.048,
+    "y": -9.769,
+    "skala": 0.981,
+    "odbicie": true,
+    "ton": 0.912,
+    "kolejnosc": 1813
+   },
+   {
+    "sprite": "swierk_06",
+    "x": 4.533,
+    "y": -9.785,
+    "skala": 0.927,
+    "odbicie": false,
+    "ton": 0.912,
+    "kolejnosc": 1814
+   },
+   {
+    "sprite": "swierk_04",
+    "x": -4.5,
+    "y": -10.069,
+    "skala": 1.008,
+    "odbicie": true,
+    "ton": 0.894,
+    "kolejnosc": 1843
+   },
+   {
+    "sprite": "drzewo_lisciaste_02",
+    "x": -4.122,
+    "y": -10.2,
+    "skala": 1.006,
+    "odbicie": true,
+    "ton": 0.894,
+    "kolejnosc": 1856
+   },
+   {
+    "sprite": "drzewo_lisciaste_02",
+    "x": -3.799,
+    "y": -10.18,
+    "skala": 1.081,
     "odbicie": true,
     "ton": 0.894,
     "kolejnosc": 1854
    },
    {
-    "sprite": "drzewo_lisciaste_02",
-    "x": -4.189,
-    "y": -10.115,
-    "skala": 0.879,
+    "sprite": "swierk_06",
+    "x": -3.374,
+    "y": -10.132,
+    "skala": 0.863,
     "odbicie": true,
     "ton": 0.894,
-    "kolejnosc": 1848
+    "kolejnosc": 1849
    },
    {
-    "sprite": "drzewo_lisciaste_02",
-    "x": -3.597,
-    "y": -10.063,
-    "skala": 0.973,
+    "sprite": "swierk_03",
+    "x": -2.789,
+    "y": -10.061,
+    "skala": 0.917,
     "odbicie": false,
     "ton": 0.894,
     "kolejnosc": 1842
    },
    {
-    "sprite": "drzewo_lisciaste_01",
-    "x": -3.369,
-    "y": -10.158,
-    "skala": 1.06,
-    "odbicie": true,
-    "ton": 0.894,
-    "kolejnosc": 1852
-   },
-   {
-    "sprite": "swierk_07",
-    "x": -2.713,
-    "y": -10.168,
-    "skala": 0.93,
-    "odbicie": false,
-    "ton": 0.894,
-    "kolejnosc": 1853
-   },
-   {
     "sprite": "swierk_04",
-    "x": -2.287,
-    "y": -10.142,
-    "skala": 1.144,
+    "x": -2.412,
+    "y": -10.143,
+    "skala": 0.978,
     "odbicie": true,
     "ton": 0.894,
     "kolejnosc": 1850
    },
    {
-    "sprite": "swierk_07",
-    "x": -1.988,
-    "y": -10.194,
-    "skala": 0.879,
-    "odbicie": false,
-    "ton": 0.894,
-    "kolejnosc": 1855
-   },
-   {
-    "sprite": "swierk_03",
-    "x": -1.385,
-    "y": -10.189,
-    "skala": 0.925,
-    "odbicie": true,
-    "ton": 0.894,
-    "kolejnosc": 1855
-   },
-   {
-    "sprite": "swierk_03",
-    "x": -1.133,
-    "y": -10.071,
-    "skala": 1.086,
-    "odbicie": false,
-    "ton": 0.894,
-    "kolejnosc": 1843
-   },
-   {
-    "sprite": "swierk_04",
-    "x": -0.691,
-    "y": -10.174,
-    "skala": 0.896,
-    "odbicie": false,
-    "ton": 0.894,
-    "kolejnosc": 1853
-   },
-   {
     "sprite": "drzewo_lisciaste_02",
-    "x": -0.292,
-    "y": -10.044,
-    "skala": 0.942,
-    "odbicie": false,
-    "ton": 0.894,
-    "kolejnosc": 1840
-   },
-   {
-    "sprite": "swierk_01",
-    "x": 0.242,
-    "y": -10.199,
-    "skala": 1.145,
+    "x": -1.962,
+    "y": -10.2,
+    "skala": 1.058,
     "odbicie": false,
     "ton": 0.894,
     "kolejnosc": 1856
    },
    {
-    "sprite": "swierk_03",
-    "x": 0.814,
-    "y": -10.07,
-    "skala": 0.885,
+    "sprite": "drzewo_lisciaste_02",
+    "x": -1.61,
+    "y": -10.168,
+    "skala": 1.048,
     "odbicie": false,
+    "ton": 0.894,
+    "kolejnosc": 1853
+   },
+   {
+    "sprite": "drzewo_lisciaste_01",
+    "x": -1.17,
+    "y": -10.054,
+    "skala": 0.973,
+    "odbicie": false,
+    "ton": 0.894,
+    "kolejnosc": 1841
+   },
+   {
+    "sprite": "drzewo_lisciaste_02",
+    "x": -0.631,
+    "y": -10.109,
+    "skala": 0.989,
+    "odbicie": true,
+    "ton": 0.894,
+    "kolejnosc": 1847
+   },
+   {
+    "sprite": "drzewo_lisciaste_01",
+    "x": -0.202,
+    "y": -10.073,
+    "skala": 1.106,
+    "odbicie": true,
     "ton": 0.894,
     "kolejnosc": 1843
    },
    {
-    "sprite": "swierk_03",
-    "x": 2.026,
-    "y": -10.042,
-    "skala": 1.039,
+    "sprite": "swierk_01",
+    "x": 0.218,
+    "y": -10.17,
+    "skala": 0.851,
     "odbicie": true,
+    "ton": 0.894,
+    "kolejnosc": 1853
+   },
+   {
+    "sprite": "swierk_02",
+    "x": 0.798,
+    "y": -10.117,
+    "skala": 0.914,
+    "odbicie": true,
+    "ton": 0.894,
+    "kolejnosc": 1848
+   },
+   {
+    "sprite": "swierk_02",
+    "x": 2.044,
+    "y": -10.078,
+    "skala": 0.935,
+    "odbicie": true,
+    "ton": 0.894,
+    "kolejnosc": 1844
+   },
+   {
+    "sprite": "drzewo_lisciaste_02",
+    "x": 2.386,
+    "y": -10.041,
+    "skala": 1.018,
+    "odbicie": false,
     "ton": 0.894,
     "kolejnosc": 1840
    },
    {
+    "sprite": "swierk_06",
+    "x": 2.87,
+    "y": -10.076,
+    "skala": 0.975,
+    "odbicie": true,
+    "ton": 0.894,
+    "kolejnosc": 1844
+   },
+   {
+    "sprite": "drzewo_lisciaste_02",
+    "x": 3.419,
+    "y": -10.195,
+    "skala": 1.119,
+    "odbicie": false,
+    "ton": 0.894,
+    "kolejnosc": 1856
+   },
+   {
+    "sprite": "drzewo_lisciaste_02",
+    "x": 3.715,
+    "y": -10.175,
+    "skala": 0.893,
+    "odbicie": false,
+    "ton": 0.894,
+    "kolejnosc": 1854
+   },
+   {
     "sprite": "swierk_04",
-    "x": 2.386,
-    "y": -10.096,
-    "skala": 0.853,
+    "x": 4.321,
+    "y": -10.1,
+    "skala": 0.973,
     "odbicie": false,
     "ton": 0.894,
     "kolejnosc": 1846
    },
    {
-    "sprite": "drzewo_lisciaste_02",
-    "x": 2.979,
-    "y": -10.067,
-    "skala": 0.969,
-    "odbicie": true,
-    "ton": 0.894,
-    "kolejnosc": 1843
-   },
-   {
-    "sprite": "swierk_03",
-    "x": 3.353,
-    "y": -10.069,
-    "skala": 1.094,
-    "odbicie": true,
-    "ton": 0.894,
-    "kolejnosc": 1843
-   },
-   {
-    "sprite": "swierk_02",
-    "x": 3.886,
-    "y": -10.084,
-    "skala": 1.011,
-    "odbicie": false,
-    "ton": 0.894,
-    "kolejnosc": 1844
-   },
-   {
-    "sprite": "swierk_02",
-    "x": 4.286,
-    "y": -10.078,
-    "skala": 0.95,
-    "odbicie": true,
-    "ton": 0.894,
-    "kolejnosc": 1844
-   },
-   {
-    "sprite": "drzewo_lisciaste_02",
-    "x": 4.58,
-    "y": -10.068,
-    "skala": 0.942,
+    "sprite": "drzewo_lisciaste_01",
+    "x": 4.599,
+    "y": -10.066,
+    "skala": 1.051,
     "odbicie": false,
     "ton": 0.894,
     "kolejnosc": 1843
    },
    {
     "sprite": "drzewo_lisciaste_02",
-    "x": -4.797,
-    "y": -10.345,
-    "skala": 0.904,
+    "x": -4.757,
+    "y": -10.392,
+    "skala": 0.923,
+    "odbicie": false,
+    "ton": 0.876,
+    "kolejnosc": 1875
+   },
+   {
+    "sprite": "drzewo_lisciaste_02",
+    "x": -4.393,
+    "y": -10.407,
+    "skala": 0.941,
+    "odbicie": true,
+    "ton": 0.876,
+    "kolejnosc": 1877
+   },
+   {
+    "sprite": "swierk_06",
+    "x": -3.961,
+    "y": -10.344,
+    "skala": 1.023,
     "odbicie": true,
     "ton": 0.876,
     "kolejnosc": 1870
    },
    {
-    "sprite": "drzewo_lisciaste_01",
-    "x": -4.38,
-    "y": -10.347,
-    "skala": 0.934,
+    "sprite": "swierk_03",
+    "x": -3.516,
+    "y": -10.346,
+    "skala": 1.071,
+    "odbicie": true,
+    "ton": 0.876,
+    "kolejnosc": 1871
+   },
+   {
+    "sprite": "swierk_04",
+    "x": -3.121,
+    "y": -10.361,
+    "skala": 0.992,
+    "odbicie": true,
+    "ton": 0.876,
+    "kolejnosc": 1872
+   },
+   {
+    "sprite": "swierk_04",
+    "x": -2.583,
+    "y": -10.396,
+    "skala": 0.949,
+    "odbicie": false,
+    "ton": 0.876,
+    "kolejnosc": 1876
+   },
+   {
+    "sprite": "drzewo_lisciaste_02",
+    "x": -2.277,
+    "y": -10.453,
+    "skala": 0.96,
+    "odbicie": true,
+    "ton": 0.876,
+    "kolejnosc": 1881
+   },
+   {
+    "sprite": "drzewo_lisciaste_02",
+    "x": -1.676,
+    "y": -10.442,
+    "skala": 0.892,
+    "odbicie": false,
+    "ton": 0.876,
+    "kolejnosc": 1880
+   },
+   {
+    "sprite": "swierk_07",
+    "x": -1.312,
+    "y": -10.35,
+    "skala": 1.002,
+    "odbicie": false,
+    "ton": 0.876,
+    "kolejnosc": 1871
+   },
+   {
+    "sprite": "swierk_03",
+    "x": -0.881,
+    "y": -10.405,
+    "skala": 0.996,
+    "odbicie": true,
+    "ton": 0.876,
+    "kolejnosc": 1876
+   },
+   {
+    "sprite": "drzewo_lisciaste_03",
+    "x": -0.508,
+    "y": -10.493,
+    "skala": 1.105,
+    "odbicie": true,
+    "ton": 0.876,
+    "kolejnosc": 1885
+   },
+   {
+    "sprite": "drzewo_kwitnace_rozowe",
+    "x": 0.006,
+    "y": -10.456,
+    "skala": 1.077,
+    "odbicie": true,
+    "ton": 0.876,
+    "kolejnosc": 1882
+   },
+   {
+    "sprite": "swierk_01",
+    "x": 0.547,
+    "y": -10.413,
+    "skala": 0.926,
+    "odbicie": false,
+    "ton": 0.876,
+    "kolejnosc": 1877
+   },
+   {
+    "sprite": "swierk_04",
+    "x": 0.912,
+    "y": -10.459,
+    "skala": 0.852,
+    "odbicie": false,
+    "ton": 0.876,
+    "kolejnosc": 1882
+   },
+   {
+    "sprite": "swierk_07",
+    "x": 1.303,
+    "y": -10.362,
+    "skala": 1.033,
+    "odbicie": true,
+    "ton": 0.876,
+    "kolejnosc": 1872
+   },
+   {
+    "sprite": "drzewo_lisciaste_02",
+    "x": 1.686,
+    "y": -10.47,
+    "skala": 0.888,
+    "odbicie": false,
+    "ton": 0.876,
+    "kolejnosc": 1883
+   },
+   {
+    "sprite": "drzewo_lisciaste_03",
+    "x": 2.208,
+    "y": -10.466,
+    "skala": 0.897,
+    "odbicie": true,
+    "ton": 0.876,
+    "kolejnosc": 1883
+   },
+   {
+    "sprite": "swierk_07",
+    "x": 2.739,
+    "y": -10.493,
+    "skala": 1.046,
+    "odbicie": false,
+    "ton": 0.876,
+    "kolejnosc": 1885
+   },
+   {
+    "sprite": "drzewo_lisciaste_02",
+    "x": 3.025,
+    "y": -10.438,
+    "skala": 0.966,
+    "odbicie": false,
+    "ton": 0.876,
+    "kolejnosc": 1880
+   },
+   {
+    "sprite": "swierk_04",
+    "x": 3.543,
+    "y": -10.351,
+    "skala": 0.851,
     "odbicie": false,
     "ton": 0.876,
     "kolejnosc": 1871
    },
    {
     "sprite": "drzewo_lisciaste_03",
-    "x": -3.984,
-    "y": -10.434,
-    "skala": 0.904,
-    "odbicie": true,
-    "ton": 0.876,
-    "kolejnosc": 1879
-   },
-   {
-    "sprite": "swierk_06",
-    "x": -3.479,
-    "y": -10.357,
-    "skala": 1.15,
-    "odbicie": false,
-    "ton": 0.876,
-    "kolejnosc": 1872
-   },
-   {
-    "sprite": "swierk_01",
-    "x": -3.041,
-    "y": -10.372,
-    "skala": 1.113,
-    "odbicie": false,
-    "ton": 0.876,
-    "kolejnosc": 1873
-   },
-   {
-    "sprite": "swierk_01",
-    "x": -2.541,
-    "y": -10.415,
-    "skala": 1.022,
-    "odbicie": false,
-    "ton": 0.876,
-    "kolejnosc": 1878
-   },
-   {
-    "sprite": "swierk_07",
-    "x": -2.274,
-    "y": -10.402,
-    "skala": 0.89,
-    "odbicie": true,
-    "ton": 0.876,
-    "kolejnosc": 1876
-   },
-   {
-    "sprite": "swierk_04",
-    "x": -1.791,
-    "y": -10.458,
-    "skala": 1.042,
-    "odbicie": true,
-    "ton": 0.876,
-    "kolejnosc": 1882
-   },
-   {
-    "sprite": "swierk_04",
-    "x": -1.302,
-    "y": -10.36,
-    "skala": 1.15,
-    "odbicie": false,
-    "ton": 0.876,
-    "kolejnosc": 1872
-   },
-   {
-    "sprite": "swierk_01",
-    "x": -0.799,
-    "y": -10.469,
-    "skala": 1.09,
-    "odbicie": false,
-    "ton": 0.876,
-    "kolejnosc": 1883
-   },
-   {
-    "sprite": "swierk_01",
-    "x": -0.367,
-    "y": -10.486,
-    "skala": 0.877,
-    "odbicie": false,
-    "ton": 0.876,
-    "kolejnosc": 1885
-   },
-   {
-    "sprite": "swierk_04",
-    "x": 0.014,
-    "y": -10.491,
-    "skala": 0.98,
-    "odbicie": false,
-    "ton": 0.876,
-    "kolejnosc": 1885
-   },
-   {
-    "sprite": "swierk_04",
-    "x": 0.467,
+    "x": 4.089,
     "y": -10.369,
-    "skala": 0.912,
-    "odbicie": false,
-    "ton": 0.876,
-    "kolejnosc": 1873
-   },
-   {
-    "sprite": "swierk_03",
-    "x": 1.0,
-    "y": -10.36,
-    "skala": 1.094,
-    "odbicie": true,
-    "ton": 0.876,
-    "kolejnosc": 1872
-   },
-   {
-    "sprite": "drzewo_lisciaste_01",
-    "x": 1.236,
-    "y": -10.37,
-    "skala": 0.994,
+    "skala": 0.924,
     "odbicie": true,
     "ton": 0.876,
     "kolejnosc": 1873
-   },
-   {
-    "sprite": "swierk_06",
-    "x": 1.726,
-    "y": -10.362,
-    "skala": 0.91,
-    "odbicie": false,
-    "ton": 0.876,
-    "kolejnosc": 1872
-   },
-   {
-    "sprite": "swierk_02",
-    "x": 2.35,
-    "y": -10.439,
-    "skala": 0.899,
-    "odbicie": true,
-    "ton": 0.876,
-    "kolejnosc": 1880
-   },
-   {
-    "sprite": "swierk_01",
-    "x": 2.67,
-    "y": -10.374,
-    "skala": 1.087,
-    "odbicie": false,
-    "ton": 0.876,
-    "kolejnosc": 1873
-   },
-   {
-    "sprite": "swierk_02",
-    "x": 3.169,
-    "y": -10.403,
-    "skala": 1.032,
-    "odbicie": true,
-    "ton": 0.876,
-    "kolejnosc": 1876
-   },
-   {
-    "sprite": "drzewo_lisciaste_01",
-    "x": 3.502,
-    "y": -10.476,
-    "skala": 1.085,
-    "odbicie": false,
-    "ton": 0.876,
-    "kolejnosc": 1884
    },
    {
     "sprite": "drzewo_lisciaste_03",
-    "x": 4.017,
-    "y": -10.38,
-    "skala": 1.068,
+    "x": 4.392,
+    "y": -10.411,
+    "skala": 1.023,
     "odbicie": true,
     "ton": 0.876,
-    "kolejnosc": 1874
+    "kolejnosc": 1877
+   },
+   {
+    "sprite": "swierk_06",
+    "x": -4.654,
+    "y": -10.756,
+    "skala": 1.032,
+    "odbicie": true,
+    "ton": 0.858,
+    "kolejnosc": 1912
+   },
+   {
+    "sprite": "swierk_01",
+    "x": -4.126,
+    "y": -10.691,
+    "skala": 0.962,
+    "odbicie": false,
+    "ton": 0.858,
+    "kolejnosc": 1905
    },
    {
     "sprite": "swierk_04",
-    "x": 4.551,
-    "y": -10.491,
-    "skala": 0.984,
+    "x": -3.686,
+    "y": -10.689,
+    "skala": 0.948,
     "odbicie": true,
-    "ton": 0.876,
-    "kolejnosc": 1885
+    "ton": 0.858,
+    "kolejnosc": 1905
+   },
+   {
+    "sprite": "swierk_04",
+    "x": -3.196,
+    "y": -10.742,
+    "skala": 0.904,
+    "odbicie": true,
+    "ton": 0.858,
+    "kolejnosc": 1910
+   },
+   {
+    "sprite": "drzewo_lisciaste_02",
+    "x": -2.764,
+    "y": -10.686,
+    "skala": 0.894,
+    "odbicie": true,
+    "ton": 0.858,
+    "kolejnosc": 1905
    },
    {
     "sprite": "swierk_02",
-    "x": -4.584,
-    "y": -10.683,
-    "skala": 1.132,
+    "x": -2.303,
+    "y": -10.745,
+    "skala": 1.122,
     "odbicie": false,
     "ton": 0.858,
-    "kolejnosc": 1904
+    "kolejnosc": 1910
    },
    {
-    "sprite": "swierk_03",
-    "x": -4.028,
-    "y": -10.752,
-    "skala": 1.09,
-    "odbicie": true,
-    "ton": 0.858,
-    "kolejnosc": 1911
-   },
-   {
-    "sprite": "swierk_04",
-    "x": -3.585,
-    "y": -10.701,
-    "skala": 1.057,
-    "odbicie": true,
-    "ton": 0.858,
-    "kolejnosc": 1906
-   },
-   {
-    "sprite": "swierk_01",
-    "x": -3.278,
-    "y": -10.696,
-    "skala": 1.026,
-    "odbicie": false,
-    "ton": 0.858,
-    "kolejnosc": 1906
-   },
-   {
-    "sprite": "swierk_01",
-    "x": -2.861,
+    "sprite": "swierk_02",
+    "x": -1.932,
     "y": -10.699,
-    "skala": 0.943,
+    "skala": 0.952,
     "odbicie": false,
     "ton": 0.858,
     "kolejnosc": 1906
    },
    {
-    "sprite": "swierk_02",
-    "x": -2.387,
-    "y": -10.67,
-    "skala": 0.995,
+    "sprite": "drzewo_lisciaste_01",
+    "x": -1.576,
+    "y": -10.761,
+    "skala": 1.069,
+    "odbicie": true,
+    "ton": 0.858,
+    "kolejnosc": 1912
+   },
+   {
+    "sprite": "swierk_06",
+    "x": -1.124,
+    "y": -10.659,
+    "skala": 0.925,
+    "odbicie": true,
+    "ton": 0.858,
+    "kolejnosc": 1902
+   },
+   {
+    "sprite": "swierk_07",
+    "x": -0.738,
+    "y": -10.742,
+    "skala": 1.018,
+    "odbicie": true,
+    "ton": 0.858,
+    "kolejnosc": 1910
+   },
+   {
+    "sprite": "drzewo_lisciaste_01",
+    "x": -0.137,
+    "y": -10.789,
+    "skala": 1.14,
+    "odbicie": false,
+    "ton": 0.858,
+    "kolejnosc": 1915
+   },
+   {
+    "sprite": "drzewo_kwitnace_rozowe",
+    "x": 0.305,
+    "y": -10.668,
+    "skala": 0.916,
     "odbicie": true,
     "ton": 0.858,
     "kolejnosc": 1903
    },
    {
     "sprite": "swierk_03",
-    "x": -1.955,
-    "y": -10.734,
-    "skala": 0.968,
+    "x": 0.801,
+    "y": -10.799,
+    "skala": 1.132,
     "odbicie": true,
     "ton": 0.858,
-    "kolejnosc": 1909
-   },
-   {
-    "sprite": "drzewo_lisciaste_02",
-    "x": -1.476,
-    "y": -10.645,
-    "skala": 1.091,
-    "odbicie": true,
-    "ton": 0.858,
-    "kolejnosc": 1900
+    "kolejnosc": 1916
    },
    {
     "sprite": "swierk_07",
-    "x": -1.178,
-    "y": -10.753,
-    "skala": 1.076,
-    "odbicie": true,
-    "ton": 0.858,
-    "kolejnosc": 1911
-   },
-   {
-    "sprite": "swierk_01",
-    "x": -0.608,
-    "y": -10.702,
-    "skala": 1.04,
-    "odbicie": false,
-    "ton": 0.858,
-    "kolejnosc": 1906
-   },
-   {
-    "sprite": "swierk_04",
-    "x": -0.112,
-    "y": -10.696,
-    "skala": 0.928,
-    "odbicie": true,
-    "ton": 0.858,
-    "kolejnosc": 1906
-   },
-   {
-    "sprite": "drzewo_lisciaste_01",
-    "x": 0.249,
-    "y": -10.651,
-    "skala": 1.097,
+    "x": 1.071,
+    "y": -10.65,
+    "skala": 0.872,
     "odbicie": false,
     "ton": 0.858,
     "kolejnosc": 1901
    },
    {
     "sprite": "drzewo_lisciaste_02",
-    "x": 0.692,
-    "y": -10.7,
-    "skala": 1.146,
-    "odbicie": false,
+    "x": 1.56,
+    "y": -10.689,
+    "skala": 1.042,
+    "odbicie": true,
     "ton": 0.858,
-    "kolejnosc": 1906
+    "kolejnosc": 1905
    },
    {
-    "sprite": "swierk_04",
-    "x": 1.037,
-    "y": -10.768,
-    "skala": 0.854,
+    "sprite": "swierk_07",
+    "x": 1.946,
+    "y": -10.773,
+    "skala": 1.145,
     "odbicie": true,
     "ton": 0.858,
     "kolejnosc": 1913
    },
    {
-    "sprite": "drzewo_lisciaste_02",
-    "x": 1.672,
-    "y": -10.718,
-    "skala": 0.982,
+    "sprite": "drzewo_lisciaste_01",
+    "x": 2.567,
+    "y": -10.792,
+    "skala": 0.977,
+    "odbicie": false,
+    "ton": 0.858,
+    "kolejnosc": 1915
+   },
+   {
+    "sprite": "swierk_03",
+    "x": 2.892,
+    "y": -10.771,
+    "skala": 1.078,
     "odbicie": true,
     "ton": 0.858,
-    "kolejnosc": 1908
+    "kolejnosc": 1913
    },
    {
     "sprite": "swierk_02",
-    "x": 2.04,
-    "y": -10.685,
-    "skala": 1.056,
+    "x": 3.285,
+    "y": -10.708,
+    "skala": 0.933,
     "odbicie": false,
-    "ton": 0.858,
-    "kolejnosc": 1904
-   },
-   {
-    "sprite": "drzewo_lisciaste_03",
-    "x": 2.394,
-    "y": -10.648,
-    "skala": 1.059,
-    "odbicie": true,
-    "ton": 0.858,
-    "kolejnosc": 1901
-   },
-   {
-    "sprite": "drzewo_lisciaste_02",
-    "x": 2.963,
-    "y": -10.702,
-    "skala": 1.107,
-    "odbicie": true,
-    "ton": 0.858,
-    "kolejnosc": 1906
-   },
-   {
-    "sprite": "drzewo_lisciaste_01",
-    "x": 3.331,
-    "y": -10.763,
-    "skala": 1.049,
-    "odbicie": false,
-    "ton": 0.858,
-    "kolejnosc": 1912
-   },
-   {
-    "sprite": "swierk_07",
-    "x": 3.884,
-    "y": -10.66,
-    "skala": 1.063,
-    "odbicie": true,
-    "ton": 0.858,
-    "kolejnosc": 1902
-   },
-   {
-    "sprite": "swierk_01",
-    "x": 4.236,
-    "y": -10.712,
-    "skala": 0.965,
-    "odbicie": true,
     "ton": 0.858,
     "kolejnosc": 1907
    },
    {
-    "sprite": "swierk_02",
-    "x": 4.707,
-    "y": -10.783,
-    "skala": 1.117,
-    "odbicie": true,
+    "sprite": "drzewo_lisciaste_01",
+    "x": 3.826,
+    "y": -10.774,
+    "skala": 0.927,
+    "odbicie": false,
     "ton": 0.858,
-    "kolejnosc": 1914
+    "kolejnosc": 1913
    },
    {
-    "sprite": "swierk_04",
-    "x": -4.919,
-    "y": -10.991,
-    "skala": 1.102,
+    "sprite": "swierk_01",
+    "x": 4.132,
+    "y": -10.748,
+    "skala": 0.861,
     "odbicie": false,
-    "ton": 0.84,
-    "kolejnosc": 1935
+    "ton": 0.858,
+    "kolejnosc": 1911
    },
    {
     "sprite": "drzewo_lisciaste_02",
-    "x": -4.465,
-    "y": -10.974,
-    "skala": 0.998,
+    "x": 4.708,
+    "y": -10.688,
+    "skala": 0.944,
+    "odbicie": false,
+    "ton": 0.858,
+    "kolejnosc": 1905
+   },
+   {
+    "sprite": "swierk_03",
+    "x": -4.739,
+    "y": -10.971,
+    "skala": 0.956,
     "odbicie": false,
     "ton": 0.84,
     "kolejnosc": 1933
    },
    {
-    "sprite": "swierk_03",
-    "x": -4.011,
-    "y": -11.033,
-    "skala": 0.864,
+    "sprite": "drzewo_lisciaste_02",
+    "x": -4.433,
+    "y": -11.039,
+    "skala": 0.919,
     "odbicie": true,
+    "ton": 0.84,
+    "kolejnosc": 1940
+   },
+   {
+    "sprite": "swierk_06",
+    "x": -4.034,
+    "y": -11.026,
+    "skala": 1.056,
+    "odbicie": false,
     "ton": 0.84,
     "kolejnosc": 1939
    },
    {
-    "sprite": "swierk_03",
-    "x": -3.463,
-    "y": -11.033,
-    "skala": 0.987,
-    "odbicie": true,
+    "sprite": "swierk_01",
+    "x": -3.398,
+    "y": -11.075,
+    "skala": 1.027,
+    "odbicie": false,
     "ton": 0.84,
-    "kolejnosc": 1939
+    "kolejnosc": 1944
    },
    {
-    "sprite": "swierk_07",
-    "x": -3.052,
-    "y": -11.066,
-    "skala": 0.983,
+    "sprite": "swierk_02",
+    "x": -3.054,
+    "y": -10.984,
+    "skala": 1.076,
     "odbicie": true,
     "ton": 0.84,
-    "kolejnosc": 1943
+    "kolejnosc": 1934
+   },
+   {
+    "sprite": "drzewo_lisciaste_02",
+    "x": -2.599,
+    "y": -11.099,
+    "skala": 0.9,
+    "odbicie": false,
+    "ton": 0.84,
+    "kolejnosc": 1946
    },
    {
     "sprite": "swierk_03",
-    "x": -2.67,
-    "y": -11.061,
-    "skala": 1.059,
-    "odbicie": true,
+    "x": -2.127,
+    "y": -11.065,
+    "skala": 1.133,
+    "odbicie": false,
     "ton": 0.84,
     "kolejnosc": 1942
    },
    {
-    "sprite": "swierk_07",
-    "x": -2.251,
-    "y": -11.075,
-    "skala": 0.894,
+    "sprite": "swierk_02",
+    "x": -1.789,
+    "y": -10.995,
+    "skala": 0.853,
+    "odbicie": true,
+    "ton": 0.84,
+    "kolejnosc": 1936
+   },
+   {
+    "sprite": "swierk_06",
+    "x": -1.368,
+    "y": -11.079,
+    "skala": 0.983,
     "odbicie": false,
     "ton": 0.84,
     "kolejnosc": 1944
    },
    {
     "sprite": "swierk_04",
-    "x": -1.641,
-    "y": -11.028,
-    "skala": 0.917,
+    "x": -0.739,
+    "y": -11.003,
+    "skala": 0.903,
     "odbicie": true,
+    "ton": 0.84,
+    "kolejnosc": 1936
+   },
+   {
+    "sprite": "swierk_06",
+    "x": -0.519,
+    "y": -11.029,
+    "skala": 1.008,
+    "odbicie": false,
     "ton": 0.84,
     "kolejnosc": 1939
    },
    {
-    "sprite": "drzewo_lisciaste_02",
-    "x": -1.238,
-    "y": -10.973,
-    "skala": 1.142,
-    "odbicie": false,
-    "ton": 0.84,
-    "kolejnosc": 1933
-   },
-   {
-    "sprite": "swierk_01",
-    "x": -0.946,
-    "y": -10.981,
-    "skala": 1.026,
-    "odbicie": true,
-    "ton": 0.84,
-    "kolejnosc": 1934
-   },
-   {
-    "sprite": "swierk_07",
-    "x": -0.452,
-    "y": -10.945,
-    "skala": 1.056,
-    "odbicie": false,
-    "ton": 0.84,
-    "kolejnosc": 1930
-   },
-   {
     "sprite": "drzewo_lisciaste_01",
-    "x": -0.059,
-    "y": -11.052,
-    "skala": 1.122,
+    "x": -0.05,
+    "y": -11.032,
+    "skala": 1.032,
     "odbicie": false,
     "ton": 0.84,
-    "kolejnosc": 1941
+    "kolejnosc": 1939
    },
    {
-    "sprite": "swierk_02",
-    "x": 0.565,
-    "y": -11.053,
-    "skala": 1.149,
-    "odbicie": true,
-    "ton": 0.84,
-    "kolejnosc": 1941
-   },
-   {
-    "sprite": "drzewo_kwitnace_rozowe",
-    "x": 0.887,
-    "y": -11.09,
-    "skala": 0.943,
-    "odbicie": false,
-    "ton": 0.84,
-    "kolejnosc": 1945
-   },
-   {
-    "sprite": "swierk_01",
-    "x": 1.274,
-    "y": -10.978,
-    "skala": 1.057,
-    "odbicie": true,
-    "ton": 0.84,
-    "kolejnosc": 1934
-   },
-   {
-    "sprite": "swierk_03",
-    "x": 1.808,
-    "y": -11.01,
-    "skala": 1.069,
-    "odbicie": false,
-    "ton": 0.84,
-    "kolejnosc": 1937
-   },
-   {
-    "sprite": "drzewo_lisciaste_03",
-    "x": 2.2,
-    "y": -10.974,
-    "skala": 1.045,
-    "odbicie": false,
-    "ton": 0.84,
-    "kolejnosc": 1933
-   },
-   {
-    "sprite": "drzewo_lisciaste_01",
-    "x": 2.602,
-    "y": -11.094,
-    "skala": 1.125,
-    "odbicie": true,
-    "ton": 0.84,
-    "kolejnosc": 1945
-   },
-   {
-    "sprite": "drzewo_lisciaste_03",
-    "x": 3.183,
-    "y": -11.018,
-    "skala": 0.929,
-    "odbicie": false,
-    "ton": 0.84,
-    "kolejnosc": 1938
-   },
-   {
-    "sprite": "swierk_04",
-    "x": 3.474,
-    "y": -10.987,
-    "skala": 0.895,
-    "odbicie": true,
-    "ton": 0.84,
-    "kolejnosc": 1935
-   },
-   {
-    "sprite": "drzewo_lisciaste_03",
-    "x": 4.047,
-    "y": -11.054,
-    "skala": 1.122,
-    "odbicie": true,
-    "ton": 0.84,
-    "kolejnosc": 1941
-   },
-   {
-    "sprite": "swierk_07",
-    "x": 4.493,
-    "y": -10.965,
-    "skala": 0.856,
+    "sprite": "jablon_01",
+    "x": 0.477,
+    "y": -10.958,
+    "skala": 0.955,
     "odbicie": true,
     "ton": 0.84,
     "kolejnosc": 1932
    },
    {
-    "sprite": "swierk_03",
-    "x": -4.504,
-    "y": -11.356,
-    "skala": 1.075,
+    "sprite": "swierk_04",
+    "x": 0.932,
+    "y": -10.959,
+    "skala": 1.014,
     "odbicie": true,
-    "ton": 0.822,
-    "kolejnosc": 1972
-   },
-   {
-    "sprite": "swierk_02",
-    "x": -4.131,
-    "y": -11.364,
-    "skala": 0.959,
-    "odbicie": true,
-    "ton": 0.822,
-    "kolejnosc": 1972
-   },
-   {
-    "sprite": "swierk_07",
-    "x": -3.664,
-    "y": -11.275,
-    "skala": 1.076,
-    "odbicie": true,
-    "ton": 0.822,
-    "kolejnosc": 1964
+    "ton": 0.84,
+    "kolejnosc": 1932
    },
    {
     "sprite": "swierk_06",
-    "x": -3.297,
-    "y": -11.247,
-    "skala": 1.001,
-    "odbicie": false,
-    "ton": 0.822,
-    "kolejnosc": 1961
+    "x": 1.448,
+    "y": -10.979,
+    "skala": 1.052,
+    "odbicie": true,
+    "ton": 0.84,
+    "kolejnosc": 1934
    },
    {
-    "sprite": "drzewo_lisciaste_03",
-    "x": -2.815,
-    "y": -11.378,
-    "skala": 0.885,
+    "sprite": "swierk_07",
+    "x": 1.893,
+    "y": -11.065,
+    "skala": 1.027,
     "odbicie": false,
-    "ton": 0.822,
-    "kolejnosc": 1974
+    "ton": 0.84,
+    "kolejnosc": 1942
    },
    {
     "sprite": "swierk_03",
-    "x": -2.341,
-    "y": -11.314,
-    "skala": 0.895,
-    "odbicie": false,
-    "ton": 0.822,
-    "kolejnosc": 1967
+    "x": 2.137,
+    "y": -11.081,
+    "skala": 0.865,
+    "odbicie": true,
+    "ton": 0.84,
+    "kolejnosc": 1944
    },
    {
-    "sprite": "drzewo_kwitnace_rozowe",
-    "x": -2.061,
-    "y": -11.324,
-    "skala": 1.066,
+    "sprite": "swierk_03",
+    "x": 2.636,
+    "y": -11.1,
+    "skala": 0.953,
+    "odbicie": false,
+    "ton": 0.84,
+    "kolejnosc": 1946
+   },
+   {
+    "sprite": "drzewo_lisciaste_03",
+    "x": 3.19,
+    "y": -11.014,
+    "skala": 0.854,
+    "odbicie": false,
+    "ton": 0.84,
+    "kolejnosc": 1937
+   },
+   {
+    "sprite": "drzewo_lisciaste_01",
+    "x": 3.454,
+    "y": -10.967,
+    "skala": 1.146,
+    "odbicie": false,
+    "ton": 0.84,
+    "kolejnosc": 1933
+   },
+   {
+    "sprite": "swierk_04",
+    "x": 3.983,
+    "y": -11.08,
+    "skala": 1.015,
     "odbicie": true,
+    "ton": 0.84,
+    "kolejnosc": 1944
+   },
+   {
+    "sprite": "swierk_03",
+    "x": 4.439,
+    "y": -10.962,
+    "skala": 0.924,
+    "odbicie": false,
+    "ton": 0.84,
+    "kolejnosc": 1932
+   },
+   {
+    "sprite": "drzewo_lisciaste_03",
+    "x": -4.549,
+    "y": -11.374,
+    "skala": 0.883,
+    "odbicie": false,
+    "ton": 0.822,
+    "kolejnosc": 1973
+   },
+   {
+    "sprite": "swierk_06",
+    "x": -4.061,
+    "y": -11.296,
+    "skala": 0.872,
+    "odbicie": true,
+    "ton": 0.822,
+    "kolejnosc": 1966
+   },
+   {
+    "sprite": "swierk_01",
+    "x": -3.749,
+    "y": -11.322,
+    "skala": 1.147,
+    "odbicie": false,
     "ton": 0.822,
     "kolejnosc": 1968
    },
    {
-    "sprite": "drzewo_lisciaste_02",
-    "x": -1.421,
-    "y": -11.345,
-    "skala": 0.93,
+    "sprite": "swierk_06",
+    "x": -3.292,
+    "y": -11.372,
+    "skala": 0.923,
     "odbicie": false,
+    "ton": 0.822,
+    "kolejnosc": 1973
+   },
+   {
+    "sprite": "drzewo_lisciaste_03",
+    "x": -2.913,
+    "y": -11.342,
+    "skala": 0.863,
+    "odbicie": true,
     "ton": 0.822,
     "kolejnosc": 1970
    },
    {
-    "sprite": "swierk_03",
-    "x": -1.022,
-    "y": -11.278,
-    "skala": 0.903,
+    "sprite": "swierk_01",
+    "x": -2.443,
+    "y": -11.266,
+    "skala": 1.076,
     "odbicie": true,
     "ton": 0.822,
-    "kolejnosc": 1964
-   },
-   {
-    "sprite": "drzewo_lisciaste_03",
-    "x": -0.727,
-    "y": -11.264,
-    "skala": 1.033,
-    "odbicie": true,
-    "ton": 0.822,
-    "kolejnosc": 1962
+    "kolejnosc": 1963
    },
    {
     "sprite": "swierk_04",
-    "x": -0.18,
-    "y": -11.391,
-    "skala": 0.97,
-    "odbicie": true,
-    "ton": 0.822,
-    "kolejnosc": 1975
-   },
-   {
-    "sprite": "swierk_06",
-    "x": 0.171,
-    "y": -11.244,
-    "skala": 1.021,
+    "x": -1.885,
+    "y": -11.287,
+    "skala": 1.071,
     "odbicie": false,
-    "ton": 0.822,
-    "kolejnosc": 1960
-   },
-   {
-    "sprite": "swierk_06",
-    "x": 0.752,
-    "y": -11.264,
-    "skala": 1.133,
-    "odbicie": false,
-    "ton": 0.822,
-    "kolejnosc": 1962
-   },
-   {
-    "sprite": "swierk_01",
-    "x": 1.202,
-    "y": -11.321,
-    "skala": 1.146,
-    "odbicie": true,
-    "ton": 0.822,
-    "kolejnosc": 1968
-   },
-   {
-    "sprite": "swierk_01",
-    "x": 1.497,
-    "y": -11.332,
-    "skala": 0.962,
-    "odbicie": false,
-    "ton": 0.822,
-    "kolejnosc": 1969
-   },
-   {
-    "sprite": "swierk_02",
-    "x": 1.897,
-    "y": -11.382,
-    "skala": 1.022,
-    "odbicie": false,
-    "ton": 0.822,
-    "kolejnosc": 1974
-   },
-   {
-    "sprite": "drzewo_lisciaste_02",
-    "x": 2.433,
-    "y": -11.385,
-    "skala": 1.049,
-    "odbicie": false,
-    "ton": 0.822,
-    "kolejnosc": 1974
-   },
-   {
-    "sprite": "drzewo_lisciaste_03",
-    "x": 2.967,
-    "y": -11.255,
-    "skala": 0.948,
-    "odbicie": true,
-    "ton": 0.822,
-    "kolejnosc": 1962
-   },
-   {
-    "sprite": "drzewo_kwitnace_rozowe",
-    "x": 3.303,
-    "y": -11.294,
-    "skala": 0.936,
-    "odbicie": true,
     "ton": 0.822,
     "kolejnosc": 1965
    },
    {
+    "sprite": "swierk_07",
+    "x": -1.515,
+    "y": -11.296,
+    "skala": 0.924,
+    "odbicie": true,
+    "ton": 0.822,
+    "kolejnosc": 1966
+   },
+   {
+    "sprite": "swierk_06",
+    "x": -1.149,
+    "y": -11.286,
+    "skala": 1.04,
+    "odbicie": false,
+    "ton": 0.822,
+    "kolejnosc": 1965
+   },
+   {
+    "sprite": "swierk_07",
+    "x": -0.676,
+    "y": -11.36,
+    "skala": 1.134,
+    "odbicie": false,
+    "ton": 0.822,
+    "kolejnosc": 1972
+   },
+   {
+    "sprite": "drzewo_lisciaste_03",
+    "x": -0.192,
+    "y": -11.305,
+    "skala": 0.857,
+    "odbicie": false,
+    "ton": 0.822,
+    "kolejnosc": 1966
+   },
+   {
+    "sprite": "swierk_01",
+    "x": 0.337,
+    "y": -11.382,
+    "skala": 1.034,
+    "odbicie": true,
+    "ton": 0.822,
+    "kolejnosc": 1974
+   },
+   {
     "sprite": "swierk_04",
-    "x": 3.855,
-    "y": -11.37,
-    "skala": 1.112,
+    "x": 0.592,
+    "y": -11.367,
+    "skala": 1.023,
     "odbicie": true,
     "ton": 0.822,
     "kolejnosc": 1973
    },
    {
-    "sprite": "swierk_02",
-    "x": 4.269,
-    "y": -11.253,
-    "skala": 1.138,
+    "sprite": "drzewo_lisciaste_03",
+    "x": 1.087,
+    "y": -11.369,
+    "skala": 0.894,
     "odbicie": false,
+    "ton": 0.822,
+    "kolejnosc": 1973
+   },
+   {
+    "sprite": "swierk_02",
+    "x": 1.489,
+    "y": -11.259,
+    "skala": 1.086,
+    "odbicie": false,
+    "ton": 0.822,
+    "kolejnosc": 1962
+   },
+   {
+    "sprite": "swierk_01",
+    "x": 2.002,
+    "y": -11.269,
+    "skala": 0.873,
+    "odbicie": false,
+    "ton": 0.822,
+    "kolejnosc": 1963
+   },
+   {
+    "sprite": "drzewo_lisciaste_01",
+    "x": 2.413,
+    "y": -11.259,
+    "skala": 1.128,
+    "odbicie": true,
+    "ton": 0.822,
+    "kolejnosc": 1962
+   },
+   {
+    "sprite": "swierk_06",
+    "x": 2.854,
+    "y": -11.277,
+    "skala": 0.92,
+    "odbicie": true,
+    "ton": 0.822,
+    "kolejnosc": 1964
+   },
+   {
+    "sprite": "swierk_02",
+    "x": 3.438,
+    "y": -11.25,
+    "skala": 0.873,
+    "odbicie": true,
     "ton": 0.822,
     "kolejnosc": 1961
    },
    {
-    "sprite": "drzewo_lisciaste_03",
-    "x": 4.688,
-    "y": -11.312,
-    "skala": 0.974,
-    "odbicie": false,
+    "sprite": "drzewo_lisciaste_01",
+    "x": 3.679,
+    "y": -11.387,
+    "skala": 1.144,
+    "odbicie": true,
     "ton": 0.822,
-    "kolejnosc": 1967
-   },
-   {
-    "sprite": "swierk_02",
-    "x": -4.899,
-    "y": -11.623,
-    "skala": 0.946,
-    "odbicie": true,
-    "ton": 0.82,
-    "kolejnosc": 1998
-   },
-   {
-    "sprite": "drzewo_lisciaste_03",
-    "x": -4.309,
-    "y": -11.644,
-    "skala": 1.117,
-    "odbicie": true,
-    "ton": 0.82,
-    "kolejnosc": 2000
+    "kolejnosc": 1975
    },
    {
     "sprite": "swierk_03",
-    "x": -3.807,
-    "y": -11.676,
-    "skala": 1.021,
-    "odbicie": true,
-    "ton": 0.82,
-    "kolejnosc": 2004
-   },
-   {
-    "sprite": "swierk_06",
-    "x": -3.554,
-    "y": -11.591,
-    "skala": 0.877,
+    "x": 4.329,
+    "y": -11.388,
+    "skala": 1.026,
     "odbicie": false,
-    "ton": 0.82,
-    "kolejnosc": 1995
-   },
-   {
-    "sprite": "drzewo_lisciaste_03",
-    "x": -2.948,
-    "y": -11.602,
-    "skala": 1.001,
-    "odbicie": true,
-    "ton": 0.82,
-    "kolejnosc": 1996
+    "ton": 0.822,
+    "kolejnosc": 1975
    },
    {
     "sprite": "swierk_07",
-    "x": -2.594,
-    "y": -11.562,
-    "skala": 1.103,
+    "x": 4.577,
+    "y": -11.363,
+    "skala": 0.946,
+    "odbicie": false,
+    "ton": 0.822,
+    "kolejnosc": 1972
+   },
+   {
+    "sprite": "swierk_04",
+    "x": -4.817,
+    "y": -11.561,
+    "skala": 0.885,
     "odbicie": true,
     "ton": 0.82,
     "kolejnosc": 1992
    },
    {
     "sprite": "swierk_02",
-    "x": -2.265,
-    "y": -11.581,
-    "skala": 0.878,
-    "odbicie": false,
-    "ton": 0.82,
-    "kolejnosc": 1994
-   },
-   {
-    "sprite": "swierk_03",
-    "x": -1.787,
-    "y": -11.66,
-    "skala": 0.983,
-    "odbicie": false,
-    "ton": 0.82,
-    "kolejnosc": 2002
-   },
-   {
-    "sprite": "swierk_03",
-    "x": -1.186,
-    "y": -11.614,
-    "skala": 1.048,
-    "odbicie": true,
-    "ton": 0.82,
-    "kolejnosc": 1997
-   },
-   {
-    "sprite": "swierk_03",
-    "x": -0.908,
-    "y": -11.564,
-    "skala": 1.018,
-    "odbicie": false,
-    "ton": 0.82,
-    "kolejnosc": 1992
-   },
-   {
-    "sprite": "drzewo_lisciaste_02",
-    "x": -0.301,
-    "y": -11.586,
-    "skala": 1.039,
-    "odbicie": false,
-    "ton": 0.82,
-    "kolejnosc": 1995
-   },
-   {
-    "sprite": "swierk_04",
-    "x": 0.146,
-    "y": -11.615,
-    "skala": 1.102,
-    "odbicie": true,
-    "ton": 0.82,
-    "kolejnosc": 1998
-   },
-   {
-    "sprite": "drzewo_lisciaste_03",
-    "x": 0.532,
-    "y": -11.675,
-    "skala": 0.856,
-    "odbicie": false,
-    "ton": 0.82,
-    "kolejnosc": 2004
-   },
-   {
-    "sprite": "drzewo_lisciaste_02",
-    "x": 0.892,
-    "y": -11.551,
-    "skala": 0.973,
+    "x": -4.425,
+    "y": -11.552,
+    "skala": 0.881,
     "odbicie": false,
     "ton": 0.82,
     "kolejnosc": 1991
    },
    {
-    "sprite": "drzewo_lisciaste_02",
-    "x": 1.323,
-    "y": -11.588,
-    "skala": 1.098,
+    "sprite": "swierk_04",
+    "x": -3.836,
+    "y": -11.581,
+    "skala": 1.12,
     "odbicie": true,
     "ton": 0.82,
-    "kolejnosc": 1995
+    "kolejnosc": 1994
    },
    {
-    "sprite": "swierk_01",
-    "x": 1.797,
-    "y": -11.563,
-    "skala": 0.888,
-    "odbicie": false,
-    "ton": 0.82,
-    "kolejnosc": 1992
-   },
-   {
-    "sprite": "swierk_02",
-    "x": 2.303,
-    "y": -11.611,
-    "skala": 0.858,
+    "sprite": "swierk_06",
+    "x": -3.455,
+    "y": -11.655,
+    "skala": 1.147,
     "odbicie": true,
     "ton": 0.82,
-    "kolejnosc": 1997
+    "kolejnosc": 2002
    },
    {
-    "sprite": "swierk_01",
-    "x": 2.775,
-    "y": -11.592,
-    "skala": 1.128,
-    "odbicie": false,
-    "ton": 0.82,
-    "kolejnosc": 1995
-   },
-   {
-    "sprite": "swierk_02",
-    "x": 3.099,
-    "y": -11.593,
-    "skala": 1.024,
-    "odbicie": true,
-    "ton": 0.82,
-    "kolejnosc": 1995
-   },
-   {
-    "sprite": "swierk_01",
-    "x": 3.494,
-    "y": -11.689,
-    "skala": 0.907,
-    "odbicie": true,
-    "ton": 0.82,
-    "kolejnosc": 2005
-   },
-   {
-    "sprite": "drzewo_lisciaste_01",
-    "x": 3.884,
-    "y": -11.556,
-    "skala": 1.134,
-    "odbicie": false,
-    "ton": 0.82,
-    "kolejnosc": 1992
-   },
-   {
-    "sprite": "drzewo_lisciaste_01",
-    "x": 4.397,
-    "y": -11.696,
-    "skala": 0.947,
+    "sprite": "swierk_06",
+    "x": -3.139,
+    "y": -11.698,
+    "skala": 0.962,
     "odbicie": false,
     "ton": 0.82,
     "kolejnosc": 2006
    },
    {
+    "sprite": "swierk_01",
+    "x": -2.507,
+    "y": -11.681,
+    "skala": 0.972,
+    "odbicie": false,
+    "ton": 0.82,
+    "kolejnosc": 2004
+   },
+   {
+    "sprite": "drzewo_lisciaste_03",
+    "x": -2.184,
+    "y": -11.651,
+    "skala": 1.053,
+    "odbicie": true,
+    "ton": 0.82,
+    "kolejnosc": 2001
+   },
+   {
+    "sprite": "swierk_04",
+    "x": -1.673,
+    "y": -11.691,
+    "skala": 0.943,
+    "odbicie": false,
+    "ton": 0.82,
+    "kolejnosc": 2005
+   },
+   {
+    "sprite": "swierk_04",
+    "x": -1.347,
+    "y": -11.594,
+    "skala": 1.101,
+    "odbicie": false,
+    "ton": 0.82,
+    "kolejnosc": 1995
+   },
+   {
+    "sprite": "swierk_02",
+    "x": -0.759,
+    "y": -11.541,
+    "skala": 1.124,
+    "odbicie": false,
+    "ton": 0.82,
+    "kolejnosc": 1990
+   },
+   {
+    "sprite": "swierk_02",
+    "x": -0.298,
+    "y": -11.602,
+    "skala": 1.043,
+    "odbicie": true,
+    "ton": 0.82,
+    "kolejnosc": 1996
+   },
+   {
     "sprite": "drzewo_lisciaste_02",
-    "x": -4.553,
-    "y": -11.868,
-    "skala": 1.034,
+    "x": -0.017,
+    "y": -11.606,
+    "skala": 1.013,
+    "odbicie": false,
+    "ton": 0.82,
+    "kolejnosc": 1997
+   },
+   {
+    "sprite": "drzewo_kwitnace_rozowe",
+    "x": 0.472,
+    "y": -11.692,
+    "skala": 1.0,
+    "odbicie": false,
+    "ton": 0.82,
+    "kolejnosc": 2005
+   },
+   {
+    "sprite": "drzewo_lisciaste_02",
+    "x": 0.797,
+    "y": -11.662,
+    "skala": 0.873,
+    "odbicie": true,
+    "ton": 0.82,
+    "kolejnosc": 2002
+   },
+   {
+    "sprite": "swierk_06",
+    "x": 1.249,
+    "y": -11.609,
+    "skala": 0.874,
+    "odbicie": false,
+    "ton": 0.82,
+    "kolejnosc": 1997
+   },
+   {
+    "sprite": "drzewo_lisciaste_02",
+    "x": 1.688,
+    "y": -11.565,
+    "skala": 1.046,
+    "odbicie": false,
+    "ton": 0.82,
+    "kolejnosc": 1992
+   },
+   {
+    "sprite": "swierk_06",
+    "x": 2.333,
+    "y": -11.697,
+    "skala": 1.022,
+    "odbicie": true,
+    "ton": 0.82,
+    "kolejnosc": 2006
+   },
+   {
+    "sprite": "swierk_01",
+    "x": 2.669,
+    "y": -11.585,
+    "skala": 1.036,
+    "odbicie": true,
+    "ton": 0.82,
+    "kolejnosc": 1994
+   },
+   {
+    "sprite": "swierk_04",
+    "x": 3.146,
+    "y": -11.694,
+    "skala": 1.047,
+    "odbicie": true,
+    "ton": 0.82,
+    "kolejnosc": 2005
+   },
+   {
+    "sprite": "swierk_03",
+    "x": 3.52,
+    "y": -11.558,
+    "skala": 0.857,
+    "odbicie": true,
+    "ton": 0.82,
+    "kolejnosc": 1992
+   },
+   {
+    "sprite": "jablon_01",
+    "x": 4.062,
+    "y": -11.657,
+    "skala": 1.12,
+    "odbicie": false,
+    "ton": 0.82,
+    "kolejnosc": 2002
+   },
+   {
+    "sprite": "swierk_01",
+    "x": 4.497,
+    "y": -11.633,
+    "skala": 1.08,
+    "odbicie": false,
+    "ton": 0.82,
+    "kolejnosc": 1999
+   },
+   {
+    "sprite": "drzewo_lisciaste_01",
+    "x": -4.481,
+    "y": -11.87,
+    "skala": 0.899,
     "odbicie": true,
     "ton": 0.82,
     "kolejnosc": 2023
    },
    {
-    "sprite": "swierk_02",
-    "x": -4.088,
-    "y": -11.912,
-    "skala": 0.976,
+    "sprite": "swierk_06",
+    "x": -4.113,
+    "y": -11.892,
+    "skala": 0.963,
     "odbicie": true,
     "ton": 0.82,
-    "kolejnosc": 2027
-   },
-   {
-    "sprite": "swierk_01",
-    "x": -3.727,
-    "y": -11.88,
-    "skala": 0.893,
-    "odbicie": true,
-    "ton": 0.82,
-    "kolejnosc": 2024
+    "kolejnosc": 2025
    },
    {
     "sprite": "swierk_03",
-    "x": -3.206,
-    "y": -11.979,
-    "skala": 0.974,
+    "x": -3.619,
+    "y": -11.968,
+    "skala": 0.95,
     "odbicie": false,
+    "ton": 0.82,
+    "kolejnosc": 2033
+   },
+   {
+    "sprite": "drzewo_lisciaste_01",
+    "x": -3.276,
+    "y": -11.952,
+    "skala": 1.101,
+    "odbicie": false,
+    "ton": 0.82,
+    "kolejnosc": 2031
+   },
+   {
+    "sprite": "drzewo_lisciaste_03",
+    "x": -2.756,
+    "y": -11.87,
+    "skala": 0.925,
+    "odbicie": true,
+    "ton": 0.82,
+    "kolejnosc": 2023
+   },
+   {
+    "sprite": "drzewo_lisciaste_03",
+    "x": -2.359,
+    "y": -11.892,
+    "skala": 1.028,
+    "odbicie": false,
+    "ton": 0.82,
+    "kolejnosc": 2025
+   },
+   {
+    "sprite": "swierk_02",
+    "x": -1.998,
+    "y": -11.952,
+    "skala": 0.901,
+    "odbicie": false,
+    "ton": 0.82,
+    "kolejnosc": 2031
+   },
+   {
+    "sprite": "swierk_06",
+    "x": -1.409,
+    "y": -11.916,
+    "skala": 1.135,
+    "odbicie": true,
+    "ton": 0.82,
+    "kolejnosc": 2028
+   },
+   {
+    "sprite": "swierk_07",
+    "x": -0.983,
+    "y": -11.962,
+    "skala": 0.964,
+    "odbicie": false,
+    "ton": 0.82,
+    "kolejnosc": 2032
+   },
+   {
+    "sprite": "swierk_04",
+    "x": -0.512,
+    "y": -11.902,
+    "skala": 1.071,
+    "odbicie": false,
+    "ton": 0.82,
+    "kolejnosc": 2026
+   },
+   {
+    "sprite": "swierk_07",
+    "x": -0.255,
+    "y": -11.982,
+    "skala": 0.982,
+    "odbicie": true,
     "ton": 0.82,
     "kolejnosc": 2034
    },
    {
-    "sprite": "drzewo_lisciaste_02",
-    "x": -2.864,
-    "y": -11.94,
-    "skala": 1.03,
-    "odbicie": false,
+    "sprite": "swierk_07",
+    "x": 0.286,
+    "y": -11.889,
+    "skala": 0.885,
+    "odbicie": true,
     "ton": 0.82,
-    "kolejnosc": 2030
+    "kolejnosc": 2025
    },
    {
-    "sprite": "jablon_01",
-    "x": -2.49,
-    "y": -11.857,
-    "skala": 1.02,
-    "odbicie": true,
+    "sprite": "drzewo_lisciaste_02",
+    "x": 0.769,
+    "y": -11.862,
+    "skala": 1.064,
+    "odbicie": false,
     "ton": 0.82,
     "kolejnosc": 2022
    },
    {
-    "sprite": "drzewo_lisciaste_03",
-    "x": -1.839,
-    "y": -11.986,
-    "skala": 0.859,
+    "sprite": "swierk_03",
+    "x": 1.023,
+    "y": -11.972,
+    "skala": 0.902,
     "odbicie": true,
     "ton": 0.82,
-    "kolejnosc": 2035
+    "kolejnosc": 2033
    },
    {
     "sprite": "swierk_07",
-    "x": -1.425,
-    "y": -11.908,
-    "skala": 1.097,
-    "odbicie": false,
-    "ton": 0.82,
-    "kolejnosc": 2027
-   },
-   {
-    "sprite": "drzewo_lisciaste_01",
-    "x": -1.118,
+    "x": 1.598,
     "y": -11.955,
-    "skala": 0.978,
+    "skala": 1.127,
     "odbicie": true,
     "ton": 0.82,
     "kolejnosc": 2032
    },
    {
-    "sprite": "swierk_03",
-    "x": -0.591,
-    "y": -11.879,
-    "skala": 0.962,
+    "sprite": "swierk_02",
+    "x": 1.92,
+    "y": -11.887,
+    "skala": 1.066,
     "odbicie": false,
     "ton": 0.82,
-    "kolejnosc": 2024
-   },
-   {
-    "sprite": "swierk_01",
-    "x": -0.126,
-    "y": -11.977,
-    "skala": 0.905,
-    "odbicie": false,
-    "ton": 0.82,
-    "kolejnosc": 2034
+    "kolejnosc": 2025
    },
    {
     "sprite": "swierk_04",
-    "x": 0.278,
-    "y": -11.991,
-    "skala": 0.911,
-    "odbicie": false,
-    "ton": 0.82,
-    "kolejnosc": 2035
-   },
-   {
-    "sprite": "swierk_04",
-    "x": 0.625,
-    "y": -11.885,
-    "skala": 1.077,
-    "odbicie": false,
+    "x": 2.45,
+    "y": -11.882,
+    "skala": 1.051,
+    "odbicie": true,
     "ton": 0.82,
     "kolejnosc": 2024
-   },
-   {
-    "sprite": "drzewo_lisciaste_01",
-    "x": 1.151,
-    "y": -11.918,
-    "skala": 1.149,
-    "odbicie": false,
-    "ton": 0.82,
-    "kolejnosc": 2028
    },
    {
     "sprite": "drzewo_lisciaste_02",
-    "x": 1.584,
-    "y": -11.841,
-    "skala": 1.06,
+    "x": 2.901,
+    "y": -11.878,
+    "skala": 1.008,
     "odbicie": true,
     "ton": 0.82,
-    "kolejnosc": 2020
+    "kolejnosc": 2024
    },
    {
-    "sprite": "swierk_04",
-    "x": 1.926,
-    "y": -11.849,
-    "skala": 1.02,
-    "odbicie": true,
-    "ton": 0.82,
-    "kolejnosc": 2021
-   },
-   {
-    "sprite": "swierk_02",
-    "x": 2.563,
-    "y": -11.848,
-    "skala": 1.087,
-    "odbicie": false,
-    "ton": 0.82,
-    "kolejnosc": 2021
-   },
-   {
-    "sprite": "jablon_01",
-    "x": 2.979,
-    "y": -11.985,
-    "skala": 1.032,
-    "odbicie": false,
-    "ton": 0.82,
-    "kolejnosc": 2034
-   },
-   {
-    "sprite": "swierk_03",
-    "x": 3.219,
-    "y": -11.916,
-    "skala": 0.869,
-    "odbicie": false,
-    "ton": 0.82,
-    "kolejnosc": 2028
-   },
-   {
-    "sprite": "drzewo_lisciaste_01",
-    "x": 3.666,
-    "y": -11.941,
-    "skala": 0.975,
-    "odbicie": false,
-    "ton": 0.82,
-    "kolejnosc": 2030
-   },
-   {
-    "sprite": "swierk_01",
-    "x": 4.097,
-    "y": -11.897,
-    "skala": 0.926,
+    "sprite": "drzewo_lisciaste_03",
+    "x": 3.339,
+    "y": -11.895,
+    "skala": 0.857,
     "odbicie": true,
     "ton": 0.82,
     "kolejnosc": 2026
    },
    {
-    "sprite": "drzewo_lisciaste_02",
-    "x": 4.653,
-    "y": -11.964,
-    "skala": 1.145,
+    "sprite": "swierk_07",
+    "x": 3.73,
+    "y": -11.869,
+    "skala": 0.858,
     "odbicie": false,
     "ton": 0.82,
-    "kolejnosc": 2032
+    "kolejnosc": 2023
+   },
+   {
+    "sprite": "swierk_03",
+    "x": 4.273,
+    "y": -11.884,
+    "skala": 0.987,
+    "odbicie": true,
+    "ton": 0.82,
+    "kolejnosc": 2024
+   },
+   {
+    "sprite": "swierk_03",
+    "x": 4.6,
+    "y": -11.944,
+    "skala": 1.058,
+    "odbicie": true,
+    "ton": 0.82,
+    "kolejnosc": 2030
    }
   ]
  },
