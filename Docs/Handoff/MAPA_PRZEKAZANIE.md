@@ -67,6 +67,13 @@ Y podstawy obiektu (R,G = 16 bit), jasność (B) i fazę (A, 0 = nie kołysze) w
 Wszystkie wycinki mają jeden materiał — paczki rysowania jak przed zmianą. Kolor obiektów mapy zmieniaj tylko
 przez `MapaWiatr.UstawJasnosc`.
 
+## Grafika od 17.10 (noc, 3)
+
+- Źródło pikseli: `ArtDirection/References/Mapa_2026-10-17/wzorzec_mapy_ai_x4.png` (AI 4×), skala assetów 3× (PPU 300).
+- `Tools/Mapa/wyciecia.py`: trawa/droga z wycinków roślin i płotów → podłoże. `zycie.py`: trasy postaci omijają zasłony.
+- Ton: `_MapaOdbarwienie` (shadery `Mapa Wiatr`, `Mapa Ton`, `Mapa Strumien`), suwak `MapaWiatr.odbarwienie`.
+- Telefony: tekstury mapy ASTC 4×4; atlas 2 strony według wiersza rysowania (paczki sprite'ów jak przy 1 stronie).
+
 ## Pipeline (Tools/Mapa) — nowe kroki
 
 `wszystko.py`: segmentuj → buduj → biblioteka → las → **rabaty** → **zycie** → unity → podgląd → sprawdz_unity.

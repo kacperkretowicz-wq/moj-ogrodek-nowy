@@ -18,6 +18,7 @@ Shader "MojOgrodek/Mapa Strumien"
    sampler2D _MainTex;
    float _Sila, _Tempo;
    float4 _MapaPogoda;
+   float _MapaOdbarwienie;
    struct appdata { float4 vertex:POSITION; float2 uv:TEXCOORD0; };
    struct v2f { float4 pos:SV_POSITION; float2 uv:TEXCOORD0; float2 w:TEXCOORD1; };
    v2f vert(appdata v) { v2f o; float4 w = mul(unity_ObjectToWorld, v.vertex); o.pos = mul(UNITY_MATRIX_VP, w); o.uv = v.uv; o.w = w.xy; return o; }
@@ -53,6 +54,7 @@ Shader "MojOgrodek/Mapa Strumien"
     float ciemne = 1.0 - smoothstep(0.12, 0.34, n);
     float3 kolor = lerp(float3(0.18, 0.42, 0.72), float3(1.0, 1.0, 1.0), jasne);
     float alfa = (jasne * _Sila + ciemne * 0.12) * m.a;
+    kolor = lerp(kolor, dot(kolor, float3(0.299, 0.587, 0.114)).xxx, _MapaOdbarwienie);
     kolor *= _MapaPogoda.rgb;
     return fixed4(kolor * alfa, alfa);
    }

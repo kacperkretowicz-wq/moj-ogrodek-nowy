@@ -1,0 +1,6216 @@
+fileFormatVersion: 2
+guid: 1aba9afde67d5bcfde1b5df4c732df93
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -9004358546280619522
+    second: drogowskaz-sw
+  - first:
+      213: 3727064471250461105
+    second: tab-15
+  - first:
+      213: 1690738534678786722
+    second: tab-4
+  - first:
+      213: -5551300560962173849
+    second: tab-5
+  - first:
+      213: 4327590330110159381
+    second: tab-1
+  - first:
+      213: -2596291565396967680
+    second: drogowskaz-e
+  - first:
+      213: -1521575887186234471
+    second: tab-wkrotce
+  - first:
+      213: -2342440209277597176
+    second: tab-10
+  - first:
+      213: 2501722303776853969
+    second: tab-8
+  - first:
+      213: 6142297842755262055
+    second: tab-9
+  - first:
+      213: -1650802131300572736
+    second: drogowskaz-nw
+  - first:
+      213: 852451557845515316
+    second: tab-12
+  - first:
+      213: -1226528052339820460
+    second: rabata-16
+  - first:
+      213: -4507203824727806932
+    second: donice-15b
+  - first:
+      213: 3829851273818868747
+    second: kamien-s
+  - first:
+      213: -8263282362788981618
+    second: rabata-15
+  - first:
+      213: -3794995829916694633
+    second: oranzeria
+  - first:
+      213: -5468821435669635103
+    second: donice-15a
+  - first:
+      213: 5678339986660864135
+    second: kamienie-sw
+  - first:
+      213: 4578092259479338093
+    second: kamien-sw2
+  - first:
+      213: -4433222606076662422
+    second: rabata-9
+  - first:
+      213: 9172287988775767024
+    second: rabata-10
+  - first:
+      213: -7473300830157287635
+    second: lodka
+  - first:
+      213: 5257517812819545258
+    second: wiadro
+  - first:
+      213: 9217511960652185522
+    second: tunel-foliowy
+  - first:
+      213: 951589925770357280
+    second: plot-15c
+  - first:
+      213: -1630218480039926125
+    second: plot-15a
+  - first:
+      213: 6815642145169980748
+    second: plot-15b
+  - first:
+      213: -734612012586001423
+    second: plot-4a
+  - first:
+      213: 3255076882237777622
+    second: pomost
+  - first:
+      213: 8191663016505081307
+    second: plot-1a
+  - first:
+      213: -5791778976495427962
+    second: drzewo-lisciaste-319
+  - first:
+      213: 5971083832252317361
+    second: drzewo-lisciaste-321
+  - first:
+      213: -6742855119221891333
+    second: drzewo-lisciaste-323
+  - first:
+      213: -1689174682423523458
+    second: drzewo-lisciaste-326
+  - first:
+      213: 1867407254557099918
+    second: krzew-kwitnacy-015
+  - first:
+      213: 580620140099194380
+    second: drzewo-lisciaste-328
+  - first:
+      213: 7357818388072635667
+    second: drzewo-lisciaste-331
+  - first:
+      213: -1998112508757411347
+    second: drzewo-iglaste-112
+  - first:
+      213: -4526433636726925878
+    second: drzewo-lisciaste-332
+  - first:
+      213: 3301213795979040719
+    second: krzew-kwitnacy-016
+  - first:
+      213: 1706407775259858985
+    second: drzewo-lisciaste-333
+  - first:
+      213: 5215545915080437539
+    second: krzew-kwitnacy-017
+  - first:
+      213: -8639181475462965712
+    second: drzewo-lisciaste-334
+  - first:
+      213: -5602985556255800482
+    second: trzcina-016
+  - first:
+      213: 1227264901607626537
+    second: drzewo-lisciaste-335
+  - first:
+      213: 3536892351972928008
+    second: drzewo-lisciaste-336
+  - first:
+      213: 7832341011459758844
+    second: drzewo-lisciaste-337
+  - first:
+      213: -7518584580895711639
+    second: drzewo-lisciaste-338
+  - first:
+      213: 2608870811596284098
+    second: drzewo-iglaste-113
+  - first:
+      213: 7824743198594966020
+    second: drzewo-iglaste-114
+  - first:
+      213: -2399552368295219852
+    second: drzewo-iglaste-115
+  - first:
+      213: -371033545673562738
+    second: drzewo-lisciaste-339
+  - first:
+      213: 2165798952909872246
+    second: drzewo-iglaste-116
+  - first:
+      213: 843340032173457170
+    second: drzewo-iglaste-117
+  - first:
+      213: -3001404450528405258
+    second: drzewo-iglaste-118
+  - first:
+      213: -2218026243388377525
+    second: drzewo-lisciaste-340
+  - first:
+      213: -2864092567912616683
+    second: drzewo-lisciaste-341
+  - first:
+      213: 1805270629007037162
+    second: drzewo-lisciaste-342
+  - first:
+      213: -3434252111459492879
+    second: drzewo-lisciaste-343
+  - first:
+      213: -3331500133357157905
+    second: drzewo-lisciaste-344
+  - first:
+      213: -3734785967778122825
+    second: trzcina-017
+  - first:
+      213: -533832079182961177
+    second: drzewo-lisciaste-345
+  - first:
+      213: -6338110785245612300
+    second: drzewo-iglaste-119
+  - first:
+      213: -4559347170769012004
+    second: drzewo-iglaste-120
+  - first:
+      213: 4175345606925006300
+    second: drzewo-lisciaste-346
+  - first:
+      213: -1503988485134809953
+    second: drzewo-lisciaste-347
+  - first:
+      213: 87195964202481467
+    second: trzcina-018
+  - first:
+      213: -4333807642376284684
+    second: drzewo-iglaste-121
+  - first:
+      213: 4293331804021138068
+    second: drzewo-lisciaste-348
+  - first:
+      213: -469569572964797270
+    second: drzewo-lisciaste-349
+  - first:
+      213: 3718689512303113672
+    second: drzewo-iglaste-122
+  - first:
+      213: 4388075607798891857
+    second: drzewo-iglaste-123
+  - first:
+      213: 5348319015034096155
+    second: drzewo-lisciaste-350
+  - first:
+      213: 5478172038243443781
+    second: drzewo-lisciaste-351
+  - first:
+      213: -4366748317776310574
+    second: drzewo-lisciaste-352
+  - first:
+      213: 4161750795728116197
+    second: drzewo-lisciaste-353
+  - first:
+      213: -7149293660539318908
+    second: drzewo-lisciaste-354
+  - first:
+      213: -6985986608152051077
+    second: drzewo-lisciaste-355
+  - first:
+      213: -1119185338257007951
+    second: drzewo-lisciaste-356
+  - first:
+      213: -8377555223768019980
+    second: drzewo-lisciaste-357
+  - first:
+      213: 3965668817054206183
+    second: krzew-kwitnacy-018
+  - first:
+      213: -4756699831276770103
+    second: drzewo-iglaste-124
+  - first:
+      213: 2687664745215507437
+    second: drzewo-lisciaste-358
+  - first:
+      213: -4569701582458310049
+    second: drzewo-lisciaste-359
+  - first:
+      213: 3602765733642326261
+    second: drzewo-iglaste-125
+  - first:
+      213: 4162298724884252275
+    second: drzewo-lisciaste-360
+  - first:
+      213: -6085038430836399971
+    second: drzewo-lisciaste-361
+  - first:
+      213: 1073633088004332104
+    second: drzewo-lisciaste-362
+  - first:
+      213: 4190709464536486091
+    second: drzewo-lisciaste-363
+  - first:
+      213: -6755734829162971933
+    second: krzew-kwitnacy-019
+  - first:
+      213: -275253980027729889
+    second: drzewo-lisciaste-364
+  - first:
+      213: 123998009170037705
+    second: drzewo-lisciaste-365
+  - first:
+      213: 937269792579154184
+    second: drzewo-iglaste-126
+  - first:
+      213: -4193524604745804393
+    second: drzewo-iglaste-127
+  - first:
+      213: -3096573345530272657
+    second: drzewo-lisciaste-366
+  - first:
+      213: -3756491673599377827
+    second: drzewo-lisciaste-367
+  - first:
+      213: -8595624826135080180
+    second: drzewo-lisciaste-368
+  - first:
+      213: -30681158579484244
+    second: drzewo-lisciaste-369
+  - first:
+      213: 7697034082042654000
+    second: drzewo-lisciaste-370
+  - first:
+      213: -3299479172473575062
+    second: drzewo-iglaste-128
+  - first:
+      213: -5191770243144195030
+    second: drzewo-lisciaste-371
+  - first:
+      213: 1798727407398675262
+    second: drzewo-lisciaste-372
+  - first:
+      213: -6213776689841942209
+    second: drzewo-lisciaste-373
+  - first:
+      213: 4762167310661750499
+    second: krzew-kwitnacy-020
+  - first:
+      213: 1157599146236880189
+    second: drzewo-iglaste-129
+  - first:
+      213: 620612785248423639
+    second: drzewo-iglaste-130
+  - first:
+      213: 3022621861009156473
+    second: drzewo-iglaste-131
+  - first:
+      213: 2037031998388751724
+    second: drzewo-iglaste-132
+  - first:
+      213: 8661779867340088491
+    second: drzewo-iglaste-133
+  - first:
+      213: -7455830284320626077
+    second: drzewo-iglaste-134
+  - first:
+      213: 8791158093417317856
+    second: drzewo-lisciaste-374
+  - first:
+      213: -4037342852434862116
+    second: drzewo-lisciaste-375
+  - first:
+      213: 1267847169614527826
+    second: drzewo-lisciaste-376
+  - first:
+      213: -318341000110973530
+    second: drzewo-lisciaste-377
+  - first:
+      213: 336422340031103645
+    second: drzewo-lisciaste-378
+  - first:
+      213: -6962578307452968790
+    second: drzewo-iglaste-135
+  - first:
+      213: -2027562062688817064
+    second: drzewo-lisciaste-379
+  - first:
+      213: -35325542500975414
+    second: drzewo-lisciaste-380
+  - first:
+      213: -1888233388266783626
+    second: drzewo-lisciaste-381
+  - first:
+      213: -2423600023284711768
+    second: drzewo-lisciaste-382
+  - first:
+      213: -281690523502773226
+    second: drzewo-iglaste-136
+  - first:
+      213: 3036084025008889217
+    second: drzewo-iglaste-137
+  - first:
+      213: 4778838623720561594
+    second: drzewo-lisciaste-383
+  - first:
+      213: -880386913285072841
+    second: drzewo-iglaste-138
+  - first:
+      213: 6905576566972561145
+    second: drzewo-lisciaste-384
+  - first:
+      213: 6686498338631994794
+    second: drzewo-iglaste-139
+  - first:
+      213: -607466925326171164
+    second: drzewo-lisciaste-385
+  - first:
+      213: 1032584466725759671
+    second: drzewo-lisciaste-386
+  - first:
+      213: 7067180583550409780
+    second: drzewo-lisciaste-387
+  - first:
+      213: -7263147799463829178
+    second: drzewo-iglaste-140
+  - first:
+      213: 2968696611884970287
+    second: drzewo-lisciaste-388
+  - first:
+      213: 3829148841863335973
+    second: drzewo-lisciaste-389
+  - first:
+      213: 1672182416401010754
+    second: drzewo-lisciaste-390
+  - first:
+      213: -7532640293286455188
+    second: drzewo-lisciaste-391
+  - first:
+      213: 7648476979898051679
+    second: drzewo-lisciaste-392
+  - first:
+      213: 7533373348566441981
+    second: drzewo-iglaste-141
+  - first:
+      213: -6523071869934215049
+    second: drzewo-iglaste-142
+  - first:
+      213: 955273429235101775
+    second: drzewo-lisciaste-393
+  - first:
+      213: -7712442944772137720
+    second: drzewo-lisciaste-394
+  - first:
+      213: 640699927184096179
+    second: drzewo-lisciaste-395
+  - first:
+      213: -4486154750862791222
+    second: drzewo-lisciaste-396
+  - first:
+      213: 7037062923436184479
+    second: drzewo-lisciaste-397
+  - first:
+      213: -9202535833686871727
+    second: drzewo-iglaste-143
+  - first:
+      213: -3136707934930066971
+    second: drzewo-lisciaste-398
+  - first:
+      213: 140849586442983401
+    second: drzewo-lisciaste-399
+  - first:
+      213: -2654829249909098870
+    second: drzewo-lisciaste-400
+  - first:
+      213: -5439909463868515109
+    second: drzewo-lisciaste-401
+  - first:
+      213: -2316299159613286592
+    second: drzewo-lisciaste-402
+  - first:
+      213: -1060496315109474253
+    second: drzewo-lisciaste-403
+  - first:
+      213: -4784135679203825030
+    second: drzewo-lisciaste-404
+  - first:
+      213: 1587382490533925300
+    second: drzewo-lisciaste-405
+  - first:
+      213: 2081853697754969205
+    second: drzewo-iglaste-144
+  - first:
+      213: -5702444420261239520
+    second: drzewo-lisciaste-406
+  - first:
+      213: 1569523243715172357
+    second: drzewo-lisciaste-407
+  - first:
+      213: 344811198535927783
+    second: drzewo-iglaste-145
+  - first:
+      213: -3225548421491995054
+    second: drzewo-lisciaste-408
+  - first:
+      213: -168333675231341251
+    second: drzewo-lisciaste-409
+  - first:
+      213: -655356947166844554
+    second: drzewo-lisciaste-410
+  - first:
+      213: 1916524394858257570
+    second: drzewo-iglaste-146
+  - first:
+      213: -3634549719403191683
+    second: drzewo-lisciaste-411
+  - first:
+      213: 9072072770001298301
+    second: drzewo-lisciaste-412
+  - first:
+      213: -1731608874833868469
+    second: drzewo-lisciaste-413
+  - first:
+      213: 8448443673957454335
+    second: drzewo-iglaste-147
+  - first:
+      213: 322829187835543599
+    second: drzewo-lisciaste-414
+  - first:
+      213: -8324818545649010643
+    second: drzewo-iglaste-148
+  - first:
+      213: -6274718177172859375
+    second: drzewo-lisciaste-415
+  - first:
+      213: -8225777924898168749
+    second: drzewo-lisciaste-416
+  - first:
+      213: -2168751925044462942
+    second: drzewo-iglaste-149
+  - first:
+      213: -4170649830532015379
+    second: drzewo-lisciaste-417
+  - first:
+      213: -7061130593691370948
+    second: drzewo-lisciaste-418
+  - first:
+      213: -8492605714664523594
+    second: drzewo-lisciaste-419
+  - first:
+      213: -4262350434789152637
+    second: drzewo-lisciaste-420
+  - first:
+      213: -281010785736473770
+    second: drzewo-lisciaste-421
+  - first:
+      213: 339853527197094330
+    second: drzewo-iglaste-150
+  - first:
+      213: -6636462207124803683
+    second: drzewo-lisciaste-422
+  - first:
+      213: 9150842743201565002
+    second: drzewo-lisciaste-423
+  - first:
+      213: 6121908958750527309
+    second: drzewo-lisciaste-424
+  - first:
+      213: -1676660516985437387
+    second: drzewo-iglaste-151
+  - first:
+      213: 6494883636993052652
+    second: drzewo-iglaste-152
+  - first:
+      213: 6357894889254843941
+    second: drzewo-lisciaste-425
+  - first:
+      213: 2832683226077958073
+    second: drzewo-iglaste-153
+  - first:
+      213: -5393871693812066807
+    second: drzewo-iglaste-154
+  - first:
+      213: 2955415154280218391
+    second: drzewo-lisciaste-426
+  - first:
+      213: 632018878578155524
+    second: drzewo-lisciaste-427
+  - first:
+      213: -7714045444639099745
+    second: drzewo-lisciaste-428
+  - first:
+      213: -2764578494997011565
+    second: drzewo-iglaste-155
+  - first:
+      213: 2757100750018725347
+    second: drzewo-lisciaste-429
+  - first:
+      213: -6627080258806889612
+    second: drzewo-iglaste-156
+  - first:
+      213: -2223153390541187623
+    second: drzewo-lisciaste-430
+  - first:
+      213: -3557871146222508307
+    second: drzewo-iglaste-157
+  - first:
+      213: -2340755370879960837
+    second: drzewo-iglaste-158
+  - first:
+      213: 3572153304525614068
+    second: drzewo-lisciaste-431
+  - first:
+      213: 3201065047082448007
+    second: drzewo-iglaste-159
+  - first:
+      213: -16918982388422452
+    second: drzewo-iglaste-160
+  - first:
+      213: -7971488730753877118
+    second: drzewo-iglaste-161
+  - first:
+      213: 5287736844668763902
+    second: drzewo-iglaste-162
+  - first:
+      213: -2665551961491062833
+    second: drzewo-iglaste-163
+  - first:
+      213: 8121189401086400151
+    second: drzewo-iglaste-164
+  - first:
+      213: 764406385686219944
+    second: drzewo-lisciaste-432
+  - first:
+      213: 8865400833959321454
+    second: drzewo-iglaste-165
+  - first:
+      213: 8719701179335892433
+    second: drzewo-iglaste-166
+  - first:
+      213: 5960071844309788698
+    second: drzewo-lisciaste-433
+  - first:
+      213: 8815747776261293841
+    second: drzewo-iglaste-167
+  - first:
+      213: 3021423026720244120
+    second: drzewo-iglaste-168
+  - first:
+      213: -280442137443637725
+    second: drzewo-lisciaste-434
+  - first:
+      213: -4652106189903994064
+    second: drzewo-iglaste-169
+  - first:
+      213: -6194841125013557021
+    second: drzewo-iglaste-170
+  - first:
+      213: 8312500813385674217
+    second: drzewo-iglaste-171
+  - first:
+      213: 8804723405752855686
+    second: drzewo-lisciaste-435
+  - first:
+      213: 5680812869637490045
+    second: drzewo-iglaste-172
+  - first:
+      213: 7201799911145146330
+    second: drzewo-iglaste-173
+  - first:
+      213: -5258268954265884767
+    second: drzewo-iglaste-174
+  - first:
+      213: -352678988357125507
+    second: drzewo-iglaste-175
+  - first:
+      213: -7902029384749145621
+    second: drzewo-iglaste-176
+  - first:
+      213: 8380478212365128673
+    second: drzewo-lisciaste-436
+  - first:
+      213: 2315504668911551106
+    second: drzewo-lisciaste-437
+  - first:
+      213: -2747415091983531089
+    second: drzewo-lisciaste-438
+  - first:
+      213: 1766412027750175072
+    second: drzewo-lisciaste-439
+  - first:
+      213: 4498324663970511935
+    second: drzewo-iglaste-177
+  - first:
+      213: -2251508686161759213
+    second: drzewo-iglaste-178
+  - first:
+      213: 7196585549314024048
+    second: drzewo-lisciaste-440
+  - first:
+      213: -1311233753186995629
+    second: drzewo-iglaste-179
+  - first:
+      213: -780448310983206858
+    second: drzewo-iglaste-180
+  - first:
+      213: -3464123535636441625
+    second: drzewo-lisciaste-441
+  - first:
+      213: -8391908703662393557
+    second: drzewo-lisciaste-442
+  - first:
+      213: -1856017357112610182
+    second: drzewo-lisciaste-443
+  - first:
+      213: -4541712363606943451
+    second: drzewo-iglaste-181
+  - first:
+      213: 4635859707640218154
+    second: drzewo-lisciaste-444
+  - first:
+      213: -8588376175490019580
+    second: drzewo-lisciaste-445
+  - first:
+      213: -1817122209580905446
+    second: drzewo-lisciaste-446
+  - first:
+      213: -8792127161159793441
+    second: drzewo-lisciaste-447
+  - first:
+      213: 291918454766839982
+    second: drzewo-lisciaste-448
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 300
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 48
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 48
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: drogowskaz-sw
+      rect:
+        serializedVersion: 2
+        x: 3843
+        y: 2880
+        width: 161
+        height: 175
+      alignment: 9
+      pivot: {x: 0.458882, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fdeb28da5ffee2c90d090df9af1f839
+      internalID: -9004358546280619522
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tab-15
+      rect:
+        serializedVersion: 2
+        x: 1138
+        y: 3293
+        width: 219
+        height: 238
+      alignment: 9
+      pivot: {x: 0.477854, y: 0.008403}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e73ff8ac3a18b4905723d3336cb6f485
+      internalID: 3727064471250461105
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tab-4
+      rect:
+        serializedVersion: 2
+        x: 3764
+        y: 3839
+        width: 219
+        height: 253
+      alignment: 9
+      pivot: {x: 0.478265, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f029fc78be5896bebe67787eb04245fc
+      internalID: 1690738534678786722
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tab-5
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 3287
+        width: 217
+        height: 244
+      alignment: 9
+      pivot: {x: 0.542995, y: 0.008197}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4d7a0dca79a0cfe53a87f63cb82a642
+      internalID: -5551300560962173849
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tab-1
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 3279
+        width: 211
+        height: 252
+      alignment: 9
+      pivot: {x: 0.488483, y: 0.003968}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d6d37281c41d4a9a5c0bbc514c60931
+      internalID: 4327590330110159381
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drogowskaz-e
+      rect:
+        serializedVersion: 2
+        x: 3497
+        y: 3078
+        width: 176
+        height: 193
+      alignment: 9
+      pivot: {x: 0.550284, y: 0.010363}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5798be7ab8c18cb22e91c99e4dd3604
+      internalID: -2596291565396967680
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tab-wkrotce
+      rect:
+        serializedVersion: 2
+        x: 1239
+        y: 3771
+        width: 298
+        height: 321
+      alignment: 9
+      pivot: {x: 0.45057, y: 0.003115}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 086efd4c1703db9615d6e8cc3771d395
+      internalID: -1521575887186234471
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tab-10
+      rect:
+        serializedVersion: 2
+        x: 3518
+        y: 3833
+        width: 238
+        height: 259
+      alignment: 9
+      pivot: {x: 0.477311, y: 0.007722}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2ae9118156952cce21fab1055596ebf
+      internalID: -2342440209277597176
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tab-8
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 3283
+        width: 213
+        height: 248
+      alignment: 9
+      pivot: {x: 0.484695, y: 0.004032}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b48d4620657da1346b43bcdf7f79f5b5
+      internalID: 2501722303776853969
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tab-9
+      rect:
+        serializedVersion: 2
+        x: 2043
+        y: 3797
+        width: 225
+        height: 295
+      alignment: 9
+      pivot: {x: 0.642222, y: 0.00678}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1310de26759e8664f0421922cf48e2d5
+      internalID: 6142297842755262055
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drogowskaz-nw
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 2686
+        width: 157
+        height: 174
+      alignment: 9
+      pivot: {x: 0.490255, y: 0.005747}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24e7f31c7edbc4ea324700c6325dea05
+      internalID: -1650802131300572736
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tab-12
+      rect:
+        serializedVersion: 2
+        x: 1545
+        y: 3779
+        width: 226
+        height: 313
+      alignment: 9
+      pivot: {x: 0.719027, y: 0.00639}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ce5f5acb480764bd6760c9e616960c9
+      internalID: 852451557845515316
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rabata-16
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 2362
+        width: 242
+        height: 146
+      alignment: 9
+      pivot: {x: 0.552314, y: 0.006849}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 972fe84a0891c805e5b8c7d5b1bcc723
+      internalID: -1226528052339820460
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: donice-15b
+      rect:
+        serializedVersion: 2
+        x: 3796
+        y: 2530
+        width: 118
+        height: 148
+      alignment: 9
+      pivot: {x: 0.686356, y: 0.013514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebf8e29892ada933e5b56fd4be7b900a
+      internalID: -4507203824727806932
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kamien-s
+      rect:
+        serializedVersion: 2
+        x: 2329
+        y: 2877
+        width: 235
+        height: 178
+      alignment: 9
+      pivot: {x: 0.522468, y: 0.011236}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92cb97b6afa3a87d3f081efcb139274a
+      internalID: 3829851273818868747
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rabata-15
+      rect:
+        serializedVersion: 2
+        x: 2667
+        y: 2371
+        width: 239
+        height: 137
+      alignment: 9
+      pivot: {x: 0.51205, y: 0.007299}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97dbac29cc403099837bdc6cd45ff7a2
+      internalID: -8263282362788981618
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: oranzeria
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 3539
+        width: 613
+        height: 553
+      alignment: 9
+      pivot: {x: 0.682594, y: 0.003617}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82c83c2345795791b645df2bfaa3c686
+      internalID: -3794995829916694633
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: donice-15a
+      rect:
+        serializedVersion: 2
+        x: 3267
+        y: 2122
+        width: 148
+        height: 94
+      alignment: 9
+      pivot: {x: 0.807095, y: 0.021277}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be2aa3e99a6f4199c93717d9f7ec58a1
+      internalID: -5468821435669635103
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kamienie-sw
+      rect:
+        serializedVersion: 2
+        x: 646
+        y: 2227
+        width: 190
+        height: 127
+      alignment: 9
+      pivot: {x: 0.518, y: 0.015748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a5fc8bcf943aad61630dfc2f36af3eb
+      internalID: 5678339986660864135
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kamien-sw2
+      rect:
+        serializedVersion: 2
+        x: 3185
+        y: 2037
+        width: 84
+        height: 56
+      alignment: 9
+      pivot: {x: 0.677619, y: 0.017857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 434d93a71bea9ae748c91e77038adfde
+      internalID: 4578092259479338093
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rabata-9
+      rect:
+        serializedVersion: 2
+        x: 2897
+        y: 2879
+        width: 329
+        height: 176
+      alignment: 9
+      pivot: {x: 0.601581, y: 0.005682}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af3ef46984bb935b0df26df522b6111b
+      internalID: -4433222606076662422
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rabata-10
+      rect:
+        serializedVersion: 2
+        x: 3378
+        y: 3319
+        width: 335
+        height: 212
+      alignment: 9
+      pivot: {x: 0.594925, y: 0.004717}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36218224d59b32bfec40dfce2d035b5e
+      internalID: 9172287988775767024
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lodka
+      rect:
+        serializedVersion: 2
+        x: 1132
+        y: 2521
+        width: 244
+        height: 157
+      alignment: 9
+      pivot: {x: 0.204303, y: 0.012739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bf96bda78c8fc401910c1694708f2a1
+      internalID: -7473300830157287635
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wiadro
+      rect:
+        serializedVersion: 2
+        x: 4035
+        y: 2616
+        width: 21
+        height: 62
+      alignment: 9
+      pivot: {x: 0.370952, y: 0.016129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4cad50c2f2d6e3eea77ce916f35dcd7
+      internalID: 5257517812819545258
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tunel-foliowy
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 3734
+        width: 468
+        height: 358
+      alignment: 9
+      pivot: {x: 0.56485, y: 0.005587}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a35340f9a5c81faa6dce43b6b79dec4b
+      internalID: 9217511960652185522
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plot-15c
+      rect:
+        serializedVersion: 2
+        x: 875
+        y: 2519
+        width: 152
+        height: 159
+      alignment: 9
+      pivot: {x: 0.164013, y: 0.012579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a31992381366ce4e4a06182c40fd529a
+      internalID: 951589925770357280
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plot-15a
+      rect:
+        serializedVersion: 2
+        x: 2448
+        y: 3807
+        width: 160
+        height: 285
+      alignment: 9
+      pivot: {x: 0.631437, y: -0.007018}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6e5b3205096afdc38c0bbec3ba36c5a
+      internalID: -1630218480039926125
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plot-15b
+      rect:
+        serializedVersion: 2
+        x: 971
+        y: 3069
+        width: 268
+        height: 202
+      alignment: 9
+      pivot: {x: 0.574888, y: 0.009901}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fda71ba82cfa13a9810f4bf60eb4f26b
+      internalID: 6815642145169980748
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plot-4a
+      rect:
+        serializedVersion: 2
+        x: 2823
+        y: 3830
+        width: 309
+        height: 262
+      alignment: 9
+      pivot: {x: 0.091003, y: -0.003817}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2850a3230c63685fe3707c4d1993418
+      internalID: -734612012586001423
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pomost
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 2870
+        width: 278
+        height: 185
+      alignment: 9
+      pivot: {x: 0.561511, y: 0.005405}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27bb33f6ebb086a2f5967e70d1c2a3d2
+      internalID: 3255076882237777622
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plot-1a
+      rect:
+        serializedVersion: 2
+        x: 1977
+        y: 3306
+        width: 279
+        height: 225
+      alignment: 9
+      pivot: {x: 0.9119, y: 0.004444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d83c79f62bb4f8392c4ddf45a36ffaf
+      internalID: 8191663016505081307
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-319
+      rect:
+        serializedVersion: 2
+        x: 2557
+        y: 2371
+        width: 102
+        height: 137
+      alignment: 9
+      pivot: {x: 0.430196, y: 0.014599}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 699d2dbb42ed672fd77a87993e3abf89
+      internalID: -5791778976495427962
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-321
+      rect:
+        serializedVersion: 2
+        x: 3238
+        y: 2373
+        width: 94
+        height: 135
+      alignment: 9
+      pivot: {x: 0.784362, y: 0.007407}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53239e91937895187547854add15d485
+      internalID: 5971083832252317361
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-323
+      rect:
+        serializedVersion: 2
+        x: 1787
+        y: 2231
+        width: 214
+        height: 123
+      alignment: 9
+      pivot: {x: 0.977477, y: -0.260163}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5008005b38d12b2dc2718a8b31a00b21
+      internalID: -6742855119221891333
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-326
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 2006
+        width: 96
+        height: 87
+      alignment: 9
+      pivot: {x: 0.555833, y: -0.011494}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9ba186fa66bf5229003c2476154fef9
+      internalID: -1689174682423523458
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: krzew-kwitnacy-015
+      rect:
+        serializedVersion: 2
+        x: 1562
+        y: 2015
+        width: 142
+        height: 78
+      alignment: 9
+      pivot: {x: 0.35338, y: 0.025641}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 921cdf8565002313c056e786d0feb1cb
+      internalID: 1867407254557099918
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-328
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 2869
+        width: 191
+        height: 186
+      alignment: 9
+      pivot: {x: 0.401414, y: 0.010753}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42222e3dd5bbf689baec999fedb1108a
+      internalID: 580620140099194380
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-331
+      rect:
+        serializedVersion: 2
+        x: 3423
+        y: 2123
+        width: 106
+        height: 93
+      alignment: 9
+      pivot: {x: 0.152453, y: -0.021505}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7426c89332da7dbcdc82ffa0a016a866
+      internalID: 7357818388072635667
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-112
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 3063
+        width: 128
+        height: 208
+      alignment: 9
+      pivot: {x: 0.632109, y: 0.009615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06823e1f00c185c8d8206b73db7625ae
+      internalID: -1998112508757411347
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-332
+      rect:
+        serializedVersion: 2
+        x: 2553
+        y: 2019
+        width: 75
+        height: 74
+      alignment: 9
+      pivot: {x: 0.886667, y: 0.013514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c458d2cc73f0f1aa12d06c5df3da46c4
+      internalID: -4526433636726925878
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: krzew-kwitnacy-016
+      rect:
+        serializedVersion: 2
+        x: 2094
+        y: 2116
+        width: 139
+        height: 100
+      alignment: 9
+      pivot: {x: 0.218129, y: 0.02}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80361c3d426af87f550eff9f79d271a0
+      internalID: 3301213795979040719
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-333
+      rect:
+        serializedVersion: 2
+        x: 3714
+        y: 2057
+        width: 30
+        height: 36
+      alignment: 9
+      pivot: {x: 0.583333, y: 0.027778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4603349ccf605ecf0ef1a1964532e87
+      internalID: 1706407775259858985
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: krzew-kwitnacy-017
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 2518
+        width: 222
+        height: 160
+      alignment: 9
+      pivot: {x: 0.649234, y: 0.0125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3d5213f52ed0afc77066d759ddd96c1
+      internalID: 5215545915080437539
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-334
+      rect:
+        serializedVersion: 2
+        x: 1812
+        y: 2113
+        width: 128
+        height: 103
+      alignment: 9
+      pivot: {x: 0.514531, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d74a0d94dba6890b1c771254d040daa5
+      internalID: -8639181475462965712
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trzcina-016
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 2363
+        width: 117
+        height: 145
+      alignment: 9
+      pivot: {x: 0.083419, y: 0.013793}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 060b1a13cc21567bb2c719bd597de427
+      internalID: -5602985556255800482
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-335
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 2007
+        width: 131
+        height: 86
+      alignment: 9
+      pivot: {x: 0.614733, y: -0.023256}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ace3e12f5037817f798b85dff0d6ca57
+      internalID: 1227264901607626537
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-336
+      rect:
+        serializedVersion: 2
+        x: 3931
+        y: 2066
+        width: 45
+        height: 27
+      alignment: 9
+      pivot: {x: 0.509556, y: 0.037037}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2328f8c274ad5a2d4bd394ddbf474ab3
+      internalID: 3536892351972928008
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-337
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 2687
+        width: 239
+        height: 173
+      alignment: 9
+      pivot: {x: 0.892887, y: -0.138728}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e98943d7a4b033ad13a2ab84808f70dc
+      internalID: 7832341011459758844
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-338
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 2103
+        width: 234
+        height: 113
+      alignment: 9
+      pivot: {x: 0.570342, y: 0.00885}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27cf4b657c0508d45a4c0251b9d7f87f
+      internalID: -7518584580895711639
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-113
+      rect:
+        serializedVersion: 2
+        x: 3971
+        y: 3082
+        width: 105
+        height: 189
+      alignment: 9
+      pivot: {x: 0.211048, y: 0.010582}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e12a052f7dc9d43a85fde2463ad0a23d
+      internalID: 2608870811596284098
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-114
+      rect:
+        serializedVersion: 2
+        x: 3317
+        y: 3833
+        width: 193
+        height: 259
+      alignment: 9
+      pivot: {x: 0.583782, y: 0.007722}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 022e5924c3bc687457120e0abe2efddb
+      internalID: 7824743198594966020
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-115
+      rect:
+        serializedVersion: 2
+        x: 2904
+        y: 2234
+        width: 118
+        height: 120
+      alignment: 9
+      pivot: {x: 0.283136, y: 0.016667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8ce67e34d2ba1efb7a5195634297a7f
+      internalID: -2399552368295219852
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-339
+      rect:
+        serializedVersion: 2
+        x: 1005
+        y: 2228
+        width: 175
+        height: 126
+      alignment: 9
+      pivot: {x: 0.277657, y: 0.015873}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2091376b5ddd7b5ef0fe0464a9f68e3b
+      internalID: -371033545673562738
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-116
+      rect:
+        serializedVersion: 2
+        x: 1708
+        y: 3070
+        width: 210
+        height: 201
+      alignment: 9
+      pivot: {x: 0.570238, y: 0.00995}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9a8ba5bcb0df32f119496405056ad66
+      internalID: 2165798952909872246
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-117
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 3066
+        width: 168
+        height: 205
+      alignment: 9
+      pivot: {x: 0.55494, y: 0.009756}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 215316a3e186bfdb7c762d137b4dbc17
+      internalID: 843340032173457170
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-118
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 2365
+        width: 197
+        height: 143
+      alignment: 9
+      pivot: {x: 0.896751, y: 0.006993}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1fa034a79593a0fdd5af598cdba41a2
+      internalID: -3001404450528405258
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-340
+      rect:
+        serializedVersion: 2
+        x: 1337
+        y: 2230
+        width: 91
+        height: 124
+      alignment: 9
+      pivot: {x: 0.755824, y: 0.016129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5983c9df4eec530864df08df3e50a38f
+      internalID: -2218026243388377525
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-341
+      rect:
+        serializedVersion: 2
+        x: 1695
+        y: 2692
+        width: 114
+        height: 168
+      alignment: 9
+      pivot: {x: 0.477456, y: 0.011905}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a75637a013a85aef9703edb14e1a9a88
+      internalID: -2864092567912616683
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-342
+      rect:
+        serializedVersion: 2
+        x: 1468
+        y: 2012
+        width: 86
+        height: 81
+      alignment: 9
+      pivot: {x: 0.587209, y: 0.024691}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b31bbc91e9994ebf41f88c4ecca2c4c6
+      internalID: 1805270629007037162
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-343
+      rect:
+        serializedVersion: 2
+        x: 3991
+        y: 3917
+        width: 89
+        height: 175
+      alignment: 9
+      pivot: {x: 0.20191, y: 0.011429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8b880bdbc9e950376e53668d9fbba5f
+      internalID: -3434252111459492879
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-344
+      rect:
+        serializedVersion: 2
+        x: 4002
+        y: 3361
+        width: 72
+        height: 170
+      alignment: 9
+      pivot: {x: 0.658056, y: 0.005882}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 818bc84a15cc30d9cfd9d916120bdf8b
+      internalID: -3331500133357157905
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trzcina-017
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 3284
+        width: 239
+        height: 247
+      alignment: 9
+      pivot: {x: 0.605481, y: 0.008097}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 442e197caee7ed27fcd78c5c860f03ff
+      internalID: -3734785967778122825
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-345
+      rect:
+        serializedVersion: 2
+        x: 3747
+        y: 2125
+        width: 204
+        height: 91
+      alignment: 9
+      pivot: {x: 0.87701, y: 0.021978}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31c073d21a89a7ed6789cb5cb5392276
+      internalID: -533832079182961177
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-119
+      rect:
+        serializedVersion: 2
+        x: 1065
+        y: 2691
+        width: 268
+        height: 169
+      alignment: 9
+      pivot: {x: 0.570075, y: 0.011834}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1073d4aa55a41203f1e7c91a742ad7a8
+      internalID: -6338110785245612300
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-120
+      rect:
+        serializedVersion: 2
+        x: 2276
+        y: 3804
+        width: 164
+        height: 288
+      alignment: 9
+      pivot: {x: 0.134634, y: 0.003472}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44165cea585bf83adae3fc7522e267d5
+      internalID: -4559347170769012004
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-346
+      rect:
+        serializedVersion: 2
+        x: 3330
+        y: 2043
+        width: 117
+        height: 50
+      alignment: 9
+      pivot: {x: 0.559145, y: 0.02}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5dd69f27629ffadb34aca7d50714ec2
+      internalID: 4175345606925006300
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-347
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 2369
+        width: 218
+        height: 139
+      alignment: 9
+      pivot: {x: 0.91656, y: -0.007194}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82c7faeac93e3968422bce5ae49e2800
+      internalID: -1503988485134809953
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trzcina-018
+      rect:
+        serializedVersion: 2
+        x: 1290
+        y: 2368
+        width: 202
+        height: 140
+      alignment: 9
+      pivot: {x: 0.672723, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f00096167c8960b96ece19566083643f
+      internalID: 87195964202481467
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-121
+      rect:
+        serializedVersion: 2
+        x: 3340
+        y: 2373
+        width: 108
+        height: 135
+      alignment: 9
+      pivot: {x: 0.302037, y: 0.014815}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fe3b8adea11e08dd418670c4a6ed1e8
+      internalID: -4333807642376284684
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-348
+      rect:
+        serializedVersion: 2
+        x: 3448
+        y: 2529
+        width: 211
+        height: 149
+      alignment: 9
+      pivot: {x: 0.674739, y: 0.006711}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 781e5415dc65d649a519aef9ca69aace
+      internalID: 4293331804021138068
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-349
+      rect:
+        serializedVersion: 2
+        x: 2568
+        y: 2119
+        width: 126
+        height: 97
+      alignment: 9
+      pivot: {x: 0.47754, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbb5e86a57db461af1648bc34c7da387
+      internalID: -469569572964797270
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-122
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 2518
+        width: 97
+        height: 160
+      alignment: 9
+      pivot: {x: 0.279794, y: 0.0125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf0da983d03b7908874caa15874b3559
+      internalID: 3718689512303113672
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-123
+      rect:
+        serializedVersion: 2
+        x: 3140
+        y: 3830
+        width: 169
+        height: 262
+      alignment: 9
+      pivot: {x: 0.688166, y: 0.007634}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 366348ea269c29b524176ec29277c51e
+      internalID: 4388075607798891857
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-350
+      rect:
+        serializedVersion: 2
+        x: 1767
+        y: 3299
+        width: 202
+        height: 232
+      alignment: 9
+      pivot: {x: 0.369901, y: 0.008621}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 722dbea8686622bcf9fac457344d48fe
+      internalID: 5348319015034096155
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-351
+      rect:
+        serializedVersion: 2
+        x: 1726
+        y: 2369
+        width: 141
+        height: 139
+      alignment: 9
+      pivot: {x: 0.373333, y: 0.014388}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6a6a2eb2884c0b70c1161b7ed3ad18f
+      internalID: 5478172038243443781
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-352
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 2106
+        width: 236
+        height: 110
+      alignment: 9
+      pivot: {x: 1.055636, y: -0.454545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43074e358eb12317cdad058465e5eef2
+      internalID: -4366748317776310574
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-353
+      rect:
+        serializedVersion: 2
+        x: 3305
+        y: 2528
+        width: 135
+        height: 150
+      alignment: 9
+      pivot: {x: 0.658074, y: 0.013333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 960a01cf047bdb709da9c30cdc73c8ad
+      internalID: 4161750795728116197
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-354
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 2363
+        width: 147
+        height: 145
+      alignment: 9
+      pivot: {x: 0.458844, y: 0.013793}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4483ae67042b5c89ec6eb4ba5ccfff78
+      internalID: -7149293660539318908
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-355
+      rect:
+        serializedVersion: 2
+        x: 3110
+        y: 2696
+        width: 243
+        height: 164
+      alignment: 9
+      pivot: {x: 0.777366, y: 0.006098}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb08e9d49ae5b31d320af9423be7a780
+      internalID: -6985986608152051077
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-356
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 2107
+        width: 133
+        height: 109
+      alignment: 9
+      pivot: {x: 0.097368, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f08ca438fdd40af62937d75691d6e2c
+      internalID: -1119185338257007951
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-357
+      rect:
+        serializedVersion: 2
+        x: 2669
+        y: 3077
+        width: 202
+        height: 194
+      alignment: 9
+      pivot: {x: 0.90302, y: -0.185567}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8843122d81a888a1b4674264b98e0c19
+      internalID: -8377555223768019980
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: krzew-kwitnacy-018
+      rect:
+        serializedVersion: 2
+        x: 4030
+        y: 2301
+        width: 35
+        height: 53
+      alignment: 9
+      pivot: {x: 0.439143, y: 0.018868}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d70223b956da6f45cc5192bba07cca85
+      internalID: 3965668817054206183
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-124
+      rect:
+        serializedVersion: 2
+        x: 739
+        y: 2366
+        width: 103
+        height: 142
+      alignment: 9
+      pivot: {x: 0.22068, y: 0.014085}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0d468fea4d0713f24ed49b870fd887d
+      internalID: -4756699831276770103
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-358
+      rect:
+        serializedVersion: 2
+        x: 3763
+        y: 2238
+        width: 145
+        height: 116
+      alignment: 9
+      pivot: {x: 0.177862, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49c4b7472c9404b221d13633795e3b26
+      internalID: 2687664745215507437
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-359
+      rect:
+        serializedVersion: 2
+        x: 3455
+        y: 2046
+        width: 87
+        height: 47
+      alignment: 9
+      pivot: {x: 0.41023, y: -0.361702}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f30127b2eb34e992ea8e68132689bba
+      internalID: -4569701582458310049
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-125
+      rect:
+        serializedVersion: 2
+        x: 2092
+        y: 2524
+        width: 175
+        height: 154
+      alignment: 9
+      pivot: {x: 0.791771, y: 0.012987}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dd47c78cc316b3e8b1a4d13d3b6e924
+      internalID: 3602765733642326261
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-360
+      rect:
+        serializedVersion: 2
+        x: 3550
+        y: 2050
+        width: 33
+        height: 43
+      alignment: 9
+      pivot: {x: 1.054242, y: 0.023256}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3cdd558528d6c46ed99d322db227281
+      internalID: 4162298724884252275
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-361
+      rect:
+        serializedVersion: 2
+        x: 2683
+        y: 2695
+        width: 290
+        height: 165
+      alignment: 9
+      pivot: {x: 0.776828, y: 0.006061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da9c8e6dae22f1b208488f370dc3d2b1
+      internalID: -6085038430836399971
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-362
+      rect:
+        serializedVersion: 2
+        x: 2264
+        y: 3306
+        width: 247
+        height: 225
+      alignment: 9
+      pivot: {x: 0.187854, y: 0.008889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae523a72b50044f373ec0e2c8afe8be8
+      internalID: 1073633088004332104
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-363
+      rect:
+        serializedVersion: 2
+        x: 3591
+        y: 2051
+        width: 72
+        height: 42
+      alignment: 9
+      pivot: {x: 0.189444, y: 0.047619}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2db2552afc812f9e978598a8230a0b1e
+      internalID: 4190709464536486091
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: krzew-kwitnacy-019
+      rect:
+        serializedVersion: 2
+        x: 2009
+        y: 2231
+        width: 141
+        height: 123
+      alignment: 9
+      pivot: {x: 0.225035, y: 0.01626}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8c7201b219f2351c15472076e736b83
+      internalID: -6755734829162971933
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-364
+      rect:
+        serializedVersion: 2
+        x: 2241
+        y: 2116
+        width: 205
+        height: 100
+      alignment: 9
+      pivot: {x: 0.627317, y: 0.02}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ef804b0d524464676e237c8c2e534a8
+      internalID: -275253980027729889
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-365
+      rect:
+        serializedVersion: 2
+        x: 3030
+        y: 2234
+        width: 153
+        height: 120
+      alignment: 9
+      pivot: {x: 0.518954, y: 0.008333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fad2ed45327aefe21fb51043a9c5173
+      internalID: 123998009170037705
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-126
+      rect:
+        serializedVersion: 2
+        x: 2275
+        y: 2524
+        width: 94
+        height: 154
+      alignment: 9
+      pivot: {x: 0.390851, y: 0.012987}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef478fa76de527c45d8da35da3c719db
+      internalID: 937269792579154184
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-127
+      rect:
+        serializedVersion: 2
+        x: 1926
+        y: 3070
+        width: 252
+        height: 201
+      alignment: 9
+      pivot: {x: 0.498651, y: 0.00995}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59159f3542fb44a9de08d122768a6433
+      internalID: -4193524604745804393
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-366
+      rect:
+        serializedVersion: 2
+        x: 1875
+        y: 2369
+        width: 172
+        height: 139
+      alignment: 9
+      pivot: {x: 0.707035, y: 0.014388}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d710b8778df1a9c0524331eaa0e1eacf
+      internalID: -3096573345530272657
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-367
+      rect:
+        serializedVersion: 2
+        x: 2702
+        y: 2119
+        width: 151
+        height: 97
+      alignment: 9
+      pivot: {x: 0.17457, y: 0.020619}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce01cce6f2df19e6335fe649f5fc33bc
+      internalID: -3756491673599377827
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-368
+      rect:
+        serializedVersion: 2
+        x: 3277
+        y: 2042
+        width: 45
+        height: 51
+      alignment: 9
+      pivot: {x: 0.344222, y: 0.039216}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 208c7282e6790e5a5e8ba8b809893d4a
+      internalID: -8595624826135080180
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-369
+      rect:
+        serializedVersion: 2
+        x: 3681
+        y: 3080
+        width: 282
+        height: 191
+      alignment: 9
+      pivot: {x: 0.353475, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e7a1dc1ac63816a9c7f4b2f002c5fa8
+      internalID: -30681158579484244
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-370
+      rect:
+        serializedVersion: 2
+        x: 4054
+        y: 2786
+        width: 33
+        height: 74
+      alignment: 9
+      pivot: {x: 0.469697, y: 0.013514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c5a2e969c5f8b792f00b607d88575da
+      internalID: 7697034082042654000
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-128
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 3064
+        width: 203
+        height: 207
+      alignment: 9
+      pivot: {x: 0.059261, y: 0.004831}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1426035af7058a5022ea62175660ce18
+      internalID: -3299479172473575062
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-371
+      rect:
+        serializedVersion: 2
+        x: 1384
+        y: 2521
+        width: 142
+        height: 157
+      alignment: 9
+      pivot: {x: 0.205704, y: 0.012739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 623448f9e9a863c50d1a45ea0e1b25b0
+      internalID: -5191770243144195030
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-372
+      rect:
+        serializedVersion: 2
+        x: 1712
+        y: 2015
+        width: 122
+        height: 78
+      alignment: 9
+      pivot: {x: 0.692705, y: 0.025641}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9046539b05bd62243acc505195de1d1b
+      internalID: 1798727407398675262
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-373
+      rect:
+        serializedVersion: 2
+        x: 2372
+        y: 3073
+        width: 289
+        height: 198
+      alignment: 9
+      pivot: {x: 0.76346, y: 0.010101}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b970af40136253a7822e0a045f56a245
+      internalID: -6213776689841942209
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: krzew-kwitnacy-020
+      rect:
+        serializedVersion: 2
+        x: 3191
+        y: 2236
+        width: 156
+        height: 118
+      alignment: 9
+      pivot: {x: 0.171603, y: 0.016949}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 573df43b87f88cfdfbc31b689d508f5f
+      internalID: 4762167310661750499
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-129
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 2518
+        width: 130
+        height: 160
+      alignment: 9
+      pivot: {x: 0.541538, y: 0.0125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c916db4a3c5dd2729345a1dabf97aa4d
+      internalID: 1157599146236880189
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-130
+      rect:
+        serializedVersion: 2
+        x: 2981
+        y: 2695
+        width: 121
+        height: 165
+      alignment: 9
+      pivot: {x: 0.520579, y: 0.012121}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc3325bd58c0f188168e3f1837653f5c
+      internalID: 620612785248423639
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-131
+      rect:
+        serializedVersion: 2
+        x: 2377
+        y: 2524
+        width: 198
+        height: 154
+      alignment: 9
+      pivot: {x: 0.359949, y: 0.012987}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbe9ff068f06ad00980cce1df8fdfeae
+      internalID: 3022621861009156473
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-132
+      rect:
+        serializedVersion: 2
+        x: 3234
+        y: 2880
+        width: 199
+        height: 175
+      alignment: 9
+      pivot: {x: 0.159749, y: 0.011429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f78de701346a266e563b887098ffc9b
+      internalID: 2037031998388751724
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-133
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 2225
+        width: 106
+        height: 129
+      alignment: 9
+      pivot: {x: 0.519245, y: 0.015504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc27dadb780da1ea717c9f15873f5aad
+      internalID: 8661779867340088491
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-134
+      rect:
+        serializedVersion: 2
+        x: 2675
+        y: 3308
+        width: 133
+        height: 223
+      alignment: 9
+      pivot: {x: 0.753308, y: 0.008969}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a05dac7757810511f8f74a5bcdc9005
+      internalID: -7455830284320626077
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-374
+      rect:
+        serializedVersion: 2
+        x: 1562
+        y: 2875
+        width: 229
+        height: 180
+      alignment: 9
+      pivot: {x: 0.239825, y: 0.005556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96a7a57c982bf90e16dc9a6acd2dc8f5
+      internalID: 8791158093417317856
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-375
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 3281
+        width: 214
+        height: 250
+      alignment: 9
+      pivot: {x: 0.843318, y: 0.008}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54b6a17462bbccede22206441c71f715
+      internalID: -4037342852434862116
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-376
+      rect:
+        serializedVersion: 2
+        x: 1436
+        y: 2230
+        width: 169
+        height: 124
+      alignment: 9
+      pivot: {x: 0.511183, y: 0.016129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e1c8142a9d41d370b3ba18283561fa8
+      internalID: 1267847169614527826
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-377
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 2366
+        width: 204
+        height: 142
+      alignment: 9
+      pivot: {x: 1.001716, y: -0.042254}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c61da79604b4dbdab1f0b15960eafc88
+      internalID: -318341000110973530
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-378
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 2688
+        width: 222
+        height: 172
+      alignment: 9
+      pivot: {x: 0.657207, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75ff8f8267f0be5886da4196b7731106
+      internalID: 336422340031103645
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-135
+      rect:
+        serializedVersion: 2
+        x: 2816
+        y: 3308
+        width: 217
+        height: 223
+      alignment: 9
+      pivot: {x: 0.56871, y: 0.008969}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54abd54bde72b4c9d1f3772c73a19942
+      internalID: -6962578307452968790
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-379
+      rect:
+        serializedVersion: 2
+        x: 3107
+        y: 2035
+        width: 70
+        height: 58
+      alignment: 9
+      pivot: {x: 0.316571, y: 0.034483}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efe40deb81ee31fc8e3240b270983970
+      internalID: -2027562062688817064
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-380
+      rect:
+        serializedVersion: 2
+        x: 1134
+        y: 2008
+        width: 166
+        height: 85
+      alignment: 9
+      pivot: {x: 0.197108, y: 0.023529}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab3fea42170ddcb08e517e0ef1573989
+      internalID: -35325542500975414
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-381
+      rect:
+        serializedVersion: 2
+        x: 1534
+        y: 2521
+        width: 208
+        height: 157
+      alignment: 9
+      pivot: {x: 0.872837, y: 0.012739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c3fb7a7e7213c2b48da8607d266f262
+      internalID: -1888233388266783626
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-382
+      rect:
+        serializedVersion: 2
+        x: 3894
+        y: 2064
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.448276, y: 0.034483}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e50ed6519e9d9441f4bbecf17211d28
+      internalID: -2423600023284711768
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-136
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 3063
+        width: 184
+        height: 208
+      alignment: 9
+      pivot: {x: 0.661576, y: 0.009615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67128d561d8a9a6de0da05790b2f1c98
+      internalID: -281690523502773226
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-137
+      rect:
+        serializedVersion: 2
+        x: 1842
+        y: 2015
+        width: 66
+        height: 78
+      alignment: 9
+      pivot: {x: 0.499848, y: 0.025641}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b27a9e98299f62597ae4d38dacb57290
+      internalID: 3036084025008889217
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-383
+      rect:
+        serializedVersion: 2
+        x: 2914
+        y: 2372
+        width: 172
+        height: 136
+      alignment: 9
+      pivot: {x: 0.400581, y: 0.014706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1097939031ec3b6f4cee26d9e4ca7b56
+      internalID: 4778838623720561594
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-138
+      rect:
+        serializedVersion: 2
+        x: 1365
+        y: 3296
+        width: 137
+        height: 235
+      alignment: 9
+      pivot: {x: 0.480146, y: 0.008511}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adad49ba88cb39101ce82f8cc03e6e1c
+      internalID: -880386913285072841
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-384
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 2869
+        width: 205
+        height: 186
+      alignment: 9
+      pivot: {x: 0.467073, y: 0.005376}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95303a400fd34a2f5e2b9145ec96b1cc
+      internalID: 6905576566972561145
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-139
+      rect:
+        serializedVersion: 2
+        x: 719
+        y: 3066
+        width: 244
+        height: 205
+      alignment: 9
+      pivot: {x: 0.698443, y: 0.009756}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6f2610c0634dfee3ac6a464f1eb1118
+      internalID: 6686498338631994794
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-385
+      rect:
+        serializedVersion: 2
+        x: 3041
+        y: 3309
+        width: 218
+        height: 222
+      alignment: 9
+      pivot: {x: 0.082018, y: 0.009009}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0dd7821c687ce37399acc3f3cce675c
+      internalID: -607466925326171164
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-386
+      rect:
+        serializedVersion: 2
+        x: 1510
+        y: 3298
+        width: 249
+        height: 233
+      alignment: 9
+      pivot: {x: 0.481486, y: 0.004292}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71be56c9f1c7f46e54a5f7f1531a7b85
+      internalID: 1032584466725759671
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-387
+      rect:
+        serializedVersion: 2
+        x: 2616
+        y: 3825
+        width: 199
+        height: 267
+      alignment: 9
+      pivot: {x: 0.584874, y: 0.007491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5781bbbc264f47b525d29e9d2528def0
+      internalID: 7067180583550409780
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-140
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 2869
+        width: 160
+        height: 186
+      alignment: 9
+      pivot: {x: 0.170375, y: 0.005376}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb97e03bdf06259d3dafa4d169b18368
+      internalID: -7263147799463829178
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-388
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 2005
+        width: 106
+        height: 88
+      alignment: 9
+      pivot: {x: 0.609811, y: 0.022727}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fca745d578e0f35eaf974031c9bcc68c
+      internalID: 2968696611884970287
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-389
+      rect:
+        serializedVersion: 2
+        x: 3667
+        y: 2530
+        width: 121
+        height: 148
+      alignment: 9
+      pivot: {x: 0.714711, y: 0.013514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce222c7eb0370f76d4d518129658fc34
+      internalID: 3829148841863335973
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-390
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 2868
+        width: 220
+        height: 187
+      alignment: 9
+      pivot: {x: 0.356682, y: 0.010695}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e57d403e2fc78a1cf3bc11d6e5fe4151
+      internalID: 1672182416401010754
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-391
+      rect:
+        serializedVersion: 2
+        x: 3040
+        y: 2527
+        width: 145
+        height: 151
+      alignment: 9
+      pivot: {x: 0.309655, y: -0.006623}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd2cd4c0f1db0526dc596c240261028f
+      internalID: -7532640293286455188
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-392
+      rect:
+        serializedVersion: 2
+        x: 2186
+        y: 3071
+        width: 178
+        height: 200
+      alignment: 9
+      pivot: {x: 0.600787, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac984f2aaae7ad684ebf5184d9c562a3
+      internalID: 7648476979898051679
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-141
+      rect:
+        serializedVersion: 2
+        x: 3565
+        y: 2697
+        width: 160
+        height: 163
+      alignment: 9
+      pivot: {x: 0.635563, y: 0.01227}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc663135a32301170d54851d56fd7474
+      internalID: 7533373348566441981
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-142
+      rect:
+        serializedVersion: 2
+        x: 2519
+        y: 3306
+        width: 148
+        height: 225
+      alignment: 9
+      pivot: {x: 0.182162, y: 0.008889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c5e3493aaafff1c4b194e08547ff0da
+      internalID: -6523071869934215049
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-393
+      rect:
+        serializedVersion: 2
+        x: 2158
+        y: 2231
+        width: 147
+        height: 123
+      alignment: 9
+      pivot: {x: 0.17483, y: 0.01626}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41d193eaf3a6060c6d7998462bc976f6
+      internalID: 955273429235101775
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-394
+      rect:
+        serializedVersion: 2
+        x: 4064
+        y: 2644
+        width: 25
+        height: 34
+      alignment: 9
+      pivot: {x: 0.47, y: 0.058824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bb9d1b37dabc6ba510ccaec8342a200
+      internalID: -7712442944772137720
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-395
+      rect:
+        serializedVersion: 2
+        x: 1779
+        y: 3791
+        width: 256
+        height: 301
+      alignment: 9
+      pivot: {x: 0.106523, y: -0.003322}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46a419accb2f3f2f72dd0a8077ad5879
+      internalID: 640699927184096179
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-396
+      rect:
+        serializedVersion: 2
+        x: 3849
+        y: 2063
+        width: 37
+        height: 30
+      alignment: 9
+      pivot: {x: 0.482973, y: 0.033333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c68566147a38418bfac48c61ef39054
+      internalID: -4486154750862791222
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-397
+      rect:
+        serializedVersion: 2
+        x: 3168
+        y: 2122
+        width: 91
+        height: 94
+      alignment: 9
+      pivot: {x: 0.415934, y: 0.021277}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d2c822dc03875bd35e42b836bb6a2e1
+      internalID: 7037062923436184479
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-143
+      rect:
+        serializedVersion: 2
+        x: 1247
+        y: 3069
+        width: 118
+        height: 202
+      alignment: 9
+      pivot: {x: 0.68661, y: 0.009901}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 481b66adb82b545133185de01a7e6bf9
+      internalID: -9202535833686871727
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-398
+      rect:
+        serializedVersion: 2
+        x: 3193
+        y: 2527
+        width: 104
+        height: 151
+      alignment: 9
+      pivot: {x: 0.440096, y: 0.013245}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26f037ca1267d24609e4ba3ea7902b0f
+      internalID: -3136707934930066971
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-399
+      rect:
+        serializedVersion: 2
+        x: 2861
+        y: 2119
+        width: 155
+        height: 97
+      alignment: 9
+      pivot: {x: 0.900194, y: -0.474227}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e094ccebf16553db4aef40daf941667f
+      internalID: 140849586442983401
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-400
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 2224
+        width: 202
+        height: 130
+      alignment: 9
+      pivot: {x: 0.362772, y: 0.015385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9697a8c80db4de66c220582881023bb
+      internalID: -2654829249909098870
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-401
+      rect:
+        serializedVersion: 2
+        x: 3752
+        y: 2060
+        width: 51
+        height: 33
+      alignment: 9
+      pivot: {x: 0.646078, y: 0.030303}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ab34da82fa3b624606ad26eb23f8ae9
+      internalID: -5439909463868515109
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-402
+      rect:
+        serializedVersion: 2
+        x: 4049
+        y: 2165
+        width: 38
+        height: 51
+      alignment: 9
+      pivot: {x: 0.492632, y: -0.392157}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0361fd13067ac637f8de2f65b0acafae
+      internalID: -2316299159613286592
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-403
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 2227
+        width: 153
+        height: 127
+      alignment: 9
+      pivot: {x: 0.341307, y: 0.015748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd74f47401159de454242d1af22cae64
+      internalID: -1060496315109474253
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-404
+      rect:
+        serializedVersion: 2
+        x: 3811
+        y: 2061
+        width: 30
+        height: 32
+      alignment: 9
+      pivot: {x: 0.540667, y: 0.03125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de7592e882d8ff7794fa4649dcc36889
+      internalID: -4784135679203825030
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-405
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 2228
+        width: 141
+        height: 126
+      alignment: 9
+      pivot: {x: 0.841135, y: -0.087302}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fff028662b052cc08e07578a7378703
+      internalID: 1587382490533925300
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-144
+      rect:
+        serializedVersion: 2
+        x: 3733
+        y: 2697
+        width: 182
+        height: 163
+      alignment: 9
+      pivot: {x: 0.682363, y: 0.01227}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 491571532f99c09a9c37fa3c8ab5940c
+      internalID: 2081853697754969205
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-406
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 2101
+        width: 163
+        height: 115
+      alignment: 9
+      pivot: {x: 0.375583, y: 0.017391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40ff18bd717ca8434943ad2718217757
+      internalID: -5702444420261239520
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-407
+      rect:
+        serializedVersion: 2
+        x: 2804
+        y: 2526
+        width: 228
+        height: 152
+      alignment: 9
+      pivot: {x: 0.637851, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2876e655b60974e009f78f231fb24d45
+      internalID: 1569523243715172357
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-145
+      rect:
+        serializedVersion: 2
+        x: 2583
+        y: 2524
+        width: 213
+        height: 154
+      alignment: 9
+      pivot: {x: 0.723897, y: 0.012987}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3e588ac8b749c642949a51f3098f9c6
+      internalID: 344811198535927783
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-408
+      rect:
+        serializedVersion: 2
+        x: 2528
+        y: 2233
+        width: 86
+        height: 121
+      alignment: 9
+      pivot: {x: 0.046512, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b76250a4aca847f022400bd351fde17
+      internalID: -3225548421491995054
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-409
+      rect:
+        serializedVersion: 2
+        x: 3959
+        y: 2125
+        width: 82
+        height: 91
+      alignment: 9
+      pivot: {x: 0.560732, y: 0.021978}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02f0091d174ce0385af7257881db0432
+      internalID: -168333675231341251
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-410
+      rect:
+        serializedVersion: 2
+        x: 1035
+        y: 2520
+        width: 89
+        height: 158
+      alignment: 9
+      pivot: {x: 0.192135, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 588354a406996c6dca229cb8156fe4cf
+      internalID: -655356947166844554
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-146
+      rect:
+        serializedVersion: 2
+        x: 1373
+        y: 3069
+        width: 154
+        height: 202
+      alignment: 9
+      pivot: {x: 0.396753, y: 0.009901}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b3a02175fce83744b263743fdd850f7
+      internalID: 1916524394858257570
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-411
+      rect:
+        serializedVersion: 2
+        x: 2253
+        y: 2017
+        width: 190
+        height: 76
+      alignment: 9
+      pivot: {x: 0.659789, y: 0.026316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abe9a9cd29c1e9aa90cb6a781fa732b4
+      internalID: -3634549719403191683
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-412
+      rect:
+        serializedVersion: 2
+        x: 1065
+        y: 2107
+        width: 193
+        height: 109
+      alignment: 9
+      pivot: {x: 0.512591, y: 0.018349}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f7eacbb829c7a8ab64bf069d46bbdb6
+      internalID: 9072072770001298301
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-413
+      rect:
+        serializedVersion: 2
+        x: 4035
+        y: 2067
+        width: 33
+        height: 26
+      alignment: 9
+      pivot: {x: 0.484848, y: 0.038462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec7dbf262a00cd57f58859c8c82a8739
+      internalID: -1731608874833868469
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-147
+      rect:
+        serializedVersion: 2
+        x: 2051
+        y: 2693
+        width: 99
+        height: 167
+      alignment: 9
+      pivot: {x: 0.182929, y: 0.011976}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2b27747105e5d862281f1622c11b439
+      internalID: 8448443673957454335
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-414
+      rect:
+        serializedVersion: 2
+        x: 3441
+        y: 2880
+        width: 220
+        height: 175
+      alignment: 9
+      pivot: {x: 0.411227, y: 0.011429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11d3cbc766efd5128b2116a9f498b1dd
+      internalID: 322829187835543599
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-148
+      rect:
+        serializedVersion: 2
+        x: 1535
+        y: 3069
+        width: 165
+        height: 202
+      alignment: 9
+      pivot: {x: 0.518848, y: 0.009901}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6fddd323b5f9334885349b781a3c9c1
+      internalID: -8324818545649010643
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-415
+      rect:
+        serializedVersion: 2
+        x: 3984
+        y: 2066
+        width: 43
+        height: 27
+      alignment: 9
+      pivot: {x: 0.614419, y: -0.074074}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f010e99b0368b3dd48a2a67aff43d2b
+      internalID: -6274718177172859375
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-416
+      rect:
+        serializedVersion: 2
+        x: 3456
+        y: 2373
+        width: 83
+        height: 135
+      alignment: 9
+      pivot: {x: 0.641446, y: 0.014815}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c694490d4b47391869a0b4479fd8c3bf
+      internalID: -8225777924898168749
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-149
+      rect:
+        serializedVersion: 2
+        x: 2879
+        y: 3078
+        width: 183
+        height: 193
+      alignment: 9
+      pivot: {x: 0.523388, y: 0.010363}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e541a5ab9165fd27bdf48ba7cbb72a02
+      internalID: -2168751925044462942
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-417
+      rect:
+        serializedVersion: 2
+        x: 2497
+        y: 2694
+        width: 178
+        height: 166
+      alignment: 9
+      pivot: {x: 0.295169, y: 0.012048}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b06f0708e0d610573dd53c91cc55ff1
+      internalID: -4170649830532015379
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-418
+      rect:
+        serializedVersion: 2
+        x: 3547
+        y: 2373
+        width: 306
+        height: 135
+      alignment: 9
+      pivot: {x: 0.612582, y: 0.007407}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3021350f669f95fbf72ef5748f179915
+      internalID: -7061130593691370948
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-419
+      rect:
+        serializedVersion: 2
+        x: 2313
+        y: 2232
+        width: 207
+        height: 122
+      alignment: 9
+      pivot: {x: 0.243237, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 767a24fbda337a0f42953d5cafc32f85
+      internalID: -8492605714664523594
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-420
+      rect:
+        serializedVersion: 2
+        x: 1266
+        y: 2107
+        width: 133
+        height: 109
+      alignment: 9
+      pivot: {x: 0.610301, y: 0.018349}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae329e61cbe096325c2a6221d4b91b89
+      internalID: -4262350434789152637
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-421
+      rect:
+        serializedVersion: 2
+        x: 1916
+        y: 2015
+        width: 178
+        height: 78
+      alignment: 9
+      pivot: {x: 0.377303, y: 0.012821}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31f5923d93dba18317ae31460148813b
+      internalID: -281010785736473770
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-150
+      rect:
+        serializedVersion: 2
+        x: 1750
+        y: 2521
+        width: 154
+        height: 157
+      alignment: 9
+      pivot: {x: 0.472532, y: 0.012739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a84c20e54a5c42e01efbfa0aea240217
+      internalID: 339853527197094330
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-422
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 2005
+        width: 92
+        height: 88
+      alignment: 9
+      pivot: {x: 0.579674, y: 0.022727}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9e7a4d819cbdf852f10fdc7d285f6d3
+      internalID: -6636462207124803683
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-423
+      rect:
+        serializedVersion: 2
+        x: 1799
+        y: 2875
+        width: 296
+        height: 180
+      alignment: 9
+      pivot: {x: 0.429054, y: -0.077778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e48e8e3b2eb5a3fd9091d9bdd5beebb4
+      internalID: 9150842743201565002
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-424
+      rect:
+        serializedVersion: 2
+        x: 2636
+        y: 2019
+        width: 161
+        height: 74
+      alignment: 9
+      pivot: {x: 0.456398, y: -0.013514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 723b49004f9ccf90be85cf2088614154
+      internalID: 6121908958750527309
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-151
+      rect:
+        serializedVersion: 2
+        x: 1101
+        y: 3755
+        width: 130
+        height: 337
+      alignment: 9
+      pivot: {x: 0.500692, y: 0.005935}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e917e8b4310ff14bc599c4c15641de21
+      internalID: -1676660516985437387
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-152
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 2518
+        width: 211
+        height: 160
+      alignment: 9
+      pivot: {x: 0.618578, y: 0.0125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56cdda2cb9af2c7a2b6db3bc7b9ae5e8
+      internalID: 6494883636993052652
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-425
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 2689
+        width: 165
+        height: 171
+      alignment: 9
+      pivot: {x: 0.502848, y: 0.011696}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 921747b855b77eba5c694d2a42442880
+      internalID: 6357894889254843941
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-153
+      rect:
+        serializedVersion: 2
+        x: 1817
+        y: 2692
+        width: 226
+        height: 168
+      alignment: 9
+      pivot: {x: 0.756858, y: 0.005952}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a97f9d418ac82867a74ad5b7394e47f
+      internalID: 2832683226077958073
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-154
+      rect:
+        serializedVersion: 2
+        x: 3070
+        y: 3078
+        width: 118
+        height: 193
+      alignment: 9
+      pivot: {x: 0.188305, y: 0.010363}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4f5f92298585782c57cfc1ba3c5b55e
+      internalID: -5393871693812066807
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-426
+      rect:
+        serializedVersion: 2
+        x: 2572
+        y: 2878
+        width: 317
+        height: 177
+      alignment: 9
+      pivot: {x: 0.198991, y: 0.00565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 621ef8573c3b4293fcfe83c3ebdf39b3
+      internalID: 2955415154280218391
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-427
+      rect:
+        serializedVersion: 2
+        x: 3671
+        y: 2055
+        width: 35
+        height: 38
+      alignment: 9
+      pivot: {x: 0.278857, y: 0.026316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d655c63945f70d00ba0b0df25add8a2
+      internalID: 632018878578155524
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-428
+      rect:
+        serializedVersion: 2
+        x: 1510
+        y: 2111
+        width: 108
+        height: 105
+      alignment: 9
+      pivot: {x: 0.169815, y: -0.209524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f189b75da94266de869b643ad12f0e30
+      internalID: -7714045444639099745
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-155
+      rect:
+        serializedVersion: 2
+        x: 3916
+        y: 2238
+        width: 106
+        height: 116
+      alignment: 9
+      pivot: {x: 0.319151, y: 0.017241}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccd5c6496354f9873ed35faebca131f6
+      internalID: -2764578494997011565
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-429
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 2004
+        width: 161
+        height: 89
+      alignment: 9
+      pivot: {x: 0.328385, y: 0.011236}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 076469a6f790709600a67cb0a6d5818c
+      internalID: 2757100750018725347
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-156
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 2869
+        width: 156
+        height: 186
+      alignment: 9
+      pivot: {x: 0.559359, y: 0.010753}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acb78f433964675a7e2027e084394109
+      internalID: -6627080258806889612
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-430
+      rect:
+        serializedVersion: 2
+        x: 1948
+        y: 2114
+        width: 138
+        height: 102
+      alignment: 9
+      pivot: {x: 0.61058, y: 0.019608}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28b9ce39c347e4ff49f309bafabb00d3
+      internalID: -2223153390541187623
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-157
+      rect:
+        serializedVersion: 2
+        x: 3094
+        y: 2372
+        width: 136
+        height: 136
+      alignment: 9
+      pivot: {x: 0.509706, y: 0.014706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 790cd5c0b0d6102801645b6c70d031f4
+      internalID: -3557871146222508307
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-158
+      rect:
+        serializedVersion: 2
+        x: 3922
+        y: 2530
+        width: 105
+        height: 148
+      alignment: 9
+      pivot: {x: 0.288667, y: 0.013514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f2683eec922426c9e7b0d9eb7299108
+      internalID: -2340755370879960837
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-431
+      rect:
+        serializedVersion: 2
+        x: 3196
+        y: 3078
+        width: 293
+        height: 193
+      alignment: 9
+      pivot: {x: 0.416894, y: 0.010363}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 714a6da1b81231a7e674eb5fc2e04ae1
+      internalID: 3572153304525614068
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-159
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 2005
+        width: 193
+        height: 88
+      alignment: 9
+      pivot: {x: 0.29342, y: 0.022727}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 164cc08adf5b50162cd3e4c304fb4202
+      internalID: 3201065047082448007
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-160
+      rect:
+        serializedVersion: 2
+        x: 3721
+        y: 3320
+        width: 273
+        height: 211
+      alignment: 9
+      pivot: {x: 0.832381, y: 0.009479}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d821b894f11d94352e765bba9549f189
+      internalID: -16918982388422452
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-161
+      rect:
+        serializedVersion: 2
+        x: 2055
+        y: 2369
+        width: 100
+        height: 139
+      alignment: 9
+      pivot: {x: 0.5915, y: 0.014388}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d0cdba18c2f36695a6a457bd5f96cf6
+      internalID: -7971488730753877118
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-162
+      rect:
+        serializedVersion: 2
+        x: 2163
+        y: 2369
+        width: 237
+        height: 139
+      alignment: 9
+      pivot: {x: 0.230422, y: 0.014388}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af07fbe12c7ad6b6501761cf91d8db31
+      internalID: 5287736844668763902
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-163
+      rect:
+        serializedVersion: 2
+        x: 2622
+        y: 2233
+        width: 163
+        height: 121
+      alignment: 9
+      pivot: {x: 0.439264, y: 0.016529}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f278bbfaf62d7dbdfa0fe916bdd36df
+      internalID: -2665551961491062833
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-164
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 2224
+        width: 169
+        height: 130
+      alignment: 9
+      pivot: {x: 0.61432, y: 0.015385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb5be81be18c4b4596f3cb8f49e0699a
+      internalID: 8121189401086400151
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-432
+      rect:
+        serializedVersion: 2
+        x: 1341
+        y: 2691
+        width: 217
+        height: 169
+      alignment: 9
+      pivot: {x: 0.371567, y: 0.011834}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5cd883f8285bb9aff4474659d09f17b
+      internalID: 764406385686219944
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-165
+      rect:
+        serializedVersion: 2
+        x: 2793
+        y: 2233
+        width: 103
+        height: 121
+      alignment: 9
+      pivot: {x: 0.483398, y: 0.016529}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1d97700acc74ac55a603dc68f7dcc9b
+      internalID: 8865400833959321454
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-166
+      rect:
+        serializedVersion: 2
+        x: 1062
+        y: 2367
+        width: 220
+        height: 141
+      alignment: 9
+      pivot: {x: 0.413955, y: 0.014184}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 437cbbb3e0f87f2449b4d5475a61a10b
+      internalID: 8719701179335892433
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-433
+      rect:
+        serializedVersion: 2
+        x: 692
+        y: 2006
+        width: 91
+        height: 87
+      alignment: 9
+      pivot: {x: 0.470659, y: 0.022989}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa6b53a35466bd8a1869f1af6552fb21
+      internalID: 5960071844309788698
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-167
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 2516
+        width: 171
+        height: 162
+      alignment: 9
+      pivot: {x: 0.428304, y: 0.012346}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ef5ea864d2f70666b34f8dbe72ba226
+      internalID: 8815747776261293841
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-168
+      rect:
+        serializedVersion: 2
+        x: 3267
+        y: 3316
+        width: 103
+        height: 215
+      alignment: 9
+      pivot: {x: 0.575728, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73a662a4c534c4ea886ed46ef4341e9d
+      internalID: 3021423026720244120
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-434
+      rect:
+        serializedVersion: 2
+        x: 3669
+        y: 2880
+        width: 166
+        height: 175
+      alignment: 9
+      pivot: {x: 0.894157, y: 0.011429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4abc24a4b9a80024e5c33bab8442a54b
+      internalID: -280442137443637725
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-169
+      rect:
+        serializedVersion: 2
+        x: 2408
+        y: 2369
+        width: 141
+        height: 139
+      alignment: 9
+      pivot: {x: 0.631631, y: 0.014388}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ffc59e6f1d4baeaf8f8598be641c2b7
+      internalID: -4652106189903994064
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-170
+      rect:
+        serializedVersion: 2
+        x: 1566
+        y: 2691
+        width: 121
+        height: 169
+      alignment: 9
+      pivot: {x: 0.451157, y: 0.011834}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31fd36f3c2f09a1ed4dd27f0586e2805
+      internalID: -6194841125013557021
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-171
+      rect:
+        serializedVersion: 2
+        x: 646
+        y: 2688
+        width: 238
+        height: 172
+      alignment: 9
+      pivot: {x: 0.463067, y: 0.011628}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e5bcde50c7ffc1f53efbc23640f61ca
+      internalID: 8312500813385674217
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-435
+      rect:
+        serializedVersion: 2
+        x: 1262
+        y: 2873
+        width: 292
+        height: 182
+      alignment: 9
+      pivot: {x: 0.476062, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a78cc51c1739aa64a96433b877b5da67
+      internalID: 8804723405752855686
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-172
+      rect:
+        serializedVersion: 2
+        x: 2103
+        y: 2876
+        width: 218
+        height: 179
+      alignment: 9
+      pivot: {x: 0.346881, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7edcd3563d30b79c24a2b865ddc6378e
+      internalID: 5680812869637490045
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-173
+      rect:
+        serializedVersion: 2
+        x: 2158
+        y: 2693
+        width: 331
+        height: 167
+      alignment: 9
+      pivot: {x: 0.442175, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 750ed1924c208f2db5e9f6ae4bea3cac
+      internalID: 7201799911145146330
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-174
+      rect:
+        serializedVersion: 2
+        x: 3361
+        y: 2696
+        width: 196
+        height: 164
+      alignment: 9
+      pivot: {x: 0.364133, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c94de770eb802ea0be36004c5dba58d
+      internalID: -5258268954265884767
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-175
+      rect:
+        serializedVersion: 2
+        x: 3923
+        y: 2699
+        width: 123
+        height: 161
+      alignment: 9
+      pivot: {x: 0.541789, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64f3fc924f149208d18f7e343945b175
+      internalID: -352678988357125507
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-176
+      rect:
+        serializedVersion: 2
+        x: 3355
+        y: 2236
+        width: 172
+        height: 118
+      alignment: 9
+      pivot: {x: 0.234186, y: 0.016949}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77c520122807aff461a4055631df4c0a
+      internalID: -7902029384749145621
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-436
+      rect:
+        serializedVersion: 2
+        x: 1912
+        y: 2523
+        width: 172
+        height: 155
+      alignment: 9
+      pivot: {x: 0.348081, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03aed4e8a273a6664909298b44ece509
+      internalID: 8380478212365128673
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-437
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 2224
+        width: 133
+        height: 130
+      alignment: 9
+      pivot: {x: 0.264511, y: 0.015385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0ff1bd58505e1e11280faad7e2186a1
+      internalID: 2315504668911551106
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-438
+      rect:
+        serializedVersion: 2
+        x: 2451
+        y: 2017
+        width: 94
+        height: 76
+      alignment: 9
+      pivot: {x: 0.553298, y: 0.026316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b8e67a81aa3df42bf110b3f39621eb3
+      internalID: -2747415091983531089
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-439
+      rect:
+        serializedVersion: 2
+        x: 3535
+        y: 2236
+        width: 220
+        height: 118
+      alignment: 9
+      pivot: {x: 0.4685, y: 0.016949}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8413d4e147e01dfbad46f97bd613659e
+      internalID: 1766412027750175072
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-177
+      rect:
+        serializedVersion: 2
+        x: 3861
+        y: 2374
+        width: 196
+        height: 134
+      alignment: 9
+      pivot: {x: 0.454082, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d543f45d9d8a6cb8773bbf142ad8bf1f
+      internalID: 4498324663970511935
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-178
+      rect:
+        serializedVersion: 2
+        x: 1407
+        y: 2110
+        width: 95
+        height: 106
+      alignment: 9
+      pivot: {x: 0.569368, y: 0.018868}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07aa4a1a6aaff422fc8c817fd9df028c
+      internalID: -2251508686161759213
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-440
+      rect:
+        serializedVersion: 2
+        x: 1613
+        y: 2230
+        width: 166
+        height: 124
+      alignment: 9
+      pivot: {x: 0.381084, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bafc28695e47e039cca4959655695f1
+      internalID: 7196585549314024048
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-179
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 2103
+        width: 255
+        height: 113
+      alignment: 9
+      pivot: {x: 0.47949, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2196a9990308d10dab3a7de6b772e28
+      internalID: -1311233753186995629
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-180
+      rect:
+        serializedVersion: 2
+        x: 1626
+        y: 2112
+        width: 178
+        height: 104
+      alignment: 9
+      pivot: {x: 0.532191, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3052a7c205bf924c43ebe7f1ca83df95
+      internalID: -780448310983206858
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-441
+      rect:
+        serializedVersion: 2
+        x: 4012
+        y: 2954
+        width: 73
+        height: 101
+      alignment: 9
+      pivot: {x: 0.536575, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ac2b85648231b8902933aeb9ff5b001
+      internalID: -3464123535636441625
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-442
+      rect:
+        serializedVersion: 2
+        x: 2454
+        y: 2118
+        width: 106
+        height: 98
+      alignment: 9
+      pivot: {x: 0.510472, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 100fe021e99da8c67d0944c548e97229
+      internalID: -8391908703662393557
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-443
+      rect:
+        serializedVersion: 2
+        x: 3024
+        y: 2121
+        width: 136
+        height: 95
+      alignment: 9
+      pivot: {x: 0.389926, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 193d1978e25f3f154ae8e21ce79ed76d
+      internalID: -1856017357112610182
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-iglaste-181
+      rect:
+        serializedVersion: 2
+        x: 3537
+        y: 2124
+        width: 202
+        height: 92
+      alignment: 9
+      pivot: {x: 0.414604, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 219e7fd4de5bb09020219213320647f8
+      internalID: -4541712363606943451
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-444
+      rect:
+        serializedVersion: 2
+        x: 1308
+        y: 2008
+        width: 152
+        height: 85
+      alignment: 9
+      pivot: {x: 0.628289, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a552ae92782dc2b26359bb990341a668
+      internalID: 4635859707640218154
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-445
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 2007
+        width: 196
+        height: 86
+      alignment: 9
+      pivot: {x: 0.513469, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 456784bf8475fb69a60c836c0b7f4204
+      internalID: -8588376175490019580
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-446
+      rect:
+        serializedVersion: 2
+        x: 2102
+        y: 2016
+        width: 143
+        height: 77
+      alignment: 9
+      pivot: {x: 0.527972, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81ecb94a382396249f0dea55d13def35
+      internalID: -1817122209580905446
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-447
+      rect:
+        serializedVersion: 2
+        x: 2805
+        y: 2022
+        width: 168
+        height: 71
+      alignment: 9
+      pivot: {x: 0.589345, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3efb5e45e95bb7795e00bdec2e775e55
+      internalID: -8792127161159793441
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-448
+      rect:
+        serializedVersion: 2
+        x: 2981
+        y: 2025
+        width: 118
+        height: 68
+      alignment: 9
+      pivot: {x: 0.457542, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 612fc0e4379bdfd297d454906eedbc00
+      internalID: 291918454766839982
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 2ff100d5ed790d3554269205729b6e43
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      donice-15a: -5468821435669635103
+      donice-15b: -4507203824727806932
+      drogowskaz-e: -2596291565396967680
+      drogowskaz-nw: -1650802131300572736
+      drogowskaz-sw: -9004358546280619522
+      drzewo-iglaste-112: -1998112508757411347
+      drzewo-iglaste-113: 2608870811596284098
+      drzewo-iglaste-114: 7824743198594966020
+      drzewo-iglaste-115: -2399552368295219852
+      drzewo-iglaste-116: 2165798952909872246
+      drzewo-iglaste-117: 843340032173457170
+      drzewo-iglaste-118: -3001404450528405258
+      drzewo-iglaste-119: -6338110785245612300
+      drzewo-iglaste-120: -4559347170769012004
+      drzewo-iglaste-121: -4333807642376284684
+      drzewo-iglaste-122: 3718689512303113672
+      drzewo-iglaste-123: 4388075607798891857
+      drzewo-iglaste-124: -4756699831276770103
+      drzewo-iglaste-125: 3602765733642326261
+      drzewo-iglaste-126: 937269792579154184
+      drzewo-iglaste-127: -4193524604745804393
+      drzewo-iglaste-128: -3299479172473575062
+      drzewo-iglaste-129: 1157599146236880189
+      drzewo-iglaste-130: 620612785248423639
+      drzewo-iglaste-131: 3022621861009156473
+      drzewo-iglaste-132: 2037031998388751724
+      drzewo-iglaste-133: 8661779867340088491
+      drzewo-iglaste-134: -7455830284320626077
+      drzewo-iglaste-135: -6962578307452968790
+      drzewo-iglaste-136: -281690523502773226
+      drzewo-iglaste-137: 3036084025008889217
+      drzewo-iglaste-138: -880386913285072841
+      drzewo-iglaste-139: 6686498338631994794
+      drzewo-iglaste-140: -7263147799463829178
+      drzewo-iglaste-141: 7533373348566441981
+      drzewo-iglaste-142: -6523071869934215049
+      drzewo-iglaste-143: -9202535833686871727
+      drzewo-iglaste-144: 2081853697754969205
+      drzewo-iglaste-145: 344811198535927783
+      drzewo-iglaste-146: 1916524394858257570
+      drzewo-iglaste-147: 8448443673957454335
+      drzewo-iglaste-148: -8324818545649010643
+      drzewo-iglaste-149: -2168751925044462942
+      drzewo-iglaste-150: 339853527197094330
+      drzewo-iglaste-151: -1676660516985437387
+      drzewo-iglaste-152: 6494883636993052652
+      drzewo-iglaste-153: 2832683226077958073
+      drzewo-iglaste-154: -5393871693812066807
+      drzewo-iglaste-155: -2764578494997011565
+      drzewo-iglaste-156: -6627080258806889612
+      drzewo-iglaste-157: -3557871146222508307
+      drzewo-iglaste-158: -2340755370879960837
+      drzewo-iglaste-159: 3201065047082448007
+      drzewo-iglaste-160: -16918982388422452
+      drzewo-iglaste-161: -7971488730753877118
+      drzewo-iglaste-162: 5287736844668763902
+      drzewo-iglaste-163: -2665551961491062833
+      drzewo-iglaste-164: 8121189401086400151
+      drzewo-iglaste-165: 8865400833959321454
+      drzewo-iglaste-166: 8719701179335892433
+      drzewo-iglaste-167: 8815747776261293841
+      drzewo-iglaste-168: 3021423026720244120
+      drzewo-iglaste-169: -4652106189903994064
+      drzewo-iglaste-170: -6194841125013557021
+      drzewo-iglaste-171: 8312500813385674217
+      drzewo-iglaste-172: 5680812869637490045
+      drzewo-iglaste-173: 7201799911145146330
+      drzewo-iglaste-174: -5258268954265884767
+      drzewo-iglaste-175: -352678988357125507
+      drzewo-iglaste-176: -7902029384749145621
+      drzewo-iglaste-177: 4498324663970511935
+      drzewo-iglaste-178: -2251508686161759213
+      drzewo-iglaste-179: -1311233753186995629
+      drzewo-iglaste-180: -780448310983206858
+      drzewo-iglaste-181: -4541712363606943451
+      drzewo-lisciaste-319: -5791778976495427962
+      drzewo-lisciaste-321: 5971083832252317361
+      drzewo-lisciaste-323: -6742855119221891333
+      drzewo-lisciaste-326: -1689174682423523458
+      drzewo-lisciaste-328: 580620140099194380
+      drzewo-lisciaste-331: 7357818388072635667
+      drzewo-lisciaste-332: -4526433636726925878
+      drzewo-lisciaste-333: 1706407775259858985
+      drzewo-lisciaste-334: -8639181475462965712
+      drzewo-lisciaste-335: 1227264901607626537
+      drzewo-lisciaste-336: 3536892351972928008
+      drzewo-lisciaste-337: 7832341011459758844
+      drzewo-lisciaste-338: -7518584580895711639
+      drzewo-lisciaste-339: -371033545673562738
+      drzewo-lisciaste-340: -2218026243388377525
+      drzewo-lisciaste-341: -2864092567912616683
+      drzewo-lisciaste-342: 1805270629007037162
+      drzewo-lisciaste-343: -3434252111459492879
+      drzewo-lisciaste-344: -3331500133357157905
+      drzewo-lisciaste-345: -533832079182961177
+      drzewo-lisciaste-346: 4175345606925006300
+      drzewo-lisciaste-347: -1503988485134809953
+      drzewo-lisciaste-348: 4293331804021138068
+      drzewo-lisciaste-349: -469569572964797270
+      drzewo-lisciaste-350: 5348319015034096155
+      drzewo-lisciaste-351: 5478172038243443781
+      drzewo-lisciaste-352: -4366748317776310574
+      drzewo-lisciaste-353: 4161750795728116197
+      drzewo-lisciaste-354: -7149293660539318908
+      drzewo-lisciaste-355: -6985986608152051077
+      drzewo-lisciaste-356: -1119185338257007951
+      drzewo-lisciaste-357: -8377555223768019980
+      drzewo-lisciaste-358: 2687664745215507437
+      drzewo-lisciaste-359: -4569701582458310049
+      drzewo-lisciaste-360: 4162298724884252275
+      drzewo-lisciaste-361: -6085038430836399971
+      drzewo-lisciaste-362: 1073633088004332104
+      drzewo-lisciaste-363: 4190709464536486091
+      drzewo-lisciaste-364: -275253980027729889
+      drzewo-lisciaste-365: 123998009170037705
+      drzewo-lisciaste-366: -3096573345530272657
+      drzewo-lisciaste-367: -3756491673599377827
+      drzewo-lisciaste-368: -8595624826135080180
+      drzewo-lisciaste-369: -30681158579484244
+      drzewo-lisciaste-370: 7697034082042654000
+      drzewo-lisciaste-371: -5191770243144195030
+      drzewo-lisciaste-372: 1798727407398675262
+      drzewo-lisciaste-373: -6213776689841942209
+      drzewo-lisciaste-374: 8791158093417317856
+      drzewo-lisciaste-375: -4037342852434862116
+      drzewo-lisciaste-376: 1267847169614527826
+      drzewo-lisciaste-377: -318341000110973530
+      drzewo-lisciaste-378: 336422340031103645
+      drzewo-lisciaste-379: -2027562062688817064
+      drzewo-lisciaste-380: -35325542500975414
+      drzewo-lisciaste-381: -1888233388266783626
+      drzewo-lisciaste-382: -2423600023284711768
+      drzewo-lisciaste-383: 4778838623720561594
+      drzewo-lisciaste-384: 6905576566972561145
+      drzewo-lisciaste-385: -607466925326171164
+      drzewo-lisciaste-386: 1032584466725759671
+      drzewo-lisciaste-387: 7067180583550409780
+      drzewo-lisciaste-388: 2968696611884970287
+      drzewo-lisciaste-389: 3829148841863335973
+      drzewo-lisciaste-390: 1672182416401010754
+      drzewo-lisciaste-391: -7532640293286455188
+      drzewo-lisciaste-392: 7648476979898051679
+      drzewo-lisciaste-393: 955273429235101775
+      drzewo-lisciaste-394: -7712442944772137720
+      drzewo-lisciaste-395: 640699927184096179
+      drzewo-lisciaste-396: -4486154750862791222
+      drzewo-lisciaste-397: 7037062923436184479
+      drzewo-lisciaste-398: -3136707934930066971
+      drzewo-lisciaste-399: 140849586442983401
+      drzewo-lisciaste-400: -2654829249909098870
+      drzewo-lisciaste-401: -5439909463868515109
+      drzewo-lisciaste-402: -2316299159613286592
+      drzewo-lisciaste-403: -1060496315109474253
+      drzewo-lisciaste-404: -4784135679203825030
+      drzewo-lisciaste-405: 1587382490533925300
+      drzewo-lisciaste-406: -5702444420261239520
+      drzewo-lisciaste-407: 1569523243715172357
+      drzewo-lisciaste-408: -3225548421491995054
+      drzewo-lisciaste-409: -168333675231341251
+      drzewo-lisciaste-410: -655356947166844554
+      drzewo-lisciaste-411: -3634549719403191683
+      drzewo-lisciaste-412: 9072072770001298301
+      drzewo-lisciaste-413: -1731608874833868469
+      drzewo-lisciaste-414: 322829187835543599
+      drzewo-lisciaste-415: -6274718177172859375
+      drzewo-lisciaste-416: -8225777924898168749
+      drzewo-lisciaste-417: -4170649830532015379
+      drzewo-lisciaste-418: -7061130593691370948
+      drzewo-lisciaste-419: -8492605714664523594
+      drzewo-lisciaste-420: -4262350434789152637
+      drzewo-lisciaste-421: -281010785736473770
+      drzewo-lisciaste-422: -6636462207124803683
+      drzewo-lisciaste-423: 9150842743201565002
+      drzewo-lisciaste-424: 6121908958750527309
+      drzewo-lisciaste-425: 6357894889254843941
+      drzewo-lisciaste-426: 2955415154280218391
+      drzewo-lisciaste-427: 632018878578155524
+      drzewo-lisciaste-428: -7714045444639099745
+      drzewo-lisciaste-429: 2757100750018725347
+      drzewo-lisciaste-430: -2223153390541187623
+      drzewo-lisciaste-431: 3572153304525614068
+      drzewo-lisciaste-432: 764406385686219944
+      drzewo-lisciaste-433: 5960071844309788698
+      drzewo-lisciaste-434: -280442137443637725
+      drzewo-lisciaste-435: 8804723405752855686
+      drzewo-lisciaste-436: 8380478212365128673
+      drzewo-lisciaste-437: 2315504668911551106
+      drzewo-lisciaste-438: -2747415091983531089
+      drzewo-lisciaste-439: 1766412027750175072
+      drzewo-lisciaste-440: 7196585549314024048
+      drzewo-lisciaste-441: -3464123535636441625
+      drzewo-lisciaste-442: -8391908703662393557
+      drzewo-lisciaste-443: -1856017357112610182
+      drzewo-lisciaste-444: 4635859707640218154
+      drzewo-lisciaste-445: -8588376175490019580
+      drzewo-lisciaste-446: -1817122209580905446
+      drzewo-lisciaste-447: -8792127161159793441
+      drzewo-lisciaste-448: 291918454766839982
+      kamien-s: 3829851273818868747
+      kamien-sw2: 4578092259479338093
+      kamienie-sw: 5678339986660864135
+      krzew-kwitnacy-015: 1867407254557099918
+      krzew-kwitnacy-016: 3301213795979040719
+      krzew-kwitnacy-017: 5215545915080437539
+      krzew-kwitnacy-018: 3965668817054206183
+      krzew-kwitnacy-019: -6755734829162971933
+      krzew-kwitnacy-020: 4762167310661750499
+      lodka: -7473300830157287635
+      oranzeria: -3794995829916694633
+      plot-15a: -1630218480039926125
+      plot-15b: 6815642145169980748
+      plot-15c: 951589925770357280
+      plot-1a: 8191663016505081307
+      plot-4a: -734612012586001423
+      pomost: 3255076882237777622
+      rabata-10: 9172287988775767024
+      rabata-15: -8263282362788981618
+      rabata-16: -1226528052339820460
+      rabata-9: -4433222606076662422
+      tab-1: 4327590330110159381
+      tab-10: -2342440209277597176
+      tab-12: 852451557845515316
+      tab-15: 3727064471250461105
+      tab-4: 1690738534678786722
+      tab-5: -5551300560962173849
+      tab-8: 2501722303776853969
+      tab-9: 6142297842755262055
+      tab-wkrotce: -1521575887186234471
+      trzcina-016: -5602985556255800482
+      trzcina-017: -3734785967778122825
+      trzcina-018: 87195964202481467
+      tunel-foliowy: 9217511960652185522
+      wiadro: 5257517812819545258
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData: '|EmberMapaV1'
+  assetBundleName:
+  assetBundleVariant:

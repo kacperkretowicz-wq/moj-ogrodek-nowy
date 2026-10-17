@@ -8,19 +8,49 @@ Wyjście: WORK/zycie.json (czyta unity.py),
          Assets/Art/Mapa/Zycie/strumien.png (maska wody i kierunek nurtu dla shadera wody),
          Docs/Evidence/Mapa/trasy-npc.png (podgląd tras).
 Trasy liczy A* po masce ścieżki (koszt poza ścieżką bardzo wysoki), potem upraszcza do punktów.
+Od 17.10.2026 A* omija też miejsca, gdzie postać zasłoniłyby obiekty stojące bliżej widza (korony drzew,
+stragan): koszt rośnie z udziałem zasłoniętej sylwetki (etykiety po czystych wycięciach z buduj.py).
 """
 import cv2
 import numpy as np
 from scipy import ndimage
 from skimage.graph import route_through_array
 
-from common import ART, EVIDENCE, TOOLS, WORK, ensure, load_json, save_json
+from common import OBRAZ, SCALE, ART, EVIDENCE, TOOLS, WORK, ensure, load_json, save_json
 
 W, H = 941, 1672
 
 
 def swiat(x, y):
     return [round((x - W / 2) / 100.0, 4), round((H / 2 - y) / 100.0, 4)]
+
+
+# Sylwetka postaci w pikselach zdjęcia 1x: szerokość ±7, wysokość 26 nad stopami (MapaNpc.wysokosc ≈ 0,26).
+SYLWETKA = (15, 27)
+
+
+def zaslony(meta):
+    """Udział sylwetki postaci stojącej w pikselu (x, y) zasłoniętej przez obiekty rysowane przed nią
+    (podstawa obiektu niżej niż stopy postaci albo obiekt „przod”). Wynik 1x, 0..1."""
+    sciezka_L = WORK / 'etykiety_czyste.npy'
+    L = np.load(sciezka_L if sciezka_L.exists() else WORK / 'etykiety.npy')
+    wynik = np.zeros(L.shape, np.float32)
+    sl = ndimage.find_objects(L)
+    sw, sh = SYLWETKA
+    for k, o in enumerate(meta, start=1):
+        if k - 1 >= len(sl) or sl[k - 1] is None:
+            continue
+        ys, xs = sl[k - 1]
+        y0, y1 = max(0, ys.start), min(H, ys.stop + sh)
+        x0, x1 = max(0, xs.start - sw), min(W, xs.stop + sw)
+        m = (L[y0:y1, x0:x1] == k).astype(np.float32)
+        # Okno sylwetki zakotwiczone w stopach (dół, środek): cv2.boxFilter z kotwicą.
+        pokr = cv2.boxFilter(m, -1, (sw, sh), anchor=(sw // 2, sh - 1), normalize=True, borderType=cv2.BORDER_CONSTANT)
+        podstawa = 10 ** 6 if o.get('przod') else o['podstawa'][1]
+        rzedy = np.arange(y0, y1)[:, None]
+        pokr[(rzedy >= podstawa).ravel(), :] = 0   # postać przed obiektem — obiekt jej nie zasłania
+        wynik[y0:y1, x0:x1] += pokr
+    return np.clip(wynik, 0, 1)
 
 
 def trasa(koszt, sciezka, punkty):
@@ -44,7 +74,7 @@ def trasa(koszt, sciezka, punkty):
 
 def jablko(img):
     """Najbardziej czerwone, okrągłe jabłko z korony jabłoni (zdjęcie 2x) → sprite z alfą."""
-    x0, y0, x1, y1 = 980, 80, 1300, 300  # sad Haliny u góry zdjęcia (2x)
+    x0, y0, x1, y1 = [v * SCALE for v in (490, 40, 650, 150)]  # sad Haliny u góry zdjęcia (piksele 1x · SCALE)
     sub = img[y0:y1, x0:x1].astype(np.int32)
     b, g, r = sub[..., 0], sub[..., 1], sub[..., 2]
     czerw = (r > 170) & (r - g > 90) & (r - b > 80)
@@ -53,7 +83,7 @@ def jablko(img):
     for i in range(1, n + 1):
         m = lab == i
         a = m.sum()
-        if a < 60 or a > 600:
+        if a < 15 * SCALE * SCALE or a > 150 * SCALE * SCALE:
             continue
         ys, xs = np.nonzero(m)
         h, w = np.ptp(ys) + 1, np.ptp(xs) + 1
@@ -107,6 +137,9 @@ def main():
     dist = ndimage.distance_transform_edt(sciezka)
     # Środkiem drogi taniej niż przy krawędzi; poza drogą bardzo drogo.
     koszt = np.where(sciezka, 1.0 + 4.0 / (1.0 + dist), 400.0).astype(np.float64)
+    # Zasłonięta sylwetka: od 15% coraz drożej (postać „znika pod teksturą”), pełna zasłona ≈ zejście ze ścieżki.
+    zas = zaslony(load_json(WORK / 'obiekty_seg.json'))
+    koszt += 450.0 * np.clip(zas - 0.15, 0, 1) ** 1.2
 
     kominy = []
     for o in spec['obiekty']:
@@ -118,7 +151,7 @@ def main():
         npc.append({'id': n['id'], 'wzor': n['wzor'], 'trasa': [swiat(x, y) for x, y in t],
                     'postoje': [swiat(x, y) for x, y in n['punkty']]})
 
-    img = cv2.imread(str(WORK / 'wzorzec_2x.png'), cv2.IMREAD_COLOR)
+    img = cv2.imread(str(OBRAZ), cv2.IMREAD_COLOR)
     out = ensure(ART / 'Zycie')
     cv2.imwrite(str(out / 'jablko.png'), jablko(img))
     cv2.imwrite(str(out / 'strumien.png'), strumien(pod['woda']))

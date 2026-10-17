@@ -23,6 +23,8 @@ Shader "MojOgrodek/Mapa Wiatr"
    float _MapaWiatrSila;
    float _MapaWiatrWysokosc;
    float4 _MapaPogoda;
+   // Stonowanie kolorów mapy (0 = kolory zdjęcia, 0,25 = o 25% mniej nasycone); MapaWiatr.odbarwienie.
+   float _MapaOdbarwienie;
    struct appdata { float4 vertex:POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; };
    struct v2f { float4 pos:SV_POSITION; fixed4 color:COLOR; float2 uv:TEXCOORD0; };
    v2f vert(appdata v)
@@ -50,6 +52,7 @@ Shader "MojOgrodek/Mapa Wiatr"
    {
     fixed4 c = tex2D(_MainTex, i.uv);
     c.rgb *= i.color.rgb;
+    c.rgb = lerp(c.rgb, dot(c.rgb, fixed3(0.299, 0.587, 0.114)).xxx, _MapaOdbarwienie);
     c.rgb *= c.a;
     return c;
    }

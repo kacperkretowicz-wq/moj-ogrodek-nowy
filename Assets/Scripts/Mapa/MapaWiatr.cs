@@ -11,6 +11,10 @@ namespace Ember.Mapa
     public sealed class MapaWiatr : MonoBehaviour
     {
         public Material material;
+        // Zwykłe sprite'y mapy (podłoże, rośliny rabat, postacie, efekty): ten sam ton (MojOgrodek/Mapa Ton).
+        public Material materialTon;
+        // Stonowanie kolorów całej mapy: 0 = kolory zdjęcia, 0,25 = o 25% mniej nasycone (prośba właściciela 17.10).
+        [Range(0f, 1f)] public float odbarwienie = 0.25f;
         // Przesunięcie czubka korony na wysokości odniesienia (świat; 0,01 = 1 px zdjęcia).
         public float sila = 0.011f;
         public float wysokosc = 0.9f;
@@ -32,6 +36,7 @@ namespace Ember.Mapa
             Shader.SetGlobalVector("_MapaPogoda", Vector4.one);
             Shader.SetGlobalFloat("_MapaWiatrSila", sila);
             Shader.SetGlobalFloat("_MapaWiatrWysokosc", wysokosc);
+            Shader.SetGlobalFloat("_MapaOdbarwienie", odbarwienie);
             if (!material || !material.shader || !material.shader.isSupported) return;
             foreach (var o in GetComponentsInChildren<MapaObiekt>(true))
             {
@@ -45,6 +50,16 @@ namespace Ember.Mapa
                     // Las poza zdjęciem: ton drzewa zapisany w kolorze sceny.
                     Dodaj(sr, sr.color.r, Faza(sr.transform.position));
                 }
+        }
+
+        void OnValidate() => Shader.SetGlobalFloat("_MapaOdbarwienie", odbarwienie);
+
+        // Sprite'y z domyślnym materiałem pod `korzen` (kopie postaci, efekty życia) dostają ton mapy.
+        public void Tonuj(GameObject korzen)
+        {
+            if (!korzen || !materialTon || !materialTon.shader || !materialTon.shader.isSupported) return;
+            foreach (var sr in korzen.GetComponentsInChildren<SpriteRenderer>(true))
+                if (sr.sharedMaterial == null || sr.sharedMaterial.shader.name == "Sprites/Default") sr.sharedMaterial = materialTon;
         }
 
         void OnDestroy()

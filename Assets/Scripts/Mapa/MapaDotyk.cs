@@ -16,6 +16,7 @@ namespace Ember.Mapa
 
         MapaObiekt[] obiekty;
         MapaNpc[] npc;
+        MapaZycie zycie;
         readonly Dictionary<Transform, float> drzewaCzas = new Dictionary<Transform, float>();
         int jablekDzis;
 
@@ -33,7 +34,7 @@ namespace Ember.Mapa
         public bool Obsluz(Vector2 p)
         {
             // Królik z deszczu: prezent przez NativeGarden.ClaimGuest (ta sama nagroda co w ogrodzie).
-            var zycie = GetComponent<MapaZycie>();
+            zycie ??= GetComponent<MapaZycie>();
             if (zycie && zycie.KrolikTrafiony(p)) { MapaGra.Instancja?.Dzwieki?.Touch(); return true; }
             // Postacie: przywitanie (animacja Greet) i rozmowa z istniejącego HUD ogrodu.
             npc ??= GetComponentsInChildren<MapaNpc>(true);
@@ -51,14 +52,66 @@ namespace Ember.Mapa
                 return true;
             }
             var o = Trafiony(p);
-            if (!o) return false;
-            bool roslina = MapaWiatr.Kolysze(o);
-            if (!roslina) return false; // budynki i tabliczki: panel miejsca (MapaRoot)
+            if (!o)
+            {
+                // Budynki, skrzynie, ule, łódka: sprężyste bujnięcie i kurz; panel miejsca otwiera MapaRoot.
+                var b = TrafionaKonstrukcja(p);
+                if (b)
+                {
+                    Animuj(b.transform, false, 0.9f);
+                    var br = b.obraz.bounds;
+                    if (zycie && b.typ != "lodka") zycie.Kurz(new Vector3(br.center.x, b.transform.position.y, 0), br.size.x, b.obraz.sortingOrder);
+                    MapaGra.Instancja?.Dzwieki?.Touch();
+                }
+                // Woda: kręgi pod palcem.
+                if (zycie && NaWodzie(p)) zycie.Fala(p);
+                return false;
+            }
             var gra = MapaGra.Instancja;
             gra?.Dzwieki?.Touch();
-            Animuj(o.transform, o.kategoria == "drzewo_lisciaste" || o.kategoria == "drzewo_iglaste" || o.kategoria == "jablon", 1f);
+            bool drzewo = o.kategoria == "drzewo_lisciaste" || o.kategoria == "drzewo_iglaste" || o.kategoria == "jablon";
+            Animuj(o.transform, drzewo, 1f);
+            // Liście (iglaste: ciemna zieleń, liściaste: zieleń, kwitnące: płatki) z potrząśniętej korony.
+            if (zycie)
+            {
+                Color kolor = o.kategoria == "drzewo_iglaste" ? new Color(0.24f, 0.45f, 0.3f)
+                            : o.kategoria == "krzew_kwitnacy" ? new Color(0.98f, 0.78f, 0.86f)
+                            : o.kategoria == "trzcina" ? new Color(0.62f, 0.68f, 0.36f)
+                            : new Color(0.45f, 0.66f, 0.3f);
+                zycie.Liscie(o.obraz.bounds, kolor, drzewo ? 5 : 3, o.obraz.sortingOrder);
+            }
             if (o.kategoria == "jablon") ProbujJablko(o);
             return true;
+        }
+
+        static readonly HashSet<string> Bujane = new HashSet<string>
+        { "dom", "szopa", "stodola", "kurnik", "wiata", "altanka", "stragan", "ul", "lawka", "beczki", "skrzynie", "wiadro", "doniczka", "lodka", "drogowskaz", "szklarnia", "oranzeria", "tunel", "klatka" };
+
+        // Konstrukcja pod palcem (najbliższa przodu), dla bujnięcia i kurzu.
+        MapaObiekt TrafionaKonstrukcja(Vector2 p)
+        {
+            if (obiekty == null) return null;
+            MapaObiekt best = null;
+            int bestOrder = int.MinValue;
+            foreach (var o in obiekty)
+            {
+                var sr = o.obraz;
+                if (!sr || !sr.enabled || !Bujane.Contains(o.typ)) continue;
+                var b = sr.bounds;
+                // Dolne 85% ramki (bez pustego nieba nad dachem) i bez skrajów.
+                if (p.x < b.min.x + b.size.x * 0.08f || p.x > b.max.x - b.size.x * 0.08f || p.y < b.min.y || p.y > b.max.y - b.size.y * 0.15f) continue;
+                if (sr.sortingOrder > bestOrder) { bestOrder = sr.sortingOrder; best = o; }
+            }
+            return best;
+        }
+
+        MapaWoda woda;
+        bool NaWodzie(Vector2 p)
+        {
+            woda ??= GetComponentInChildren<MapaWoda>(true);
+            if (!woda || woda.punkty == null) return false;
+            foreach (var w in woda.punkty) if ((w - p).sqrMagnitude < 0.0144f) return true;
+            return false;
         }
 
         // Obiekt rośliny pod palcem: najbliższy przodu (najwyższa kolejność), w elipsie korony.
@@ -121,6 +174,7 @@ namespace Ember.Mapa
                 j.go.transform.SetParent(transform, false);
                 j.sr = j.go.AddComponent<SpriteRenderer>();
                 j.sr.sprite = jablko;
+                if (MapaWiatr.Instancja) MapaWiatr.Instancja.Tonuj(j.go);
             }
             var b = o.obraz.bounds;
             j.start = new Vector3(b.center.x + Random.Range(-0.25f, 0.25f) * b.extents.x, b.center.y + b.extents.y * 0.25f, 0);

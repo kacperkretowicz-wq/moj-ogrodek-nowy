@@ -21,7 +21,7 @@ import cv2
 import numpy as np
 
 import polana
-from common import ART, EVIDENCE, PPU, ROOT, TOOLS, WORK, ensure, load_json, save_json
+from common import ART, EVIDENCE, OBRAZ, PPU, ROOT, SCALE, TOOLS, WORK, ensure, load_json, save_json
 
 # Indeks rabaty w zapisie gracza → obiekt zdjęcia. Ogród (0–5) w kolejności rabat sceny
 # MojOgrodekSprite (Rabatka 1…6), dopasowanej do układu zdjęcia (MapaRabaty.Uklad w C#).
@@ -34,7 +34,7 @@ KOLEJNOSC = {
     14: 'rabata-15', 15: 'rabata-16',    # para-16, tabliczka 15 (oranżeria)
 }
 SOIL = ROOT / 'Assets/ImportedEmber/bed-soil-ok.png'
-W2, H2 = 1882, 3344  # zdjęcie 2x
+W2, H2 = 941 * SCALE, 1672 * SCALE  # zdjęcie w skali SCALE (nazwa historyczna: 2x)
 
 
 def swiat(p):
@@ -138,7 +138,7 @@ def rozklad(A):
 def main():
     spec = load_json(TOOLS / 'obiekty.json')
     uklad = load_json(WORK / 'uklad.json')
-    img = cv2.imread(str(WORK / 'wzorzec_2x.png'), cv2.IMREAD_COLOR)
+    img = cv2.imread(str(OBRAZ), cv2.IMREAD_COLOR)
     hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
     sprites = {s['id']: s for s in uklad['sprite'] + polana.dodatki(uklad)}
     adnot = {o['id']: o for o in spec['obiekty']}
@@ -154,12 +154,12 @@ def main():
         # Rabata polany: geometria wzoru ze zdjęcia przesunięta na polanę.
         wzor = sprites[s.get('wzor', oid)]
         o = adnot[wzor['id']]
-        box2 = [v * 2 for v in wzor['box_zdjecie']]
+        box2 = [v * SCALE for v in wzor['box_zdjecie']]
         if o.get('wnetrze'):
-            q = np.array(o['wnetrze'], np.float64) * 2
+            q = np.array(o['wnetrze'], np.float64) * SCALE
         else:
             q = wykryj(img, hsv, box2)
-        q = rownoleglobok(rog_lgpd(q)) + np.array(s.get('przesuniecie', [0, 0]), np.float64) * 2
+        q = rownoleglobok(rog_lgpd(q)) + np.array(s.get('przesuniecie', [0, 0]), np.float64) * SCALE
         # Rama: wycinek atlasu z przezroczystym wnętrzem (wnętrze zwężone o 1 px pod deskę).
         p = s['strona']
         if p not in pages:
@@ -219,8 +219,8 @@ def main():
     save_json(WORK / 'rabaty.json', {'ziemia_sprite': [soil_w, soil_h], 'rabaty': wynik})
     # Podgląd: kadr ogrodu i dolna część mapy.
     ensure(EVIDENCE)
-    crop = podglad[1450:3200, 380:2050]
-    cv2.imwrite(str(EVIDENCE / 'rabaty-wnetrza.png'), cv2.resize(crop, None, fx=0.6, fy=0.6), [cv2.IMWRITE_PNG_COMPRESSION, 9])
+    crop = podglad[725 * SCALE:1600 * SCALE, 190 * SCALE:1025 * SCALE]
+    cv2.imwrite(str(EVIDENCE / 'rabaty-wnetrza.png'), cv2.resize(crop, None, fx=1.2 / SCALE, fy=1.2 / SCALE), [cv2.IMWRITE_PNG_COMPRESSION, 9])
     print('rabaty:', len(wynik))
 
 

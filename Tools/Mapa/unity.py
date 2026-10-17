@@ -22,6 +22,8 @@ from common import ART, PPU, ROOT, SCALE, SCENE_DIR, TOOLS, WORK, ensure, load_j
 FONT_GUID = 'abe5dd6e88c71484b946fcd91fbb5429'  # Assets/Fonts/Baloo2-Bold.ttf
 SPRITES_DEFAULT = '{fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}'
 SCENE_PATH = 'Assets/Scenes/Mapa/MapaOgrodu.unity'
+# Stonowanie kolorów mapy w shaderach (MapaWiatr.odbarwienie): 0,25 = o 25% mniej nasycone (właściciel 17.10: 20–30%).
+ODBARWIENIE = 0.25
 
 
 def stable(text):
@@ -110,16 +112,19 @@ DefaultImporter:
 
 
 def platform(target, size, compression):
+    # Telefony: ASTC 4x4 (8 bit/piksel, ostre krawędzie rysunku) zamiast nieskompresowanego RGBA32 —
+    # przy assetach 3x pamięć tekstur spada ~4x. Edytor/PC bez zmian.
+    tel = target in ('Android', 'iOS')
     return f"""  - serializedVersion: 4
     buildTarget: {target}
     maxTextureSize: {size}
     resizeAlgorithm: 0
-    textureFormat: -1
+    textureFormat: {48 if tel else -1}
     textureCompression: {compression}
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: {1 if tel else 0}
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -746,7 +751,7 @@ def gra_dodatki(sc, root, obj_go, mo_ids, sr_ids, sg, kam_id, cam_id, las_go):
     # Shadery i materiały mapy.
     mats = {}
     # Wartości właściwości (siła, tempo) są domyślne w shaderach — materiał bez nadpisań.
-    for nazwa, floats in (('MapaWiatr', ' []'), ('MapaStrumien', ' []')):
+    for nazwa, floats in (('MapaWiatr', ' []'), ('MapaStrumien', ' []'), ('MapaTon', ' []')):
         sh = f'Assets/Shaders/{nazwa}.shader'
         g_sh = guid(sh)
         write(ROOT / (sh + '.meta'), SHADER_META.format(g=g_sh))
@@ -780,17 +785,18 @@ def gra_dodatki(sc, root, obj_go, mo_ids, sr_ids, sg, kam_id, cam_id, las_go):
         uklad['scale'] = (z['sx'], z['sy'], 1)
         ziemia = sc.go('Ziemia', parent=uklad)
         ziemia['rot'] = z['obrot2']
-        z_sr = sc.sprite(ziemia, '{fileID: 0}', kol - 2, 2.08, 1.6, enabled=False)
+        z_sr = sc.sprite(ziemia, '{fileID: 0}', kol - 2, 2.08, 1.6, enabled=False, material=mats['MapaTon'])
         rosl = sc.go('Rośliny', parent=g)
         miejsca_t, rosliny_sr = [], []
         for k, (x, y) in enumerate(r['rosliny']):
             m = sc.go(f'Miejsce {k}', parent=rosl, pos=(x - bx, y - by, 0))
             rs = sc.go(f'Roślina {k}', parent=m)
             rs['scale'] = (0.25, 0.25, 1)
-            rosliny_sr.append(sc.sprite(rs, '{fileID: 0}', kol + 1 + k, 1.28, 1.28, enabled=False))
+            rosliny_sr.append(sc.sprite(rs, '{fileID: 0}', kol + 1 + k, 1.28, 1.28, enabled=False, material=mats['MapaTon']))
             miejsca_t.append(m['tr'])
         # Rabaty par są węższe od rabat ogrodu: rośliny proporcjonalnie mniejsze.
-        skala = round(min(1.0, r['roslina'] / 0.33), 3)
+        # 0,85: rośliny gry mieszczą się w skrzyniach rabat zdjęcia (wcześniej wylewały się na sąsiednie).
+        skala = round(min(1.0, r['roslina'] / 0.33) * 0.85, 3)
         rab_ids.append(sc.mono(g, sg['MapaRabata'],
                                f"  indeks: {r['indeks']}\n  miejsce: {ystr(r['miejsce'])}\n  obiekt: {{fileID: {mo_ids[r['id']]}}}\n"
                                f"  rama: {{fileID: 21300000, guid: {r['g']}, type: 3}}\n"
@@ -803,7 +809,8 @@ def gra_dodatki(sc, root, obj_go, mo_ids, sr_ids, sg, kam_id, cam_id, las_go):
     sc.mono(root, sg['MapaGra'], f"  kamera: {{fileID: {kam_id}}}\n" + ref_list('rabaty', rab_ids) +
             f"  slabe:{(' []' + chr(10)) if not slabe else chr(10) + slabe}"
             f"  czcionka: {{fileID: 12800000, guid: {FONT_GUID}, type: 3}}\n  bezOgrodu: 0\n")
-    sc.mono(root, sg['MapaWiatr'], f"  material: {mats['MapaWiatr']}\n  sila: 0.011\n  wysokosc: 0.9\n  las: {{fileID: {las_go['tr']}}}\n")
+    sc.mono(root, sg['MapaWiatr'], f"  material: {mats['MapaWiatr']}\n  materialTon: {mats['MapaTon']}\n  odbarwienie: {f(ODBARWIENIE)}\n"
+            f"  sila: 0.011\n  wysokosc: 0.9\n  las: {{fileID: {las_go['tr']}}}\n")
     sc.mono(root, sg['MapaDotyk'], f"  jablko: {{fileID: 21300000, guid: {g_jab}, type: 3}}\n  monetyZaJablko: 1\n"
                                     "  odnowienieDrzewa: 180\n  jablekNaSesje: 6\n")
     sc.mono(root, sg['MapaZycie'], vec2_list('kominy', zyc['kominy']) + f"  kamera: {{fileID: {cam_id}}}\n  pszczolNaUl: 3\n  motyli: 4\n")
@@ -841,7 +848,9 @@ def main():
 
     # Tekstury.
     g_ground = guid('Assets/Art/Mapa/Podloze/mapa_podloze.png')
-    write(ART / 'Podloze/mapa_podloze.png.meta', texture_meta(g_ground, 1, pivot=(0.5, 0.5), alignment=0))
+    write(ART / 'Podloze/mapa_podloze.png.meta', texture_meta(g_ground, 1, pivot=(0.5, 0.5), alignment=0, size=8192))
+    # Materiał tonu (MojOgrodek/Mapa Ton) dla podłoża i runa; plik .mat zapisuje gra_dodatki.
+    ton = f"{{fileID: 2100000, guid: {guid('Assets/Art/Mapa/MapaTon.mat')}, type: 2}}"
     pages = sorted(set(s['strona'] for s in uklad['sprite']))
     g_pages = {}
     for p in pages:
@@ -1012,7 +1021,7 @@ def main():
     sc.mono(root, sg['MapaRoot'], f"  kamera: {{fileID: {kam_id}}}\n  czcionka: {{fileID: 12800000, guid: {FONT_GUID}, type: 3}}\n  poziomPodgladu: 0\n"
             f"  tabliczkaPusta: {{fileID: 21300000, guid: {g_pusta}, type: 3}}\n")
     pod = sc.go('Podłoże', parent=root)
-    sc.sprite(pod, f'{{fileID: 21300000, guid: {g_ground}, type: 3}}', -1000, W2 / PPU, H2 / PPU)
+    sc.sprite(pod, f'{{fileID: 21300000, guid: {g_ground}, type: 3}}', -1000, W2 / PPU, H2 / PPU, material=ton)
     miejsca_go = sc.go('Miejsca', parent=root)
     place_go = {}
     for m in miejsca:
@@ -1062,7 +1071,7 @@ def main():
         k = pas['nazwa']
         px, py, pw, ph = las['pasy'][k]
         g = sc.go('Runo ' + k, parent=las_go, pos=(pas['x'], pas['y'], 0))
-        sc.sprite(g, f'{{fileID: 21300000, guid: {g_pasy[k]}, type: 3}}', -1000, pw * 0.01, ph * 0.01)
+        sc.sprite(g, f'{{fileID: 21300000, guid: {g_pasy[k]}, type: 3}}', -1000, pw * 0.01, ph * 0.01, material=ton)
     las_sprite = {s['nazwa']: s for s in las['sprite']}
     for i, d in enumerate(unity_uklad['las']['drzewa']):
         g = sc.go(f"{d['sprite']} {i:03d}", parent=las_go, pos=(d['x'], d['y'], 0))

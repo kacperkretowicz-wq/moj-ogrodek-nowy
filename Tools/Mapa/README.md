@@ -10,9 +10,12 @@ tabliczka, płot, most…) jest osobnym obiektem Unity z własnym sprite'em.
    Konstrukcje opisuje `obiekty.json` (ramki, kontury budynków, przypisanie do miejsc katalogu);
    roślinność (≈650 drzew, krzewów, trzcin) dzieli się automatycznie (SLIC + klasyfikacja koloru).
    Maski tworzą **rozbicie** pikseli, więc złożone warstwy dają zdjęcie co do piksela.
-2. `buduj.py` — powiększenie 2× z odszumieniem, warstwa podłoża (pod obiektami gładko uzupełniona,
-   żeby po usunięciu drzewa nie było dziury), atlas obiektów 4096² (763 sprite'y, pivot u podstawy),
-   2 px zakładki między sąsiadami (bez szczelin przy mipmapach).
+2. `buduj.py` — piksele z **zdjęcia wyostrzonego AI 4×** (`wzorzec_mapy_ai_x4.png`, `wyostrz.py`, Real-ESRGAN
+   x4plus-anime) zmniejszonego do skali **3×** (`common.SCALE`, PPU 300 — kadr Ogród ≈ 1 teksel na piksel telefonu),
+   **czyste wycięcia** (`wyciecia.py`: trawa i droga doklejone do drzew, krzewów i płotów wracają do podłoża —
+   obiekt kołysze się i przygasa bez „ramki” trawy, nie zasłania postaci pikselami ścieżki), warstwa podłoża
+   (pod obiektami gładko uzupełniona), atlas obiektów 2×4096² (strony według wiersza rysowania — paczki sprite'ów
+   przerywa tylko granica stron), 2 px zakładki między sąsiadami (bez szczelin przy mipmapach).
 3. `biblioteka.py` — czyste drzewa do ponownego użycia (świerki, liściaste, jabłonie, kwitnące).
 4. `las.py` — las nad i pod zdjęciem (463 drzewa z biblioteki, drogi przedłużone w las), żeby
    na wysokich telefonach nie było pustki.
@@ -34,8 +37,12 @@ tabliczka, płot, most…) jest osobnym obiektem Unity z własnym sprite'em.
 7. `sprawdz_unity.py` — kontrola offline: YAML, fileID, hierarchia, sprite'y w atlasie, pola skryptów.
 
 ```bash
-PYTHONUTF8=1 python Tools/Mapa/wszystko.py      # całość od zera, ~2,5 min
+PYTHONUTF8=1 python Tools/Mapa/wszystko.py      # całość od zera, ~5 min w 3x
 ```
+
+Kolory: stonowane o 25% w shaderach mapy (`MapaWiatr.odbarwienie`, globalne `_MapaOdbarwienie` w `Mapa Wiatr`,
+`Mapa Ton`, `Mapa Strumien`; `unity.py` → `ODBARWIENIE`). Tekstury trzymają kolory zdjęcia, więc ton stroi się
+jednym suwakiem w Inspektorze bez przebudowy. Na telefonach tekstury mapy idą w ASTC 4×4 (`unity.py` → `platform`).
 
 Wyniki pośrednie: `Library/MapaWork/` (poza repo). Zależności: numpy, opencv, scikit-image, scipy,
 Pillow, PyYAML (bez pobierania modeli, bez kredytów).

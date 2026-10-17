@@ -12,7 +12,7 @@ import cv2
 import numpy as np
 
 import polana
-from common import ART, PPU, SCALE, WORK, ensure, load_json, save_json
+from common import ART, OBRAZ, PPU, SCALE, WORK, ensure, load_json, save_json
 
 GORA, DOL, BOK = 280, 280, 0            # pasy w pikselach zdjęcia (boki zbędne: telefon pokazuje pełną szerokość)
 W1, H1 = 941, 1672
@@ -75,7 +75,7 @@ def main():
                 'pivot': {'x': by[n]['pivot'][0], 'y': by[n]['pivot'][1]}} for n, (x, y, w, h) in rects.items()]
 
     # Podłoże pasów (świat: x od 0 do W1, y od -GORA do H1+DOL w pikselach zdjęcia).
-    ref = cv2.imread(str(WORK / 'wzorzec_2x.png'))
+    ref = cv2.imread(str(OBRAZ))
     g = np.load(WORK / 'podloze.npz')
     sc = g['sciezka']
 

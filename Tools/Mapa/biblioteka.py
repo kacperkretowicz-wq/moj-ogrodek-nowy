@@ -10,7 +10,7 @@ import sys
 import cv2
 import numpy as np
 
-from common import ART, SCALE, WORK, ensure, save_json
+from common import ART, OBRAZ, SCALE, WORK, ensure, save_json
 
 DRZEWA = [
     # nazwa, ramka [x0, y0, x1, y1] w pikselach zdjęcia
@@ -76,7 +76,7 @@ def wytnij(img2, box):
 
 
 def main():
-    img2 = cv2.imread(str(WORK / 'wzorzec_2x.png'), cv2.IMREAD_COLOR)
+    img2 = cv2.imread(str(OBRAZ), cv2.IMREAD_COLOR)
     lib = ensure(ART / 'Biblioteka')
     out = []
     for name, box in DRZEWA:

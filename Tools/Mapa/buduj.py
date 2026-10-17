@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Budowa assetów mapy (2x): podłoże, atlasy obiektów, układ dla sceny.
+"""Budowa assetów mapy (SCALE x, źródło: zdjęcie wyostrzone AI): podłoże, atlasy obiektów, układ dla sceny.
 
 Wejście: WORK/etykiety.npy, WORK/obiekty_seg.json (segmentuj.py), zdjęcie wzorca.
 Wyjście:
@@ -13,14 +13,15 @@ import cv2
 import numpy as np
 from scipy import ndimage
 
-from common import ART, PPU, SCALE, WORK, ensure, load_json, load_ref, save_json, upscale
+import wyciecia
+from common import ART, OBRAZ, PPU, SCALE, WORK, ensure, load_json, load_ref, save_json, upscale
 
 PAGE = 4096
 PAD = 4
 
 
 def upscaled_image():
-    cache = WORK / 'wzorzec_2x.png'
+    cache = OBRAZ
     if cache.exists():
         return cv2.imread(str(cache), cv2.IMREAD_COLOR)
     up = upscale(load_ref())
@@ -133,6 +134,11 @@ def main():
     meta = load_json(WORK / 'obiekty_seg.json')
     gmask = np.load(WORK / 'podloze.npz')
     Lz = labels_2x(L)
+    # Czyste wycięcia: trawa i droga doklejone do drzew, krzewów i płotów wracają do podłoża.
+    Lz, st = wyciecia.dopracuj(img, Lz, meta, SCALE, gmask)
+    print('wycięcia:', st)
+    # Etykiety po wycięciach w 1x (środek każdego bloku) — dla tras postaci (zycie.py: zasłonięcia).
+    np.save(WORK / 'etykiety_czyste.npy', Lz[SCALE // 2::SCALE, SCALE // 2::SCALE][:L.shape[0], :L.shape[1]].astype(np.int32))
     H, W = Lz.shape
 
     # Podłoże.
@@ -172,13 +178,38 @@ def main():
         bx, by = o['podstawa']
         objs.append(dict(o, rgba=rgba, x0=x0, y0=y0, base2=(bx * SCALE + SCALE / 2, by * SCALE)))
 
-    packer = Packer(PAGE)
-    order = sorted(range(len(objs)), key=lambda i: -objs[i]['rgba'].shape[0])
-    for i in order:
-        o = objs[i]
-        h, w = o['rgba'].shape[:2]
-        o['page'], o['ax'], o['ay'] = packer.add(w, h)
-    pages = [np.zeros((PAGE, PAGE, 4), np.uint8) for _ in packer.pages]
+    # Strony atlasu według wiersza rysowania (kolejnosc): obiekty jednej strony rysują się po kolei,
+    # więc paczki sprite'ów przerywa tylko granica stron, a nie każda zmiana tekstury (assety 3x nie
+    # mieszczą się na jednej stronie 4096²). W obrębie strony — pakowanie od najwyższych.
+    rzad = lambda o: o['base2'][1] / SCALE + (2000 if o.get('przod') else 0)
+    kolejka = sorted(range(len(objs)), key=lambda i: rzad(objs[i]))
+
+    def miesci(idx):
+        p = Packer(PAGE)
+        for i in sorted(idx, key=lambda i: -objs[i]['rgba'].shape[0]):
+            h, w = objs[i]['rgba'].shape[:2]
+            if p.add(w, h)[0] > 0:
+                return False
+        return True
+
+    strony_obj = []
+    while kolejka:
+        lo, hi = 1, len(kolejka)
+        while lo < hi:  # najdłuższy początek kolejki mieszczący się na jednej stronie
+            mid = (lo + hi + 1) // 2
+            if miesci(kolejka[:mid]):
+                lo = mid
+            else:
+                hi = mid - 1
+        strony_obj.append(kolejka[:lo])
+        kolejka = kolejka[lo:]
+    for pi, idx in enumerate(strony_obj):
+        packer = Packer(PAGE)
+        for i in sorted(idx, key=lambda i: -objs[i]['rgba'].shape[0]):
+            h, w = objs[i]['rgba'].shape[:2]
+            _, objs[i]['ax'], objs[i]['ay'] = packer.add(w, h)
+            objs[i]['page'] = pi
+    pages = [np.zeros((PAGE, PAGE, 4), np.uint8) for _ in strony_obj]
     for o in objs:
         h, w = o['rgba'].shape[:2]
         pages[o['page']][o['ay']:o['ay'] + h, o['ax']:o['ax'] + w] = o['rgba']

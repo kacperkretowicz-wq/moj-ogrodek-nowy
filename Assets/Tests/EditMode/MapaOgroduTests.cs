@@ -44,7 +44,7 @@ public class MapaOgroduTests
         {
             var sr = o.GetComponent<SpriteRenderer>();
             Assert.That(sr && sr.sprite, Is.True, o.name + " bez sprite'a");
-            Assert.That(sr.sprite.pixelsPerUnit, Is.EqualTo(200f).Within(0.001f), o.name);
+            Assert.That(sr.sprite.pixelsPerUnit, Is.EqualTo(300f).Within(0.001f), o.name); // assety 3x (Tools/Mapa/common.py: PPU = 100 * SCALE)
         }
         var drzewaLasu = roots.SelectMany(r => r.GetComponentsInChildren<SpriteRenderer>(true)).Count(s => s.transform.parent && s.transform.parent.name == "Las poza zdjęciem" && s.sprite);
         Assert.That(drzewaLasu, Is.GreaterThan(400), "Las nad i pod zdjęciem");

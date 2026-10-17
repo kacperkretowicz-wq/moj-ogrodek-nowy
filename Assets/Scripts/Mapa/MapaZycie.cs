@@ -4,6 +4,8 @@ namespace Ember.Mapa
 {
     // Życie mapy: dym z kominów, pszczoły przy ulach, motyle nad polem kwiatów, ptaki nad lasem,
     // kołysząca się łódka, deszcz z pogody NativeGarden i iskry odblokowania miejsca.
+    // Odpowiedzi na dotyk (17.10.2026): liście/płatki z potrząśniętego drzewa, kurz spod bujniętego
+    // budynku, kręgi na wodzie.
     // Wszystko w stałych pulach (bez alokacji w Update), sprite'y miękkie generowane raz.
     public sealed class MapaZycie : MonoBehaviour
     {
@@ -12,15 +14,20 @@ namespace Ember.Mapa
         public int pszczolNaUl = 3;
         public int motyli = 4;
 
-        const int Dymy = 36, Ptaki = 5, Krople = 140, Iskry = 24;
+        const int Dymy = 36, Ptaki = 5, Krople = 140, Iskry = 24, Drobinki = 48, Fale = 6;
 
-        Sprite miekki, kropla, iskra, ptak, pszczola;
+        Sprite miekki, kropla, iskra, ptak, pszczola, pierscien;
 
         struct Czastka { public Transform t; public SpriteRenderer sr; public Vector3 p, v; public float wiek, zycie, rozmiar; }
         readonly Czastka[] dym = new Czastka[Dymy];
         readonly Czastka[] iskry = new Czastka[Iskry];
         float[] dymCzas;
         int dymNast, iskraNast;
+        // Liście, płatki i kurz (rodzaj 0 = liść/płatek opada i wiruje, 1 = kurz rośnie i znika).
+        struct Drobinka { public Transform t; public SpriteRenderer sr; public Vector3 p, v; public float wiek, zycie, rozmiar, faza; public int rodzaj; public Color kolor; }
+        readonly Drobinka[] drobinki = new Drobinka[Drobinki];
+        readonly Czastka[] fale = new Czastka[Fale];
+        int drobNast, falaNast;
 
         struct Owad { public Transform t; public SpriteRenderer sr; public Vector3 srodek; public float faza, promien, tempo; }
         Owad[] pszczoly = new Owad[0];
@@ -60,6 +67,13 @@ namespace Ember.Mapa
             dymCzas = new float[kominy.Length];
             for (int i = 0; i < Dymy; i++) dym[i] = Nowa(korzen, "Dym", miekki, 5200);
             for (int i = 0; i < Iskry; i++) iskry[i] = Nowa(korzen, "Iskra", iskra, 6100);
+            pierscien = Pierscien(64);
+            for (int i = 0; i < Drobinki; i++)
+            {
+                var c = Nowa(korzen, "Drobinka", miekki, 5000);
+                drobinki[i] = new Drobinka { t = c.t, sr = c.sr, zycie = 1f, wiek = 1f };
+            }
+            for (int i = 0; i < Fale; i++) fale[i] = Nowa(korzen, "Krąg na wodzie", pierscien, -998);
 
             var obiekty = GetComponentsInChildren<MapaObiekt>(true);
             int ule = 0;
@@ -104,6 +118,7 @@ namespace Ember.Mapa
                 krople[i] = c.t;
                 c.t.gameObject.SetActive(false);
             }
+            if (MapaWiatr.Instancja) MapaWiatr.Instancja.Tonuj(korzen.gameObject);
             var gra = MapaGra.Instancja;
             if (gra) { gra.Podlaczono += DodajMotyle; gra.Podlaczono += DodajKrolika; }
             if (gra && gra.Gotowa) { DodajMotyle(); DodajKrolika(); }
@@ -119,6 +134,7 @@ namespace Ember.Mapa
             foreach (var mb in kopia.GetComponentsInChildren<MonoBehaviour>(true)) DestroyImmediate(mb);
             foreach (var c in kopia.GetComponentsInChildren<Collider2D>(true)) DestroyImmediate(c);
             kopia.name = "Królik z deszczu (na mapie)";
+            if (MapaWiatr.Instancja) MapaWiatr.Instancja.Tonuj(kopia);
             kopia.SetActive(false);
             kopia.transform.SetParent(transform, false);
             Destroy(magazyn);
@@ -163,6 +179,7 @@ namespace Ember.Mapa
                 var kopia = Instantiate(wzor.gameObject, transform);
                 kopia.name = "Motyl nad polem kwiatów";
                 Destroy(kopia.GetComponent<GardenButterfly>());
+                if (MapaWiatr.Instancja) MapaWiatr.Instancja.Tonuj(kopia);
                 SetLayer(kopia.transform, 0);
                 var p = new Vector3(Random.Range(pole.xMin, pole.xMax), Random.Range(pole.yMin, pole.yMax), 0);
                 kopia.transform.position = p;
@@ -210,9 +227,104 @@ namespace Ember.Mapa
             if (m.tabliczka) MapaGra.Instancja?.Bujnij(m.tabliczka.transform);
         }
 
+        // Potrząśnięte drzewo: kilka liści (albo płatków kwitnącego) z korony, opadają wirując.
+        public void Liscie(Bounds korona, Color kolor, int ile, int kolejnosc)
+        {
+            for (int i = 0; i < ile; i++)
+            {
+                ref var d = ref drobinki[drobNast];
+                drobNast = (drobNast + 1) % Drobinki;
+                d.p = new Vector3(korona.center.x + Random.Range(-0.7f, 0.7f) * korona.extents.x,
+                                  korona.center.y + Random.Range(-0.1f, 0.6f) * korona.extents.y, 0);
+                d.v = new Vector3(Random.Range(-0.12f, 0.12f), Random.Range(0.02f, 0.12f), 0);
+                d.wiek = 0f;
+                d.zycie = Random.Range(1.0f, 1.6f);
+                d.rozmiar = Random.Range(0.022f, 0.032f);
+                d.faza = Random.value * 6.28f;
+                d.rodzaj = 0;
+                float j = Random.Range(0.85f, 1.15f);
+                d.kolor = new Color(kolor.r * j, kolor.g * j, kolor.b * j, 1f);
+                d.sr.sortingOrder = kolejnosc + 5;
+                d.t.gameObject.SetActive(true);
+            }
+        }
+
+        // Bujnięty budynek albo skrzynia: obłoczek kurzu u podstawy.
+        public void Kurz(Vector3 podstawa, float szerokosc, int kolejnosc)
+        {
+            for (int i = 0; i < 5; i++)
+            {
+                ref var d = ref drobinki[drobNast];
+                drobNast = (drobNast + 1) % Drobinki;
+                d.p = podstawa + new Vector3(Random.Range(-0.45f, 0.45f) * szerokosc, Random.Range(0f, 0.02f), 0);
+                d.v = new Vector3(Mathf.Sign(d.p.x - podstawa.x) * Random.Range(0.04f, 0.1f), Random.Range(0.02f, 0.06f), 0);
+                d.wiek = 0f;
+                d.zycie = Random.Range(0.45f, 0.7f);
+                d.rozmiar = Random.Range(0.03f, 0.05f);
+                d.rodzaj = 1;
+                d.kolor = new Color(0.93f, 0.85f, 0.7f, 0.55f);
+                d.sr.sortingOrder = kolejnosc + 1;
+                d.t.gameObject.SetActive(true);
+            }
+        }
+
+        // Dotknięta woda: dwa rozchodzące się kręgi.
+        public void Fala(Vector3 p)
+        {
+            for (int i = 0; i < 2; i++)
+            {
+                ref var f = ref fale[falaNast];
+                falaNast = (falaNast + 1) % Fale;
+                f.p = p;
+                f.wiek = -i * 0.18f;
+                f.zycie = 0.95f;
+                f.rozmiar = 0.15f + i * 0.04f;
+                f.t.position = p;
+                f.t.localScale = Vector3.zero;
+                f.t.gameObject.SetActive(true);
+            }
+        }
+
         void Update()
         {
             float dt = Time.deltaTime, t = Time.time;
+            for (int i = 0; i < Drobinki; i++)
+            {
+                ref var d = ref drobinki[i];
+                if (d.wiek >= d.zycie) continue;
+                d.wiek += dt;
+                float k = d.wiek / d.zycie;
+                if (d.rodzaj == 0)
+                {
+                    d.v.y = Mathf.Max(-0.22f, d.v.y - 0.45f * dt);
+                    d.p += d.v * dt;
+                    d.t.position = d.p + new Vector3(Mathf.Sin(d.wiek * 5f + d.faza) * 0.025f, 0, 0);
+                    d.t.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(d.wiek * 4f + d.faza) * 70f);
+                    d.t.localScale = new Vector3(d.rozmiar, d.rozmiar * 0.55f, 1f) / 0.32f;
+                    var c = d.kolor; c.a = k < 0.7f ? 1f : (1f - k) / 0.3f; d.sr.color = c;
+                }
+                else
+                {
+                    d.p += d.v * dt;
+                    d.v *= 1f - 3f * dt;
+                    d.t.position = d.p;
+                    d.t.localRotation = Quaternion.identity;
+                    d.t.localScale = Vector3.one * (d.rozmiar * (0.6f + k * 1.4f)) / 0.32f;
+                    var c = d.kolor; c.a *= 1f - k; d.sr.color = c;
+                }
+                if (d.wiek >= d.zycie) d.t.gameObject.SetActive(false);
+            }
+            for (int i = 0; i < Fale; i++)
+            {
+                ref var f = ref fale[i];
+                if (!f.t.gameObject.activeSelf) continue;
+                f.wiek += dt;
+                if (f.wiek < 0f) continue;
+                float k = f.wiek / f.zycie;
+                f.t.localScale = new Vector3(1f, 0.55f, 1f) * (0.02f + k * f.rozmiar) / 0.64f;
+                f.sr.color = new Color(1f, 1f, 1f, 0.7f * (1f - k));
+                if (k >= 1f) f.t.gameObject.SetActive(false);
+            }
             // Dym: co ~0,55 s nowy kłąb z każdego komina, unosi się i rozwiewa z wiatrem.
             for (int i = 0; i < kominy.Length; i++)
             {
@@ -383,6 +495,24 @@ namespace Ember.Mapa
             {
                 float d = Mathf.Sqrt((x - c) * (x - c) + (y - c) * (y - c)) / c;
                 float a = Mathf.Clamp01((1f - d) / miekkosc);
+                px[y * n + x] = new Color(1, 1, 1, a * a);
+            }
+            tex.SetPixels32(px);
+            tex.Apply();
+            return Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 100f);
+        }
+
+        // Cienki pierścień z miękkimi brzegami (krąg na wodzie).
+        static Sprite Pierscien(int n)
+        {
+            var tex = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+            var px = new Color32[n * n];
+            float c = (n - 1) / 2f;
+            for (int y = 0; y < n; y++)
+            for (int x = 0; x < n; x++)
+            {
+                float d = Mathf.Sqrt((x - c) * (x - c) + (y - c) * (y - c)) / c;
+                float a = Mathf.Clamp01(1f - Mathf.Abs(d - 0.85f) / 0.12f);
                 px[y * n + x] = new Color(1, 1, 1, a * a);
             }
             tex.SetPixels32(px);

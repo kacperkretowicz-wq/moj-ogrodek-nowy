@@ -1,7 +1,36 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
-> Ostatnia aktualizacja: 17.10.2026 (noc) — **Pomiar na telefonie: HUAWEI P30 Pro — stałe 60 FPS** w Ogrodzie, na całej mapie, w deszczu i przy przesuwaniu (build Android IL2CPP/ARM64). Wcześniej: Rabaty 13–14 na leśnej polanie, EditMode 11/11, PlayMode 35 kontroli PASS.
+> Ostatnia aktualizacja: 17.10.2026 (noc, 3) — **Grafika mapy: ostra (zdjęcie wyostrzone AI, assety 3×), czyste wycięcia, kolory stonowane o 25%, nowy chód i trasy postaci, reakcje na dotyk.** Sprawdzone w Unity: EditMode 11/11, PlayMode 35 kontroli PASS; na telefonie ta wersja jeszcze nie mierzona (telefon odłączony).
+
+## 17.10.2026 (noc, 3) — Grafika mapy „jak topowe gry”: ostrość, wycięcia, ton, postacie, dotyk (Claude, `claude/mapa-wg-zdjecia`)
+
+Zlecenie Kacpra: dużo rzeczy niewyraźnych i źle wyciętych, kolory o 20–30% za mocne, ludziki chodzą dziwnie
+i wchodzą pod tekstury; grafika ma robić wrażenie jak topowe gry (Hay Day, Township), z detalami i reakcjami.
+
+- **Ostrość (największa zmiana):** zdjęcie 941×1672 było powiększane klasycznie — stąd miękkość. Za zgodą
+  właściciela pobrane oficjalne Real-ESRGAN (xinntao, v0.2.5.0, BSD-3, ~45 MB, poza repo: `Desktop/Nowy folder (4)/narzedzia/`),
+  model `realesrgan-x4plus-anime`: zdjęcie 4× z czystymi konturami → `ArtDirection/References/Mapa_2026-10-17/wzorzec_mapy_ai_x4.png`
+  (LFS; `Tools/Mapa/wyostrz.py` odtwarza). Pipeline w skali **3×** (`common.SCALE = 3`, PPU 300): kadr Ogród ≈ 1 teksel
+  na piksel telefonu. Atlas 2×4096² (strony według wiersza rysowania — draw calls jak przed zmianą: Ogród 69, mapa 121),
+  podłoże 2823×5016 (max 8192), na telefonach **ASTC 4×4** (wcześniej nieskompresowane RGBA32). Złożenie warstw = obraz
+  wyostrzony co do piksela (`roznica.json` max 0).
+- **Czyste wycięcia:** `Tools/Mapa/wyciecia.py` — klasyfikator koloru (histogramy Lab: widoczna trawa/droga vs wnętrza
+  obiektów) oddaje podłożu trawę i drogę doklejone do 677 drzew, krzewów, płotów i drobnych konstrukcji (~17% pikseli
+  obiektów). Obiekty kołyszą się i przygasają bez „ramki” trawy; podłoże pokazuje tam prawdziwe piksele zdjęcia.
+- **Kolory −25%:** globalne `_MapaOdbarwienie` w shaderach `Mapa Wiatr`, `Mapa Strumien` i nowym `Mapa Ton` (podłoże,
+  runo lasu, ziemia i rośliny rabat, postacie, efekty); suwak `MapaWiatr.odbarwienie` (domyślnie 0,25, `unity.py` → `ODBARWIENIE`).
+  Tekstury i oryginały gry bez zmian; stary ogród (T02) bez zmian.
+- **Postacie:** przyczyna „znikania” — trawa i droga w sprite'ach drzew rysowały się nad ludzikiem; po wycięciach
+  zasłonięcia > 25% sylwetki na trasach spadły z 132 do 9 punktów (zostały 27% przy prawdziwym krzaku). `zycie.py` liczy
+  koszt zasłonięcia w A* (trasy omijają miejsca za koronami i straganem). `MapaNpc`: trasa wygładzona Chaikinem, ruch po
+  długości łuku z ruszaniem/hamowaniem, obrót z histerezą (bez migotania lewo-prawo), spokojny krok ~1,7/s, miękki cień.
+- **Detale i reakcje:** potrząśnięte drzewo sypie liśćmi (kwitnące — płatkami), budynki/skrzynie/ule/łódka sprężyście się
+  bujają z obłoczkiem kurzu, dotyk wody — kręgi. Rośliny rabat mapy o 15% mniejsze (mieszczą się w skrzyniach).
+- **Sprawdzone w Unity (batchmode, platforma Android):** kompilacja 0 błędów, EditMode 11/11 (PPU 300), PlayMode
+  `MapaGraTests` PASS — 35 kontroli; kadry `Docs/Evidence/Mapa/play/`, rendery `Docs/Evidence/Mapa/unity/`.
+  Build APK pomiarowy Succeeded (6,9 min). **Na telefonie nie sprawdzone** — P30 Pro odłączył się (bateria 9%).
+  Edytor (nie telefon): kadr Ogród 15,0 ms, mapa 21,0 ms bez limitu.
 
 ## 17.10.2026 (noc, 2) — Pomiar FPS na telefonie: HUAWEI P30 Pro (Claude, `claude/mapa-wg-zdjecia`)
 

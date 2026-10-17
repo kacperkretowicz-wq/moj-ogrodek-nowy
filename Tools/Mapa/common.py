@@ -8,6 +8,9 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 REF = ROOT / 'ArtDirection/References/Mapa_2026-10-17/wzorzec_mapy.png'
+# Zdjęcie wyostrzone AI 4x (Real-ESRGAN x4plus-anime, wyostrz.py) — źródło pikseli assetów.
+# Segmentacja dalej pracuje na zdjęciu 1x (REF); brak pliku = klasyczne powiększenie (miękkie).
+REF_AI = ROOT / 'ArtDirection/References/Mapa_2026-10-17/wzorzec_mapy_ai_x4.png'
 TOOLS = ROOT / 'Tools/Mapa'
 # Wyniki pośrednie (maski, podglądy) — poza repo, odtwarzalne skryptami.
 WORK = Path(os.environ.get('MAPA_WORK', ROOT / 'Library/MapaWork'))
@@ -15,8 +18,10 @@ ART = ROOT / 'Assets/Art/Mapa'
 SCENE_DIR = ROOT / 'Assets/Scenes/Mapa'
 EVIDENCE = ROOT / 'Docs/Evidence/Mapa'
 
-SCALE = 2          # sprite'y i podłoże powstają w 2x rozdzielczości zdjęcia
-PPU = 200          # 2x piksel = 1/200 jednostki => 1 piksel zdjęcia = 0.01 j.
+SCALE = 3          # sprite'y i podłoże powstają w 3x rozdzielczości zdjęcia (kadr Ogród ≈ 1 teksel na piksel telefonu)
+PPU = 100 * SCALE  # 1 piksel zdjęcia = 0.01 j. świata niezależnie od skali
+# Obraz roboczy w skali SCALE (cache budowany przez buduj.py, czytany przez pozostałe kroki).
+OBRAZ = WORK / f'wzorzec_{SCALE}x.png'
 
 
 def ensure(path: Path) -> Path:
@@ -32,7 +37,11 @@ def load_ref() -> np.ndarray:
 
 
 def upscale(im: np.ndarray, k: int = SCALE) -> np.ndarray:
-    """Odszumienie artefaktów webp + powiększenie z zachowaniem krawędzi."""
+    """Zdjęcie w skali k: z wyostrzonego AI 4x (zmniejszenie INTER_AREA), a bez niego klasycznie
+    (odszumienie artefaktów webp + powiększenie z zachowaniem krawędzi)."""
+    ai = cv2.imread(str(REF_AI), cv2.IMREAD_COLOR) if REF_AI.exists() else None
+    if ai is not None and ai.shape[1] == im.shape[1] * 4 and ai.shape[0] == im.shape[0] * 4:
+        return cv2.resize(ai, (im.shape[1] * k, im.shape[0] * k), interpolation=cv2.INTER_AREA if k < 4 else cv2.INTER_CUBIC)
     d = cv2.fastNlMeansDenoisingColored(im, None, 3, 3, 5, 15)
     u = cv2.resize(d, (d.shape[1] * k, d.shape[0] * k), interpolation=cv2.INTER_CUBIC)
     u = cv2.bilateralFilter(u, 5, 20, 3)

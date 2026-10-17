@@ -121,6 +121,12 @@ Wydajność w Edytorze waha się między przebiegami (PC współdzielony z Edyto
 - `MapaBudowniczy` — **zrobione**: menu przebudowy uruchamia pipeline Pythona, natywna odbudowa usunięta;
 - EditMode 11/11 (nowy test: rabaty zapisu 0–15 mają rabaty na mapie).
 
+**Aktualizacja — trzecia część (17.10, noc): grafika.** Zdjęcie wyostrzone AI (Real-ESRGAN x4plus-anime) jako źródło,
+pipeline w 3× (PPU 300), czyste wycięcia (`wyciecia.py`), kolory −25% w shaderach, nowy chód i trasy postaci
+omijające zasłony, reakcje na dotyk (liście, kurz, kręgi). Szczegóły: wpis „noc, 3” w `Docs/STAN_PROJEKTU.md`.
+**Pierwsza rzecz dla następcy:** zainstalować świeży APK (`builds-android/MojOgrodek-pomiar-fps.apk`) na telefonie,
+pomiar FPS i zrzut ekranu (`adb exec-out screencap -p`) — tej wersji na telefonie nie sprawdzono.
+
 Do zrobienia (kolejność wg wartości):
 1. **Telefon — zrobione 17.10 (noc):** HUAWEI P30 Pro, stałe 60 FPS we wszystkich fazach (`Docs/Evidence/Mapa/telefon/`).
    Do dopisania, jeśli potrzebny zapas: czas pracy wątku głównego/renderu (`FrameTiming.cpuMainThreadFrameTime`,

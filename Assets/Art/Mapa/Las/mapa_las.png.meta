@@ -81,7 +81,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 200
+  spritePixelsToUnits: 300
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -132,12 +132,12 @@ TextureImporter:
     buildTarget: Android
     maxTextureSize: 1024
     resizeAlgorithm: 0
-    textureFormat: -1
+    textureFormat: 48
     textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -145,12 +145,12 @@ TextureImporter:
     buildTarget: iOS
     maxTextureSize: 1024
     resizeAlgorithm: 0
-    textureFormat: -1
+    textureFormat: 48
     textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -175,11 +175,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 4
-        y: 357
-        width: 128
-        height: 151
+        y: 764
+        width: 181
+        height: 256
       alignment: 9
-      pivot: {x: 0.468504, y: 0.013245}
+      pivot: {x: 0.481095, y: 0.007812}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -196,12 +196,12 @@ TextureImporter:
       name: swierk_02
       rect:
         serializedVersion: 2
-        x: 140
-        y: 333
-        width: 118
-        height: 175
+        x: 193
+        y: 759
+        width: 177
+        height: 261
       alignment: 9
-      pivot: {x: 0.477907, y: 0.011429}
+      pivot: {x: 0.460143, y: 0.007663}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -218,12 +218,12 @@ TextureImporter:
       name: swierk_03
       rect:
         serializedVersion: 2
-        x: 266
-        y: 369
-        width: 103
-        height: 139
+        x: 378
+        y: 815
+        width: 154
+        height: 205
       alignment: 9
-      pivot: {x: 0.528615, y: 0.014388}
+      pivot: {x: 0.52033, y: 0.009756}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -240,12 +240,12 @@ TextureImporter:
       name: swierk_04
       rect:
         serializedVersion: 2
-        x: 377
-        y: 331
-        width: 126
-        height: 177
+        x: 540
+        y: 756
+        width: 189
+        height: 264
       alignment: 9
-      pivot: {x: 0.487878, y: 0.011299}
+      pivot: {x: 0.479797, y: 0.007576}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -262,12 +262,12 @@ TextureImporter:
       name: swierk_06
       rect:
         serializedVersion: 2
-        x: 511
-        y: 365
-        width: 109
-        height: 143
+        x: 737
+        y: 807
+        width: 161
+        height: 213
       alignment: 9
-      pivot: {x: 0.547445, y: 0.013986}
+      pivot: {x: 0.555862, y: 0.00939}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -284,12 +284,12 @@ TextureImporter:
       name: swierk_07
       rect:
         serializedVersion: 2
-        x: 628
-        y: 398
-        width: 85
-        height: 110
+        x: 4
+        y: 577
+        width: 125
+        height: 171
       alignment: 9
-      pivot: {x: 0.479653, y: 0.018182}
+      pivot: {x: 0.473061, y: 0.011696}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -306,12 +306,12 @@ TextureImporter:
       name: drzewo_lisciaste_02
       rect:
         serializedVersion: 2
-        x: 721
-        y: 400
-        width: 106
-        height: 108
+        x: 137
+        y: 586
+        width: 158
+        height: 162
       alignment: 9
-      pivot: {x: 0.473743, y: 0.018519}
+      pivot: {x: 0.463205, y: 0.012346}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -328,12 +328,12 @@ TextureImporter:
       name: drzewo_lisciaste_03
       rect:
         serializedVersion: 2
-        x: 835
-        y: 316
-        width: 162
-        height: 192
+        x: 303
+        y: 480
+        width: 238
+        height: 268
       alignment: 9
-      pivot: {x: 0.210203, y: 0.010417}
+      pivot: {x: 0.255527, y: 0.007463}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -350,12 +350,12 @@ TextureImporter:
       name: drzewo_lisciaste_01
       rect:
         serializedVersion: 2
-        x: 4
-        y: 218
-        width: 76
-        height: 90
+        x: 549
+        y: 585
+        width: 114
+        height: 163
       alignment: 9
-      pivot: {x: 0.513367, y: 0.022222}
+      pivot: {x: 0.315358, y: 0.01227}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -372,12 +372,12 @@ TextureImporter:
       name: jablon_01
       rect:
         serializedVersion: 2
-        x: 88
-        y: 162
-        width: 166
-        height: 146
+        x: 671
+        y: 543
+        width: 245
+        height: 205
       alignment: 9
-      pivot: {x: 0.495602, y: 0.013699}
+      pivot: {x: 0.492869, y: 0.009756}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -394,12 +394,12 @@ TextureImporter:
       name: drzewo_kwitnace_rozowe
       rect:
         serializedVersion: 2
-        x: 262
-        y: 203
-        width: 124
-        height: 105
+        x: 4
+        y: 275
+        width: 205
+        height: 197
       alignment: 9
-      pivot: {x: 0.445667, y: 0.019048}
+      pivot: {x: 0.485872, y: 0.010152}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []

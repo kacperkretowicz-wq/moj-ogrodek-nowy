@@ -1,5 +1,5 @@
 PASS MapaGra podłączyła NativeGarden ze sceny ogrodu
-skala 0,943, rabaty 6, monety 120, stopień 1
+skala 0,961, rabaty 6, monety 120, stopień 1
 PASS 6 rabat NativeGarden podpiętych pod rabaty mapy
 PASS Kamera mapy jest kamerą gry
 PASS Bez awatara (konewka jako narzędzie dotyku)
@@ -9,8 +9,8 @@ PASS rabata 2: ziemia z assetów gry (bed-soil-dry)
 PASS rabata 3: ziemia z assetów gry (bed-soil-dry)
 PASS rabata 4: ziemia z assetów gry (bed-soil-dry)
 PASS rabata 5: ziemia z assetów gry (bed-soil-dry)
-PASS Mapa żyje bez dotyku: 3,9% pikseli kadru zmienia się w 0,45 s (wiatr, woda, motyle, NPC)
-PASS Strumień płynie: 3,0% pikseli zmienia się nad wodą w 0,45 s
+PASS Mapa żyje bez dotyku: 3,8% pikseli kadru zmienia się w 0,45 s (wiatr, woda, motyle, NPC)
+PASS Strumień płynie: 3,1% pikseli zmienia się nad wodą w 0,45 s
 PASS Dotyk rabaty wybiera ją w NativeGarden
 PASS Sucha roślina pokazuje sprite -weak gatunku (rose-weak)
 PASS Podlewanie: wilgotność 8 → 38
@@ -23,15 +23,15 @@ zakup m01: Dodano dwie puste rabatki za 40 monet. Ogród ma teraz 8 rabatek.
 PASS Zakup Rabat 7–8: rabaty 8, monety 300 → 260
 PASS Nowe rabaty działają na mapie
 PASS Jabłoń: potrząśnięcie i jabłko (+1 monet)
-PASS Postać na mapie: Basia
-PASS Postać na mapie: Pani Halina
 PASS Postać na mapie: Pan Zdzisław
+PASS Postać na mapie: Pani Halina
+PASS Postać na mapie: Basia
 PASS Miejsce 4 zamknięte do stopnia 4: Od stopnia 4 · Rabaty 9–10 · 80 monet
 PASS Dotyk Haliny: powitanie i rozmowa w HUD
 PASS Deszcz włączony z HUD
 PASS Królik z deszczu na mapie: dotyk daje prezent (+12)
-kadr Ogród: 8,64 ms/klatkę bez limitu (Edytor), batche 0, setPass 58, draw calls 67, SpriteRenderer 1644
-kadr Mapa: 17,80 ms/klatkę bez limitu (Edytor), batche 0, setPass 110, draw calls 116, SpriteRenderer 1644
+kadr Ogród: 15,04 ms/klatkę bez limitu (Edytor), batche 0, setPass 60, draw calls 69, SpriteRenderer 1649
+kadr Mapa: 20,99 ms/klatkę bez limitu (Edytor), batche 0, setPass 115, draw calls 121, SpriteRenderer 1649
 PASS Leśna polana: tabliczka 13 i Rabaty 13–14 na mapie (Od stopnia 13 · Rabaty 13–14 · 160 monet)
 PASS Polana na stopniu 13: Do kupienia: Rabaty 13–14 · 160 monet
 zakup m04: Dodano dwie puste rabatki za 80 monet. Ogród ma teraz 10 rabatek.

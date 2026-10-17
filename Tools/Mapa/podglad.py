@@ -10,7 +10,7 @@ import cv2
 import numpy as np
 
 import polana
-from common import ART, EVIDENCE, PPU, ROOT, WORK, ensure, load_json, load_ref, save_json
+from common import ART, EVIDENCE, OBRAZ, PPU, ROOT, SCALE, WORK, ensure, load_json, load_ref, save_json
 
 
 def compose(uklad, skip=lambda s: False):
@@ -54,7 +54,7 @@ def label(img, text):
 def main():
     ensure(EVIDENCE)
     uklad = load_json(WORK / 'uklad.json')
-    ref2 = cv2.imread(str(WORK / 'wzorzec_2x.png'), cv2.IMREAD_COLOR)
+    ref2 = cv2.imread(str(OBRAZ), cv2.IMREAD_COLOR)
     comp = compose(uklad)
     diff = np.abs(comp.astype(np.int16) - ref2.astype(np.int16)).max(-1)
     stats = {
@@ -115,11 +115,11 @@ def compose_ze_lasem(uklad):
     las = load_json(WORK / 'las.json')
     W, H = uklad['rozmiar_2x']
     gx, gy, gw, gh = las['granice_px']
-    off = -gy * 2
-    canvas = np.zeros((gh * 2, gw * 2, 3), np.float32)
+    off = -gy * SCALE
+    canvas = np.zeros((gh * SCALE, gw * SCALE, 3), np.float32)
     for k, (px, py, pw, ph) in las['pasy'].items():
         img = cv2.imread(str(ART / f'Las/las_{k}.png')).astype(np.float32)
-        canvas[(py - gy) * 2:(py - gy) * 2 + img.shape[0], (px - gx) * 2:(px - gx) * 2 + img.shape[1]] = img
+        canvas[(py - gy) * SCALE:(py - gy) * SCALE + img.shape[0], (px - gx) * SCALE:(px - gx) * SCALE + img.shape[1]] = img
     canvas[off:off + H, :W] = cv2.imread(str(ART / 'Podloze/mapa_podloze.png')).astype(np.float32)
     atlas = cv2.imread(str(ART / 'Obiekty/mapa_obiekty_0.png'), cv2.IMREAD_UNCHANGED)
     sheet = cv2.imread(str(ART / 'Las/mapa_las.png'), cv2.IMREAD_UNCHANGED)
@@ -136,7 +136,7 @@ def compose_ze_lasem(uklad):
     for i, d in enumerate(las['drzewa']):
         s = las_spr[d['sprite']]; r = s['rect']; y_top = sheet.shape[0] - (r['y'] + r['h'])
         spr = sheet[y_top:y_top + r['h'], r['x']:r['x'] + r['w']]
-        items.append((d['kolejnosc'], 1, spr, d['x'] * 2, (d['y'] - gy) * 2, s['pivot']['x'], s['pivot']['y'], d['skala'], d['odbicie'], d['ton']))
+        items.append((d['kolejnosc'], 1, spr, d['x'] * SCALE, (d['y'] - gy) * SCALE, s['pivot']['x'], s['pivot']['y'], d['skala'], d['odbicie'], d['ton']))
     items.sort(key=lambda it: (it[0], it[1]))
     for order, _, spr, px, py, pvx, pvy, sk, flip, ton in items:
         spr = spr.astype(np.float32)
@@ -159,13 +159,13 @@ def telefon_wysoki():
     """Widok mapy na telefonie 1080x2340 (dopasowanie do szerokości zdjęcia) i 1080x1920."""
     uklad = load_json(WORK / 'uklad.json')
     swiat, (gx, gy, gw, gh) = compose_ze_lasem(uklad)
-    cv2.imwrite(str(EVIDENCE / 'swiat-z-lasem.png'), cv2.resize(swiat, (swiat.shape[1] // 2, swiat.shape[0] // 2), interpolation=cv2.INTER_AREA), [cv2.IMWRITE_PNG_COMPRESSION, 9])
+    cv2.imwrite(str(EVIDENCE / 'swiat-z-lasem.png'), cv2.resize(swiat, (swiat.shape[1] // SCALE, swiat.shape[0] // SCALE), interpolation=cv2.INTER_AREA), [cv2.IMWRITE_PNG_COMPRESSION, 9])
     out = []
     for (w_px, h_px) in ((1080, 2340), (1080, 1920)):
         vis_h = 941 * h_px / w_px                       # pikseli zdjęcia w pionie
         cy = 836 - gy                                   # środek zdjęcia w układzie płótna
-        y0 = int(round((cy - vis_h / 2) * 2)); y1 = int(round((cy + vis_h / 2) * 2))
-        crop = swiat[max(0, y0):y1, 0:1882]
+        y0 = int(round((cy - vis_h / 2) * SCALE)); y1 = int(round((cy + vis_h / 2) * SCALE))
+        crop = swiat[max(0, y0):y1, 0:941 * SCALE]
         out.append(cv2.resize(crop, (w_px, h_px), interpolation=cv2.INTER_AREA))
     cv2.imwrite(str(EVIDENCE / 'mapa-telefon.png'), out[0], [cv2.IMWRITE_PNG_COMPRESSION, 9])
     gap = np.full((2340, 40, 3), 250, np.uint8)
