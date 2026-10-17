@@ -8,6 +8,8 @@ public sealed class GardenActionReactions : MonoBehaviour
     [SerializeField] Sprite[] productIcons;
     [SerializeField] string[] species;
     [SerializeField] Material moteTemplate;
+    // Skala świata (mapa wg zdjęcia; 1 = ogród bez zmian).
+    public float skala=1;
     const int PoolSize=6;
     sealed class Reaction
     {
@@ -91,7 +93,7 @@ public sealed class GardenActionReactions : MonoBehaviour
             earlier.motes.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
         }
         var effect=pool[next++%PoolSize];effect.motes.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
-        effect.age=0;effect.bed=bed;effect.point=garden.beds[bed].root.position+Vector3.up*.35f;effect.root.transform.position=effect.point;
+        effect.age=0;effect.bed=bed;effect.point=garden.beds[bed].root.position+Vector3.up*.35f*skala;effect.root.transform.position=effect.point;
         int order=garden.beds[bed].soil.sortingOrder;effect.ring.sortingOrder=order+6;effect.ring.enabled=true;
         var renderer=effect.motes.GetComponent<ParticleSystemRenderer>();renderer.sortingOrder=order+90;
         var main=effect.motes.main;main.startColor=color;effect.motes.Play();
@@ -102,10 +104,10 @@ public sealed class GardenActionReactions : MonoBehaviour
     {
         if(!initialized||!garden||!garden.hud||!garden.gardenCamera)return;ActiveCount=0;
         foreach(var effect in pool){if(effect.age>=1.3f)continue;ActiveCount++;effect.age+=Time.unscaledDeltaTime;
-            float k=Mathf.Clamp01(effect.age/.55f),radius=Mathf.Lerp(.12f,.88f,1-(1-k)*(1-k));
+            float k=Mathf.Clamp01(effect.age/.55f),radius=Mathf.Lerp(.12f,.88f,1-(1-k)*(1-k))*skala;
             for(int i=0;i<24;i++){float angle=i*Mathf.PI*2/24;effect.ring.SetPosition(i,new Vector3(Mathf.Cos(angle)*radius,Mathf.Sin(angle)*radius*.44f,0));}
             var color=new Color(1,.92f,.66f,(1-k)*.62f);effect.ring.startColor=effect.ring.endColor=color;effect.ring.enabled=k<1;
-            var canvas=(RectTransform)garden.hud.transform;RectTransformUtility.ScreenPointToLocalPointInRectangle(canvas,garden.gardenCamera.WorldToScreenPoint(effect.point+Vector3.up*1.15f),garden.hud.worldCamera,out var anchor);
+            var canvas=(RectTransform)garden.hud.transform;RectTransformUtility.ScreenPointToLocalPointInRectangle(canvas,garden.gardenCamera.WorldToScreenPoint(effect.point+Vector3.up*1.15f*skala),garden.hud.worldCamera,out var anchor);
             // Leave the existing crop-flight path clear; keep labels inside the canvas.
             anchor.x=Mathf.Clamp(anchor.x+(anchor.x<0?125:-125),canvas.rect.xMin+111,canvas.rect.xMax-111);
             float rise=Mathf.Clamp01(effect.age/.7f);effect.toast.anchoredPosition=anchor+Vector2.up*(28*(1-(1-rise)*(1-rise)));effect.toast.localScale=Vector3.one*Mathf.Lerp(.86f,1,Mathf.Clamp01(effect.age/.15f));

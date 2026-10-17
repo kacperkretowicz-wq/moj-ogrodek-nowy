@@ -1,0 +1,30 @@
+PASS MapaGra podłączyła NativeGarden ze sceny ogrodu
+skala 0,943, rabaty 6, monety 120, stopień 1
+PASS 6 rabat NativeGarden podpiętych pod rabaty mapy
+PASS Kamera mapy jest kamerą gry
+PASS Bez awatara (konewka jako narzędzie dotyku)
+PASS rabata 0: ziemia z assetów gry (bed-soil-dry)
+PASS rabata 1: ziemia z assetów gry (bed-soil-dry)
+PASS rabata 2: ziemia z assetów gry (bed-soil-dry)
+PASS rabata 3: ziemia z assetów gry (bed-soil-dry)
+PASS rabata 4: ziemia z assetów gry (bed-soil-dry)
+PASS rabata 5: ziemia z assetów gry (bed-soil-dry)
+PASS Dotyk rabaty wybiera ją w NativeGarden
+PASS Sucha roślina pokazuje sprite -weak gatunku (rose-weak)
+PASS Podlewanie: wilgotność 8 → 38
+PASS Po podlaniu roślina wraca do fazy wzrostu
+PASS Odsączanie po przelaniu: wilgotność 65 ≤ 70
+PASS Zbiór liczy się w stanie gry
+PASS Sadzenie na pustej rabacie
+PASS Miejsce 1 do kupienia (Do kupienia: Rabaty 7–8 · 40 monet)
+zakup m01: Dodano dwie puste rabatki za 40 monet. Ogród ma teraz 8 rabatek.
+PASS Zakup Rabat 7–8: rabaty 8, monety 300 → 260
+PASS Nowe rabaty działają na mapie
+PASS Jabłoń: potrząśnięcie i jabłko (+1 monet)
+PASS Postać na mapie: Basia
+PASS Postać na mapie: Pan Zdzisław
+PASS Postać na mapie: Pani Halina
+PASS Deszcz włączony z HUD
+PASS Królik z deszczu na mapie: dotyk daje prezent (+12)
+czas klatki 16,64 ms (Edytor batchmode), SpriteRenderer 1562
+WYNIK: PASS

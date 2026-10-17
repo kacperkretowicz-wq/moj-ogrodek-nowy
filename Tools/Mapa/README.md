@@ -19,6 +19,10 @@ tabliczka, płot, most…) jest osobnym obiektem Unity z własnym sprite'em.
 5. `unity.py` — `.meta` (deterministyczne GUID), `Assets/Art/Mapa/mapa_uklad.json`, biblioteka
    pojedynczych sprite'ów, scena `Assets/Scenes/Mapa/MapaOgrodu.unity` (YAML Unity 6) i wpis
    w Build Settings (mapa = pierwsza scena, ogród `MojOgrodekSprite` zostaje w buildzie).
+5a. `rabaty.py` — działające rabaty: wnętrze każdej z 14 rabat (ręczna poprawka: pole `wnetrze` w `obiekty.json`),
+   rama bez wnętrza (`Assets/Art/Mapa/Rabaty`), dopasowanie ziemi gry i miejsca 6 roślin (`WORK/rabaty.json`).
+5b. `zycie.py` — kominy (`kominy`), trasy NPC po ścieżkach (`npc`), jabłko ze zdjęcia, maska i nurt wody
+   (`Assets/Art/Mapa/Zycie`, `WORK/zycie.json`). `unity.py` dokłada z tych danych logikę gry do sceny.
 6. `podglad.py`, `ui_podglad.py` — złożenie jak w Unity i porównanie ze zdjęciem
    (`Docs/Evidence/Mapa/`), kadry telefonu 1080×2340 i 1080×1920.
 7. `sprawdz_unity.py` — kontrola offline: YAML, fileID, hierarchia, sprite'y w atlasie, pola skryptów.
@@ -65,8 +69,9 @@ domu sąsiadki Haliny, zgodnie z zasadą „Halina = sąsiadka i mentorka”.
 
 ## Ograniczenia (stan 17.10.2026)
 
-- Unity **nie było uruchamiane** na tym PC (brak Edytora); C# nie był kompilowany. Pliki sprawdzono
-  offline (`sprawdz_unity.py` PASS). Pierwsze otwarcie projektu zaimportuje 23 MB tekstur.
+- (Stan 17.10 wieczór) Sprawdzone w Unity 6000.6.6f1 w batchmode: kompilacja, Sprawdź assety, EditMode
+  `MapaOgroduTests`, PlayMode `MapaGraTests` — PASS. Offline nadal `sprawdz_unity.py` PASS i złożenie = zdjęcie.
 - Grafika pochodzi z obrazu 941×1672 powiększonego 2× — przy największym przybliżeniu jest
   miękka; ostrzejsza wersja wymaga zdjęcia w wyższej rozdzielczości (pipeline przyjmie je bez zmian).
-- Rabaty na mapie są grafiką; sadzenie/podlewanie działa w scenie ogrodu (`MojOgrodekSprite`).
+- (Stan 17.10 wieczór) Rabaty działają na mapie: `MapaGra` wczytuje `MojOgrodekSprite` addytywnie jako silnik
+  (NativeGarden) i podpina jego rabaty pod rabaty zdjęcia — szczegóły w `Docs/Handoff/MAPA_PRZEKAZANIE.md`.

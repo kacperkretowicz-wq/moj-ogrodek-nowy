@@ -7,11 +7,14 @@ W2Farma.unity (GameObject/Transform/SpriteRenderer/Camera/MonoBehaviour),
 BasiaArmSegments.png.meta (arkusz sprite'ów).
 """
 import hashlib
+import math
 import re
 
 import cv2
 import numpy as np
 from scipy import ndimage
+
+from pathlib import Path
 
 from common import ART, PPU, ROOT, SCALE, SCENE_DIR, TOOLS, WORK, ensure, load_json, save_json
 
@@ -122,7 +125,7 @@ def platform(target, size, compression):
 """
 
 
-def texture_meta(g, sprite_mode, sprites=(), pivot=(0.5, 0.5), alignment=0, mip=1, size=4096, main_id=None):
+def texture_meta(g, sprite_mode, sprites=(), pivot=(0.5, 0.5), alignment=0, mip=1, size=4096, main_id=None, ppu=PPU):
     """sprite_mode 1 = pojedynczy, 2 = arkusz. sprites: (name, rect(x,y,w,h), pivot(x,y), internalID)."""
     id_table = ''
     sheet = ''
@@ -207,7 +210,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: {alignment}
   spritePivot: {{x: {f(pivot[0])}, y: {f(pivot[1])}}}
-  spritePixelsToUnits: {PPU}
+  spritePixelsToUnits: {ppu}
   spriteBorder: {{x: 0, y: 0, z: 0, w: 0}}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -354,14 +357,15 @@ class Scene:
         self.blocks.append((cid, f"--- !u!{cls_id} &{cid}\n{cls_name}:\n" + body.replace('@GO@', str(g['id']))))
         return cid
 
-    def sprite(self, g, sprite_ref, order, w, h, ton=1.0):
+    def sprite(self, g, sprite_ref, order, w, h, ton=1.0, enabled=True, material=None):
+        mat = material or SPRITES_DEFAULT
         return self.comp(g, 212, 'SpriteRenderer', f"""  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {{fileID: 0}}
   m_PrefabInstance: {{fileID: 0}}
   m_PrefabAsset: {{fileID: 0}}
   m_GameObject: {{fileID: @GO@}}
-  m_Enabled: 1
+  m_Enabled: {int(enabled)}
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -379,7 +383,7 @@ class Scene:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {SPRITES_DEFAULT}
+  - {mat}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -451,6 +455,8 @@ GameObject:
 """)
             ch = ''.join(f"  - {{fileID: {c['tr']}}}\n" for c in g['children'])
             x, y, z = g['pos']
+            rz = g.get('rot', 0.0)
+            qz, qw = math.sin(math.radians(rz) / 2), math.cos(math.radians(rz) / 2)
             out.append(f"""--- !u!4 &{g['tr']}
 Transform:
   m_ObjectHideFlags: 0
@@ -459,12 +465,12 @@ Transform:
   m_PrefabAsset: {{fileID: 0}}
   m_GameObject: {{fileID: {g['id']}}}
   serializedVersion: 2
-  m_LocalRotation: {{x: 0, y: 0, z: 0, w: 1}}
+  m_LocalRotation: {{x: 0, y: 0, z: {f(qz)}, w: {f(qw)}}}
   m_LocalPosition: {{x: {f(x)}, y: {f(y)}, z: {f(z)}}}
   m_LocalScale: {{x: {f(g.get('scale', (1, 1, 1))[0])}, y: {f(g.get('scale', (1, 1, 1))[1])}, z: 1}}
   m_ConstrainProportionsScale: 0
   m_Children:{(' []' + chr(10)) if not ch else chr(10) + ch}  m_Father: {{fileID: {g['parent']['tr'] if g['parent'] else 0}}}
-  m_LocalEulerAnglesHint: {{x: 0, y: 0, z: 0}}
+  m_LocalEulerAnglesHint: {{x: 0, y: 0, z: {f(rz)}}}
 """)
             for cid in g['comps'][1:]:
                 out.append(blocks[cid])
@@ -614,6 +620,204 @@ def world_rect(box_px, margin=6):
     return ((x0 - 470.5) * 0.01, (836 - y1) * 0.01, (x1 - x0) * 0.01, (y1 - y0) * 0.01)
 
 
+# ---------------------------------------------------------------- gra na mapie (17.10.2026)
+
+SHADER_META = """fileFormatVersion: 2
+guid: {g}
+ShaderImporter:
+  externalObjects: {{}}
+  defaultTextures: []
+  nonModifiableTextures: []
+  userData:
+  assetBundleName:
+  assetBundleVariant:
+"""
+
+MATERIAL = """%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {{fileID: 0}}
+  m_PrefabInstance: {{fileID: 0}}
+  m_PrefabAsset: {{fileID: 0}}
+  m_Name: {name}
+  m_Shader: {{fileID: 4800000, guid: {shader}, type: 3}}
+  m_Parent: {{fileID: 0}}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {{}}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {{fileID: 0}}
+        m_Scale: {{x: 1, y: 1}}
+        m_Offset: {{x: 0, y: 0}}
+    m_Ints: []
+    m_Floats:{floats}
+    m_Colors: []
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+"""
+
+MAT_META = """fileFormatVersion: 2
+guid: {g}
+NativeFormatImporter:
+  externalObjects: {{}}
+  mainObjectFileID: 2100000
+  userData:
+  assetBundleName:
+  assetBundleVariant:
+"""
+
+# Oferty miejsc (kolejność zakupu). Rabaty 13–14 (para-14, stopień 13) nie mają miejsca na zdjęciu;
+# sprzedaje je Oranżeria (15) przed Rabatami 15–16, bo para-16 wymaga para-14 (rozbudowa po kolei).
+OFERTY = {'m15': ['para-14', 'para-16', 'szklarnia-3']}
+
+NPC = {
+    'halina': {'powitanie': '', 'rozmowa': True, 'wysokosc': 0.27},
+    'basia': {'powitanie': 'Basia macha na powitanie i wraca do swoich spraw.', 'rozmowa': False, 'wysokosc': 0.25},
+    'zdzislaw': {'powitanie': 'Pan Zdzisław kiwa głową: „Ryby dziś biorą przy moście”.', 'rozmowa': False, 'wysokosc': 0.28},
+}
+
+
+def oferta_yaml(w):
+    wym = ''.join(f"      - {ystr(k)}\n" for k in w['wymaga'])
+    return (f"  - id: {ystr(w['id'])}\n    nazwa: {ystr(w['nazwa'])}\n    rodzaj: {ystr(w['rodzaj'])}\n"
+            f"    stopien: {w['stopien']}\n    monety: {w['monety']}\n    rabatyPoZakupie: {w.get('rabaty_po_zakupie', 0)}\n"
+            f"    wymaga:{(' []' + chr(10)) if not wym else chr(10) + wym}")
+
+
+def meta_guid(rel):
+    m = re.search(r'guid: ([0-9a-f]{32})', (ROOT / (rel + '.meta')).read_text(encoding='utf-8', errors='ignore'))
+    return m.group(1)
+
+
+def vec2_list(name, pts, indent='  '):
+    if not pts:
+        return f"{indent}{name}: []\n"
+    return f"{indent}{name}:\n" + ''.join(f"{indent}- {{x: {f(x)}, y: {f(y)}}}\n" for x, y in pts)
+
+
+def ref_list(name, ids, indent='  '):
+    if not ids:
+        return f"{indent}{name}: []\n"
+    return f"{indent}{name}:\n" + ''.join(f"{indent}- {{fileID: {i}}}\n" for i in ids)
+
+
+def slabe_rosliny():
+    """Gatunek → sprite zwiędniętej rośliny (<faza ready>-weak.png z ImportedEmber)."""
+    kat = (ROOT / 'Assets/Data/GardenSpeciesCatalog.asset').read_text(encoding='utf-8')
+    sciezki = {}
+    for mp in (ROOT / 'Assets/ImportedEmber').glob('*.png.meta'):
+        g = re.search(r'guid: ([0-9a-f]{32})', mp.read_text(encoding='utf-8', errors='ignore'))
+        if g:
+            sciezki[g.group(1)] = mp.with_suffix('')
+    out = []
+    for blok in re.split(r'\n  - rule:\n', kat)[1:]:
+        gid = re.search(r'^      id: (\S+)', blok, re.M)
+        ph = re.search(r'phases:\n((?:    - .*\n)+)', blok)
+        if not gid or not ph:
+            continue
+        guids = re.findall(r'guid: ([0-9a-f]{32})', ph.group(1))
+        if len(guids) < 4 or guids[3] not in sciezki:
+            continue
+        gotowa = sciezki[guids[3]]
+        slaba = Path(str(gotowa).replace('-ready.png', '-weak.png'))
+        if slaba != gotowa and slaba.exists():
+            out.append((gid.group(1), meta_guid(slaba.relative_to(ROOT).as_posix())))
+    return out
+
+
+def gra_dodatki(sc, root, obj_go, mo_ids, sr_ids, sg, kam_id, cam_id, las_go):
+    """Logika gry w scenie mapy: rabaty z NativeGarden, wiatr, życie, postacie, płynąca woda."""
+    rab = load_json(WORK / 'rabaty.json')
+    zyc = load_json(WORK / 'zycie.json')
+    # Shadery i materiały mapy.
+    mats = {}
+    # Wartości właściwości (siła, tempo) są domyślne w shaderach — materiał bez nadpisań.
+    for nazwa, floats in (('MapaWiatr', ' []'), ('MapaStrumien', ' []')):
+        sh = f'Assets/Shaders/{nazwa}.shader'
+        g_sh = guid(sh)
+        write(ROOT / (sh + '.meta'), SHADER_META.format(g=g_sh))
+        mp = f'Assets/Art/Mapa/{nazwa}.mat'
+        write(ROOT / mp, MATERIAL.format(name=nazwa, shader=g_sh, floats=floats))
+        g_m = guid(mp)
+        write(ROOT / (mp + '.meta'), MAT_META.format(g=g_m))
+        mats[nazwa] = f'{{fileID: 2100000, guid: {g_m}, type: 2}}'
+    # Ramy rabat i sprite'y życia.
+    ensure(ART / 'Rabaty')
+    write(ROOT / 'Assets/Art/Mapa/Rabaty.meta', FOLDER_META.format(g=guid('Assets/Art/Mapa/Rabaty')))
+    write(ROOT / 'Assets/Art/Mapa/Zycie.meta', FOLDER_META.format(g=guid('Assets/Art/Mapa/Zycie')))
+    for r in rab['rabaty']:
+        g = guid(r['rama'])
+        write(ROOT / (r['rama'] + '.meta'), texture_meta(g, 1, pivot=tuple(r['pivot']), alignment=9, size=2048))
+        r['g'] = g
+    g_jab = guid('Assets/Art/Mapa/Zycie/jablko.png')
+    write(ART / 'Zycie/jablko.png.meta', texture_meta(g_jab, 1, pivot=(0.5, 0.5), alignment=0, size=256, mip=0))
+    g_str = guid('Assets/Art/Mapa/Zycie/strumien.png')
+    write(ART / 'Zycie/strumien.png.meta', texture_meta(g_str, 1, pivot=(0.5, 0.5), alignment=0, size=1024, mip=0, ppu=50))
+    rab_ids = []
+    for r in rab['rabaty']:
+        g = obj_go[r['id']]
+        bx, by = g['pos'][0], g['pos'][1]
+        kol = r['kolejnosc']
+        c = [sum(v[0] for v in r['wnetrze']) / 4, sum(v[1] for v in r['wnetrze']) / 4]
+        logika = sc.go('Rabata · środek', parent=g, pos=(c[0] - bx, c[1] - by, 0))
+        z = r['ziemia']
+        uklad = sc.go('Ziemia · układ', parent=g, pos=(z['x'] - bx, z['y'] - by, 0))
+        uklad['rot'] = z['obrot']
+        uklad['scale'] = (z['sx'], z['sy'], 1)
+        ziemia = sc.go('Ziemia', parent=uklad)
+        ziemia['rot'] = z['obrot2']
+        z_sr = sc.sprite(ziemia, '{fileID: 0}', kol - 2, 2.08, 1.6, enabled=False)
+        rosl = sc.go('Rośliny', parent=g)
+        miejsca_t, rosliny_sr = [], []
+        for k, (x, y) in enumerate(r['rosliny']):
+            m = sc.go(f'Miejsce {k}', parent=rosl, pos=(x - bx, y - by, 0))
+            rs = sc.go(f'Roślina {k}', parent=m)
+            rs['scale'] = (0.25, 0.25, 1)
+            rosliny_sr.append(sc.sprite(rs, '{fileID: 0}', kol + 1 + k, 1.28, 1.28, enabled=False))
+            miejsca_t.append(m['tr'])
+        # Rabaty par są węższe od rabat ogrodu: rośliny proporcjonalnie mniejsze.
+        skala = round(min(1.0, r['roslina'] / 0.33), 3)
+        rab_ids.append(sc.mono(g, sg['MapaRabata'],
+                               f"  indeks: {r['indeks']}\n  miejsce: {ystr(r['miejsce'])}\n  obiekt: {{fileID: {mo_ids[r['id']]}}}\n"
+                               f"  rama: {{fileID: 21300000, guid: {r['g']}, type: 3}}\n"
+                               + vec2_list('wnetrze', r['wnetrze']) +
+                               f"  logika: {{fileID: {logika['tr']}}}\n  ziemiaUklad: {{fileID: {uklad['tr']}}}\n"
+                               f"  ziemia: {{fileID: {z_sr}}}\n"
+                               + ref_list('miejscaRoslin', miejsca_t) + ref_list('rosliny', rosliny_sr) +
+                               f"  skalaRosliny: {f(skala)}\n"))
+    slabe = ''.join(f"  - gatunek: {ystr(gat)}\n    sprite: {{fileID: 21300000, guid: {gg}, type: 3}}\n" for gat, gg in slabe_rosliny())
+    sc.mono(root, sg['MapaGra'], f"  kamera: {{fileID: {kam_id}}}\n" + ref_list('rabaty', rab_ids) +
+            f"  slabe:{(' []' + chr(10)) if not slabe else chr(10) + slabe}"
+            f"  czcionka: {{fileID: 12800000, guid: {FONT_GUID}, type: 3}}\n  bezOgrodu: 0\n")
+    sc.mono(root, sg['MapaWiatr'], f"  material: {mats['MapaWiatr']}\n  sila: 0.011\n  wysokosc: 0.9\n  las: {{fileID: {las_go['tr']}}}\n")
+    sc.mono(root, sg['MapaDotyk'], f"  jablko: {{fileID: 21300000, guid: {g_jab}, type: 3}}\n  monetyZaJablko: 1\n"
+                                    "  odnowienieDrzewa: 180\n  jablekNaSesje: 6\n")
+    sc.mono(root, sg['MapaZycie'], vec2_list('kominy', zyc['kominy']) + f"  kamera: {{fileID: {cam_id}}}\n  pszczolNaUl: 3\n  motyli: 4\n")
+    # Płynąca woda: nakładka nad podłożem (maska wody i nurt z Tools/Mapa/zycie.py).
+    st = sc.go('Strumień · nurt', parent=root)
+    sc.sprite(st, f'{{fileID: 21300000, guid: {g_str}, type: 3}}', -999, 9.4, 16.72, material=mats['MapaStrumien'])
+    postacie = sc.go('Postacie', parent=root)
+    for n in zyc['npc']:
+        cfg = NPC.get(n['id'], {'powitanie': '', 'rozmowa': False, 'wysokosc': 0.26})
+        g = sc.go(n['wzor'], parent=postacie)
+        sc.mono(g, sg['MapaNpc'], f"  wzor: {ystr(n['wzor'])}\n" + vec2_list('trasa', n['trasa']) + vec2_list('postoje', n['postoje']) +
+                f"  wysokosc: {f(cfg['wysokosc'])}\n  predkosc: 0.22\n  powitanie: {ystr(cfg['powitanie'])}\n"
+                f"  otwieraRozmowe: {int(cfg['rozmowa'])}\n")
+
+
 def main():
     uklad = load_json(WORK / 'uklad.json')
     spec = load_json(TOOLS / 'obiekty.json')
@@ -720,7 +924,7 @@ def main():
     # Scena.
     sc = Scene()
     cam_go = sc.go('Kamera mapy', pos=(ogrod[0] + ogrod[2] / 2, ogrod[1] + ogrod[3] / 2, -10), tag='MainCamera')
-    sc.comp(cam_go, 20, 'Camera', """  m_ObjectHideFlags: 0
+    cam_id = sc.comp(cam_go, 20, 'Camera', """  m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
@@ -782,7 +986,9 @@ def main():
                      "  najblizej: 1.2\n  czasPrzejscia: 0.45\n  startWOgrodzie: 1\n")
 
     root = sc.go('MapaOgrodu')
-    sc.mono(root, sg['MapaRoot'], f"  kamera: {{fileID: {kam_id}}}\n  czcionka: {{fileID: 12800000, guid: {FONT_GUID}, type: 3}}\n  poziomPodgladu: 0\n")
+    g_pusta = guid('Assets/Art/Mapa/Biblioteka/tabliczka_pusta.png')
+    sc.mono(root, sg['MapaRoot'], f"  kamera: {{fileID: {kam_id}}}\n  czcionka: {{fileID: 12800000, guid: {FONT_GUID}, type: 3}}\n  poziomPodgladu: 0\n"
+            f"  tabliczkaPusta: {{fileID: 21300000, guid: {g_pusta}, type: 3}}\n")
     pod = sc.go('Podłoże', parent=root)
     sc.sprite(pod, f'{{fileID: 21300000, guid: {g_ground}, type: 3}}', -1000, W2 / PPU, H2 / PPU)
     miejsca_go = sc.go('Miejsca', parent=root)
@@ -790,24 +996,30 @@ def main():
     for m in miejsca:
         place_go[m['id']] = sc.go(m['nazwa'], parent=miejsca_go)
     las_go = sc.go('Las', parent=miejsca_go)
-    sr_ids = {}
+    sr_ids, obj_go, mo_ids = {}, {}, {}
     for s in sorted(uklad['sprite'], key=lambda s: (s['miejsce'], s['kolejnosc'], s['id'])):
         parent = place_go.get(s['miejsce'], las_go)
         g = sc.go(s['id'], parent=parent, pos=(s['pozycja'][0], s['pozycja'][1], 0))
         ref = f"{{fileID: {s['internalID']}, guid: {g_pages[s['strona']]}, type: 3}}"
         sr = sc.sprite(g, ref, s['kolejnosc'], s['rect']['w'] / PPU, s['rect']['h'] / PPU)
         sr_ids[s['id']] = sr
-        sc.mono(g, sg['MapaObiekt'],
+        obj_go[s['id']] = g
+        mo_ids[s['id']] = sc.mono(g, sg['MapaObiekt'],
                 f"  id: {ystr(s['id'])}\n  typ: {ystr(s['typ'])}\n  kategoria: {ystr(s['kategoria'])}\n"
                 f"  miejsce: {ystr(s['miejsce'])}\n  chroniony: {int(s['chroniony'])}\n  przod: {int(s['przod'])}\n"
                 f"  obraz: {{fileID: {sr}}}\n")
+    wpisy = {w['id']: w for w in katalog['wpisy']}
     for m in miejsca:
         kat = ''.join(f"  - {ystr(k)}\n" for k in m['katalog'])
         o = m['obszar']
+        oferty = ''.join(oferta_yaml(wpisy[k]) for k in OFERTY.get(m['id'], m['katalog']) if k in wpisy)
+        wym = ''.join(f"  - {ystr(k)}\n" for k in spec['miejsca'][m['id']].get('wymaga', []))
         sc.mono(place_go[m['id']], sg['MapaMiejsce'],
                 f"  id: {ystr(m['id'])}\n  nazwa: {ystr(m['nazwa'])}\n  opis: {ystr(m['opis'])}\n"
                 f"  stopien: {m['stopien']}\n  monety: {m['monety']}\n"
                 f"  katalog:{(' []' + chr(10)) if not kat else chr(10) + kat}"
+                f"  oferty:{(' []' + chr(10)) if not oferty else chr(10) + oferty}"
+                f"  wymagaMiejsc:{(' []' + chr(10)) if not wym else chr(10) + wym}"
                 + rect_yaml('obszar', (o['x'], o['y'], o['w'], o['h'])) +
                 f"  tabliczka: {{fileID: {sr_ids.get(m['tabliczka'], 0)}}}\n  rdzen: {int(m['rdzen'])}\n")
     las_go = sc.go('Las poza zdjęciem', parent=root)
@@ -825,6 +1037,8 @@ def main():
     woda_go = sc.go('Woda', parent=root)
     pts = ''.join(f"  - {{x: {f(p['x'])}, y: {f(p['y'])}}}\n" for p in punkty)
     sc.mono(woda_go, sg['MapaWoda'], f"  punkty:{(' []' + chr(10)) if not pts else chr(10) + pts}  liczba: 14\n  czasBlysku: 1.6\n")
+
+    gra_dodatki(sc, root, obj_go, mo_ids, sr_ids, sg, kam_id, cam_id, las_go)
 
     write(ROOT / SCENE_PATH, sc.text())
     g_scene = guid(SCENE_PATH)

@@ -128,6 +128,7 @@
   {
    "id": "dom-haliny",
    "typ": "dom",
+   "kominy": [[773, 139]],
    "box": [618, 118, 837, 288],
    "miejsce": "m12",
    "nazwa": "Dom Haliny",
@@ -377,14 +378,16 @@
    "typ": "rabata_warzywna",
    "box": [138, 868, 218, 934],
    "miejsce": "m10",
-   "keep_green": true
+   "keep_green": true,
+   "wnetrze": [[145, 896], [179.5, 876], [215.5, 898], [181.5, 918]]
   },
   {
    "id": "rabata-10b",
    "typ": "rabata_warzywna",
    "box": [198, 842, 266, 898],
    "miejsce": "m10",
-   "keep_green": true
+   "keep_green": true,
+   "wnetrze": [[194, 867.5], [223.5, 851], [259, 871], [229, 891]]
   },
   {
    "id": "doniczka-10",
@@ -431,6 +434,7 @@
   {
    "id": "dom-gracza",
    "typ": "dom",
+   "kominy": [[523, 688]],
    "box": [418, 681, 596, 834],
    "miejsce": "rdzen",
    "nazwa": "Dom gracza",
@@ -709,6 +713,7 @@
   {
    "id": "domek-rybaka",
    "typ": "dom",
+   "kominy": [[794, 1020], [818, 1043]],
    "box": [700, 1014, 850, 1152],
    "miejsce": "m05",
    "nazwa": "Domek rybaka",
@@ -896,5 +901,10 @@
    "box": [232, 1302, 262, 1328],
    "miejsce": "las"
   }
+ ],
+ "npc": [
+  {"id": "halina", "wzor": "Pani Halina", "punkty": [[600, 330], [470, 560], [400, 805]]},
+  {"id": "basia", "wzor": "Basia", "punkty": [[330, 815], [300, 520]]},
+  {"id": "zdzislaw", "wzor": "Pan Zdzisław", "punkty": [[640, 985], [830, 1005]]}
  ]
 }

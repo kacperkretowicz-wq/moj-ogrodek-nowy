@@ -119,6 +119,14 @@ def main():
                 err(f"{meta.name}: pusty sprite {s['name']}")
         print(f'atlas {meta.name}: {len(names)} sprite, {w}x{h}')
     single = {guid_of(m) for m in (ART / 'Podloze').glob('*.png.meta')} | {guid_of(m) for m in (ART / 'Biblioteka').glob('*.png.meta')}         | {guid_of(m) for m in (ART / 'Las').glob('las_*.png.meta')}
+    # Rabaty z logiką i życie mapy (17.10.2026): ramy, jabłko, nurt; sprite'y roślin gry (ImportedEmber).
+    single |= {guid_of(m) for m in (ART / 'Rabaty').glob('*.png.meta')} | {guid_of(m) for m in (ART / 'Zycie').glob('*.png.meta')}
+    single |= {guid_of(m) for m in (ROOT / 'Assets/ImportedEmber').glob('*.png.meta')}
+    materialy = {guid_of(m) for m in ART.glob('*.mat.meta')}
+    for m in ART.glob('*.mat'):
+        sh = re.search(r'm_Shader: \{fileID: 4800000, guid: ([0-9a-f]{32})', m.read_text(encoding='utf-8'))
+        if not sh or not any(guid_of(s) == sh.group(1) for s in (ROOT / 'Assets/Shaders').glob('*.shader.meta')):
+            err(f'{m.name}: shader materiału nie istnieje')
 
     # Skrypty.
     scripts = {}
@@ -168,6 +176,10 @@ def main():
                     err(f'blok {fid}: nieznany skrypt {g}')
                 continue
             if g == font_guid:
+                continue
+            if rf == 2100000 and r.get('type') == 2:
+                if g not in materialy:
+                    err(f'blok {fid}: nieznany materiał {g}')
                 continue
             if rf == 21300000:
                 if g not in single:

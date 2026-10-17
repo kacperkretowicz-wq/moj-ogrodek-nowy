@@ -1,0 +1,34 @@
+{
+ "ogrod-1080x2340": {
+  "srednia_roznica": 3.35,
+  "p95": 8.3,
+  "obszar_zdjecia_px": [
+   1080,
+   2340
+  ]
+ },
+ "mapa-1080x2340": {
+  "srednia_roznica": 6.16,
+  "p95": 18.7,
+  "obszar_zdjecia_px": [
+   1080,
+   1919
+  ]
+ },
+ "ogrod-1080x1920": {
+  "srednia_roznica": 3.76,
+  "p95": 10.3,
+  "obszar_zdjecia_px": [
+   1080,
+   1920
+  ]
+ },
+ "mapa-1080x1920": {
+  "srednia_roznica": 6.16,
+  "p95": 18.7,
+  "obszar_zdjecia_px": [
+   1080,
+   1919
+  ]
+ }
+}

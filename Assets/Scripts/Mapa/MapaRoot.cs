@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -7,7 +8,9 @@ using UnityEngine.UI;
 namespace Ember.Mapa
 {
     // Mapa ogrodu 1:1 wg zdjęcia właściciela (ArtDirection/References/Mapa_2026-10-17).
-    // Ekran gracza = kadr „Ogród” (dom + 6 rabat), mapa = całość. Zapis gracza tylko czytamy.
+    // Ekran gracza = kadr „Ogród” (dom + 6 działających rabat), mapa = całość.
+    // Gdy MapaGra podłączy NativeGarden, stopień, monety i zakupy pochodzą z jego stanu;
+    // bez niego (np. test sceny) stopień czytamy z zapisu, tylko do odczytu.
     [DefaultExecutionOrder(-30)]
     public sealed class MapaRoot : MonoBehaviour
     {
@@ -19,41 +22,61 @@ namespace Ember.Mapa
         public Font czcionka;
         // Poziom do podglądu w Edytorze, gdy brak zapisu (0 = czytaj zapis / domyślnie 1).
         public int poziomPodgladu;
+        // Tabliczka bez liczby (Biblioteka zdjęcia) dla kupionych miejsc.
+        public Sprite tabliczkaPusta;
 
-        // Ustawiane, gdy gracz wchodzi z mapy do ogrodu — ogród pokazuje wtedy powrót na mapę.
+        // Ustawiane, gdy gracz wchodzi z mapy do starej sceny ogrodu (tryb zgodności).
         public static bool WejscieZMapy;
 
         public int PoziomGracza { get; private set; } = 1;
         public MapaMiejsce Wybrane { get; private set; }
+        public string OstatniKomunikat { get; private set; } = "";
 
         MapaMiejsce[] miejsca;
-        RectTransform panel;
-        Text tytulPanelu, stanPanelu, opisPanelu;
-        Button wejdz, przelacz;
+        readonly Dictionary<string, MapaMiejsce> poId = new Dictionary<string, MapaMiejsce>();
+        RectTransform panel, naglowek;
+        Text tytulPanelu, stanPanelu, opisPanelu, kupTekst, naglowekTekst;
+        Button wejdz, przelacz, kup, zamknij;
         Text przelaczTekst;
+        Sprite kropka, znak;
+        MapaGra gra;
 
         static readonly Color Krem = new Color(0.98f, 0.95f, 0.87f, 0.97f);
         static readonly Color Braz = new Color(0.36f, 0.24f, 0.18f, 1f);   // #5c3d2e
-        static readonly Color Zielen = new Color(0.47f, 0.66f, 0.29f, 1f);
+        static readonly Color ZielonyTekst = new Color(0.27f, 0.5f, 0.16f);
 
         void Start()
         {
-            PoziomGracza = poziomPodgladu > 0 ? poziomPodgladu : CzytajPoziom();
+            gra = GetComponent<MapaGra>();
             miejsca = GetComponentsInChildren<MapaMiejsce>(true);
-            var kropka = ZrobKropke();
-            foreach (var m in miejsca) m.Ustaw(PoziomGracza, kropka);
+            foreach (var m in miejsca) poId[m.id] = m;
+            kropka = ZrobKropke();
+            znak = ZrobZnak();
+            PoziomGracza = poziomPodgladu > 0 ? poziomPodgladu : CzytajPoziom();
             if (!czcionka) czcionka = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             ZbudujUi();
+            OdswiezMiejsca();
             if (kamera)
             {
                 kamera.Dotknieto += Dotkniecie;
                 OdswiezPrzelacznik();
+            }
+            if (gra)
+            {
+                gra.Podlaczono += PoPodlaczeniu;
+                gra.ZmianaStanu += OdswiezMiejsca;
+                if (gra.Gotowa) PoPodlaczeniu();
             }
         }
 
         void OnDestroy()
         {
             if (kamera) kamera.Dotknieto -= Dotkniecie;
+            if (gra)
+            {
+                gra.Podlaczono -= PoPodlaczeniu;
+                gra.ZmianaStanu -= OdswiezMiejsca;
+            }
         }
 
         static int CzytajPoziom()
@@ -72,8 +95,37 @@ namespace Ember.Mapa
             }
         }
 
+        // HUD ogrodu ma już monety i stopień — nagłówek mapy chowa się, a przyciski mapy
+        // stają tam, gdzie nie zasłaniają HUD.
+        void PoPodlaczeniu()
+        {
+            if (naglowek) naglowek.gameObject.SetActive(false);
+            OdswiezMiejsca();
+        }
+
+        public void OdswiezMiejsca()
+        {
+            var g = gra && gra.Gotowa ? gra.Ogrod : null;
+            if (g) PoziomGracza = Mathf.Max(1, g.WisdomLevel);
+            if (naglowekTekst) naglowekTekst.text = $"Mój Ogródek · stopień {PoziomGracza}";
+            if (miejsca == null) return;
+            // Dwa przebiegi: wymagania miejsc zależą od stanu innych miejsc.
+            for (int i = 0; i < 2; i++)
+                foreach (var m in miejsca) m.Ustaw(PoziomGracza, Kupione, MiejsceKupione, kropka, tabliczkaPusta, znak);
+            if (Wybrane) Pokaz(Wybrane);
+        }
+
+        bool Kupione(MapaOferta o)
+        {
+            if (gra && gra.Gotowa) return gra.Kupione(o);
+            return false;
+        }
+
+        bool MiejsceKupione(string id) => poId.TryGetValue(id, out var m) && (m.Stan == MapaStan.Odblokowane || m.Stan == MapaStan.Ogrod);
+
         void Dotkniecie(Vector2 punkt)
         {
+            if (gra && gra.ObsluzDotyk(punkt)) { Pokaz(null); return; }
             MapaMiejsce najlepsze = null;
             float pole = float.MaxValue;
             foreach (var m in miejsca)
@@ -82,6 +134,7 @@ namespace Ember.Mapa
                 float a = m.obszar.width * m.obszar.height;
                 if (a < pole) { pole = a; najlepsze = m; }
             }
+            if (najlepsze && najlepsze.tabliczka) gra?.Bujnij(najlepsze.tabliczka.transform);
             Pokaz(najlepsze);
         }
 
@@ -93,19 +146,43 @@ namespace Ember.Mapa
             if (m == null) return;
             tytulPanelu.text = m.nazwa;
             stanPanelu.text = m.Etykieta();
-            stanPanelu.color = m.Stan == MapaStan.DoKupienia || m.Stan == MapaStan.Ogrod ? new Color(0.27f, 0.5f, 0.16f) : Braz;
-            opisPanelu.text = m.opis;
-            wejdz.gameObject.SetActive(m.rdzen && OgrodWBuildzie());
+            stanPanelu.color = m.Stan == MapaStan.DoKupienia || m.Stan == MapaStan.Ogrod || m.Stan == MapaStan.Odblokowane ? ZielonyTekst : Braz;
+            opisPanelu.text = string.IsNullOrEmpty(OstatniKomunikat) ? m.opis : OstatniKomunikat;
+            OstatniKomunikat = "";
+            // Rdzeń: ogród jest tutaj — przycisk przybliża kadr ogrodu.
+            wejdz.gameObject.SetActive(m.rdzen && kamera && !kamera.WOgrodzie);
+            bool mozna = m.Stan == MapaStan.DoKupienia && m.Nastepna != null && gra && gra.Gotowa;
+            kup.gameObject.SetActive(mozna);
+            if (mozna)
+            {
+                int monety = gra.Ogrod.state.coins;
+                kupTekst.text = m.Nastepna.monety > 0 ? $"Kup · {m.Nastepna.monety}" : "Odblokuj";
+                kup.interactable = monety >= m.Nastepna.monety;
+            }
         }
 
-        static bool OgrodWBuildzie()
+        void Kup()
         {
-            return SceneUtility.GetBuildIndexByScenePath("Assets/Scenes/" + ScenaOgrodu + ".unity") >= 0;
+            var m = Wybrane;
+            if (!m || !gra) return;
+            bool ok = gra.Kup(m, out var komunikat);
+            OstatniKomunikat = komunikat;
+            OdswiezMiejsca();
+            Pokaz(m);
+            if (ok) gra.Odblokowano(m);
         }
 
-        public void WejdzDoOgrodu()
+        void WejdzDoOgrodu()
         {
-            if (!OgrodWBuildzie()) return;
+            if (kamera) kamera.UstawOgrod();
+            Pokaz(null);
+            OdswiezPrzelacznik();
+        }
+
+        // Tryb zgodności: stara scena ogrodu (np. gdy mapa działa bez MapaGra).
+        public void OtworzStaryOgrod()
+        {
+            if (SceneUtility.GetBuildIndexByScenePath("Assets/Scenes/" + ScenaOgrodu + ".unity") < 0) return;
             WejscieZMapy = true;
             SceneManager.LoadScene(ScenaOgrodu);
         }
@@ -131,12 +208,12 @@ namespace Ember.Mapa
             root.transform.SetParent(transform, false);
             var canvas = root.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = 20;
+            canvas.sortingOrder = 40;
             var scaler = root.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1080, 2340);
             scaler.matchWidthOrHeight = 0.5f;
-            if (!EventSystem.current) new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
+            if (!EventSystem.current && !FindAnyObjectByType<EventSystem>()) new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
 
             var safe = Prostokat("Bezpieczny obszar", root.transform);
             var sa = Screen.safeArea;
@@ -144,24 +221,30 @@ namespace Ember.Mapa
             safe.anchorMax = new Vector2(sa.xMax / Mathf.Max(1, Screen.width), sa.yMax / Mathf.Max(1, Screen.height));
             safe.offsetMin = safe.offsetMax = Vector2.zero;
 
-            // Nagłówek: stopień gracza.
-            var top = Panel("Stopień", safe, new Vector2(0.5f, 1), new Vector2(0, -36), new Vector2(560, 104), Krem);
-            Napis("Tekst", top, $"Mój Ogródek · stopień {PoziomGracza}", 42, Braz, TextAnchor.MiddleCenter);
+            // Nagłówek (tylko bez HUD ogrodu): stopień gracza.
+            naglowek = Panel("Stopień", safe, new Vector2(0.5f, 1), new Vector2(0, -36), new Vector2(560, 104), Krem);
+            naglowekTekst = Napis("Tekst", naglowek, $"Mój Ogródek · stopień {PoziomGracza}", 42, Braz, TextAnchor.MiddleCenter);
 
-            // Przełącznik kadru i panel informacji.
-            przelacz = Przycisk("Przełącz kadr", safe, new Vector2(1, 0), new Vector2(-36, 40), new Vector2(300, 140), "Mapa", out przelaczTekst);
+            // Przełącznik kadru: prawa krawędź, nad dolnym paskiem HUD ogrodu.
+            przelacz = Przycisk("Przełącz kadr", safe, new Vector2(1, 0.5f), new Vector2(-24, 120), new Vector2(190, 110), "Mapa", out przelaczTekst);
             przelacz.onClick.AddListener(Przelacz);
 
-            panel = Panel("Informacja", safe, new Vector2(0.5f, 0), new Vector2(-150, 40), new Vector2(660, 330), Krem);
+            // Panel miejsca: pod górnymi kapsułami HUD.
+            panel = Panel("Informacja", safe, new Vector2(0.5f, 1), new Vector2(0, -330), new Vector2(980, 380), Krem);
             tytulPanelu = Napis("Nazwa", panel, "", 46, Braz, TextAnchor.UpperLeft);
-            Ustaw(tytulPanelu.rectTransform, new Vector2(30, -24), new Vector2(-30, -84));
-            stanPanelu = Napis("Stan", panel, "", 36, Braz, TextAnchor.UpperLeft);
-            Ustaw(stanPanelu.rectTransform, new Vector2(30, -88), new Vector2(-30, -140));
+            Ustaw(tytulPanelu.rectTransform, new Vector2(34, -24), new Vector2(-110, -84));
+            stanPanelu = Napis("Stan", panel, "", 34, Braz, TextAnchor.UpperLeft);
+            Ustaw(stanPanelu.rectTransform, new Vector2(34, -90), new Vector2(-34, -176));
             opisPanelu = Napis("Opis", panel, "", 30, new Color(0.45f, 0.34f, 0.26f), TextAnchor.UpperLeft);
-            Ustaw(opisPanelu.rectTransform, new Vector2(30, -146), new Vector2(-30, -250));
-            wejdz = Przycisk("Wejdź do ogrodu", panel, new Vector2(1, 0), new Vector2(-24, 20), new Vector2(320, 76), "Wejdź do ogrodu", out _);
-            wejdz.GetComponent<Image>().color = new Color(0.86f, 0.95f, 0.76f, 1f);
+            Ustaw(opisPanelu.rectTransform, new Vector2(34, -178), new Vector2(-34, -270));
+            wejdz = Przycisk("Pokaż ogród", panel, new Vector2(1, 0), new Vector2(-24, 20), new Vector2(330, 80), "Pokaż ogród", out _);
+            wejdz.GetComponent<RoundedGardenPanel>().color = new Color(0.86f, 0.95f, 0.76f, 1f);
             wejdz.onClick.AddListener(WejdzDoOgrodu);
+            kup = Przycisk("Kup", panel, new Vector2(1, 0), new Vector2(-24, 20), new Vector2(330, 80), "Kup", out kupTekst);
+            kup.GetComponent<RoundedGardenPanel>().color = new Color(1f, 0.87f, 0.45f, 1f);
+            kup.onClick.AddListener(Kup);
+            zamknij = Przycisk("Zamknij", panel, new Vector2(1, 1), new Vector2(-18, -18), new Vector2(76, 76), "×", out _);
+            zamknij.onClick.AddListener(() => Pokaz(null));
             panel.gameObject.SetActive(false);
         }
 
@@ -230,6 +313,38 @@ namespace Ember.Mapa
             rt.gameObject.AddComponent<GardenButtonPress>();
             napis = Napis("Tekst", rt, tekst, 40, Braz, TextAnchor.MiddleCenter);
             return b;
+        }
+
+        // Zielony znak odblokowania w kremowym kółku z brązowym konturem.
+        static Sprite ZrobZnak()
+        {
+            const int n = 48;
+            var tex = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+            var px = new Color32[n * n];
+            Vector2 c = new Vector2(n / 2f - 0.5f, n / 2f - 0.5f);
+            float r = n / 2f - 1;
+            Vector2 a = new Vector2(13, 24), b = new Vector2(21, 15), e = new Vector2(36, 33);
+            for (int y = 0; y < n; y++)
+            for (int x = 0; x < n; x++)
+            {
+                var p = new Vector2(x, y);
+                float d = Vector2.Distance(p, c);
+                Color col = d > r - 3.5f ? (Color)Braz : new Color(0.98f, 0.95f, 0.87f);
+                float dk = Mathf.Min(OdOdcinka(p, a, b), OdOdcinka(p, b, e));
+                if (dk < 4.2f) col = Color.Lerp(new Color(0.36f, 0.62f, 0.2f), col, Mathf.Clamp01(dk - 3.2f));
+                col.a = Mathf.Clamp01(r - d);
+                px[y * n + x] = col;
+            }
+            tex.SetPixels32(px);
+            tex.Apply();
+            return Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 160f);
+        }
+
+        static float OdOdcinka(Vector2 p, Vector2 a, Vector2 b)
+        {
+            var ab = b - a;
+            float t = Mathf.Clamp01(Vector2.Dot(p - a, ab) / ab.sqrMagnitude);
+            return Vector2.Distance(p, a + ab * t);
         }
 
         static Sprite ZrobKropke()

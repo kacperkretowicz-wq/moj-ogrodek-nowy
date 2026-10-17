@@ -9,6 +9,8 @@ KROKI = [
     ['buduj.py'],
     ['biblioteka.py'],
     ['las.py'],
+    ['rabaty.py'],
+    ['zycie.py'],
     ['unity.py'],
     ['podglad.py'],
     ['podglad.py', 'telefon'],

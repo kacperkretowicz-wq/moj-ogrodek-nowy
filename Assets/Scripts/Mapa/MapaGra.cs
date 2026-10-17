@@ -1,0 +1,597 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+namespace Ember.Mapa
+{
+    // Sprite zwiędniętej rośliny gatunku (Assets/ImportedEmber/<gatunek>-weak.png).
+    [Serializable]
+    public sealed class MapaSlaba
+    {
+        public string gatunek;
+        public Sprite sprite;
+    }
+
+    // Jedna gra na jednym ekranie: mapa wg zdjęcia przejmuje rolę sceny ogrodu.
+    //
+    // Logika, ekonomia, zapis i HUD zostają w NativeGarden (scena MojOgrodekSprite, plik sceny
+    // bez zmian — chronione T02). MapaGra wczytuje tę scenę addytywnie jako „silnik” ogrodu,
+    // ukrywa jej stary świat (warstwa niewidoczna dla kamery mapy, wyłączone kolizje) i podpina
+    // rabaty NativeGarden pod rabaty mapy (MapaRabata). Wszystkie akcje (posadź, podlej, odsącz,
+    // zbierz, sprzedaj, rozbudowa) idą przez istniejące metody NativeGarden/GardenExpansion,
+    // więc nie ma drugiego systemu ekonomii ani zapisu.
+    [DefaultExecutionOrder(-60)]
+    public sealed class MapaGra : MonoBehaviour
+    {
+        public const int WarstwaUkryta = 31;
+
+        public MapaKamera kamera;
+        public MapaRabata[] rabaty = new MapaRabata[0];
+        public MapaSlaba[] slabe = new MapaSlaba[0];
+        public Font czcionka;
+        // Wyłącznie do testów/podglądu: nie wczytuj silnika ogrodu.
+        public bool bezOgrodu;
+
+        public static MapaGra Instancja { get; private set; }
+        public NativeGarden Ogrod { get; private set; }
+        public bool Gotowa { get; private set; }
+        // Skala świata mapy względem starego ogrodu (rabata mapy / rabata ogrodu).
+        public float Skala { get; private set; } = 1f;
+        public GardenAudioFeedback Dzwieki { get; private set; }
+        public event Action Podlaczono;
+        public event Action ZmianaStanu;
+        public int WykonaneAkcje { get; private set; }
+
+        readonly Dictionary<int, MapaRabata> poIndeksie = new Dictionary<int, MapaRabata>();
+        readonly Dictionary<string, Sprite> slabaPoGatunku = new Dictionary<string, Sprite>();
+        GardenBed[] stareRabaty = new GardenBed[0];
+        bool[] suche = new bool[0];
+        Camera cam;
+        int ostatniaLiczbaRabat = -1, ostatnieMonety = -1, ostatniPoziom = -1;
+        MapaDotyk dotyk;
+
+        // Dymek akcji nad wybraną rabatą.
+        RectTransform dymek;
+        Image dymekIkona;
+        Text dymekTekst;
+        Button dymekPrzycisk;
+        float dymekWiek;
+        int dymekRabata = -1;
+
+        void Awake()
+        {
+            Instancja = this;
+            if (kamera) cam = kamera.GetComponent<Camera>();
+            foreach (var r in rabaty) if (r) poIndeksie[r.indeks] = r;
+            foreach (var s in slabe) if (s != null && s.sprite && !string.IsNullOrEmpty(s.gatunek)) slabaPoGatunku[s.gatunek] = s.sprite;
+            dotyk = GetComponent<MapaDotyk>();
+            // Rabaty poza grą (do czasu podpięcia) pokazują obrazek zdjęcia.
+            foreach (var r in rabaty) if (r && r.ziemia) r.ziemia.enabled = false;
+        }
+
+        void OnDestroy()
+        {
+            if (Instancja == this) Instancja = null;
+        }
+
+        IEnumerator Start()
+        {
+            if (bezOgrodu || !Application.CanStreamedLevelBeLoaded(MapaRoot.ScenaOgrodu))
+            {
+                if (!bezOgrodu) Debug.LogWarning("Mapa: brak sceny ogrodu w buildzie — mapa bez logiki rabat.");
+                yield break;
+            }
+            var scena = SceneManager.GetSceneByName(MapaRoot.ScenaOgrodu);
+            if (!scena.isLoaded)
+            {
+                var op = SceneManager.LoadSceneAsync(MapaRoot.ScenaOgrodu, LoadSceneMode.Additive);
+                while (!op.isDone) yield return null;
+                scena = SceneManager.GetSceneByName(MapaRoot.ScenaOgrodu);
+            }
+            Podlacz(scena);
+        }
+
+        void Podlacz(Scene scena)
+        {
+            NativeGarden ogrod = null;
+            foreach (var root in scena.GetRootGameObjects())
+            {
+                ogrod = root.GetComponentInChildren<NativeGarden>(true);
+                if (ogrod) break;
+            }
+            if (!ogrod)
+            {
+                Debug.LogError("Mapa: w scenie ogrodu nie ma NativeGarden.");
+                return;
+            }
+            Ogrod = ogrod;
+            SceneManager.SetActiveScene(gameObject.scene);
+
+            // Kamera: mapa rysuje świat, stara kamera ogrodu milknie.
+            var stara = ogrod.gardenCamera;
+            if (stara && stara != cam)
+            {
+                var gest = stara.GetComponent<GardenCameraGesture>();
+                if (gest) gest.enabled = false;
+                var sl = stara.GetComponent<AudioListener>();
+                if (sl) sl.enabled = false;
+                stara.enabled = false;
+            }
+            if (cam)
+            {
+                ogrod.gardenCamera = cam;
+                cam.cullingMask &= ~(1 << WarstwaUkryta);
+            }
+
+            // HUD ogrodu: nakładka ekranu (bez kamery starego świata).
+            foreach (var c in FindObjectsByType<Canvas>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                if (c.gameObject.scene != scena || !c.isRootCanvas || c.renderMode == RenderMode.WorldSpace) continue;
+                c.renderMode = RenderMode.ScreenSpaceOverlay;
+                c.worldCamera = null;
+                c.sortingOrder = 10;
+            }
+
+            // Jeden EventSystem: zostaje ten ze sceny ogrodu (HUD), mapowy znika.
+            bool maSwoj = false;
+            foreach (var r in scena.GetRootGameObjects()) if (r.GetComponentInChildren<UnityEngine.EventSystems.EventSystem>(true)) maSwoj = true;
+            if (maSwoj)
+                foreach (var es in FindObjectsByType<UnityEngine.EventSystems.EventSystem>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                    if (es.gameObject.scene == gameObject.scene) Destroy(es.gameObject);
+
+            // Bez awatara: pielęgnacja to narzędzie dotyku (konewka), nie postać.
+            ogrod.cozyPlayerWork = null;
+            Dzwieki = FindAnyObjectByType<GardenAudioFeedback>();
+
+            Skala = PoliczSkale(ogrod);
+            UkryjStarySwiat(scena, ogrod);
+            DopasujEfekty(ogrod);
+            stareRabaty = new GardenBed[ogrod.beds.Length];
+            for (int i = 0; i < stareRabaty.Length; i++) stareRabaty[i] = Kopia(ogrod.beds[i]);
+            Przypnij();
+            ZbudujDymek();
+
+            Gotowa = true;
+            Podlaczono?.Invoke();
+            ZmianaStanu?.Invoke();
+        }
+
+        static GardenBed Kopia(GardenBed b) => new GardenBed { root = b.root, soil = b.soil, flowers = b.flowers, phases = b.phases, rule = b.rule };
+
+        float PoliczSkale(NativeGarden ogrod)
+        {
+            // Szerokość ziemi starej rabaty (ten sam sprite rombu) vs szerokość wnętrza rabaty mapy.
+            var r0 = Rabata(0);
+            if (ogrod.beds.Length == 0 || !ogrod.beds[0].soil || !r0) return 1f;
+            var stara = ogrod.beds[0].soil;
+            float staraSzer = stara.sprite ? stara.sprite.bounds.size.x * Mathf.Abs(stara.transform.lossyScale.x) : 1f;
+            float nowa = Mathf.Abs(r0.wnetrze[2].x - r0.wnetrze[0].x);
+            return Mathf.Clamp(nowa / Mathf.Max(0.01f, staraSzer), 0.2f, 2f);
+        }
+
+        void UkryjStarySwiat(Scene scena, NativeGarden ogrod)
+        {
+            // Zostają widoczne: efekty pielęgnacji (konewka, krople, rozbryzgi), motyle.
+            var zostaw = new HashSet<Transform>();
+            if (ogrod.careEffects)
+            {
+                if (ogrod.careEffects.rig) zostaw.Add(ogrod.careEffects.rig);
+                if (ogrod.careEffects.stream) zostaw.Add(ogrod.careEffects.stream.transform);
+            }
+            foreach (var s in FindObjectsByType<GardenWaterSplash>(FindObjectsInactive.Include, FindObjectsSortMode.None)) zostaw.Add(s.transform);
+            foreach (var m in FindObjectsByType<GardenButterfly>(FindObjectsInactive.Include, FindObjectsSortMode.None)) zostaw.Add(m.transform);
+            foreach (var root in scena.GetRootGameObjects())
+            {
+                if (root.GetComponent<Canvas>() || root.GetComponent<UnityEngine.EventSystems.EventSystem>()) continue;
+                Ukryj(root.transform, zostaw);
+            }
+            foreach (var c in FindObjectsByType<Collider2D>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                if (c.gameObject.scene == scena) c.enabled = false;
+            var wybor = ogrod.GetComponent<GardenSelection>();
+            if (wybor)
+            {
+                if (wybor.outline) wybor.outline.enabled = false;
+                if (wybor.ink) wybor.ink.enabled = false;
+                wybor.enabled = false;
+            }
+            // Stare dymki zbioru nad rabatami ogrodu: mapa ma własny dymek akcji.
+            foreach (var b in FindObjectsByType<WorldBubbleUI>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                if (b.gameObject.scene == scena) b.gameObject.SetActive(false);
+            foreach (var a in FindObjectsByType<AudioSource>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                if (a.gameObject.scene == scena) a.spatialBlend = 0f;
+        }
+
+        static void Ukryj(Transform t, HashSet<Transform> zostaw)
+        {
+            if (zostaw.Contains(t)) return;
+            if (t.GetComponent<Canvas>()) return;
+            t.gameObject.layer = WarstwaUkryta;
+            foreach (Transform c in t) Ukryj(c, zostaw);
+        }
+
+        void DopasujEfekty(NativeGarden ogrod)
+        {
+            if (ogrod.careEffects)
+            {
+                // Kadr mapy jest ciaśniejszy niż kamera starego ogrodu: konewka wisi niżej nad rabatą.
+                ogrod.careEffects.skala = Skala * 0.7f;
+                if (ogrod.careEffects.rig) ogrod.careEffects.rig.localScale *= Skala * 0.9f;
+            }
+            foreach (var s in FindObjectsByType<GardenWaterSplash>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                s.skala = Skala;
+                if (s.ring) s.ring.widthMultiplier *= Skala;
+            }
+            var reakcje = ogrod.GetComponent<GardenActionReactions>();
+            if (reakcje) reakcje.skala = Skala;
+            foreach (var m in FindObjectsByType<GardenButterfly>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                m.skala = Skala;
+                m.transform.localScale *= Skala;
+                foreach (var p in m.parts) if (p) p.sortingOrder = 5000 + p.sortingOrder % 100;
+            }
+        }
+
+        // Podpina rabaty NativeGarden pod rabaty mapy (te, które istnieją na mapie).
+        void Przypnij()
+        {
+            var g = Ogrod;
+            for (int i = 0; i < g.beds.Length; i++)
+            {
+                if (!poIndeksie.TryGetValue(i, out var r) || !r) continue;
+                var b = g.beds[i];
+                var stara = i < stareRabaty.Length ? stareRabaty[i] : b;
+                b.root = r.logika ? r.logika : r.transform;
+                b.soil = r.ziemia;
+                if (r.ziemia && stara.soil) r.ziemia.sprite = stara.soil.sprite;
+                // Rośliny: proporcje rośliny do rabaty jak w starym ogrodzie.
+                for (int k = 0; k < r.rosliny.Length; k++)
+                {
+                    var rs = r.rosliny[k];
+                    if (!rs) continue;
+                    var wzor = stara.flowers != null && stara.flowers.Length > 0 ? stara.flowers[Mathf.Min(k, stara.flowers.Length - 1)] : null;
+                    float sk = wzor ? Mathf.Abs(wzor.transform.lossyScale.x) * Skala * r.skalaRosliny : 0.25f;
+                    rs.transform.localScale = new Vector3(sk, sk, 1f);
+                }
+                b.flowers = r.rosliny;
+                r.Wlacz();
+            }
+            foreach (var r in rabaty)
+                if (r && r.indeks >= g.beds.Length) r.Wylacz();
+            Array.Resize(ref suche, g.beds.Length);
+            for (int i = 0; i < g.beds.Length; i++) g.RefreshBedVisual(i);
+            g.SelectBed(g.SelectedBed);
+            ostatniaLiczbaRabat = g.beds.Length;
+        }
+
+        // Przywraca rabaty starego świata (rozbudowa klonuje rabatę-wzór ze starej sceny).
+        void Odepnij()
+        {
+            var g = Ogrod;
+            for (int i = 0; i < g.beds.Length && i < stareRabaty.Length; i++)
+            {
+                g.beds[i].root = stareRabaty[i].root;
+                g.beds[i].soil = stareRabaty[i].soil;
+                g.beds[i].flowers = stareRabaty[i].flowers;
+            }
+        }
+
+        void ZapamietajNowe()
+        {
+            var g = Ogrod;
+            var lista = new List<GardenBed>(stareRabaty);
+            for (int i = stareRabaty.Length; i < g.beds.Length; i++) lista.Add(Kopia(g.beds[i]));
+            if (lista.Count > g.beds.Length) lista.RemoveRange(g.beds.Length, lista.Count - g.beds.Length);
+            stareRabaty = lista.ToArray();
+            foreach (var b in stareRabaty)
+                if (b.root && b.root.gameObject.layer != WarstwaUkryta)
+                {
+                    Ukryj(b.root, new HashSet<Transform>());
+                    foreach (var c in b.root.GetComponentsInChildren<Collider2D>(true)) c.enabled = false;
+                }
+        }
+
+        // --- Zakupy miejsc (katalog r8): monety i zapis należą do NativeGarden. ---
+
+        public bool Kupione(MapaOferta o)
+        {
+            var g = Ogrod;
+            if (!g || o == null) return false;
+            if (o.rodzaj == "para") return g.beds.Length >= o.rabatyPoZakupie;
+            return g.state.mapUnlocks != null && Array.IndexOf(g.state.mapUnlocks, o.id) >= 0;
+        }
+
+        public bool Kup(MapaMiejsce m, out string komunikat)
+        {
+            komunikat = "";
+            var g = Ogrod;
+            var o = m ? m.Nastepna : null;
+            if (!g || o == null) { komunikat = "Nie ma czego kupić."; return false; }
+            if (Mathf.Max(1, g.WisdomLevel) < o.stopien) { komunikat = "Potrzebny stopień " + o.stopien + "."; return false; }
+            if (g.IsWorking) { komunikat = "Poczekaj, aż pielęgnacja się skończy."; return false; }
+            if (o.rodzaj == "para")
+            {
+                if (g.beds.Length != o.rabatyPoZakupie - 2) { komunikat = "Najpierw kup poprzednią parę rabat."; return false; }
+                if (!g.expansion) { komunikat = "Rozbudowa niedostępna."; return false; }
+                Odepnij();
+                bool ok;
+                try { ok = g.expansion.Expand(); }
+                finally
+                {
+                    // Nowe rabaty powstały w starym świecie — ukryj je i przepnij wszystko na mapę.
+                    ZapamietajNowe();
+                    Przypnij();
+                }
+                komunikat = g.expansion.LastResult;
+                if (ok) { WykonaneAkcje++; Dzwieki?.Touch(); }
+                ZmianaStanu?.Invoke();
+                return ok;
+            }
+            if (g.state.coins < o.monety) { komunikat = "Brakuje " + (o.monety - g.state.coins) + " monet."; return false; }
+            g.state.coins -= o.monety;
+            var lista = new List<string>(g.state.mapUnlocks ?? Array.Empty<string>());
+            if (!lista.Contains(o.id)) lista.Add(o.id);
+            g.state.mapUnlocks = lista.ToArray();
+            // RefreshState zapisuje stan (ten sam zapis co reszta gry) i odświeża HUD.
+            g.RefreshState();
+            komunikat = "Odblokowano: " + o.nazwa + ".";
+            WykonaneAkcje++;
+            ZmianaStanu?.Invoke();
+            return true;
+        }
+
+        // Animacja odblokowania: iskry i podskok tabliczki (MapaZycie, jeśli jest).
+        public void Odblokowano(MapaMiejsce m)
+        {
+            var zycie = GetComponent<MapaZycie>();
+            if (zycie) zycie.Odblokowanie(m);
+        }
+
+        public void Bujnij(Transform t)
+        {
+            if (dotyk) dotyk.Bujnij(t);
+            Dzwieki?.Touch();
+        }
+
+        // --- Dotyk na mapie ---
+
+        public MapaRabata Rabata(int indeks) => poIndeksie.TryGetValue(indeks, out var r) ? r : null;
+
+        public MapaRabata RabataW(Vector2 p)
+        {
+            MapaRabata best = null;
+            foreach (var r in rabaty)
+                if (r && r.Zawiera(p) && (!best || r.Kolejnosc > best.Kolejnosc)) best = r;
+            return best;
+        }
+
+        // true = dotyk obsłużony (rabata, drzewo, postać); false = panel miejsca.
+        public bool ObsluzDotyk(Vector2 p)
+        {
+            var r = RabataW(p);
+            var g = Ogrod;
+            if (r && Gotowa && r.indeks < g.beds.Length)
+            {
+                if (g.sheet && g.sheet.activeSelf) g.CloseSheet();
+                if (g.SelectedBed == r.indeks && dymekRabata == r.indeks) Akcja();
+                else
+                {
+                    g.SelectBed(r.indeks);
+                    r.Bujnij();
+                    Dzwieki?.Touch();
+                    dymekRabata = r.indeks;
+                    dymekWiek = 0f;
+                }
+                return true;
+            }
+            if (r) r.Bujnij(0.5f);
+            return dotyk && dotyk.Obsluz(p);
+        }
+
+        enum Rodzaj { Brak, Posadz, Podlej, Odsacz, Zbierz, Rosnie }
+
+        Rodzaj Nastepna(int i)
+        {
+            var g = Ogrod;
+            if (!g || i < 0 || i >= g.beds.Length || g.state?.plants == null) return Rodzaj.Brak;
+            var p = g.state.plants[i];
+            var rule = g.beds[i].rule;
+            if (!p.planted) return Rodzaj.Posadz;
+            if (rule != null && p.moisture > rule.moistureMax) return Rodzaj.Odsacz;
+            if (p.growth >= 1f) return Rodzaj.Zbierz;
+            if (rule != null && p.moisture < Mathf.Max(rule.moistureMin + 10f, 55f)) return Rodzaj.Podlej;
+            return Rodzaj.Rosnie;
+        }
+
+        // Akcja z dymka (albo drugie dotknięcie rabaty): te same metody co przyciski HUD.
+        public void Akcja()
+        {
+            var g = Ogrod;
+            if (!g || g.IsWorking) return;
+            int i = g.SelectedBed;
+            var rodzaj = Nastepna(i);
+            var r = Rabata(i);
+            switch (rodzaj)
+            {
+                case Rodzaj.Posadz: g.HarvestSelected(); break;
+                case Rodzaj.Zbierz: g.HarvestSelected(); break;
+                case Rodzaj.Odsacz: g.DrainSelected(); Dzwieki?.Touch(); break;
+                case Rodzaj.Podlej: g.WaterSelected(); break;
+                case Rodzaj.Rosnie: g.Status("Rośnie i ma dość wody. Wróć, gdy zakwitnie."); break;
+            }
+            if (r) r.Bujnij(rodzaj == Rodzaj.Zbierz ? 1.4f : 1f);
+            WykonaneAkcje++;
+            dymekWiek = 0f;
+            ZmianaStanu?.Invoke();
+        }
+
+        void ZbudujDymek()
+        {
+            var root = new GameObject("Dymek akcji", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            root.transform.SetParent(transform, false);
+            var canvas = root.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 5;
+            var scaler = root.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1080, 2340);
+            scaler.matchWidthOrHeight = 0.5f;
+            var go = new GameObject("Dymek", typeof(RectTransform), typeof(RoundedGardenPanel), typeof(Button), typeof(GardenButtonPress));
+            go.transform.SetParent(root.transform, false);
+            dymek = (RectTransform)go.transform;
+            dymek.anchorMin = dymek.anchorMax = Vector2.zero;
+            dymek.pivot = new Vector2(0.5f, 0f);
+            dymek.sizeDelta = new Vector2(250, 96);
+            var tlo = go.GetComponent<RoundedGardenPanel>();
+            tlo.color = new Color(0.98f, 0.95f, 0.87f, 0.97f);
+            tlo.radius = 30;
+            tlo.border = 4;
+            dymekPrzycisk = go.GetComponent<Button>();
+            dymekPrzycisk.targetGraphic = tlo;
+            dymekPrzycisk.onClick.AddListener(Akcja);
+            var ik = new GameObject("Ikona", typeof(RectTransform), typeof(Image));
+            ik.transform.SetParent(dymek, false);
+            var irt = (RectTransform)ik.transform;
+            irt.anchorMin = irt.anchorMax = new Vector2(0, 0.5f);
+            irt.pivot = new Vector2(0, 0.5f);
+            irt.anchoredPosition = new Vector2(14, 0);
+            irt.sizeDelta = new Vector2(70, 70);
+            dymekIkona = ik.GetComponent<Image>();
+            dymekIkona.preserveAspect = true;
+            dymekIkona.raycastTarget = false;
+            var tx = new GameObject("Tekst", typeof(RectTransform), typeof(Text));
+            tx.transform.SetParent(dymek, false);
+            var trt = (RectTransform)tx.transform;
+            trt.anchorMin = Vector2.zero;
+            trt.anchorMax = Vector2.one;
+            trt.offsetMin = new Vector2(88, 6);
+            trt.offsetMax = new Vector2(-14, -6);
+            dymekTekst = tx.GetComponent<Text>();
+            dymekTekst.font = czcionka ? czcionka : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            dymekTekst.fontSize = 38;
+            dymekTekst.alignment = TextAnchor.MiddleLeft;
+            dymekTekst.color = new Color(0.36f, 0.24f, 0.18f, 1f);
+            dymekTekst.raycastTarget = false;
+            dymek.gameObject.SetActive(false);
+        }
+
+        Sprite IkonaAkcji(Rodzaj rodzaj, int i)
+        {
+            var g = Ogrod;
+            switch (rodzaj)
+            {
+                case Rodzaj.Podlej: return g.waterIcon ? g.waterIcon : g.dropSprite;
+                case Rodzaj.Odsacz: return g.drainIcon ? g.drainIcon : g.dropSprite;
+                case Rodzaj.Zbierz: return g.beds[i].phases != null && g.beds[i].phases.Length > 3 ? g.beds[i].phases[3] : null;
+                case Rodzaj.Posadz: return g.speciesCatalog ? g.speciesCatalog.Find(g.state.plants[i].species)?.seedPacket : null;
+                default: return g.beds[i].phases != null && g.beds[i].phases.Length > 1 ? g.beds[i].phases[1] : null;
+            }
+        }
+
+        static string NapisAkcji(Rodzaj r)
+        {
+            switch (r)
+            {
+                case Rodzaj.Posadz: return "Posadź";
+                case Rodzaj.Podlej: return "Podlej";
+                case Rodzaj.Odsacz: return "Odsącz";
+                case Rodzaj.Zbierz: return "Zbierz";
+                case Rodzaj.Rosnie: return "Rośnie";
+                default: return "";
+            }
+        }
+
+        void Update()
+        {
+            if (!Gotowa || !Ogrod) return;
+            var g = Ogrod;
+            if (g.beds.Length != ostatniaLiczbaRabat)
+            {
+                // Rabaty przybyły poza mapą (np. inny zapis) — ukryj stare i przepnij.
+                ZapamietajNowe();
+                Przypnij();
+                ZmianaStanu?.Invoke();
+            }
+            if (g.state != null && (g.state.coins != ostatnieMonety || g.WisdomLevel != ostatniPoziom))
+            {
+                ostatnieMonety = g.state.coins;
+                ostatniPoziom = g.WisdomLevel;
+                ZmianaStanu?.Invoke();
+            }
+            int wybrana = g.SelectedBed;
+            for (int i = 0; i < rabaty.Length; i++)
+            {
+                var r = rabaty[i];
+                if (!r || !r.Aktywna || r.indeks >= g.beds.Length || g.state?.plants == null || r.indeks >= g.state.plants.Length) continue;
+                var p = g.state.plants[r.indeks];
+                var rule = g.beds[r.indeks].rule;
+                r.UstawStan(p.planted, p.moisture, rule != null ? rule.moistureMin : 30f);
+                r.Wybierz(r.indeks == wybrana);
+            }
+        }
+
+        void LateUpdate()
+        {
+            if (!Gotowa || !Ogrod) return;
+            var g = Ogrod;
+            // Lekka susza: roślina przygaszona i pochylona (MapaRabata). Silna susza (poniżej połowy
+            // progu gatunku): sprite „-weak” gatunku zamiast fazy wzrostu (od fazy 1 wzwyż).
+            for (int i = 0; i < g.beds.Length && i < suche.Length; i++)
+            {
+                if (!poIndeksie.ContainsKey(i) || g.state?.plants == null || i >= g.state.plants.Length) continue;
+                var p = g.state.plants[i];
+                var rule = g.beds[i].rule;
+                bool sucha = p.planted && rule != null && p.moisture < rule.moistureMin * 0.5f && p.growth >= 0.25f
+                             && slabaPoGatunku.TryGetValue(p.species, out _);
+                if (sucha)
+                {
+                    var s = slabaPoGatunku[p.species];
+                    foreach (var f in g.beds[i].flowers) if (f && f.sprite != s) f.sprite = s;
+                }
+                else if (suche[i]) g.RefreshBedVisual(i);
+                suche[i] = sucha;
+            }
+            OdswiezDymek();
+        }
+
+        void OdswiezDymek()
+        {
+            if (!dymek) return;
+            var g = Ogrod;
+            int i = g.SelectedBed;
+            var r = Rabata(i);
+            var rodzaj = Nastepna(i);
+            bool widac = r && r.Aktywna && dymekRabata == i && rodzaj != Rodzaj.Brak && !(g.sheet && g.sheet.activeSelf) && !g.IsWorking && cam
+                         && cam.orthographicSize < 6f;
+            if (widac)
+            {
+                Vector3 s = cam.WorldToScreenPoint(new Vector3(r.Srodek.x, r.Gora + 0.14f, 0));
+                var px = cam.pixelRect;
+                widac = s.z >= 0 && s.x > px.xMin && s.x < px.xMax && s.y > px.yMin && s.y < px.yMax;
+                if (widac)
+                {
+                    var canvas = (RectTransform)dymek.parent;
+                    var kanwa = canvas.GetComponent<Canvas>();
+                    var kamUi = kanwa.renderMode == RenderMode.ScreenSpaceOverlay ? null : kanwa.worldCamera;
+                    RectTransformUtility.ScreenPointToLocalPointInRectangle(canvas, s, kamUi, out var lok);
+                    var rect = canvas.rect;
+                    dymek.anchoredPosition = new Vector2(Mathf.Clamp(lok.x - rect.xMin, 140, rect.width - 140), lok.y - rect.yMin);
+                }
+            }
+            if (dymek.gameObject.activeSelf != widac) { dymek.gameObject.SetActive(widac); dymekWiek = 0f; }
+            if (!widac) return;
+            dymekWiek += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(dymekWiek / 0.35f);
+            float pop = 1f - Mathf.Pow(1f - t, 3f) * Mathf.Cos(t * Mathf.PI * 2f);
+            dymek.localScale = Vector3.one * Mathf.Lerp(0.6f, 1f, pop) * (1f + 0.025f * Mathf.Sin(Time.unscaledTime * 3f));
+            string napis = NapisAkcji(rodzaj);
+            if (dymekTekst.text != napis) dymekTekst.text = napis;
+            var ikona = IkonaAkcji(rodzaj, i);
+            if (dymekIkona.sprite != ikona) { dymekIkona.sprite = ikona; dymekIkona.enabled = ikona; }
+            dymekPrzycisk.interactable = rodzaj != Rodzaj.Rosnie;
+        }
+    }
+}

@@ -1,0 +1,165 @@
+using UnityEngine;
+
+namespace Ember.Mapa
+{
+    // Rabata zdjęcia, która naprawdę działa: rama ze zdjęcia, ziemia i rośliny z assetów gry.
+    // Stan (gatunek, wzrost, wilgotność) należy do NativeGarden — MapaGra podpina tu jego
+    // GardenBed (root/soil/flowers), a NativeGarden.UpdateBed ustawia sprite'y faz i ziemi.
+    // Ta klasa dokłada tylko wygląd zależny od stanu: przyciemnienie mokrej ziemi, suchą roślinę,
+    // „bujnięcie” po dotyku i obrys wybranej rabaty.
+    [DisallowMultipleComponent]
+    public sealed class MapaRabata : MonoBehaviour
+    {
+        // Indeks w NativeGarden.beds (= kolejność w zapisie gracza).
+        public int indeks;
+        public string miejsce;
+        public MapaObiekt obiekt;
+        public Sprite rama;
+        // Wnętrze rabaty w świecie: lewy, górny, prawy, dolny róg.
+        public Vector2[] wnetrze = new Vector2[4];
+        // Punkt odniesienia dla efektów NativeGarden (środek wnętrza).
+        public Transform logika;
+        public Transform ziemiaUklad;
+        public SpriteRenderer ziemia;
+        public Transform[] miejscaRoslin = new Transform[0];
+        public SpriteRenderer[] rosliny = new SpriteRenderer[0];
+        // Mnożnik skali roślin względem proporcji starego ogrodu (rabaty pary są węższe).
+        public float skalaRosliny = 1f;
+
+        public bool Aktywna { get; private set; }
+
+        Sprite oryginal;
+        float bujniecie = 1f, susza, suszaCel, wilgoc = 0.5f, wilgocCel = 0.5f, wybor;
+        bool wybrana;
+        LineRenderer obrys;
+        static Material materialObrysu;
+        static readonly Color ZiemiaSucha = new Color(0.86f, 0.78f, 0.7f, 1f);
+        static readonly Color ZiemiaMokra = new Color(0.42f, 0.33f, 0.28f, 1f);
+        static readonly Color RoslinaSucha = new Color(0.86f, 0.82f, 0.6f, 1f);
+
+        public Vector2 Srodek => (wnetrze[0] + wnetrze[1] + wnetrze[2] + wnetrze[3]) * 0.25f;
+        public float Gora => Mathf.Max(Mathf.Max(wnetrze[0].y, wnetrze[1].y), Mathf.Max(wnetrze[2].y, wnetrze[3].y)) + 0.12f;
+        public int Kolejnosc => obiekt && obiekt.obraz ? obiekt.obraz.sortingOrder : 0;
+
+        // Dotyk rabaty: wnętrze powiększone o deskę ramy.
+        public bool Zawiera(Vector2 p)
+        {
+            Vector2 c = Srodek;
+            var q = new Vector2[4];
+            for (int i = 0; i < 4; i++) q[i] = c + (wnetrze[i] - c) * 1.28f;
+            bool w = false;
+            for (int i = 0, j = 3; i < 4; j = i++)
+                if ((q[i].y > p.y) != (q[j].y > p.y) && p.x < (q[j].x - q[i].x) * (p.y - q[i].y) / (q[j].y - q[i].y) + q[i].x) w = !w;
+            return w;
+        }
+
+        // Włącza wygląd „działającej” rabaty: rama bez namalowanego wnętrza.
+        public void Wlacz()
+        {
+            if (Aktywna) return;
+            Aktywna = true;
+            if (obiekt && obiekt.obraz)
+            {
+                oryginal = obiekt.obraz.sprite;
+                if (rama) obiekt.obraz.sprite = rama;
+            }
+            if (ziemia) ziemia.enabled = true;
+        }
+
+        // Rabata jeszcze nie kupiona: zostaje obrazek ze zdjęcia (z namalowanymi roślinami).
+        public void Wylacz()
+        {
+            Aktywna = false;
+            if (obiekt && obiekt.obraz && oryginal) obiekt.obraz.sprite = oryginal;
+            if (ziemia) ziemia.enabled = false;
+            foreach (var r in rosliny) if (r) r.enabled = false;
+            Wybierz(false);
+        }
+
+        public void Bujnij(float sila = 1f)
+        {
+            bujniecie = 0f;
+            amplituda = 0.07f * sila;
+        }
+        float amplituda = 0.07f;
+
+        public void Wybierz(bool tak)
+        {
+            wybrana = tak;
+            if (tak && !obrys) ZbudujObrys();
+        }
+
+        // Stan z NativeGarden: wilgotność 0–100 i próg suszy gatunku.
+        public void UstawStan(bool posadzona, float wilgotnosc, float minimum)
+        {
+            wilgocCel = Mathf.Clamp01(wilgotnosc / 100f);
+            suszaCel = posadzona && wilgotnosc < minimum ? Mathf.Clamp01((minimum - wilgotnosc) / Mathf.Max(8f, minimum) + 0.45f) : 0f;
+        }
+
+        void ZbudujObrys()
+        {
+            if (!materialObrysu) materialObrysu = new Material(Shader.Find("Sprites/Default"));
+            var go = new GameObject("Obrys wybranej rabaty", typeof(LineRenderer));
+            go.transform.SetParent(transform, false);
+            obrys = go.GetComponent<LineRenderer>();
+            obrys.sharedMaterial = materialObrysu;
+            obrys.useWorldSpace = true;
+            obrys.loop = true;
+            obrys.positionCount = 4;
+            obrys.widthMultiplier = 0.022f;
+            obrys.numCornerVertices = 3;
+            obrys.sortingOrder = (obiekt && obiekt.obraz ? obiekt.obraz.sortingOrder : 0) + 9;
+        }
+
+        void Update()
+        {
+            float dt = Time.deltaTime;
+            // „Bujnięcie”: krótkie sprężyste przeskalowanie od podstawy rabaty.
+            if (bujniecie < 1f)
+            {
+                bujniecie = Mathf.Min(1f, bujniecie + dt / 0.42f);
+                float e = Mathf.Sin(bujniecie * Mathf.PI * 2.5f) * (1f - bujniecie);
+                var s = new Vector3(1f + amplituda * e, 1f - amplituda * 0.7f * e, 1f);
+                if (obiekt) obiekt.transform.localScale = s;
+            }
+            else if (obiekt && obiekt.transform.localScale != Vector3.one) obiekt.transform.localScale = Vector3.one;
+
+            if (!Aktywna) return;
+            wilgoc = Mathf.MoveTowards(wilgoc, wilgocCel, dt * 0.6f);
+            susza = Mathf.MoveTowards(susza, suszaCel, dt * 0.8f);
+            // Po podlaniu ziemia ciemnieje, potem z wysychaniem jaśnieje.
+            var pogoda = MapaWiatr.Instancja ? MapaWiatr.Instancja.KolorPogody : Color.white;
+            if (ziemia) ziemia.color = Color.Lerp(ZiemiaSucha, ZiemiaMokra, Mathf.SmoothStep(0f, 1f, wilgoc)) * pogoda;
+            for (int i = 0; i < rosliny.Length; i++)
+            {
+                var r = rosliny[i];
+                if (!r) continue;
+                r.color = Color.Lerp(Color.white, RoslinaSucha, susza * 0.5f) * pogoda;
+                if (i < miejscaRoslin.Length && miejscaRoslin[i])
+                {
+                    // Sucha roślina lekko się pochyla i przysiada.
+                    float strona = (i % 2 == 0) ? 1f : -1f;
+                    miejscaRoslin[i].localRotation = Quaternion.Euler(0, 0, -7f * susza * strona);
+                    miejscaRoslin[i].localScale = new Vector3(1f, 1f - 0.08f * susza, 1f);
+                }
+            }
+            wybor = Mathf.MoveTowards(wybor, wybrana ? 1f : 0f, dt / 0.18f);
+            if (obrys)
+            {
+                obrys.enabled = wybor > 0.01f;
+                if (obrys.enabled)
+                {
+                    Vector2 c = Srodek;
+                    float puls = 1.06f + 0.025f * Mathf.Sin(Time.unscaledTime * 4f);
+                    for (int i = 0; i < 4; i++)
+                    {
+                        Vector2 p = c + (wnetrze[i] - c) * (1.22f * puls);
+                        obrys.SetPosition(i, new Vector3(p.x, p.y, 0));
+                    }
+                    var kolor = new Color(1f, 0.93f, 0.69f, 0.9f * wybor);
+                    obrys.startColor = obrys.endColor = kolor;
+                }
+            }
+        }
+    }
+}

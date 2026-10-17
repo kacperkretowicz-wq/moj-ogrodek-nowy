@@ -27,7 +27,7 @@ public sealed class GardenAudioFeedback : MonoBehaviour
     NativeGarden subscribed;
     string preferenceKey;
     public string PreferenceKey => preferenceKey ??= SoundPreferenceKey;
-    float nextPlant, nextWater, nextHarvest, nextUnlock;
+    float nextPlant, nextWater, nextHarvest, nextUnlock, nextTouch;
 
     void Awake() { preferenceKey=SoundPreferenceKey; SoundEnabled = PlayerPrefs.GetInt(PreferenceKey,1) != 0; RefreshLabel(); }
     void OnEnable() { Subscribe(); RefreshLabel(); }
@@ -55,6 +55,8 @@ public sealed class GardenAudioFeedback : MonoBehaviour
     }
     void RefreshLabel() { if (soundLabel) soundLabel.text = "Dźwięk: " + (SoundEnabled ? "włączony" : "wyłączony"); }
     void StopVoices() { if (voices != null) foreach (var voice in voices) if (voice) voice.Stop(); }
+    // Lekki dźwięk dotyku obiektu (mapa wg zdjęcia): ten sam klip co sadzenie, ciszej.
+    public void Touch() => Play(plantClip,.16f,"touch",ref nextTouch);
     void Planted(int bed) => Play(plantClip,.36f,"plant",ref nextPlant);
     void Watered(int bed) => Play(waterClip,.55f,"water",ref nextWater);
     void Harvested(int bed,int count) => Play(harvestClip,.4f,"harvest",ref nextHarvest);

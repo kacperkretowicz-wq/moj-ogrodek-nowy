@@ -1,10 +1,25 @@
+using System;
 using UnityEngine;
 
 namespace Ember.Mapa
 {
-    public enum MapaStan { Ogrod, Zablokowane, Wkrotce, DoKupienia, Las }
+    public enum MapaStan { Ogrod, Zablokowane, Wkrotce, DoKupienia, Las, Odblokowane }
 
-    // Miejsce na mapie powiązane z wpisami katalogu odblokowań (Tools/SceneLoop/W2/Source/r8).
+    // Jeden wpis katalogu odblokowań r8 (Tools/SceneLoop/W2/Source/r8/katalog-odblokowan-r8.json).
+    [Serializable]
+    public sealed class MapaOferta
+    {
+        public string id;
+        public string nazwa;
+        public string rodzaj;
+        public int stopien;
+        public int monety;
+        // Para rabat: liczba rabat po zakupie (8, 10, …); 0 dla budynków i miejsc.
+        public int rabatyPoZakupie;
+        public string[] wymaga = new string[0];
+    }
+
+    // Miejsce na mapie powiązane z wpisami katalogu odblokowań.
     // Liczba na tabliczce = stopień Mądrości, od którego miejsce można kupić.
     [DisallowMultipleComponent]
     public sealed class MapaMiejsce : MonoBehaviour
@@ -16,23 +31,52 @@ namespace Ember.Mapa
         public int stopien;
         public int monety;
         public string[] katalog = new string[0];
+        public MapaOferta[] oferty = new MapaOferta[0];
+        // Miejsca, które trzeba mieć wcześniej (np. pasieka wymaga Łąki sąsiadki).
+        public string[] wymagaMiejsc = new string[0];
         // Prostokąt dotyku w układzie świata.
         public Rect obszar;
         public SpriteRenderer tabliczka;
         public bool rdzen;
 
         public MapaStan Stan { get; private set; }
+        // Następny wpis do kupienia (null, gdy wszystko kupione albo brak wpisów).
+        public MapaOferta Nastepna { get; private set; }
+        public string Powod { get; private set; } = "";
 
-        Transform znacznik;
+        Transform znacznik, odznaka;
+        SpriteRenderer znacznikSr;
+        Sprite tabliczkaZdjecia;
         float faza;
+        MapaObiekt[] obiekty;
 
-        public void Ustaw(int poziomGracza, Sprite kropka)
+        public MapaObiekt[] Obiekty => obiekty ??= GetComponentsInChildren<MapaObiekt>(true);
+
+        // Stan z gry: stopień gracza, kupione wpisy (para = liczba rabat) i miejsca.
+        public void Ustaw(int poziomGracza, Func<MapaOferta, bool> kupione, Func<string, bool> miejsceKupione, Sprite kropka,
+                          Sprite tabliczkaPusta = null, Sprite znakOdblokowane = null)
         {
+            Nastepna = null;
+            Powod = "";
             if (rdzen) Stan = MapaStan.Ogrod;
             else if (stopien < 0) Stan = MapaStan.Wkrotce;
             else if (stopien == 0) Stan = MapaStan.Las;
-            else if (poziomGracza >= stopien) Stan = MapaStan.DoKupienia;
-            else Stan = MapaStan.Zablokowane;
+            else
+            {
+                foreach (var o in oferty)
+                    if (!kupione(o)) { Nastepna = o; break; }
+                if (oferty.Length > 0 && Nastepna == null) Stan = MapaStan.Odblokowane;
+                else if (Nastepna == null) Stan = poziomGracza >= stopien ? MapaStan.DoKupienia : MapaStan.Zablokowane;
+                else
+                {
+                    string brak = null;
+                    foreach (var w in wymagaMiejsc)
+                        if (!miejsceKupione(w)) { brak = w; break; }
+                    if (poziomGracza < Nastepna.stopien) { Stan = MapaStan.Zablokowane; Powod = "Od stopnia " + Nastepna.stopien; }
+                    else if (brak != null && Nastepna.rodzaj != "para") { Stan = MapaStan.Zablokowane; Powod = "Najpierw: " + brak; }
+                    else Stan = MapaStan.DoKupienia;
+                }
+            }
 
             // Dostępne miejsce dostaje złotą kropkę nad tabliczką. Tabliczka zostaje
             // bez zmian, bo jej piksele są częścią zdjęcia (nie zmniejszamy jej).
@@ -42,13 +86,44 @@ namespace Ember.Mapa
                 go.transform.SetParent(transform, false);
                 var b = tabliczka.bounds;
                 go.transform.position = new Vector3(b.max.x - 0.04f, b.max.y + 0.06f, 0);
-                var sr = go.AddComponent<SpriteRenderer>();
-                sr.sprite = kropka;
-                sr.sortingOrder = 4500;
+                znacznikSr = go.AddComponent<SpriteRenderer>();
+                znacznikSr.sprite = kropka;
+                znacznikSr.sortingOrder = 4500;
                 znacznik = go.transform;
-                faza = Random.value * 6f;
+                faza = UnityEngine.Random.value * 6f;
             }
             if (znacznik) znacznik.gameObject.SetActive(Stan == MapaStan.DoKupienia);
+
+            // Kupione miejsce: tabliczka bez liczby (z biblioteki zdjęcia) z zielonym znakiem.
+            bool odblok = Stan == MapaStan.Odblokowane && tabliczka && tabliczkaPusta;
+            if (odblok && !odznaka)
+            {
+                tabliczkaZdjecia = tabliczka.sprite;
+                tabliczka.sprite = tabliczkaPusta;
+                var go = new GameObject("Odblokowane");
+                go.transform.SetParent(tabliczka.transform, false);
+                var b = tabliczka.bounds;
+                go.transform.position = new Vector3(b.center.x, b.min.y + b.size.y * 0.66f, 0);
+                var sr = go.AddComponent<SpriteRenderer>();
+                sr.sprite = znakOdblokowane;
+                sr.sortingOrder = tabliczka.sortingOrder + 1;
+                odznaka = go.transform;
+            }
+            else if (!odblok && odznaka)
+            {
+                if (tabliczkaZdjecia) tabliczka.sprite = tabliczkaZdjecia;
+                Destroy(odznaka.gameObject);
+                odznaka = null;
+            }
+
+            // Miejsca zamknięte są lekko przygaszone (dane wiatru w kolorze zostają).
+            float jasnosc = Stan == MapaStan.Zablokowane ? 0.84f : 1f;
+            var wiatr = MapaWiatr.Instancja;
+            foreach (var o in Obiekty)
+            {
+                if (!o.obraz || o.typ == "tabliczka" || o.typ == "drogowskaz") continue;
+                if (wiatr) wiatr.UstawJasnosc(o.obraz, jasnosc);
+            }
         }
 
         void Update()
@@ -65,8 +140,12 @@ namespace Ember.Mapa
             {
                 case MapaStan.Ogrod: return "Twój ogród";
                 case MapaStan.Wkrotce: return "Wkrótce";
-                case MapaStan.DoKupienia: return monety > 0 ? $"Do kupienia · {monety} monet" : "Dostępne";
-                case MapaStan.Zablokowane: return monety > 0 ? $"Od stopnia {stopien} · {monety} monet" : $"Od stopnia {stopien}";
+                case MapaStan.Odblokowane: return "Odblokowane";
+                case MapaStan.DoKupienia:
+                    return Nastepna != null ? $"Do kupienia: {Nastepna.nazwa} · {Nastepna.monety} monet" : (monety > 0 ? $"Do kupienia · {monety} monet" : "Dostępne");
+                case MapaStan.Zablokowane:
+                    if (Nastepna != null) return $"{Powod} · {Nastepna.nazwa} · {Nastepna.monety} monet";
+                    return monety > 0 ? $"Od stopnia {stopien} · {monety} monet" : $"Od stopnia {stopien}";
                 default: return "";
             }
         }

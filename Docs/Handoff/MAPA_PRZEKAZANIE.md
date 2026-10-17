@@ -1,110 +1,94 @@
-# Przekazanie: mapa i ekran gracza 1:1 wg zdjęcia (stan 17.10.2026)
+# Przekazanie: mapa wg zdjęcia jako ekran gry (stan 17.10.2026, wieczór)
 
-> Dla następnego agenta. Czytaj razem z `Tools/Mapa/README.md` i wpisem z 17.10 w `Docs/STAN_PROJEKTU.md`.
+> Dla następnego agenta. Czytaj razem z `Tools/Mapa/README.md` i wpisami z 17.10 w `Docs/STAN_PROJEKTU.md`.
 
 ## Zlecenie właściciela (Kacper, 17.10.2026)
 
-Ekran gracza i mapa mają wyglądać **1:1 jak zdjęcie** `ArtDirection/References/Mapa_2026-10-17/wzorzec_mapy.png`
-(oryginał `.webp` obok). Wszystko, co jest na zdjęciu (drzewa, ogródek, domy, tabliczki…), ma być
-w Unity jako assety. Gdzie zdjęcie kłóci się z logiką gry, poprawić logikę. Właściciel dał pełną zgodę na zmiany.
+1. Ekran gracza i mapa wyglądają **1:1 jak zdjęcie** `ArtDirection/References/Mapa_2026-10-17/wzorzec_mapy.png`;
+   wszystko ze zdjęcia jest assetem Unity (zrobione w rundzie 1, commit `2cafc2e`).
+2. Ta sama gra co wcześniej (NativeGarden) działa **na nowej mapie**: rabaty, rośliny, czas, ekonomia, zapis;
+   wszystko reaguje na dotyk i upływ czasu, z animacjami silnika. Telefon, 60 FPS.
 
 ## Gdzie jest praca
 
-- Worktree: `C:\Users\Zdalny\Desktop\Nowy folder (4)\wt-mapa`, gałąź **`claude/mapa-wg-zdjecia`**
-  (baza `codex/w2-budowa` @ `784900d`). Nic nie jest wypchnięte ani scalone.
-- Commity:
-  - `8c6d4b7`: zabezpieczona praca poprzedniej sesji (W2 r17). To było odtwarzanie mapy ze starych
-    assetów projektu i wyglądało inaczej niż zdjęcie. **Nie rozwijać**; zostaje jako historia.
-  - `2cafc2e`: nowa mapa 1:1 (opis poniżej).
-- Na tym PC (użytkownik `Zdalny`) **nie ma Unity Editora ani kompilatora C#**. Wszystko sprawdzono offline.
+- Worktree `C:\Users\Zdalny\Desktop\Nowy folder (4)\wt-mapa`, gałąź **`claude/mapa-wg-zdjecia`** (baza `codex/w2-budowa`).
+  Nic nie jest wypchnięte ani scalone.
+- **Unity jest na tym PC:** `C:\Program Files\Unity\Hub\Editor\6000.6.6f1\Editor\Unity.exe` (projekt zapisany w 6000.6.5f1,
+  otwiera się bez zmian; `ProjectSettings/ProjectVersion.txt` przywracaj przed commitem). Licencja działa.
+  Pracuj w batchmode na worktree; żywego Edytora właściciela nie ruszaj (AGENTS.md). Pierwszy import trwał ~35 min
+  (8 GB RAM, 4 rdzenie), kolejne uruchomienia 2–4 min.
 
-## Co zrobiono
+```bash
+U="/c/Program Files/Unity/Hub/Editor/6000.6.6f1/Editor/Unity.exe"; P="C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\wt-mapa"
+"$U" -batchmode -projectPath "$P" -logFile "$P\\Logs\\UnityBatch\\em.log" -runTests -testPlatform EditMode -testFilter "MapaOgroduTests;T02ProtectedGardenTests" -testResults "$P\\Logs\\UnityBatch\\em.xml"
+"$U" -batchmode -projectPath "$P" -logFile "$P\\Logs\\UnityBatch\\pm.log" -runTests -testPlatform PlayMode -testFilter MapaGraTests -testResults "$P\\Logs\\UnityBatch\\pm.xml"
+"$U" -batchmode -quit -projectPath "$P" -logFile "$P\\Logs\\UnityBatch\\r.log" -executeMethod Ember.Mapa.Edytor.MapaNarzedzia.Wszystko -outDir Docs/Evidence/Mapa/unity
+```
 
-1. **Pipeline `Tools/Mapa`** (Python: numpy, opencv, scikit-image, scipy, Pillow, PyYAML).
-   Całość odtwarza się od zera komendą `PYTHONUTF8=1 python Tools/Mapa/wszystko.py` (~2,5 min).
-   Wyniki pośrednie trafiają do `Library/MapaWork/` (poza repo).
-   - `obiekty.json`: ręczna adnotacja 85 konstrukcji (ramki, kontury budynków `poly`) i miejsc
-     (`miejsca`, przypisanie do katalogu odblokowań r8).
-   - `segmentuj.py`: podział zdjęcia na podłoże (ścieżka, woda, trawa) i obiekty. Roślinność dzieli
-     się automatycznie (SLIC i klasyfikacja koloru: liściaste, iglaste, jabłoń, krzew kwitnący, trzcina).
-   - `buduj.py`: powiększenie 2×, warstwa podłoża (pod obiektami gładko uzupełniona) i atlas 4096²
-     z 763 sprite'ami (pivot u podstawy, 2 px zakładki).
-   - `biblioteka.py`: 15 czystych drzew do ponownego użycia. `las.py`: 463 drzewa nad i pod zdjęciem.
-   - `unity.py`: pliki `.meta` (GUID deterministyczne z MD5 ścieżki), `Assets/Art/Mapa/mapa_uklad.json`,
-     scena YAML i wpis w Build Settings.
-   - `podglad.py` / `ui_podglad.py`: złożenie jak w Unity, porównanie ze zdjęciem i kadry telefonu.
-   - `sprawdz_unity.py`: kontrola YAML, fileID, hierarchii, sprite'ów w atlasie, pól skryptów i kolizji GUID.
-   - `viz.py`, `finegrid.py`: pomocnicze podglądy segmentacji i siatki współrzędnych (do poprawiania adnotacji).
-2. **Assety:** `Assets/Art/Mapa/` (Podloze, Obiekty, Las, Biblioteka: 109 pojedynczych sprite'ów).
-   PPU 200: 1 piksel zdjęcia to 0,01 j. Środek zdjęcia leży w (0,0). Wszystkie PNG są w Git LFS.
-3. **Unity:**
-   - Scena `Assets/Scenes/Mapa/MapaOgrodu.unity` jest **pierwsza w Build Settings**.
-     `MojOgrodekSprite` zostaje w buildzie i chronione 6 rabat / 36 kwiatów / stół Basi są bez zmian.
-   - Skrypty `Assets/Scripts/Mapa` (namespace `Ember.Mapa`, Assembly-CSharp):
-     - `MapaKamera`: kadry Ogród/Mapa, przesuwanie, przybliżanie, dotknięcie.
-     - `MapaRoot`: UI w kodzie, odczyt stopnia z `GardenSaveRepository` (tylko odczyt) i wejście do ogrodu.
-     - `MapaMiejsce`: stan miejsca i złota kropka nad tabliczką.
-     - `MapaObiekt`, `MapaWoda` (odblaski) i `MapaPowrot` (przycisk „Mapa” w ogrodzie, tylko po wejściu z mapy).
-   - Editor `Assets/Editor/Mapa/MapaBudowniczy.cs` dodaje menu **Tools/Ember/Mapa/** (Sprawdź assety,
-     Przebuduj scenę natywnym API, Ustaw mapę jako pierwszą scenę).
-   - Test `Assets/Tests/EditMode/MapaOgroduTests.cs` sprawdza typy po nazwie, przez refleksję.
-4. **Logika miejsc:** tabliczki zdjęcia zgadzają się z progami katalogu, więc układu nie zmieniano.
-   Przypisania: 1 → Rabaty 7–8, 4 → Rabaty 9–10, 5 → tunel foliowy i łowisko, 8 → Łąka sąsiadki,
-   9 → drewniana szklarnia ze straganem, 10 → pole kwiatów i Rabaty 11–12, 12 → pasieka przy domu
-   Haliny, 15 → oranżeria i Rabaty 15–16. Zagroda i drogowskazy (wieś, szlaki) mają stan „Wkrótce”.
-5. **Wyniki offline:**
-   - Złożenie równa się zdjęciu, maksymalna różnica 0 (`Docs/Evidence/Mapa/roznica.json`).
-   - `sprawdz_unity.py`: PASS.
-   - Dowody obrazowe są w `Docs/Evidence/Mapa/` (README).
-6. REA (`npx rea-agents setup --client claude_code`) jest zainstalowane globalnie dla Claude Code. Nie dotyczy gry.
+`Tools/UnityBatch/run-unity.sh` jest napisany pod Linux (flock, /proc) — na Windows wołaj Unity.exe bezpośrednio jak wyżej.
+Unity przy imporcie normalizuje część `.meta` (Biblioteka, Las, Podłoże, `Assets/Scenes/W2/Generated`) i usuwa
+`Assets/Resources/GDKEditionAutoGen` — tych zmian nie commituj (`git checkout --` przed commitem).
 
-## Co trzeba sprawdzić w Unity (priorytet 1, nic tego jeszcze nie potwierdziło)
+## Architektura (decyzja: mapa przejmuje rolę sceny ogrodu)
 
-Zgodnie z `AGENTS.md`: Editor obsługuje Codex 1, a testy idą w batchmode na osobnej kopii.
+- `MapaOgrodu` jest pierwszą sceną. `MapaGra` (na korzeniu mapy) wczytuje `MojOgrodekSprite` **addytywnie**:
+  NativeGarden zostaje jedynym właścicielem logiki, ekonomii, zapisu i HUD. Stary świat ogrodu idzie na warstwę 31
+  (kamera mapy jej nie rysuje), jego kolizje są wyłączone, stara kamera wyłączona, HUD przełączony na nakładkę ekranu.
+  Plik sceny ogrodu się nie zmienia (T02: 6 rabat, 36 kwiatów, stół Basi — testy PASS).
+- `NativeGarden.beds[i]` są przepinane na rabaty mapy (`MapaRabata`: root = środek wnętrza, soil = ziemia mapy,
+  flowers = 6 roślin mapy). Rozbudowa (`GardenExpansion.Expand`) klonuje rabatę-wzór starego świata, dlatego
+  `MapaGra.Kup` na czas zakupu przywraca stare rabaty, a potem przepina wszystko z powrotem.
+- Indeksy rabat (= zapis gracza): 0–5 ogród (rabata-1…6), 6–7 tabliczka 1, 8–9 tabliczka 4, 10–11 tabliczka 10
+  (rabata-10a/b), **12–13 brak miejsca na zdjęciu**, 14–15 tabliczka 15. Mapowanie: `Tools/Mapa/rabaty.py` (`KOLEJNOSC`).
+- Wspólne skrypty dostały tylko pola `skala` (domyślnie 1 → stara scena działa identycznie): GardenCareEffects,
+  GardenWaterSplash, GardenActionReactions, GardenButterfly; `GardenAudioFeedback.Touch()`; `UnityGardenSave.mapUnlocks`.
 
-- [ ] Projekt się kompiluje (zero błędów; spodziewane jedynie ostrzeżenia). Jeśli coś pada, najpierw
-      sprawdź `MapaRoot.cs` (uGUI tworzone w kodzie) i `MapaBudowniczy.cs`.
-- [ ] Import tekstur: atlas `mapa_obiekty_0.png` ma 763 nazwane sprite'y, a sprite'y w scenie nie są
-      „Missing”. Jeśli YAML sceny nie wczyta się poprawnie, uruchom **Tools/Ember/Mapa/Przebuduj scenę MapaOgrodu**.
-- [ ] **Tools/Ember/Mapa/Sprawdź assety mapy** zwraca PASS. EditMode `MapaOgroduTests` daje 4/4.
-- [ ] Play na `MapaOgrodu` w 1080×2340 i 1080×1920:
-  - kadr startowy wygląda jak `Docs/Evidence/Mapa/ekran-gracza-ui.png`;
-  - przycisk „Mapa” pokazuje całość jak `mapa-telefon-ui.png`;
-  - przesuwanie i przybliżanie trzyma się granic;
-  - dotknięcie tabliczki otwiera panel;
-  - „Wejdź do ogrodu” prowadzi do `MojOgrodekSprite`, a „Mapa” wraca.
-- [ ] Brak szczelin i obwódek między sprite'ami przy oddaleniu (mipmapy, kompresja ASTC HQ). Jeśli są,
-      zwiększ zakładkę w `buduj.py` (dylatacja `over`, teraz 5×5) albo wyłącz mipmapy w meta atlasu.
-- [ ] Wydajność na telefonie: ~1250 SpriteRendererów, 1 atlas obiektów i 1 arkusz lasu.
-      Rozważ statyczny batching lub łączenie drzew lasu, jeśli FPS spadnie.
-- [ ] Istniejące testy W1/W2/T01/T02 nadal przechodzą (zmiana Build Settings: mapa ma indeks 0).
+### Skrypty mapy (`Assets/Scripts/Mapa`, namespace `Ember.Mapa`)
 
-## Co dalej rozwijać (propozycje, kolejność wg wartości)
+| Plik | Rola |
+|---|---|
+| `MapaGra` | most do NativeGarden, przepinanie rabat, dymek akcji, zakupy (`Kup`, `Kupione`), sprite'y suszy |
+| `MapaRabata` | rama/ziemia/rośliny rabaty, kolor ziemi z wilgotności, susza, bujnięcie, obrys wyboru |
+| `MapaRoot` | UI mapy (przełącznik Mapa/Ogród, panel miejsca z „Kup”), stan miejsc, dotyk → panel |
+| `MapaMiejsce` | miejsce + oferty katalogu r8, stan (Zablokowane/DoKupienia/Odblokowane/Wkrótce), kropka, znak „odblokowane” |
+| `MapaDotyk` | dotyk drzew (potrząśnięcie, jabłko), postaci, królika; bujnięcie obiektów |
+| `MapaWiatr` + `Assets/Shaders/MapaWiatr.shader` | wiatr od pivota, jasność (przygaszenie), pogoda |
+| `MapaZycie` | dym, pszczoły, motyle nad polem, ptaki, łódka, deszcz, królik, iskry odblokowania |
+| `MapaNpc` | Halina, Basia, Zdzisław: kopie oryginalnych postaci, trasy po ścieżkach, chód proceduralny |
+| `Assets/Shaders/MapaStrumien.shader` | płynąca woda (maska i nurt `Assets/Art/Mapa/Zycie/strumien.png`) |
+| `MapaScenariusz` (tylko Edytor/development) + `Assets/Tests/PlayMode/MapaGraTests.cs` | scenariusz gracza i kadry dowodowe |
+| `Assets/Editor/Mapa/MapaNarzedzia.cs` | batchmode: sprawdzenie assetów, zrzut parametrów ogrodu, rendery kadrów |
 
-1. **Ostrzejsza grafika:** zdjęcie ma tylko 941×1672 px, więc z bliska obraz jest miękki. Najlepiej
-   poprosić właściciela o wersję w wyższej rozdzielczości i podmienić `wzorzec_mapy.png`.
-   Współrzędne w `obiekty.json` są w pikselach 941×1672, więc trzeba je przeskalować albo
-   podmieniony plik zmniejszyć do tego rozmiaru i podnieść `SCALE` w `common.py`.
-2. **Zakup miejsc:** panel pokazuje cenę, ale nie ma przycisku „Kup”. Trzeba podpiąć ekonomię
-   (monety z `UnityGardenSave`, wpisy `katalog` w `MapaMiejsce`) i stan Unlocked, np. zdjęcie tabliczki
-   po zakupie. Jedynym właścicielem ekonomii jest istniejący kod. Nie dublować go.
-3. **Połączenie rabat:** 6 rabat na mapie to grafika. Docelowo dotknięcie rabaty w kadrze Ogród powinno
-   działać jak w `NativeGarden` (sadzenie, podlewanie) albo płynnie przełączać do sceny ogrodu
-   na tę rabatę. Chronione obiekty T02 zostawić nietknięte.
-4. **Stany wizualne:** odblokowane rabaty 7–8 itd. mają rosnące rośliny, zamknięte miejsca są lekko
-   przyciemnione lub mają kłódkę. Sprite'y wzorcowe są w `Assets/Art/Mapa/Biblioteka/`
-   (np. `tabliczka_pusta`, `rabata_warzywna_*`).
-5. **Życie na mapie:** kołysanie koron (shader lub animacja skali od pivotu), motyle, NPC (Halina przy
-   swoim domu, nr 12). Do sortowania użyj `MapaObiekt.Kolejnosc` (rząd zdjęcia), bo obiekty mapy
-   mają sortingOrder równy wierszowi podstawy.
-6. **Jakość segmentacji:** kilka drobnych plam roślinności jest dzielonych nienaturalnie, a część płotów
-   ma ułamane fragmenty (widać w `viz.py`). Wizualnie to bez znaczenia, bo złożenie jest dokładne,
-   ale przy przesuwaniu lub usuwaniu pojedynczych drzew warto dopracować adnotacje w `obiekty.json`
-   (pole `poly`) i przebudować.
+Wiatr: batching sprite'ów przelicza wierzchołki do świata, więc „object space” nie przeżywa łączenia. Shader dostaje
+Y podstawy obiektu (R,G = 16 bit), jasność (B) i fazę (A, 0 = nie kołysze) w kolorze wierzchołka (`MapaWiatr.Koduj`).
+Wszystkie wycinki mają jeden materiał — paczki rysowania jak przed zmianą. Kolor obiektów mapy zmieniaj tylko
+przez `MapaWiatr.UstawJasnosc`.
 
-## Ważne zasady przy zmianach
+## Pipeline (Tools/Mapa) — nowe kroki
 
-- Nie edytuj ręcznie sceny, `.meta` ani atlasu. Zmieniaj `obiekty.json` lub skrypty i uruchamiaj `wszystko.py`.
-  Wyjątek: zmiany w samym Unity, a wtedy `unity.py` je nadpisze, więc trzeba to uzgodnić.
-- Po każdej przebudowie złożenie musi mieć różnicę max 0 (`podglad.py`), a `sprawdz_unity.py` musi dać PASS.
-- Po każdym kroku aktualizuj `Docs/STAN_PROJEKTU.md` (wymóg `AGENTS.md`). Merge tylko przez PR z zielonym CI.
+`wszystko.py`: segmentuj → buduj → biblioteka → las → **rabaty** → **zycie** → unity → podgląd → sprawdz_unity.
+- `rabaty.py`: wnętrza rabat (wykrycie + ręczne `wnetrze` w `obiekty.json` dla 10a/10b), ramy bez wnętrza
+  (`Assets/Art/Mapa/Rabaty`), afiniczne dopasowanie ziemi, miejsca roślin → `WORK/rabaty.json`, podgląd `rabaty-wnetrza.png`.
+- `zycie.py`: kominy (`kominy` w `obiekty.json`), trasy NPC (`npc` w `obiekty.json`, A* po masce ścieżek),
+  jabłko wycięte ze zdjęcia, maska i nurt wody → `WORK/zycie.json`, `Assets/Art/Mapa/Zycie`, podgląd `trasy-npc.png`.
+- `unity.py`: dokłada komponenty gry (MapaGra, MapaWiatr, MapaDotyk, MapaZycie, NPC, rabaty z dziećmi, strumień),
+  materiały `Assets/Art/Mapa/MapaWiatr.mat`, `MapaStrumien.mat`, oferty miejsc z katalogu r8, sprite'y `-weak`.
+  **Scenę zmieniaj wyłącznie przez `unity.py`.** `MapaBudowniczy.Przebuduj` (Edytor) buduje tylko warstwę zdjęcia —
+  nie używaj go do sceny gry, dopóki nie dostanie tych samych komponentów.
+
+## Wyniki (stan tego commitu)
+
+- Unity (batchmode): kompilacja 0 błędów; Sprawdź assety PASS; EditMode 10/10; PlayMode `MapaGraTests` PASS
+  (`Docs/Evidence/Mapa/play/wynik.txt` i kadry 01–09).
+- Offline: `sprawdz_unity.py` PASS; złożenie zdjęcia bez zmian (`roznica.json` max 0 — atlas i pozycje nietknięte).
+
+## Co dalej (kolejność wg wartości)
+
+1. **Telefon:** build Android i pomiar FPS (Edytor: 16,6 ms przy limicie 60, ~1560 SpriteRendererów). Jeśli wolno:
+   statyczny atlas lasu/łączenie drzew, mniej kropli deszczu, `CullCompletely` już włączone dla NPC.
+2. **Rabaty 13–14:** zdjęcie ich nie ma. Zaproponuj miejsce (np. przy oranżerii) i dodaj w `rabaty.py` sklonowane ramy;
+   do tego czasu para-14 kupiona przy tabliczce 15 działa w logice, ale nie ma obrazka na mapie.
+3. **Górny pas lasu:** prosta krawędź i urwany strumień na styku ze zdjęciem (`las.py`).
+4. **Materiały katalogu** (deski, kamienie, sznurki) — w grze nie ma ich ekonomii; dziś zakupy biorą tylko monety.
+5. `MapaBudowniczy` (Edytor) do zrównania z `unity.py` albo usunięcia menu „Przebuduj scenę”.
+6. Poprawki `obiekty.json` (pole `poly`) dla dziwnie pociętych drzew/płotów; większa rozdzielczość zdjęcia, gdy właściciel ją prześle.
