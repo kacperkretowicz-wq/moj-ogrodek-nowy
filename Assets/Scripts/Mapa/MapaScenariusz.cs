@@ -11,6 +11,7 @@ namespace Ember.Mapa
     // Scenariusz gracza na mapie (test PlayMode MapaGraTests i podgląd w Edytorze).
     // Wykonuje akcje przez te same ścieżki co dotyk (MapaGra.ObsluzDotyk / Akcja / Kup),
     // zapisuje kadry z HUD i wynik JSON. Nie dotyka zapisu gracza: test ustawia profil walidacyjny.
+    [DefaultExecutionOrder(1000)]
     public sealed class MapaScenariusz : MonoBehaviour
     {
         public string katalog = "Docs/Evidence/Mapa/play";
@@ -21,6 +22,63 @@ namespace Ember.Mapa
         public string Raport => raport.ToString();
         readonly StringBuilder raport = new StringBuilder();
         readonly List<string> bledy = new List<string>();
+        float czasStartu;
+        Vector2 punktKepyFilmu;
+        bool maPunktKepyFilmu;
+        string idKepyFilmu;
+
+        [System.Serializable]
+        sealed class FilmDane
+        {
+            public string zadanie = "Mapa - grafika i reakcje";
+            public string klip, editor, tryb = "Editor batchmode", czasUtc, blad;
+            public string commit, scena = "Assets/Scenes/Mapa/MapaOgrodu.unity", scenaSha256;
+            public bool niecommitowaneZmiany;
+            public string[] akcje;
+            public int szerokosc, wysokosc, fps = 30, klatki, pierwszaKlatka, ostatniaKlatka;
+            public bool kolejneKlatki = true;
+            public float czasRzeczywisty, czasGry, unscaledDeltaMin = float.MaxValue, unscaledDeltaMax;
+            public double unscaledDeltaSuma, unscaledDeltaMean;
+            public float czasRejestracji, czasKodowaniaPng;
+            public int rozgrzewka = 5, liczbaProbekDelta, spoznieniaPacera;
+            public int callbackiRenderu, powtorzoneCallbacki;
+            public int zleconeReadbacki, zakonczoneReadbacki, gotoweKlatki, pendingReadbacki, peakPendingReadbacki, bledyReadbacku;
+            public string formatReadbacku = "RGBA32";
+            public bool supportsAsyncGPUReadback, graphicsUVStartsAtTop;
+            public double[] czasyZlecenRealtime = new double[90];
+            public int[] indeksyKlatekUnity = new int[90];
+            public float[] unscaledDeltaKlatek = new float[90];
+            public bool tempoZgodne;
+            public string ocenaTempa;
+        }
+        bool filmuje, zmienionoCzasFilmu;
+        int poprzednieCaptureFps;
+        int poprzedniLimitFilmu, poprzedniVsyncFilmu, rozgrzewkaFilmu;
+        Vector4 poprzedniCzasShadera;
+        Vector4 poprzedniCzasEfektowShadera;
+        float poprzedniCzasSzkla;
+        Camera kameraFilmu;
+        Texture2D teksturaFilmu;
+        System.Action<int> akcjaFilmu;
+        FilmDane film;
+        string commitFilmu, shaScenyFilmu;
+        bool dirtyFilmu;
+        byte[][] buforFilmu;
+        double terminFilmu;
+        float poczatekRejestracji;
+        float ostatniCallbackFilmu;
+        int ostatniaKlatkaCallbacku = -1, przygotowanaKlatkaFilmu = -1;
+        bool sluchaRenderuFilmu;
+        sealed class OdczytyFilmu
+        {
+            public readonly FilmDane dane;
+            public readonly byte[][] bufor;
+            public readonly UnityEngine.Rendering.AsyncGPUReadbackRequest[] zadania = new UnityEngine.Rendering.AsyncGPUReadbackRequest[95];
+            public readonly bool[] obsluzone = new bool[95];
+            public readonly int[] indeksy = new int[95];
+            public OdczytyFilmu(FilmDane dane, byte[][] bufor) { this.dane = dane; this.bufor = bufor; }
+        }
+        OdczytyFilmu odczytyFilmu;
 
         void Sprawdz(bool warunek, string opis)
         {
@@ -30,6 +88,7 @@ namespace Ember.Mapa
 
         IEnumerator Start()
         {
+            czasStartu = Time.realtimeSinceStartup;
             Directory.CreateDirectory(katalog);
             float limit = Time.realtimeSinceStartup + 40f;
             while ((!MapaGra.Instancja || !MapaGra.Instancja.Gotowa) && Time.realtimeSinceStartup < limit) yield return null;
@@ -59,6 +118,43 @@ namespace Ember.Mapa
             for (int i = 0; i < 6; i++) Sprawdz(gra.Rabata(i).ziemia.enabled && gra.Rabata(i).ziemia.sprite, $"rabata {i}: ziemia z assetów gry ({gra.Rabata(i).ziemia.sprite?.name})");
             yield return new WaitForSeconds(1.5f);
             Kadr(cam, "01-start");
+            bool pustyStart = g.beds.Length == 6;
+            for (int i = 0; i < 6; i++) pustyStart &= !g.state.plants[i].planted;
+            Sprawdz(pustyStart, "Nowy profil mapy zaczyna z szescioma pustymi rabatami");
+            Sprawdz(!g.LoadedProfile, "Pierwszy start uzywa nowego, izolowanego profilu");
+            var pierwszyZapis = new GardenSaveRepository(g.SaveProfilePath).Load();
+            bool pustyZapis = pierwszyZapis != null && pierwszyZapis.plants.Length == 6;
+            if (pustyZapis) foreach (var roslina in pierwszyZapis.plants) pustyZapis &= !roslina.planted && roslina.growth == 0f;
+            Sprawdz(pustyZapis, "Pierwszy zapis na dysku zawiera szesc pustych rabat");
+            for (int i = 0; i < 6; i++)
+                Sprawdz(gra.Rabata(i).LiczbaPopowRoslin == 0 && !gra.Rabata(i).PopRoslinTrwa,
+                    "Pusta rabata " + i + " nie odtwarza pozornego sadzenia przy starcie");
+            Sprawdz(gra.WskazanyCel == "rabata-0", "Kronika wskazuje pierwsza pusta rabate bez dodatkowej instrukcji");
+
+            // Sprawdzamy dane faktycznie wyslane do GPU, takze po przygaszeniu miejsc.
+            var koloryKep = new Dictionary<string, Color32>();
+            int segmentyKep = 0;
+            bool spojneKepy = true;
+            Texture atlas = null;
+            foreach (var ob in FindObjectsByType<MapaObiekt>(FindObjectsSortMode.None))
+            {
+                if (!MapaWiatr.Kolysze(ob) || string.IsNullOrEmpty(ob.kepaWiatru) || !ob.obraz) continue;
+                Color32 kolor = ob.obraz.color;
+                if (koloryKep.TryGetValue(ob.kepaWiatru, out var pierwszy))
+                {
+                    segmentyKep++;
+                    spojneKepy &= kolor.r == pierwszy.r && kolor.g == pierwszy.g && kolor.a == pierwszy.a;
+                }
+                else koloryKep.Add(ob.kepaWiatru, kolor);
+                if (ob.obraz.sprite) atlas = ob.obraz.sprite.texture;
+            }
+            Sprawdz(segmentyKep > 30 && spojneKepy, $"Wiatr: {segmentyKep} dodatkowych segmentow dzieli parametry GPU z kepa ({koloryKep.Count} kep)");
+            Sprawdz(atlas && atlas.filterMode == FilterMode.Trilinear && atlas.anisoLevel == 2,
+                "Atlas ma filtrowanie trilinear i anizo 2 (mipBias 0 w pipeline)");
+            Kadr(cam, "01c-spojne-kepy");
+            yield return SprawdzDotykKepy(gra, cam);
+            yield return SprawdzNoweEfekty(gra, cam);
+            yield return SprawdzPodswietlenie(gra);
 
             // Ruch bez dotyku: wiatr w koronach i nurt wody zmieniają piksele między klatkami.
             var a = Piksele(cam);
@@ -77,6 +173,36 @@ namespace Ember.Mapa
             kam.UstawOgrod(true);
             yield return new WaitForSeconds(0.3f);
 
+            // Dwa rzeczywiste tapy kamery wybieraja i sadza, zanim minie okno double-tap.
+            // Kolejne tapy w tej samej klatce nie moga powielic akcji ani uruchomic zoomu.
+            var r1 = gra.Rabata(1);
+            Vector2 ekranRabaty = cam.WorldToScreenPoint(r1.Srodek);
+            float zoomPrzedSadzeniem = cam.orthographicSize;
+            int akcjePrzedSadzeniem = gra.WykonaneAkcje;
+            var audio = gra.Dzwieki;
+            if (audio) audio.SetHapticsEnabled(true);
+            int impulsyPrzedSadzeniem = audio ? audio.HapticRequests : 0;
+            Stuknij(kam, ekranRabaty);
+            Stuknij(kam, ekranRabaty);
+            int monetyPoSadzeniu = g.state.coins;
+            float wilgotnoscPoSadzeniu = g.state.plants[1].moisture;
+            for (int i = 0; i < 10; i++) Stuknij(kam, ekranRabaty);
+            Sprawdz(g.SelectedBed == 1 && g.state.plants[1].planted && g.state.plants[1].growth == 0f
+                && gra.WykonaneAkcje == akcjePrzedSadzeniem + 1 && !g.IsWorking
+                && g.state.coins == monetyPoSadzeniu && g.state.plants[1].moisture == wilgotnoscPoSadzeniu,
+                "Dwa tapy kamery sadza, a 10 szybkich tapow przyjmuje tylko jedna akcje");
+            yield return new WaitForSeconds(0.1f);
+            Sprawdz(r1.LiczbaPopowRoslin == 1 && r1.SkalaPopuRosliny(0) > 1.02f,
+                "Pierwsze rzeczywiste sadzenie uruchamia jeden widoczny pop roslin");
+            yield return new WaitForSeconds(0.5f);
+            Sprawdz(Mathf.Abs(cam.orthographicSize - zoomPrzedSadzeniem) < 0.001f,
+                "Szybkie tapy rabaty nie przechwytuja akcji do zoomu kamery");
+            Sprawdz(!r1.PopRoslinTrwa && Mathf.Abs(r1.SkalaPopuRosliny(0) - 1f) < 0.001f,
+                "Pop sadzenia wraca do skali bazowej");
+            Sprawdz(audio && audio.HapticRequests == impulsyPrzedSadzeniem + 1 && audio.LastHapticDurationMs == 12
+                && !audio.HapticsSupported && audio.PerformedHaptics == 0,
+                "Jedno sadzenie po szybkich tapach zglasza jeden impuls 12 ms w adapterze Editor (bez fizycznej wibracji)");
+
             // Dotyk rabaty 0: wybór, bujnięcie, dymek akcji.
             var r0 = gra.Rabata(0);
             var p = g.state.plants[0];
@@ -90,15 +216,26 @@ namespace Ember.Mapa
 
             // Drugi dotyk: podlewanie (konewka z animacją, krople, rozbryzg).
             float przed = p.moisture;
+            int akcjePrzedPodlaniem = gra.WykonaneAkcje;
             gra.ObsluzDotyk(r0.Srodek);
+            for (int i = 0; i < 10; i++) gra.Akcja();
             yield return new WaitForSeconds(0.55f);
             Kadr(cam, "03-podlewanie");
             limit = Time.realtimeSinceStartup + 6f;
             while (g.IsWorking && Time.realtimeSinceStartup < limit) yield return null;
             Sprawdz(g.state.plants[0].moisture > przed + 20f, $"Podlewanie: wilgotność {przed:F0} → {g.state.plants[0].moisture:F0}");
+            Sprawdz(!g.IsWorking && gra.WykonaneAkcje == akcjePrzedPodlaniem + 1 && g.state.plants[0].watered == 1,
+                "Szybkie tapy podczas podlewania nie powielaja akcji ani przyrostu wody");
             yield return new WaitForSeconds(0.6f);
             Sprawdz(r0.rosliny[0].sprite && !r0.rosliny[0].sprite.name.EndsWith("-weak"), "Po podlaniu roślina wraca do fazy wzrostu");
             Kadr(cam, "04-po-podlaniu");
+
+            float katPrzed = r0.KatRosliny(0);
+            yield return new WaitForSeconds(0.3f);
+            float katPo = r0.KatRosliny(0);
+            Sprawdz(Mathf.Abs(Mathf.DeltaAngle(katPrzed, katPo)) > 0.02f,
+                $"Rosliny kolysza sie: kat {katPrzed:F2} -> {katPo:F2} stopni");
+            Kadr(cam, "04b-kolysanie-roslin");
 
             // Przelanie → „Odsącz”.
             var rule = g.beds[0].rule;
@@ -112,13 +249,23 @@ namespace Ember.Mapa
             // Dojrzała roślina → „Zbierz” (lot plonu i monet przez NativeGarden).
             g.state.plants[0].growth = 1f; g.state.plants[0].moisture = 50f;
             g.RefreshBedVisual(0);
-            yield return new WaitForSeconds(0.3f);
+            yield return new WaitForSeconds(0.1f);
+            Sprawdz(r0.SkalaPopuRosliny(0) > 1.02f, "Zmiana fazy wzrostu daje widoczny pop rosliny");
+            Kadr(cam, "05a-pop-fazy");
+            yield return new WaitForSeconds(0.5f);
+            Sprawdz(Mathf.Abs(r0.SkalaPopuRosliny(0) - 1f) < 0.001f, "Pop wraca do skali bazowej");
             Kadr(cam, "05-dojrzala");
             int zbiory = g.state.harvests;
+            int akcjePrzedZbiorem = gra.WykonaneAkcje;
             gra.ObsluzDotyk(r0.Srodek);
+            for (int i = 0; i < 10; i++) gra.Akcja();
             yield return new WaitForSeconds(0.35f);
             Kadr(cam, "06-zbior");
             Sprawdz(g.state.harvests == zbiory + 1, "Zbiór liczy się w stanie gry");
+            Sprawdz(!g.state.plants[0].planted, "Seria 10 szybkich stukniec nie sadzi automatycznie po zbiorze");
+            Sprawdz(gra.WykonaneAkcje == akcjePrzedZbiorem + 1 && !r0.PopRoslinTrwa
+                && Mathf.Abs(r0.SkalaPopuRosliny(0) - 1f) < 0.001f, "Zbior jest jedna akcja i resetuje skale ukrytych roslin");
+            Sprawdz(gra.WskazanyCel == "m01", "Po pierwszym zbiorze wskazanie prowadzi do Rabat 7-8");
             yield return new WaitForSeconds(1.2f);
 
             // Pusta rabata → „Posadź” (nasiona/monety jak w NativeGarden).
@@ -126,8 +273,8 @@ namespace Ember.Mapa
             {
                 g.state.coins = Mathf.Max(g.state.coins, 200);
                 gra.ObsluzDotyk(r0.Srodek);
-                yield return null;
                 Sprawdz(g.state.plants[0].planted && g.state.plants[0].growth == 0f, "Sadzenie na pustej rabacie");
+                yield return null;
             }
 
             // Zakup miejsca 1 (Rabaty 7–8): monety ze stanu gry, rozbudowa przez GardenExpansion.
@@ -137,15 +284,23 @@ namespace Ember.Mapa
             root.OdswiezMiejsca();
             Sprawdz(m01 && m01.Stan == MapaStan.DoKupienia, "Miejsce 1 do kupienia (" + (m01 ? m01.Etykieta() : "brak") + ")");
             int monety = g.state.coins;
-            bool kupiono = gra.Kup(m01, out var kom);
-            raport.AppendLine("zakup m01: " + kom);
+            int akcjePrzedZakupem = gra.WykonaneAkcje;
+            root.Pokaz(m01);
+            yield return new WaitForSeconds(0.3f);
+            root.PrzyciskKupna.onClick.Invoke();
+            bool kupiono = g.beds.Length == 8;
+            for (int i = 0; i < 10; i++) root.PrzyciskKupna.onClick.Invoke();
             root.OdswiezMiejsca();
-            gra.Odblokowano(m01);
             Sprawdz(kupiono && g.beds.Length == 8 && g.state.coins == monety - 40, $"Zakup Rabat 7–8: rabaty {g.beds.Length}, monety {monety} → {g.state.coins}");
+            Sprawdz(gra.WykonaneAkcje == akcjePrzedZakupem + 1 && root.AktywneMonetyZakupu == 6 && root.OstatniaPrezentowanaCena == 40,
+                "Prawdziwy przycisk Kup pobiera cene raz i uruchamia szesc prezentacyjnych monet mimo serii klikniec");
             Sprawdz(gra.Rabata(6) && gra.Rabata(6).Aktywna && g.beds[6].soil == gra.Rabata(6).ziemia, "Nowe rabaty działają na mapie");
             kam.PokazPunkt(new Vector2(-2.6f, -3.2f), 2.6f);
             yield return new WaitForSeconds(0.7f);
             Kadr(cam, "07-zakup-rabat-7-8");
+            yield return new WaitForSeconds(0.25f);
+            Sprawdz(root.AktywneMonetyZakupu == 0 && g.state.coins == monety - 40, "Monety zakupu wracaja do puli bez drugiego pobrania ani nagrody");
+            root.Pokaz(null);
 
             // Jabłoń: potrząśnięcie i jabłko (mały bonus).
             MapaObiekt jablon = null;
@@ -163,6 +318,7 @@ namespace Ember.Mapa
                 Sprawdz(n.Postac, "Postać na mapie: " + n.wzor);
                 if (n.otwieraRozmowe) halina = n;
             }
+            yield return SprawdzNogiNpc(cam);
             // Panel miejsca (tabliczka 4: od stopnia 4).
             MapaMiejsce m04 = null;
             foreach (var m in FindObjectsByType<MapaMiejsce>(FindObjectsSortMode.None)) if (m.id == "m04") m04 = m;
@@ -170,9 +326,26 @@ namespace Ember.Mapa
             yield return new WaitForSeconds(0.6f);
             root.Pokaz(m04);
             Sprawdz(m04 && m04.Stan == MapaStan.Zablokowane, "Miejsce 4 zamknięte do stopnia 4: " + (m04 ? m04.Etykieta() : ""));
-            yield return null;
+            Sprawdz(root.PanelAnimuje && Mathf.Abs(root.SkalaPanelu - 0.9f) < 0.001f && root.AlfaPanelu == 0f,
+                "Panel zaczyna wejscie od skali 0.9 i zerowej alfy");
+            yield return new WaitForSeconds(0.1f);
+            float alfaPrzed = root.AlfaPanelu, skalaPrzed = root.SkalaPanelu;
+            root.Pokaz(m04);
+            Sprawdz(alfaPrzed > 0f && root.AlfaPanelu == alfaPrzed && root.SkalaPanelu == skalaPrzed,
+                "Odswiezenie tego samego panelu nie restartuje animacji");
+            root.Pokaz(null);
+            Sprawdz(root.PanelAnimuje && !root.PanelMiejsca.GetComponent<CanvasGroup>().blocksRaycasts,
+                "Zamkniecie przerywa wejscie i od razu zwalnia dotyk");
+            root.Pokaz(m04);
+            yield return new WaitForSeconds(0.32f);
+            Sprawdz(!root.PanelAnimuje && Mathf.Abs(root.SkalaPanelu - 1f) < 0.001f && root.AlfaPanelu == 1f,
+                "Ponowne otwarcie osiada bez dryfu skali i alfy");
             Kadr(cam, "10-panel-miejsca");
             root.Pokaz(null);
+            yield return new WaitForSeconds(0.2f);
+            Sprawdz(!root.PanelMiejsca.gameObject.activeSelf && !root.PanelAnimuje && root.AlfaPanelu == 0f,
+                "Panel po wyjsciu jest ukryty i nie przechwytuje gestow");
+            yield return SprawdzAudioIHaptyke(gra, root, cam);
             // Rozmowa z Haliną: dotyk postaci otwiera jej panel w HUD ogrodu.
             if (halina && halina.Postac)
             {
@@ -183,6 +356,15 @@ namespace Ember.Mapa
                 Sprawdz(rozmowa && g.sheet.activeSelf, "Dotyk Haliny: powitanie i rozmowa w HUD");
                 Kadr(cam, "11-halina");
                 g.CloseSheet();
+                var prosba = g.neighborOrders ? g.neighborOrders.Current : null;
+                Sprawdz(prosba != null && prosba.count > 0 && !string.IsNullOrWhiteSpace(prosba.itemId),
+                    "Rozmowa Haliny pokazuje prawidlowa prosbe z niepustym gatunkiem");
+                bool poprawneIdZasobow = true;
+                foreach (var zasob in g.state.stock) poprawneIdZasobow &= zasob != null && !string.IsNullOrWhiteSpace(zasob.species);
+                Sprawdz(poprawneIdZasobow, "Odczyt prosby Haliny nie dopisuje pustego gatunku do zasobow");
+                g.RefreshState();
+                Sprawdz(new GardenSaveRepository(g.SaveProfilePath).Load() != null,
+                    "Zapis po rozmowie Haliny pozostaje poprawny dla rzeczywistego reloadu");
             }
 
             // Deszcz z systemu pogody.
@@ -205,7 +387,82 @@ namespace Ember.Mapa
             kam.UstawMape(true);
             yield return new WaitForSeconds(0.5f);
             Kadr(cam, "09-mapa");
+            Sprawdz(gra.WidoczneIkonyStanu > 0 && gra.IkonaStanu(0), "W widoku Mapa widoczne sa ikony stanu zasadzonych rabat");
+
+            // Gesty korzystaja z tych samych metod co rzeczywisty Input. UI: realny raycast HUD.
+            var trafieniaUi = new List<UnityEngine.EventSystems.RaycastResult>();
+            Canvas.ForceUpdateCanvases();
+            Vector2 punktUi = RectTransformUtility.WorldToScreenPoint(cam, g.waterButton.transform.position);
+            var wskaznikUi = new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current) { position = punktUi };
+            UnityEngine.EventSystems.EventSystem.current.RaycastAll(wskaznikUi, trafieniaUi);
+            Vector3 pozycjaPrzedUi = cam.transform.position;
+            int akcjePrzedUi = gra.WykonaneAkcje;
+            int tapySwiata = 0;
+            System.Action<Vector2> policzTap = _ => tapySwiata++;
+            kam.Dotknieto += policzTap;
+            kam.RozpocznijGest(punktUi, trafieniaUi.Count > 0);
+            kam.PrzeciagnijGest(punktUi + Vector2.right * 200, 0.02f);
+            kam.ZakonczGest(punktUi + Vector2.right * 200, trafieniaUi.Count > 0);
+            Stuknij(kam, punktUi, trafieniaUi.Count > 0);
+            Sprawdz(trafieniaUi.Count > 0 && cam.transform.position == pozycjaPrzedUi && gra.WykonaneAkcje == akcjePrzedUi && tapySwiata == 0,
+                "HUD blokuje gest i dotyk mapy przez rzeczywisty EventSystem");
+            kam.UstawOgrod(true);
+            Vector2 srodekEkranu = new Vector2(szerokosc * 0.5f, wysokosc * 0.5f);
+            kam.RozpocznijGest(srodekEkranu);
+            kam.PrzeciagnijGest(srodekEkranu + Vector2.up * 150, 0.05f);
+            kam.ZakonczGest(srodekEkranu + Vector2.up * 150);
+            Vector3 pozycjaPoGest = cam.transform.position;
+            yield return new WaitForSeconds(0.08f);
+            Sprawdz(kam.PredkoscBezwladnosci.sqrMagnitude > 0.001f && Vector3.Distance(pozycjaPoGest, cam.transform.position) > 0.001f,
+                "Kamera kontynuuje ruch po puszczeniu palca");
+            Sprawdz(tapySwiata == 0, "Przeciagniecie nie emituje dotyku swiata");
+            kam.UstawOgrod(true);
+            Vector3 kotwica = cam.ScreenToWorldPoint(new Vector3(srodekEkranu.x, srodekEkranu.y, 10));
+            kam.Szczyp(srodekEkranu - Vector2.right * 100, srodekEkranu + Vector2.right * 100,
+                srodekEkranu - Vector2.right * 135, srodekEkranu + Vector2.right * 135);
+            Vector3 kotwicaPo = cam.ScreenToWorldPoint(new Vector3(srodekEkranu.x, srodekEkranu.y, 10));
+            Sprawdz(Vector3.Distance(kotwica, kotwicaPo) < 0.001f, "Pinch zachowuje punkt swiata pod palcami");
+            kotwica = kotwicaPo;
+            Vector2 przesuniecieSrodka = new Vector2(35f, 55f);
+            kam.Szczyp(srodekEkranu - Vector2.right * 135, srodekEkranu + Vector2.right * 135,
+                srodekEkranu + przesuniecieSrodka - Vector2.right * 150, srodekEkranu + przesuniecieSrodka + Vector2.right * 150);
+            kotwicaPo = cam.ScreenToWorldPoint(new Vector3(srodekEkranu.x + przesuniecieSrodka.x, srodekEkranu.y + przesuniecieSrodka.y, 10));
+            Sprawdz(Vector3.Distance(kotwica, kotwicaPo) < 0.001f && tapySwiata == 0,
+                "Pinch z ruchem srodka zachowuje kotwice bez tapu swiata");
+            kam.Dotknieto -= policzTap;
+            kam.Przesun(Vector2.up * 100000);
+            Sprawdz(kam.WychylenieGumki.magnitude > 0.005f && cam.transform.position.y - cam.orthographicSize >= kam.granice.yMin - 0.001f,
+                "Gumka na krawedzi nie odslania pustki poza lasem");
+            yield return new WaitForSeconds(0.8f);
+            Sprawdz(kam.WychylenieGumki.magnitude < 0.01f, "Kamera lagodnie wraca z krawedzi");
+            kam.UstawMape(true);
+            float oczekiwanyZoom = Mathf.Max(kam.najblizej, Mathf.Min(2.6f, cam.orthographicSize * 0.65f));
+            kam.PodwojneStukniecie(m01.obszar.center);
+            yield return new WaitForSeconds(0.6f);
+            Sprawdz(Mathf.Abs(cam.orthographicSize - oczekiwanyZoom) < 0.01f, "Podwojne stukniecie przybliza miejsce o jeden stopien");
+            for (int i = 0; i < 3 && cam.orthographicSize > kam.najblizej + 0.01f; i++)
+            {
+                kam.PodwojneStukniecie(m01.obszar.center);
+                yield return new WaitForSeconds(0.6f);
+            }
+            Sprawdz(Mathf.Abs(cam.orthographicSize - kam.najblizej) < 0.01f, "Kolejne podwojne stukniecia dochodza do maksymalnego zblizenia");
+            Kadr(cam, "14-kamera-zoom");
+            kam.UstawOgrod();
+            yield return new WaitForSeconds(0.6f);
+            Sprawdz(kam.WOgrodzie, "Plynny powrot do kadru Ogrod");
             // Wydajność (Edytor na tym PC, nie telefon): czas klatki bez limitu 60 FPS i statystyki renderu.
+            // Odtwarzamy obsade historycznego pomiaru: rabata 0 po ponownym sadzeniu,
+            // pozostale piec z autorskiej sceny. Pusty nowy profil nie jest rownowaznym obciazeniem.
+            for (int i = 0; i < 6; i++)
+            {
+                var roslina = g.state.plants[i];
+                roslina.planted = true; roslina.species = g.beds[i].rule.id;
+                roslina.growth = i == 0 ? 0f : i < 3 ? 1f : 0.68f;
+                roslina.moisture = i % 2 == 0 ? 24f : 42f;
+                raport.AppendLine($"pomiar rabata {i}: {roslina.species}, wzrost {roslina.growth:F2}, wilgotnosc {roslina.moisture:F0}");
+            }
+            g.RefreshState();
+            yield return new WaitForSeconds(0.6f);
             int sr = FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None).Length;
             int limitFps = Application.targetFrameRate, vsync = QualitySettings.vSyncCount;
             Application.targetFrameRate = -1;
@@ -218,9 +475,25 @@ namespace Ember.Mapa
                 var draw = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Draw Calls Count");
                 for (int i = 0; i < 10; i++) yield return null;
                 int klatki = 0; float t0 = Time.realtimeSinceStartup;
-                while (klatki < 180) { klatki++; yield return null; }
+                long drawMin = long.MaxValue, drawMax = 0, drawSuma = 0;
+                while (klatki < 180)
+                {
+                    yield return null;
+                    long liczbaDraw = draw.LastValue;
+                    drawMin = System.Math.Min(drawMin, liczbaDraw); drawMax = System.Math.Max(drawMax, liczbaDraw); drawSuma += liczbaDraw;
+                    klatki++;
+                }
                 float ms = (Time.realtimeSinceStartup - t0) * 1000f / klatki;
                 raport.AppendLine($"{(ogrodKadr ? "kadr Ogród" : "kadr Mapa")}: {ms:F2} ms/klatkę bez limitu (Edytor), batche {batche.LastValue}, setPass {setpass.LastValue}, draw calls {draw.LastValue}, SpriteRenderer {sr}");
+                raport.AppendLine($"draw calls z tych samych {klatki} klatek: mean {drawSuma / (double)klatki:F2}, min {drawMin}, max {drawMax}");
+                // Budzet dotyczy dokladnie tej samej proby 180 klatek i historycznej obsady rabat.
+                double limitDraw = (ogrodKadr ? 69d : 121d) * 1.15d;
+                float limitMs = (ogrodKadr ? 15.04f : 20.99f) * 1.15f;
+                string nazwaKadru = ogrodKadr ? "Ogrod" : "Mapa";
+                Sprawdz(drawMin > 0 && drawMax <= limitDraw,
+                    $"Budzet {nazwaKadru}: max draw calls {drawMax} <= {limitDraw:F2} (+15%); wszystkie 180 prob ma poprawny licznik");
+                Sprawdz(ms > 0f && ms <= limitMs,
+                    $"Budzet {nazwaKadru}: {ms:F3} ms/klatke <= {limitMs:F3} ms (+15%)");
                 batche.Dispose(); setpass.Dispose(); draw.Dispose();
             }
             Application.targetFrameRate = limitFps;
@@ -265,19 +538,863 @@ namespace Ember.Mapa
                 yield return new WaitForSeconds(1.2f);
                 Kadr(cam, "13-polana-kupiona");
             }
-            kam.UstawOgrod(true);
+            // Prawdziwy zapis i ponowne wczytanie calej mapy na izolowanym profilu testu.
+            g.state.coins = Mathf.Max(g.state.coins, 2000);
+            root.OdswiezMiejsca();
+            miejsca.TryGetValue("m09", out var m09);
+            int monetyPrzedBlokada = g.state.coins, akcjePrzedBlokada = gra.WykonaneAkcje;
+            Sprawdz(m09 && !gra.Kup(m09, out _) && g.state.coins == monetyPrzedBlokada && gra.WykonaneAkcje == akcjePrzedBlokada,
+                "Bezposredni zakup m09 bez calego m05 odrzuca wymagania bez zmiany ekonomii");
+            miejsca.TryGetValue("m05", out var m05);
+            var oferta05 = m05 ? m05.Nastepna : null;
+            Sprawdz(m05 && gra.Kup(m05, out _), "Zakup budynku trafia do mapUnlocks");
+            g.RefreshState();
+            string sciezkaZapisu = g.SaveProfilePath;
+            int zachowaneMonety = g.state.coins, zachowaneZbiory = g.state.harvests;
+            g.enabled = false;
+            var repo = new GardenSaveRepository(sciezkaZapisu);
+            var zapis = repo.Load();
+            Sprawdz(zapis != null && zapis.plants.Length == 14 && zapis.plants[12].planted,
+                "Zapis na dysku przed reloadem zawiera 14 rabat i posadzona polane");
+            if (zapis == null || zapis.plants.Length != 14 || !zapis.plants[12].planted) { Koniec(); yield break; }
+            double teraz = System.DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            zapis.clock.lastSimAtMs = zapis.clock.lastSeenAtMs = teraz - 120000;
+            zapis.weatherHistory = new GardenWeatherHistory();
+            zapis.plants[12].growth = 0.2f;
+            zapis.plants[12].moisture = 80f;
+            zapis.plants[12].plantedAtMs = teraz - 120000;
+            repo.Write(zapis);
+            var oczekiwany = JsonUtility.FromJson<UnityGardenSave>(JsonUtility.ToJson(zapis));
+            var staryOgrod = g;
+            cam.targetTexture = null;
+            DontDestroyOnLoad(gameObject);
+            yield return UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(MapaRoot.ScenaMapy);
+            limit = Time.realtimeSinceStartup + 40f;
+            while ((!MapaGra.Instancja || !MapaGra.Instancja.Gotowa) && Time.realtimeSinceStartup < limit) yield return null;
+            gra = MapaGra.Instancja;
+            Sprawdz(gra && gra.Gotowa, "Mapa ponownie uruchamia silnik z zapisu");
+            if (gra && gra.Gotowa)
+            {
+                g = gra.Ogrod;
+                Sprawdz(!staryOgrod && !ReferenceEquals(g, staryOgrod) && g.LoadedProfile && g.SaveProfilePath == sciezkaZapisu,
+                    "Reload tworzy nowy NativeGarden z tego samego profilu, zamiast uzyc starej instancji");
+                kam = FindAnyObjectByType<MapaKamera>(); cam = kam.GetComponent<Camera>();
+                cam.targetTexture = ekran;
+                foreach (var c in FindObjectsByType<Canvas>(FindObjectsSortMode.None))
+                {
+                    if (!c.isRootCanvas || c.renderMode != RenderMode.ScreenSpaceOverlay) continue;
+                    c.renderMode = RenderMode.ScreenSpaceCamera; c.worldCamera = cam; c.planeDistance = 1f;
+                    c.sortingOrder = 32000 + Mathf.Clamp(c.sortingOrder, 0, 700);
+                }
+                Sprawdz(g.beds.Length == 14 && gra.Rabata(12).Aktywna && gra.Rabata(13).Aktywna && g.state.plants[12].planted,
+                    "Reload zachowuje zakup Rabat 13-14 i rosliny na polanie");
+                Sprawdz(oferta05 != null && gra.Kupione(oferta05) && g.state.coins == zachowaneMonety,
+                    "Reload zachowuje mapUnlocks oraz monety");
+                Sprawdz(g.state.plants[12].growth > 0.2f && g.state.harvests == zachowaneZbiory,
+                    "Dwie minuty offline zwiekszaja wzrost bez automatycznego zbioru");
+                GardenCultivationClock.Advance(oczekiwany, g.RuleForSpecies, g.state.clock.lastSimAtMs);
+                bool zgodnyProfil = g.state.plants.Length == oczekiwany.plants.Length
+                    && string.Join("|", g.state.mapUnlocks) == string.Join("|", oczekiwany.mapUnlocks);
+                for (int i = 0; i < Mathf.Min(g.state.plants.Length, oczekiwany.plants.Length); i++)
+                {
+                    var obecna = g.state.plants[i]; var przedReloadem = oczekiwany.plants[i];
+                    zgodnyProfil &= obecna.planted == przedReloadem.planted && obecna.species == przedReloadem.species
+                        && obecna.cycleId == przedReloadem.cycleId && obecna.watered == przedReloadem.watered
+                        && Mathf.Abs(obecna.growth - przedReloadem.growth) < 0.000001f
+                        && Mathf.Abs(obecna.moisture - przedReloadem.moisture) < 0.0001f;
+                }
+                Sprawdz(zgodnyProfil, "Reload zachowuje wszystkie 14 rabat, cykle i mapUnlocks oraz stosuje ten sam zegar offline");
+                raport.AppendLine($"offline: {teraz - zapis.clock.lastSimAtMs:F0} ms, wzrost polany {zapis.plants[12].growth:F6} -> {g.state.plants[12].growth:F6}, wilgotnosc {g.state.plants[12].moisture:F4}");
+                kam.PokazPunkt(gra.Rabata(12).Srodek, 2.6f);
+                yield return new WaitForSeconds(0.6f);
+                Kadr(cam, "15-polana-po-wczytaniu");
+                kam.UstawOgrod(true);
+            }
+            if (gra && gra.Gotowa) yield return NagrajFilmy(gra, kam, cam);
             Koniec();
+        }
+
+        static void Stuknij(MapaKamera kamera, Vector2 punkt, bool nadUi = false)
+        {
+            kamera.RozpocznijGest(punkt, nadUi);
+            kamera.ZakonczGest(punkt, nadUi);
+        }
+
+        IEnumerator SprawdzNoweEfekty(MapaGra gra, Camera cam)
+        {
+            var wiatr = gra.GetComponent<MapaWiatr>();
+            var zycie = gra.GetComponent<MapaZycie>();
+            var kam = cam.GetComponent<MapaKamera>();
+            Sprawdz(wiatr && wiatr.LiczbaSzklanychBudowli == 3 && wiatr.LiczbaGornychAnimacji == 11,
+                "Mapa ma trzy szklane budowle oraz wiatr dziesieciu tabliczek i pola");
+            if (!wiatr || !zycie) yield break;
+            var staryWiatr = Shader.GetGlobalVector("_MapaCzasQA");
+            var stareEfekty = Shader.GetGlobalVector("_MapaEfektyCzasQA");
+            float staryCzasSzkla = Shader.GetGlobalFloat("_MapaSzkloCzas");
+            float stareChmury = wiatr.silaChmur;
+            try
+            {
+                wiatr.UstawChmury(0f);
+                Shader.SetGlobalVector("_MapaCzasQA", new Vector4(1, 10, 0, 0));
+                for (int i = 0; i < 3; i++)
+                {
+                    var material = wiatr.MaterialSzkla(i); var obraz = wiatr.ObrazSzkla(i);
+                    Sprawdz(material && obraz && material != wiatr.material && material.shader == wiatr.material.shader,
+                        "Osobny cache materialu szyby " + i);
+                    if (!material || !obraz) continue;
+                    Vector4 r = material.GetVector("_MapaSzkloRect"), o = material.GetVector("_MapaSzkloOkno"), c = material.GetVector("_MapaSzkloCykl");
+                    Sprawdz(r.x >= 0f && r.y >= 0f && r.z > 0f && r.w > 0f && r.x + 1f / r.z <= 1.00001f && r.y + 1f / r.w <= 1.00001f
+                        && o.z > 0f && o.w > 0f && o.x - 1f / o.z > 0f && o.x + 1f / o.z < 1f && o.y - 1f / o.w > 0f && o.y + 1f / o.w < 1f
+                        && Mathf.Abs(c.x - (14f + i * 2f)) < 0.001f && Mathf.Abs(c.z - 0.85f) < 0.001f,
+                        "Maska szyby " + i + " miesci sie we wlasnym sprite i ma rozny cykl blysku");
+                    kam.PokazPunkt(obraz.bounds.center, 1.2f);
+                    yield return new WaitForSeconds(0.6f);
+                    Shader.SetGlobalVector("_MapaEfektyCzasQA", new Vector4(1, 10, 0, 0));
+                    var przed = Piksele(cam);
+                    Sprawdz(obraz.sharedMaterial == wiatr.material && wiatr.LiczbaAktywnychWariantowSzkla == 0,
+                        "Szyba " + i + ": poza blyskiem rzeczywisty render przywraca wspolny material i zero wariantow");
+                    float szczyt = (14f + i * 2f) * 0.5f - i * 4.1f;
+                    Shader.SetGlobalVector("_MapaEfektyCzasQA", new Vector4(1, szczyt, 0, 0));
+                    float roznica = Zmiana(przed, Piksele(cam), 0, szerokosc, 0, wysokosc);
+                    Sprawdz(obraz.sharedMaterial == material && wiatr.LiczbaAktywnychWariantowSzkla == 1,
+                        "Szyba " + i + ": w szczycie render wybiera tylko jeden wariant materialu");
+                    Sprawdz(roznica > 0f, $"Szyba {i}: prawdziwy render blysku zmienia piksele przy stalym wietrze ({roznica * 100f:F4}%)");
+                    Kadr(cam, "01e-blysk-szyby-" + i);
+                    Shader.SetGlobalVector("_MapaEfektyCzasQA", new Vector4(1, 10, 0, 0));
+                    Piksele(cam);
+                    Sprawdz(obraz.sharedMaterial == wiatr.material && wiatr.LiczbaAktywnychWariantowSzkla == 0,
+                        "Szyba " + i + ": po blysku render ponownie laczy material i zeruje warianty");
+                }
+                kam.UstawMape(true);
+                wiatr.UstawChmury(1f);
+                Sprawdz(wiatr.silaChmur == 0.08f && Shader.GetGlobalFloat("_MapaChmurySila") == 0.08f, "Cienie chmur maja limit sily 0.08");
+                wiatr.UstawChmury(stareChmury);
+                Shader.SetGlobalVector("_MapaEfektyCzasQA", new Vector4(1, 0, 0, 0));
+                var a = Piksele(cam);
+                Shader.SetGlobalVector("_MapaEfektyCzasQA", new Vector4(1, 80, 0, 0));
+                var b = Piksele(cam);
+                long suma = 0;
+                for (int i = 0; i < a.Length; i += 16) suma += Mathf.Abs(a[i].r - b[i].r) + Mathf.Abs(a[i].g - b[i].g) + Mathf.Abs(a[i].b - b[i].b);
+                Sprawdz(suma > 0, "Cienie chmur przesuwaja sie na rzeczywistym renderze calej mapy");
+            }
+            finally
+            {
+                wiatr.UstawChmury(stareChmury);
+                Shader.SetGlobalVector("_MapaCzasQA", staryWiatr);
+                Shader.SetGlobalVector("_MapaEfektyCzasQA", stareEfekty);
+                Shader.SetGlobalFloat("_MapaSzkloCzas", staryCzasSzkla);
+            }
+            Sprawdz(zycie.Ryba && zycie.PtakNaPlocie, "Ryba i ptak na plocie maja sprite w stalej puli");
+            if (!zycie.Ryba || !zycie.PtakNaPlocie) yield break;
+            float limit = Time.realtimeSinceStartup + 5f;
+            while ((zycie.RybaWidoczna || !zycie.PtakSiedzi) && Time.realtimeSinceStartup < limit) yield return null;
+            var ryba = zycie.Ryba; var ptak = zycie.PtakNaPlocie;
+            var zerdz = ptak.transform.position;
+            int pojawienia = zycie.LiczbaPojawienRyby, przeplyniecia = zycie.LiczbaPrzeplyniecRyby, przeloty = zycie.LiczbaPrzelotowPtaka;
+            kam.PokazPunkt(new Vector2(3.85f, -4.1f), 1.2f);
+            yield return new WaitForSeconds(0.6f);
+            zycie.PokazRybe(); zycie.PokazRybe(); zycie.PrzestraszPtaka();
+            float podmuchPrzed = wiatr.PodmuchDymu;
+            yield return new WaitForSeconds(0.4f);
+            Sprawdz(zycie.RybaWidoczna && ryba.color.a > 0f && zycie.LiczbaPojawienRyby == pojawienia + 1,
+                "Powtorne wywolanie ryby nie tworzy drugiego przeplyniecia ani obiektu");
+            Sprawdz(!zycie.PtakSiedzi && Vector3.Distance(zerdz, ptak.transform.position) > 0.01f && zycie.LiczbaPrzelotowPtaka == przeloty + 1,
+                "Ptak odlatuje od zerdzi po dotyku");
+            Sprawdz(Mathf.Abs(wiatr.PodmuchDymu - podmuchPrzed) > 0.00001f && wiatr.PodmuchDymu > 0f && wiatr.PodmuchDymu < 0.08f,
+                "Dym korzysta ze zmiennego lagodnego podmuchu wiatru");
+            Kadr(cam, "01f-ryba-w-stawie");
+            yield return new WaitForSeconds(2.6f);
+            Sprawdz(!zycie.RybaWidoczna && zycie.LiczbaPrzeplyniecRyby == przeplyniecia + 1 && ReferenceEquals(zycie.Ryba, ryba),
+                "Ryba po 2.8 s wraca do tej samej puli");
+            yield return new WaitForSeconds(1.4f);
+            Sprawdz(zycie.PtakSiedzi && ReferenceEquals(zycie.PtakNaPlocie, ptak) && Vector3.Distance(zerdz, ptak.transform.position) < 0.00001f,
+                "Ptak wraca dokladnie na swoja zerdz po odlocie");
+            zycie.PokazRybe();
+            Vector3 poczatekRyby = ryba.transform.position;
+            Sprawdz(zycie.RybaWidoczna && ryba.color.a == 0f && poczatekRyby.x >= 3.79f && poczatekRyby.x <= 3.88f
+                && poczatekRyby.y >= -4.29f && poczatekRyby.y <= -4.07f,
+                "Pierwsza klatka aktywnej ryby ma od razu pozycje w stawie i zerowa alfe, bez bialego blysku w punkcie 0,0");
+            zycie.PrzestraszPtaka(); zycie.enabled = false;
+            Sprawdz(!ryba.gameObject.activeSelf && !ptak.gameObject.activeSelf, "OnDisable ukrywa rybe i ptaka z pul");
+            zycie.enabled = true;
+            Sprawdz(!zycie.RybaWidoczna && zycie.PtakSiedzi && ptak.gameObject.activeSelf, "OnEnable przywraca ptaka na zerdzi bez pozornego przeplyniecia ryby");
+            kam.UstawOgrod(true);
+        }
+
+        IEnumerator SprawdzPodswietlenie(MapaGra gra)
+        {
+            var dotyk = gra.GetComponent<MapaDotyk>();
+            var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            var konstrukcjaW = typeof(MapaDotyk).GetMethod("TrafionaKonstrukcja", flags);
+            var roslinaW = typeof(MapaDotyk).GetMethod("Trafiony", flags);
+            var postacie = FindObjectsByType<MapaNpc>(FindObjectsSortMode.None);
+            var cele = new List<MapaObiekt>(); var punkty = new List<Vector2>();
+            foreach (var o in FindObjectsByType<MapaObiekt>(FindObjectsSortMode.None))
+            {
+                if (!o.obraz || !(o.typ == "dom" || o.typ == "szopa" || o.typ == "stodola")) continue;
+                Vector2 p = o.obraz.bounds.center;
+                bool npc = false; foreach (var n in postacie) npc |= n.Zawiera(p);
+                if (npc || roslinaW.Invoke(dotyk, new object[] { p }) != null || !ReferenceEquals(konstrukcjaW.Invoke(dotyk, new object[] { p }), o)) continue;
+                cele.Add(o); punkty.Add(p);
+                if (cele.Count == 2) break;
+            }
+            Sprawdz(cele.Count == 2, "Dwie konstrukcje sa dostepne dla rzeczywistego dotyku");
+            if (cele.Count != 2) yield break;
+            var m0 = cele[0].obraz.sharedMaterial; var m1 = cele[1].obraz.sharedMaterial;
+            dotyk.Obsluz(punkty[0]); var blask = cele[0].obraz.sharedMaterial;
+            Sprawdz(dotyk.PodswietlonyObiekt == cele[0].id && dotyk.SilaPodswietlenia > 0f && blask != m0,
+                "Dotyk konstrukcji rozpoczyna cieply puls materialu");
+            dotyk.Obsluz(punkty[1]);
+            Sprawdz(cele[0].obraz.sharedMaterial == m0 && cele[1].obraz.sharedMaterial == blask && dotyk.PodswietlonyObiekt == cele[1].id,
+                "Kolejny dotyk przywraca pierwszy material i wykorzystuje ten sam material pulsu");
+            dotyk.enabled = false;
+            Sprawdz(cele[1].obraz.sharedMaterial == m1 && dotyk.PodswietlonyObiekt == null && dotyk.SilaPodswietlenia == 0f,
+                "OnDisable przywraca material konstrukcji i zeruje podswietlenie");
+            dotyk.enabled = true; dotyk.Obsluz(punkty[0]);
+            yield return new WaitForSeconds(0.7f);
+            Sprawdz(cele[0].obraz.sharedMaterial == m0 && dotyk.PodswietlonyObiekt == null && dotyk.SilaPodswietlenia == 0f,
+                "Puls konstrukcji konczy sie powrotem do wspolnego materialu");
+        }
+
+        IEnumerator SprawdzAudioIHaptyke(MapaGra gra, MapaRoot root, Camera cam)
+        {
+            var audio = gra.Dzwieki; var g = gra.Ogrod;
+            Sprawdz(audio && audio.voices != null && audio.voices.Length == 4, "Audio korzysta z czterech istniejacych glosow");
+            if (!audio) yield break;
+            bool dzwiekPrzed = audio.SoundEnabled, haptykaPrzed = audio.HapticsEnabled;
+            int monetyPrzed = g.state.coins;
+            try
+            {
+                foreach (var material in new[] { GardenAudioMaterial.Wood, GardenAudioMaterial.Foliage, GardenAudioMaterial.Water })
+                {
+                    audio.SetSoundEnabled(false); audio.SetSoundEnabled(true);
+                    int efekty = audio.PlayedEffects;
+                    audio.TouchMaterial(material);
+                    for (int i = 0; i < 10; i++) audio.TouchMaterial(material);
+                    string nazwa = material == GardenAudioMaterial.Wood ? "touch-wood" : material == GardenAudioMaterial.Foliage ? "touch-foliage" : "touch-water";
+                    float pitch = material == GardenAudioMaterial.Wood ? 0.78f : material == GardenAudioMaterial.Foliage ? 1.35f : 1.08f;
+                    AudioClip clip = material == GardenAudioMaterial.Wood ? audio.plantClip : material == GardenAudioMaterial.Foliage ? audio.harvestClip : audio.waterClip;
+                    bool skonfigurowano = false;
+                    foreach (var v in audio.voices) skonfigurowano |= v && v.clip == clip && Mathf.Abs(v.pitch - pitch) < 0.001f;
+                    Sprawdz(audio.PlayedEffects == efekty + 1 && audio.LastEffect == nazwa && skonfigurowano,
+                        "Material " + material + ": istniejacy clip i pitch, jeden dzwiek mimo szybkich tapow (bez deklaracji odsluchu)");
+                }
+                audio.SetSoundEnabled(false); audio.SetHapticsEnabled(true);
+                yield return new WaitForSeconds(0.1f);
+                int played = audio.PlayedEffects, requests = audio.HapticRequests;
+                audio.TouchMaterial(GardenAudioMaterial.Wood);
+                for (int i = 0; i < 10; i++) audio.ConfirmAction();
+                Sprawdz(audio.PlayedEffects == played && audio.HapticRequests == requests + 1 && audio.LastHapticDurationMs == 12,
+                    "Mute blokuje audio, a guard przyjmuje jeden niezalezny impuls haptyczny");
+                audio.SetHapticsEnabled(false); audio.SetSoundEnabled(true);
+                yield return new WaitForSeconds(0.1f);
+                played = audio.PlayedEffects; requests = audio.HapticRequests;
+                audio.TouchMaterial(GardenAudioMaterial.Water); audio.ConfirmAction();
+                Sprawdz(audio.PlayedEffects == played + 1 && audio.HapticRequests == requests,
+                    "Wylaczenie haptyki nie blokuje dzwieku materialu");
+
+                g.ShowTab(0);
+                yield return new WaitForSeconds(0.3f);
+                var przycisk = root.PrzyciskHaptyki;
+                Sprawdz(przycisk && przycisk.isActiveAndEnabled && przycisk.gameObject.activeInHierarchy,
+                    "Przelacznik Wibracje jest widoczny w otwartym sklepie");
+                if (przycisk)
+                {
+                    Canvas.ForceUpdateCanvases();
+                    var canvas = przycisk.GetComponentInParent<Canvas>();
+                    Vector2 punkt = RectTransformUtility.WorldToScreenPoint(canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera, przycisk.transform.position);
+                    var pointer = new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current) {
+                        position = punkt, button = UnityEngine.EventSystems.PointerEventData.InputButton.Left };
+                    var hits = new List<UnityEngine.EventSystems.RaycastResult>();
+                    UnityEngine.EventSystems.EventSystem.current.RaycastAll(pointer, hits);
+                    bool trafiony = hits.Count > 0 && hits[0].gameObject.GetComponentInParent<UnityEngine.UI.Button>() == przycisk;
+                    Sprawdz(trafiony && punkt.x > 0 && punkt.x < szerokosc && punkt.y > 0 && punkt.y < wysokosc,
+                        "Rzeczywisty raycast sklepu trafia widoczny przycisk Wibracje");
+                    bool przed = audio.HapticsEnabled;
+                    UnityEngine.EventSystems.ExecuteEvents.Execute(przycisk.gameObject, pointer, UnityEngine.EventSystems.ExecuteEvents.pointerClickHandler);
+                    Sprawdz(audio.HapticsEnabled != przed && audio.SoundEnabled,
+                        "Prawdziwy klik Wibracje zmienia tylko preferencje haptyki");
+                    Kadr(cam, "10b-ustawienia-dzwiek-wibracje");
+                }
+                g.CloseSheet();
+                audio.SetSoundEnabled(false); audio.SetSoundEnabled(true); audio.SetHapticsEnabled(true);
+                g.SelectBed(0);
+                var rule = g.beds[0].rule;
+                g.state.plants[0].moisture = Mathf.Min(100f, rule.moistureMax + 5f);
+                g.RefreshBedVisual(0);
+                yield return new WaitForSeconds(0.2f);
+                requests = audio.HapticRequests; played = audio.PlayedEffects;
+                int akcjePrzed = g.CompletedActions;
+                int podlaniaPrzed = g.state.plants[0].watered;
+                g.waterButton.onClick.Invoke();
+                for (int i = 0; i < 10; i++) g.waterButton.onClick.Invoke();
+                for (int i = 0; i < 10; i++) g.DrainSelected();
+                Sprawdz(g.state.plants[0].moisture <= rule.moistureMax && g.CompletedActions == akcjePrzed + 1
+                    && !g.IsWorking && g.state.plants[0].watered == podlaniaPrzed && audio.PlayedEffects == played + 1
+                    && audio.LastEffect == "drain" && audio.HapticRequests == requests + 1,
+                    "Seria rzeczywistych klikniec HUD odprowadza wode raz, nie podlewa automatycznie i emituje jeden Drained/impuls");
+                Sprawdz(g.state.coins == monetyPrzed && !audio.HapticsSupported && audio.PerformedHaptics == 0,
+                    "Ustawienia i prezentacja audio/haptyki nie zmieniaja monet; Editor nie deklaruje fizycznych wibracji");
+            }
+            finally
+            {
+                g.CloseSheet();
+                audio.SetSoundEnabled(dzwiekPrzed); audio.SetHapticsEnabled(haptykaPrzed);
+            }
+        }
+
+        IEnumerator NagrajFilmy(MapaGra gra, MapaKamera kam, Camera cam)
+        {
+            var argumenty = System.Environment.GetCommandLineArgs();
+            string katalogFilmu = null;
+            for (int i = 0; i + 1 < argumenty.Length; i++) if (argumenty[i] == "-mapaFilmDir") katalogFilmu = argumenty[i + 1];
+            if (string.IsNullOrWhiteSpace(katalogFilmu)) yield break;
+            Sprawdz(SystemInfo.supportsAsyncGPUReadback, "Capture wymaga AsyncGPUReadback, bez synchronicznego fallbacku");
+            if (!SystemInfo.supportsAsyncGPUReadback) yield break;
+            // Jeden bufor 867.6 MiB RGBA32, ponownie uzywany dla wszystkich czterech klipow.
+            // Kodowanie PNG odbywa sie dopiero po zarejestrowaniu 90 klatek.
+            buforFilmu = new byte[90][];
+            for (int i = 0; i < buforFilmu.Length; i++) buforFilmu[i] = new byte[szerokosc * wysokosc * 4];
+            try
+            {
+                string projekt = Path.GetDirectoryName(Application.dataPath);
+                var startGit = new System.Diagnostics.ProcessStartInfo("git", "rev-parse HEAD") {
+                    WorkingDirectory = projekt, UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true };
+                using (var proces = System.Diagnostics.Process.Start(startGit))
+                {
+                    commitFilmu = proces.StandardOutput.ReadToEnd().Trim();
+                    proces.WaitForExit();
+                    if (proces.ExitCode != 0) throw new System.InvalidOperationException("Nie mozna odczytac HEAD filmu.");
+                }
+                startGit.Arguments = "status --porcelain --untracked-files=no";
+                using (var proces = System.Diagnostics.Process.Start(startGit))
+                {
+                    dirtyFilmu = !string.IsNullOrWhiteSpace(proces.StandardOutput.ReadToEnd());
+                    proces.WaitForExit();
+                }
+                using (var sha = System.Security.Cryptography.SHA256.Create())
+                using (var plik = File.OpenRead(Path.Combine(projekt, "Assets/Scenes/Mapa/MapaOgrodu.unity")))
+                    shaScenyFilmu = System.BitConverter.ToString(sha.ComputeHash(plik)).Replace("-", "").ToLowerInvariant();
+                var g = gra.Ogrod;
+                var root = FindAnyObjectByType<MapaRoot>();
+                g.CloseSheet(); root.Pokaz(null);
+                if (maPunktKepyFilmu)
+                {
+                    kam.PokazPunkt(punktKepyFilmu, 1.2f);
+                    yield return new WaitForSeconds(0.6f);
+                    yield return Nagraj(cam, katalogFilmu, "01-kepy-wiatr", new[] { "0-11: spokojny wiatr", "12: dotyk calej kepy " + idKepyFilmu, "13-89: reakcja i powrot" },
+                        klatka =>
+                        {
+                            if (klatka != 12) return;
+                            bool trafiono = gra.ObsluzDotyk(punktKepyFilmu);
+                            Sprawdz(trafiono && gra.GetComponent<MapaDotyk>().OstatniaDotknietaKepa == idKepyFilmu,
+                                "Film dotyka tej samej rzeczywistej kepy po reloadzie: " + idKepyFilmu);
+                        });
+                }
+                else Sprawdz(false, "Film kepy ma punkt rzeczywistego dotyku z walidacji");
+
+                MapaNpc npc = null;
+                foreach (var n in FindObjectsByType<MapaNpc>(FindObjectsSortMode.None)) if (n.Postac && n.MaRuchNog) { npc = n; break; }
+                Sprawdz(npc, "Film nog ma postac z rzeczywistym rigiem");
+                if (npc)
+                {
+                    float limit = Time.realtimeSinceStartup + 9f;
+                    while (!npc.Idzie && Time.realtimeSinceStartup < limit) yield return null;
+                    Sprawdz(npc.Idzie, "Film nog zaczyna sie podczas autonomicznego chodu");
+                    kam.PokazPunkt(npc.PozycjaPodstawy + Vector2.up * npc.wysokosc * 0.5f, kam.najblizej);
+                    yield return new WaitForSeconds(0.6f);
+                    yield return Nagraj(cam, katalogFilmu, "02-npc-nogi-powitanie", new[] { "0-54: autonomiczny chod", "55: powitanie w prawo", "56-89: zatrzymanie nog i zwrot" },
+                        klatka => { if (klatka == 55) npc.Przywitaj(npc.PozycjaPodstawy + Vector2.right); });
+                }
+
+                var rabata = gra.Rabata(0);
+                g.state.plants[0].planted = false; g.state.plants[0].growth = 0f;
+                g.state.coins = Mathf.Max(g.state.coins, 4000);
+                g.RefreshState();
+                kam.PokazPunkt(rabata.Srodek, 1.2f);
+                yield return new WaitForSeconds(0.6f);
+                int popyPrzed = rabata.LiczbaPopowRoslin;
+                yield return Nagraj(cam, katalogFilmu, "03-sadzenie-pop", new[] { "0-11: pusta rabata", "12: dwa tapy kamery - wybor i sadzenie", "13-89: pop, uspokojenie i wiatr roslin" },
+                    klatka =>
+                    {
+                        if (klatka != 12) return;
+                        Vector2 punkt = cam.WorldToScreenPoint(rabata.Srodek);
+                        Stuknij(kam, punkt); Stuknij(kam, punkt);
+                    });
+                Sprawdz(g.state.plants[0].planted && rabata.LiczbaPopowRoslin == popyPrzed + 1,
+                    "Film sadzenia zawiera jedna realna akcje i jeden pop rabaty");
+
+                MapaMiejsce miejsce = null;
+                // m05 ma juz kupiony tunel, wiec nastepna oferta lowiska jest darmowa.
+                // m08: niekupiona parcela-2, stopien 8, cena 900; fixture po reloadzie ma stopien 13.
+                foreach (var m in FindObjectsByType<MapaMiejsce>(FindObjectsSortMode.None)) if (m.id == "m08") miejsce = m;
+                root.OdswiezMiejsca();
+                var przyciskKup = root.PrzyciskKupna;
+                bool platnaOferta = miejsce && miejsce.Stan == MapaStan.DoKupienia && miejsce.Nastepna != null
+                    && miejsce.Nastepna.monety > 0 && przyciskKup;
+                Sprawdz(platnaOferta, "Film panelu ma dostepna prawdziwa platna oferte m08 i przycisk Kup");
+                if (platnaOferta)
+                {
+                    int monetyPrzed = g.state.coins, koszt = miejsce.Nastepna.monety;
+                    int akcjePrzed = gra.WykonaneAkcje;
+                    kam.PokazPunkt(miejsce.obszar.center, 2.6f);
+                    yield return new WaitForSeconds(0.6f);
+                    // CPU world bounds nie uwzgledniaja deformacji shadera; kamera ich nie zmienia.
+                    // Pobierz baze po uspokojeniu poprzednich animacji, przed zakupem.
+                    Bounds tabliczkaPrzedZakupem = miejsce.tabliczka.bounds;
+                    yield return Nagraj(cam, katalogFilmu, "04-panel-zakup", new[] { "0-9: mapa bez panelu", "10: wejscie panelu m08, parcela-2", "36: rzeczywisty przycisk Kup, cena " + koszt + ", lot 6 monet", "75: wyjscie panelu", "76-89: koniec animacji" },
+                        klatka =>
+                        {
+                            if (klatka == 10) root.Pokaz(miejsce);
+                            else if (klatka == 36)
+                            {
+                                przyciskKup.onClick.Invoke();
+                                Sprawdz(root.AktywneMonetyZakupu == 6 && root.OstatniaPrezentowanaCena == koszt
+                                    && g.state.coins == monetyPrzed - koszt && gra.WykonaneAkcje == akcjePrzed + 1,
+                                    "Film platnego zakupu: jeden rzeczywisty zakup, jedna oplata i 6 aktywnych monet prezentacyjnych");
+                                Sprawdz(miejsce.Stan == MapaStan.Odblokowane && miejsce.tabliczkaBezLiczby
+                                    && miejsce.tabliczka.sprite == miejsce.tabliczkaBezLiczby,
+                                    "Zakup m08 wybiera wlasna tabliczke bez liczby, zamiast wariantu tab1");
+                            }
+                            else if (klatka == 75) root.Pokaz(null);
+                        });
+                    Sprawdz(g.state.coins == monetyPrzed - koszt && root.AktywneMonetyZakupu == 0,
+                        "Film panelu kupuje rzeczywista platna oferte, a monety wracaja do puli bez drugiej oplaty lub nagrody");
+                    var tabliczkaPoZakupie = miejsce.tabliczka.bounds;
+                    Sprawdz((tabliczkaPoZakupie.center - tabliczkaPrzedZakupem.center).sqrMagnitude < 0.00000001f
+                        && (tabliczkaPoZakupie.size - tabliczkaPrzedZakupem.size).sqrMagnitude < 0.00000001f,
+                        "Po animacji zakupu m08 tabliczka zachowuje world bounds oryginalu");
+                }
+                root.Pokaz(null); kam.UstawOgrod(true);
+            }
+            finally { buforFilmu = null; }
+        }
+
+        IEnumerator Nagraj(Camera cam, string katalogBazowy, string nazwa, string[] akcje, System.Action<int> krok)
+        {
+            string dir = Path.Combine(katalogBazowy, nazwa);
+            Directory.CreateDirectory(dir);
+            if (Directory.GetFiles(dir, "frame_*.png").Length != 0)
+            {
+                Sprawdz(false, "Katalog filmu musi byc pusty: " + dir);
+                yield break;
+            }
+            var dane = new FilmDane { klip = nazwa, editor = Application.unityVersion, czasUtc = System.DateTime.UtcNow.ToString("O"),
+                szerokosc = szerokosc, wysokosc = wysokosc, akcje = akcje, commit = commitFilmu,
+                scenaSha256 = shaScenyFilmu, niecommitowaneZmiany = dirtyFilmu,
+                supportsAsyncGPUReadback = SystemInfo.supportsAsyncGPUReadback, graphicsUVStartsAtTop = SystemInfo.graphicsUVStartsAtTop };
+            float startReal = Time.realtimeSinceStartup, startGry = Time.time;
+            try
+            {
+                poprzednieCaptureFps = Time.captureFramerate;
+                poprzedniLimitFilmu = Application.targetFrameRate;
+                poprzedniVsyncFilmu = QualitySettings.vSyncCount;
+                poprzedniCzasShadera = Shader.GetGlobalVector("_MapaCzasQA");
+                poprzedniCzasEfektowShadera = Shader.GetGlobalVector("_MapaEfektyCzasQA");
+                poprzedniCzasSzkla = Shader.GetGlobalFloat("_MapaSzkloCzas");
+                zmienionoCzasFilmu = true;
+                Time.captureFramerate = 30;
+                Application.targetFrameRate = -1;
+                QualitySettings.vSyncCount = 0;
+                Shader.SetGlobalVector("_MapaCzasQA", Vector4.zero);
+                Shader.SetGlobalVector("_MapaEfektyCzasQA", Vector4.zero);
+                kameraFilmu = cam; akcjaFilmu = krok; film = dane;
+                odczytyFilmu = new OdczytyFilmu(dane, buforFilmu);
+                rozgrzewkaFilmu = dane.rozgrzewka;
+                ostatniaKlatkaCallbacku = przygotowanaKlatkaFilmu = -1;
+                ostatniCallbackFilmu = Time.realtimeSinceStartup;
+                terminFilmu = CzasPacera() + 1d / 30d;
+                Camera.onPostRender += ZapiszRenderFilmu;
+                sluchaRenderuFilmu = true;
+                filmuje = true;
+                while (filmuje && (rozgrzewkaFilmu > 0 || dane.klatki < 90))
+                {
+                    if (dane.bledyReadbacku > 0) { filmuje = false; break; }
+                    if (Time.realtimeSinceStartup - ostatniCallbackFilmu > 5f)
+                    {
+                        dane.blad = "Brak Camera.onPostRender kamery filmu przez 5 s; bez zastepczego renderowania.";
+                        filmuje = false;
+                        break;
+                    }
+                    yield return null;
+                }
+                filmuje = false;
+                OdlaczRenderFilmu();
+                float limitOdczytow = Time.realtimeSinceStartup + 10f;
+                while (dane.pendingReadbacki > 0 && Time.realtimeSinceStartup < limitOdczytow) yield return null;
+                if (dane.pendingReadbacki > 0)
+                {
+                    dane.blad = "GPU nie zakonczyl readbackow przez 10 s; awaryjne oczekiwanie przed zwolnieniem zasobow.";
+                    DokonczOdczyty(odczytyFilmu);
+                }
+                float kodowanieStart = Time.realtimeSinceStartup;
+                teksturaFilmu = new Texture2D(szerokosc, wysokosc, TextureFormat.RGBA32, false);
+                // Nie zapisujemy dawnych danych bufora w miejscu nieudanego odczytu GPU.
+                int doZapisu = dane.bledyReadbacku == 0 && dane.gotoweKlatki == dane.klatki ? dane.klatki : 0;
+                for (int i = 0; i < doZapisu; i++)
+                {
+                    teksturaFilmu.LoadRawTextureData(buforFilmu[i]);
+                    File.WriteAllBytes(Path.Combine(dir, "frame_" + i.ToString("D4") + ".png"), teksturaFilmu.EncodeToPNG());
+                }
+                dane.czasKodowaniaPng = Time.realtimeSinceStartup - kodowanieStart;
+            }
+            finally
+            {
+                dane.czasRzeczywisty = Time.realtimeSinceStartup - startReal;
+                dane.czasGry = Time.time - startGry;
+                dane.unscaledDeltaMean = dane.liczbaProbekDelta > 0 ? dane.unscaledDeltaSuma / dane.liczbaProbekDelta : 0d;
+                dane.tempoZgodne = dane.liczbaProbekDelta == 90 && System.Math.Abs(dane.unscaledDeltaMean - 1d / 30d) <= 0.002d
+                    && dane.unscaledDeltaMin >= 1f / 30f - 0.006f && dane.unscaledDeltaMax <= 1f / 30f + 0.006f;
+                dane.ocenaTempa = dane.tempoZgodne ? "30 fps w tolerancji: mean +/-2 ms, kazda klatka +/-6 ms"
+                    : "ODCHYLENIE tempa: rzeczywiste unscaledDelta poza tolerancja; film wymaga osobnej oceny i nie dowodzi idealnych 30 fps";
+                PrzywrocFilm();
+                File.WriteAllText(Path.Combine(dir, "capture.json"), JsonUtility.ToJson(dane, true));
+            }
+            Sprawdz(dane.klatki == 90 && dane.kolejneKlatki && string.IsNullOrEmpty(dane.blad)
+                && dane.gotoweKlatki == 90 && dane.pendingReadbacki == 0 && dane.bledyReadbacku == 0,
+                $"Film {nazwa}: {dane.klatki}/90 kolejnych klatek Unity, 1080x2340, docelowe odtwarzanie 30 fps; pomiar tempa ponizej ({dane.czasRzeczywisty:F2} s zapisu)");
+            raport.AppendLine($"TEMPO {nazwa}: {dane.ocenaTempa}; unscaledDelta mean {dane.unscaledDeltaMean * 1000d:F2} ms, min {dane.unscaledDeltaMin * 1000f:F2}, max {dane.unscaledDeltaMax * 1000f:F2}; rejestracja {dane.czasRejestracji:F2} s, kodowanie PNG {dane.czasKodowaniaPng:F2} s");
+        }
+
+        void LateUpdate()
+        {
+            if (!filmuje || film == null || rozgrzewkaFilmu > 0 || film.klatki >= 90 || przygotowanaKlatkaFilmu == film.klatki) return;
+            if (film.bledyReadbacku > 0) { filmuje = false; return; }
+            try
+            {
+                // Akcje przed jedynym zwyklym renderem; opozniony callback nie powtarza akcji.
+                akcjaFilmu?.Invoke(film.klatki);
+                przygotowanaKlatkaFilmu = film.klatki;
+            }
+            catch (System.Exception e) { film.blad = e.ToString(); filmuje = false; }
+        }
+
+        void ZapiszRenderFilmu(Camera kamera)
+        {
+            if (!filmuje || film == null || kamera != kameraFilmu || film.klatki >= 90) return;
+            if (film.bledyReadbacku > 0) { filmuje = false; return; }
+            try
+            {
+                film.callbackiRenderu++;
+                ostatniCallbackFilmu = Time.realtimeSinceStartup;
+                if (ostatniaKlatkaCallbacku == Time.frameCount)
+                {
+                    film.powtorzoneCallbacki++;
+                    film.kolejneKlatki = false;
+                    film.blad = "Powtorzony Camera.onPostRender kamery filmu w tej samej klatce Unity.";
+                    filmuje = false;
+                    return;
+                }
+                ostatniaKlatkaCallbacku = Time.frameCount;
+                if (rozgrzewkaFilmu > 0)
+                {
+                    ZlecOdczytFilmu(-1);
+                    PaceFilm();
+                    rozgrzewkaFilmu--;
+                    return;
+                }
+                if (film.klatki == 0 && film.zakonczoneReadbacki < film.rozgrzewka) { PaceFilm(); return; }
+                int numer = film.klatki;
+                if (przygotowanaKlatkaFilmu != numer)
+                {
+                    film.blad = "Camera.onPostRender poprzedzil LateUpdate z akcja klatki filmu.";
+                    filmuje = false;
+                    return;
+                }
+                if (numer == 0) { film.pierwszaKlatka = Time.frameCount; poczatekRejestracji = Time.realtimeSinceStartup; }
+                else film.kolejneKlatki &= Time.frameCount == film.ostatniaKlatka + 1;
+                film.ostatniaKlatka = Time.frameCount;
+                film.unscaledDeltaMin = Mathf.Min(film.unscaledDeltaMin, Time.unscaledDeltaTime);
+                film.unscaledDeltaMax = Mathf.Max(film.unscaledDeltaMax, Time.unscaledDeltaTime);
+                film.unscaledDeltaSuma += Time.unscaledDeltaTime;
+                film.liczbaProbekDelta++;
+                // Znaczniki odnosza sie do zlecenia po renderze, a nie opoznionego callbacku GPU.
+                film.czasyZlecenRealtime[numer] = Time.realtimeSinceStartupAsDouble;
+                film.indeksyKlatekUnity[numer] = Time.frameCount;
+                film.unscaledDeltaKlatek[numer] = Time.unscaledDeltaTime;
+                ZlecOdczytFilmu(numer);
+                film.klatki++;
+                PaceFilm();
+                if (film.klatki == 90) film.czasRejestracji = Time.realtimeSinceStartup - poczatekRejestracji;
+            }
+            catch (System.Exception e)
+            {
+                film.blad = e.ToString();
+                filmuje = false;
+            }
+        }
+
+        void ZlecOdczytFilmu(int indeks)
+        {
+            var kontekst = odczytyFilmu;
+            if (kontekst.dane.zleconeReadbacki >= kontekst.zadania.Length)
+                throw new System.InvalidOperationException("Przekroczono 5 odczytow rozgrzewki i 90 odczytow filmu.");
+            int id = kontekst.dane.zleconeReadbacki++;
+            kontekst.indeksy[id] = indeks;
+            kontekst.dane.pendingReadbacki++;
+            kontekst.dane.peakPendingReadbacki = Mathf.Max(kontekst.dane.peakPendingReadbacki, kontekst.dane.pendingReadbacki);
+            try
+            {
+                // GPU kolejkuje kopie tego renderu przed kolejnym nadpisaniem RT.
+                // Bez Camera.Render, ReadPixels, ForceUpdateCanvases i Apply.
+                kontekst.zadania[id] = UnityEngine.Rendering.AsyncGPUReadback.Request(ekran, 0, TextureFormat.RGBA32,
+                    request => ZakonczOdczyt(kontekst, id, request));
+            }
+            catch
+            {
+                kontekst.obsluzone[id] = true;
+                kontekst.dane.pendingReadbacki--;
+                kontekst.dane.bledyReadbacku++;
+                throw;
+            }
+        }
+
+        static void ZakonczOdczyt(OdczytyFilmu kontekst, int id, UnityEngine.Rendering.AsyncGPUReadbackRequest request)
+        {
+            if (kontekst.obsluzone[id]) return;
+            kontekst.obsluzone[id] = true;
+            try
+            {
+                if (request.hasError) throw new System.InvalidOperationException("AsyncGPUReadback hasError dla zadania " + id);
+                var data = request.GetData<byte>();
+                if (data.Length != kontekst.dane.szerokosc * kontekst.dane.wysokosc * 4)
+                    throw new System.InvalidOperationException("Niepoprawny rozmiar RGBA32 readbacku " + id);
+                int indeks = kontekst.indeksy[id];
+                if (indeks >= 0)
+                {
+                    data.CopyTo(kontekst.bufor[indeks]);
+                    kontekst.dane.gotoweKlatki++;
+                }
+            }
+            catch (System.Exception e)
+            {
+                kontekst.dane.bledyReadbacku++;
+                kontekst.dane.blad = e.ToString();
+            }
+            finally
+            {
+                kontekst.dane.pendingReadbacki--;
+                kontekst.dane.zakonczoneReadbacki++;
+            }
+        }
+
+        static void DokonczOdczyty(OdczytyFilmu kontekst)
+        {
+            if (kontekst == null || kontekst.dane.pendingReadbacki == 0) return;
+            // Awaryjna sciezka cleanup; normalna rejestracja czeka asynchronicznie.
+            UnityEngine.Rendering.AsyncGPUReadback.WaitAllRequests();
+            for (int i = 0; i < kontekst.dane.zleconeReadbacki; i++)
+            {
+                if (kontekst.obsluzone[i]) continue;
+                var request = kontekst.zadania[i];
+                if (!request.done) request.WaitForCompletion();
+                ZakonczOdczyt(kontekst, i, request);
+            }
+        }
+
+        void OdlaczRenderFilmu()
+        {
+            if (!sluchaRenderuFilmu) return;
+            Camera.onPostRender -= ZapiszRenderFilmu;
+            sluchaRenderuFilmu = false;
+        }
+
+        static double CzasPacera() => System.Diagnostics.Stopwatch.GetTimestamp() / (double)System.Diagnostics.Stopwatch.Frequency;
+
+        void PaceFilm()
+        {
+            if (!Application.isBatchMode) return;
+            double teraz = CzasPacera();
+            if (teraz > terminFilmu) film.spoznieniaPacera++;
+            while (teraz < terminFilmu)
+            {
+                int ms = (int)((terminFilmu - teraz) * 1000d);
+                System.Threading.Thread.Sleep(ms > 1 ? ms - 1 : 1);
+                teraz = CzasPacera();
+            }
+            terminFilmu += 1d / 30d;
+            // Po rzeczywistym przeciazeniu nie przyspieszamy kolejnych klatek w ramach nadrabiania.
+            if (teraz > terminFilmu) terminFilmu = teraz + 1d / 30d;
+        }
+
+        void PrzywrocFilm()
+        {
+            OdlaczRenderFilmu();
+            filmuje = false; akcjaFilmu = null; kameraFilmu = null;
+            DokonczOdczyty(odczytyFilmu);
+            odczytyFilmu = null;
+            if (zmienionoCzasFilmu)
+            {
+                Time.captureFramerate = poprzednieCaptureFps;
+                Application.targetFrameRate = poprzedniLimitFilmu;
+                QualitySettings.vSyncCount = poprzedniVsyncFilmu;
+                Shader.SetGlobalVector("_MapaCzasQA", poprzedniCzasShadera);
+                Shader.SetGlobalVector("_MapaEfektyCzasQA", poprzedniCzasEfektowShadera);
+                Shader.SetGlobalFloat("_MapaSzkloCzas", poprzedniCzasSzkla);
+                zmienionoCzasFilmu = false;
+            }
+            if (teksturaFilmu) Destroy(teksturaFilmu);
+            teksturaFilmu = null;
+        }
+
+        IEnumerator SprawdzDotykKepy(MapaGra gra, Camera cam)
+        {
+            var dotyk = gra.GetComponent<MapaDotyk>();
+            var obiekty = FindObjectsByType<MapaObiekt>(FindObjectsSortMode.None);
+            var postacie = FindObjectsByType<MapaNpc>(FindObjectsSortMode.None);
+            var grupy = new Dictionary<string, List<MapaObiekt>>();
+            foreach (var o in obiekty)
+            {
+                if (!MapaWiatr.Kolysze(o) || !o.obraz || string.IsNullOrEmpty(o.kepaWiatru)) continue;
+                if (!grupy.TryGetValue(o.kepaWiatru, out var grupa)) grupy[o.kepaWiatru] = grupa = new List<MapaObiekt>();
+                grupa.Add(o);
+            }
+            List<MapaObiekt> wybrana = null;
+            Vector2 punkt = Vector2.zero;
+            // Najpierw drzewo z poprawionym podlozem; FindObjects nie gwarantuje kolejnosci.
+            grupy.TryGetValue("drzewo-iglaste-074", out var preferowana);
+            var kolejka = new List<List<MapaObiekt>>(grupy.Count);
+            if (preferowana != null) kolejka.Add(preferowana);
+            foreach (var grupa in grupy.Values) if (!ReferenceEquals(grupa, preferowana)) kolejka.Add(grupa);
+            foreach (var grupa in kolejka)
+            {
+                if (grupa.Count < 2) continue;
+                foreach (var o in grupa)
+                {
+                    if (!o.obraz.enabled || o.kategoria == "jablon") continue;
+                    Vector2 p = o.obraz.bounds.center;
+                    bool zajete = false;
+                    foreach (var n in postacie) zajete |= n.Zawiera(p);
+                    var rabata = gra.RabataW(p);
+                    if (zajete || rabata && rabata.indeks < gra.Ogrod.beds.Length) continue;
+                    MapaObiekt przod = null;
+                    foreach (var inny in obiekty)
+                    {
+                        var sr = inny.obraz;
+                        if (!sr || !sr.enabled || !MapaWiatr.Kolysze(inny)) continue;
+                        var b = sr.bounds;
+                        var d = p - (Vector2)b.center;
+                        float x = d.x / Mathf.Max(0.01f, b.extents.x * 0.92f), y = d.y / Mathf.Max(0.01f, b.extents.y * 0.92f);
+                        if (b.Contains(new Vector3(p.x, p.y, b.center.z)) && x * x + y * y <= 1f && (!przod || sr.sortingOrder > przod.obraz.sortingOrder)) przod = inny;
+                    }
+                    if (przod && przod.kepaWiatru == o.kepaWiatru) { wybrana = grupa; punkt = p; break; }
+                }
+                if (wybrana != null) break;
+            }
+            Sprawdz(dotyk && wybrana != null, "Istnieje wieloczesciowa kepa osiagalna rzeczywistym dotykiem");
+            if (preferowana != null && System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-mapaFilmDir") >= 0)
+                Sprawdz(ReferenceEquals(wybrana, preferowana), "Film wybiera naprawione drzewo-iglaste-074, gdy grupa istnieje");
+            if (!dotyk || wybrana == null) yield break;
+            int nseg = wybrana.Count;
+            var pozycje = new Vector3[nseg]; var skale = new Vector3[nseg]; var rotacje = new Quaternion[nseg]; var kolory = new Color32[nseg];
+            for (int i = 0; i < nseg; i++)
+            {
+                pozycje[i] = wybrana[i].transform.position; skale[i] = wybrana[i].transform.localScale;
+                rotacje[i] = wybrana[i].transform.localRotation; kolory[i] = wybrana[i].obraz.color;
+            }
+            bool trafiono = gra.ObsluzDotyk(punkt);
+            punktKepyFilmu = punkt;
+            maPunktKepyFilmu = trafiono;
+            idKepyFilmu = wybrana[0].kepaWiatru;
+            Sprawdz(trafiono && dotyk.OstatniaDotknietaKepa == wybrana[0].kepaWiatru && dotyk.OstatniaLiczbaSegmentow == nseg,
+                "Dotyk wybral cala kepe " + wybrana[0].kepaWiatru + " (" + nseg + " segmentow)");
+            for (int etap = 0; etap < 2; etap++)
+            {
+                Vector3 delta = wybrana[0].transform.position - pozycje[0];
+                bool spojne = Mathf.Abs(delta.x) > 0.0001f && Mathf.Abs(delta.y) < 0.000001f && Mathf.Abs(delta.z) < 0.000001f;
+                for (int i = 0; i < nseg; i++)
+                {
+                    Color32 c = wybrana[i].obraz.color;
+                    spojne &= Vector3.Distance(wybrana[i].transform.position - pozycje[i], delta) < 0.000001f
+                        && wybrana[i].transform.localScale == skale[i] && Quaternion.Angle(wybrana[i].transform.localRotation, rotacje[i]) < 0.0001f
+                        && c.r == kolory[i].r && c.g == kolory[i].g && c.a == kolory[i].a;
+                }
+                Sprawdz(spojne, "Kepa po dotyku ma identyczna translacje X bez zmiany podstawy, skali, obrotu i kodu GPU (etap " + etap + ")");
+                if (etap == 0) { Kadr(cam, "01d-dotyk-calej-kepy"); yield return new WaitForSeconds(0.19f); }
+            }
+            yield return new WaitForSeconds(0.8f);
+            bool zresetowane = true;
+            for (int i = 0; i < nseg; i++) zresetowane &= Vector3.Distance(wybrana[i].transform.position, pozycje[i]) < 0.000001f;
+            Sprawdz(zresetowane, "Wszystkie segmenty kepy wracaja do pozycji bazowej po dotyku");
+            dotyk.Bujnij(wybrana[0].transform);
+            dotyk.enabled = false;
+            zresetowane = true;
+            for (int i = 0; i < nseg; i++) zresetowane &= Vector3.Distance(wybrana[i].transform.position, pozycje[i]) < 0.000001f;
+            Sprawdz(zresetowane, "Wylaczenie reakcji dotyku resetuje cala kepe w tej samej klatce");
+            dotyk.enabled = true;
+        }
+
+        IEnumerator SprawdzNogiNpc(Camera cam)
+        {
+            var npc = FindObjectsByType<MapaNpc>(FindObjectsSortMode.None);
+            Sprawdz(npc.Length == 3, "Mapa ma trzy autonomiczne postacie");
+            var kroki = new int[npc.Length];
+            var minL = new float[npc.Length]; var maxL = new float[npc.Length];
+            var minP = new float[npc.Length]; var maxP = new float[npc.Length];
+            bool przeciwne = true;
+            float limit = Time.realtimeSinceStartup + 12f;
+            while (Time.realtimeSinceStartup < limit)
+            {
+                // Odczytujemy Transform po poprzednim LateUpdate; WaitForEndOfFrame
+                // nie jest obslugiwane przez uruchomienia Edytora w batchmode.
+                yield return null;
+                bool gotowe = true;
+                for (int i = 0; i < npc.Length; i++)
+                {
+                    var n = npc[i];
+                    if (n.Idzie && n.MaRuchNog)
+                    {
+                        float l = n.KatLewejNogi, p = n.KatPrawejNogi;
+                        minL[i] = Mathf.Min(minL[i], l); maxL[i] = Mathf.Max(maxL[i], l);
+                        minP[i] = Mathf.Min(minP[i], p); maxP[i] = Mathf.Max(maxP[i], p);
+                        przeciwne &= Mathf.Abs(l + p) < 0.05f;
+                        kroki[i]++;
+                    }
+                    gotowe &= kroki[i] >= 10 && maxL[i] - minL[i] > 1f && maxP[i] - minP[i] > 1f;
+                }
+                if (gotowe) break;
+            }
+            for (int i = 0; i < npc.Length; i++)
+            {
+                var n = npc[i];
+                Sprawdz(n.Postac && n.MaRuchNog && kroki[i] >= 10 && maxL[i] - minL[i] > 1f && maxP[i] - minP[i] > 1f,
+                    $"{n.wzor}: obie nogi pracuja podczas chodu ({kroki[i]} klatek, zakresy {maxL[i] - minL[i]:F2}/{maxP[i] - minP[i]:F2} stopni)");
+                n.Przywitaj(n.PozycjaPodstawy + Vector2.left);
+            }
+            Sprawdz(przeciwne, "Nogi NPC poruszaja sie w przeciwfazie");
+            yield return new WaitForSeconds(0.3f);
+            foreach (var n in npc)
+            {
+                Sprawdz(!n.Idzie && n.KierunekPatrzenia == -1 && Mathf.Abs(n.KatLewejNogi) < 0.01f && Mathf.Abs(n.KatPrawejNogi) < 0.01f,
+                    n.wzor + ": powitanie zatrzymuje nogi i obraca postac do gracza");
+                n.enabled = false;
+                Sprawdz(Mathf.Abs(n.KatLewejNogi) < 0.001f && Mathf.Abs(n.KatPrawejNogi) < 0.001f, n.wzor + ": OnDisable resetuje grafike nog");
+                n.enabled = true;
+            }
+            Kadr(cam, "07b-npc-po-powitaniu");
         }
 
         void Koniec()
         {
             Sukces = bledy.Count == 0;
+            raport.AppendLine($"Czas scenariusza: {Time.realtimeSinceStartup - czasStartu:F2} s");
             raport.AppendLine(Sukces ? "WYNIK: PASS" : $"WYNIK: FAIL ({bledy.Count})");
             File.WriteAllText(Path.Combine(katalog, "wynik.txt"), raport.ToString());
             Gotowe = true;
         }
 
         RenderTexture ekran;
+
+        void OnDestroy()
+        {
+            PrzywrocFilm();
+            buforFilmu = null;
+            if (!ekran) return;
+            foreach (var kamera in FindObjectsByType<Camera>(FindObjectsSortMode.None))
+                if (kamera.targetTexture == ekran) kamera.targetTexture = null;
+            ekran.Release();
+            Destroy(ekran);
+        }
 
         Color32[] Piksele(Camera cam)
         {
@@ -310,16 +1427,27 @@ namespace Ember.Mapa
         // Kadr ekranu telefonu (świat + HUD) z tekstury, do której renderuje kamera.
         void Kadr(Camera cam, string nazwa)
         {
-            Canvas.ForceUpdateCanvases();
-            cam.Render();
-            var akt = RenderTexture.active;
-            RenderTexture.active = ekran;
             var tex = new Texture2D(szerokosc, wysokosc, TextureFormat.RGB24, false);
-            tex.ReadPixels(new Rect(0, 0, szerokosc, wysokosc), 0, 0);
-            tex.Apply();
-            RenderTexture.active = akt;
-            File.WriteAllBytes(Path.Combine(katalog, nazwa + ".png"), tex.EncodeToPNG());
-            Destroy(tex);
+            try
+            {
+                OdczytajKadr(cam, tex);
+                File.WriteAllBytes(Path.Combine(katalog, nazwa + ".png"), tex.EncodeToPNG());
+            }
+            finally { Destroy(tex); }
+        }
+
+        void OdczytajKadr(Camera cam, Texture2D tex, bool przeslijNaGpu = true)
+        {
+            var akt = RenderTexture.active;
+            try
+            {
+                Canvas.ForceUpdateCanvases();
+                cam.Render();
+                RenderTexture.active = ekran;
+                tex.ReadPixels(new Rect(0, 0, szerokosc, wysokosc), 0, 0);
+                if (przeslijNaGpu) tex.Apply();
+            }
+            finally { RenderTexture.active = akt; }
         }
     }
 }

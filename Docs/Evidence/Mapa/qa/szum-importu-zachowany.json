@@ -1,0 +1,1209 @@
+{
+  "policy": "Preexisting dirty import metadata preserved byte for byte and excluded from this commit.",
+  "w2_count": 199,
+  "tracked_w2": 191,
+  "untracked_w2": 8,
+  "project_version": true,
+  "files": [
+    {
+      "path": "Assets/Scenes/W2/Generated/ground-r17.png.meta",
+      "sha256": "5b96b84e5fcf622e9a3b937394cffb572674bb51d80633ff3f1d3e7040d7d8f7",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/level-1.png.meta",
+      "sha256": "e6bf9a244a1048b75d130533e934742edb67f2ee1d82c33f8b689220102b8eea",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/level-30.png.meta",
+      "sha256": "161584e41f1072f81aae01f718be976989f44b8f790a5b488b4906f88aa7f0ba",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/level-35.png.meta",
+      "sha256": "7d1cec0922f8bcc4877cdbb5ec6c7dbf83522100d27f2b5ab7caa6d0f7e21df5",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/level-4.png.meta",
+      "sha256": "f44ec2703d57d4b3414c0df94373b0112959694f9558d50f42430c0079cffdda",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/level-45.png.meta",
+      "sha256": "b0f6b4e93f3a41ce0b6edc2ab10da011db32511cfcfab3c68a02f1e6f98fead9",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/level-5.png.meta",
+      "sha256": "a5faa498a18784f96b9ff710b4e928169b36524c97c024444aab37a02a45b86c",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/level-wkrotce.png.meta",
+      "sha256": "576e844ce9e58b3d9bb23ff4dafac68f62e502e3198c8ea7e63c82b98e2b7ab3",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-apple-0.png.meta",
+      "sha256": "135a11fd02c330c7eea8294a796162a57da1b5cc19a85136e3ea09037c746ec0",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-apple-1.png.meta",
+      "sha256": "a43043518c410cdb3d340d1220356c9adce178b341e08ae2685cf3ff7bcfa043",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-basket-0.png.meta",
+      "sha256": "68b51bed5723f542157f927bfaf3346c555afb62074b0496c7e47a127393fbc3",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-bell-1.png.meta",
+      "sha256": "08c5bb33766a91071ff7cf42478482b12688738387adac8ff6ff4b083ac937a2",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-bell-2.png.meta",
+      "sha256": "b28716367c251a7fa3c150786f34a4b566b649d9c7768f9414eb1f14e8bf1aa7",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-bench-0.png.meta",
+      "sha256": "af9d406b6d7ca3b474cf450f0c25f7719403fe02e2ee5f5c57530863698a891c",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-bunting-0.png.meta",
+      "sha256": "8dd376d1ac11c8b1d8bdbfd847b91c03d3f91028f9f8b9503efa68045311931f",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-cherry-0.png.meta",
+      "sha256": "782a55a53e3bcc960a7cca2a0d9e6a82d1f43b06eaf8dfdc33dd968c6ffbc2d9",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-cherry-1.png.meta",
+      "sha256": "4a39d7f6a66538dead6c975c77424f9e5c628f3a44c3ef5fbc3a17cd2c38daed",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-conifer-0.png.meta",
+      "sha256": "4a92e0898aa8f4795fc61f272b44c1459cf17d14cf0f0203126405dc8bd2a1f8",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-conifer-1.png.meta",
+      "sha256": "2d4f416cb0870dfdd942436969fa537e5999e5066864649eca7ec88d7e82d852",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-conifer-2.png.meta",
+      "sha256": "5c34b9a802d40ffbea2688833c824e4cef0b61614b90456c59965ed860bcf8af",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-conservatory-0.png.meta",
+      "sha256": "4b5e95fd62ca2d3e321eca54f1a10474c053482cf14c7d423fd4c0182ee8183d",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-crate-0.png.meta",
+      "sha256": "e943d551e5cfcecd35cf9d5667efcabde18002cc6257d16bb70372d8ab31546f",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-daisy-0.png.meta",
+      "sha256": "bf35870a54a7a3e31bb0640191358c44a34497978ab6aaf3ab42f8f8465c235c",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-daisy-1.png.meta",
+      "sha256": "d0eea303fa8527b4c6ef5e931f23d923490f67c79949a6d2a54f59114d39cef7",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-daisy-2.png.meta",
+      "sha256": "df9971f934b0925cfbd5341a0e9ba6debe9b4a169738ff49d6bcbcdb9ae0f824",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-deciduous-0.png.meta",
+      "sha256": "94e5c0dfb477d4388297cb19a2d28e4943881e0ab69a97be4474a5244d71ee6b",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-deciduous-1.png.meta",
+      "sha256": "113f85fdcd6418de1848050f62262b5c3e68652d8e1efa802fe480280c4fe0e1",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-deciduous-2.png.meta",
+      "sha256": "e8596049d546c1594ca63330230fe8e6975fe18c257d6600b84beb1cfc4b8e3e",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-feeder-0.png.meta",
+      "sha256": "aab9c3157256a0a914178320e3b57cc4084d09deec36d9a8827bdb7ce6030dcc",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-fencex-0.png.meta",
+      "sha256": "5fe6562a73109785c5332da0126d3cb445c3d6769b42dfd0025d3eb40bba8142",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-fencey-0.png.meta",
+      "sha256": "edb0d54fbef2d82a6a190af686635db856f77fdcbdc278bfa459948925e3d7af",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-flowering-0.png.meta",
+      "sha256": "df8f0a620ce8fdf60e0f6ea5cd5c220292f2fb21c11001b073eed09ea809d564",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-flowering-1.png.meta",
+      "sha256": "b00a71395bda862295876037628da7d0a7d480aecb62cf900b42bffd20d8863f",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-flowering-2.png.meta",
+      "sha256": "01da60bc20ba3d7c0f48b239a99cee2350f9f2906afd6915c027c519497e7bb6",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-flshrub-0.png.meta",
+      "sha256": "647e00c3caff50e3b6744cf359c7e62a6253a97522341ce2c047835f18c7af0d",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-flshrub-1.png.meta",
+      "sha256": "64e8b185e76af96f98edef7f3553a11f4523dc97660bd142560afb6cf64eef2d",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-flshrub-2.png.meta",
+      "sha256": "78d1e450289f2ba0e4b3373a3c21b6859d0d6aa9d4cca85b27e511487af02bb7",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-garland-0.png.meta",
+      "sha256": "04c86b31518ba04c24c0da787fde9f74713b91b5ea550419690850d6f1bb0df2",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-goldbush-1.png.meta",
+      "sha256": "a89d1afb4135af3ccdd57ce412ca4c46f19dac76f49fcfc5962a32daa9d3b959",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-goldtree-0.png.meta",
+      "sha256": "5081f0c8d088c4ff04d434435bf562be40f32bb5dd85f5c22621ae7e7858099b",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-goldtree-1.png.meta",
+      "sha256": "5a35121cfa567b4184d23c918844ffb4016cca00d4bc761e1bbfb99b75e5d227",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-goldtree-2.png.meta",
+      "sha256": "7d1a1e551c989776351c694f626f99c10f4136558135848fae5491b79aef73c6",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-halina-0.png.meta",
+      "sha256": "d08885374410615be2a2204099f4ea826a65f606c4d61bd88c1ac91da645d33f",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-hive-0.png.meta",
+      "sha256": "02568671a2e716b0212d3303cd244310c08eda2803c8812c46e92f92b3f0ca2f",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-lantern-0.png.meta",
+      "sha256": "f3470b7e4ca2c374b3b7111b494926c3efc039ac4c3dbe01e2412cb68f1d22ef",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-locksign-0.png.meta",
+      "sha256": "fba217a0a007cdafe7534b244e37a997f5d53c911c4d3b5065bed2df32cef1d6",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-long-1.png.meta",
+      "sha256": "f53b6a5be3d6219509ee8930b3544a1800d056be722ebc96651b5a7ae911d590",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-marigold-1.png.meta",
+      "sha256": "678bef8f463d66dd63fd1184c0bc9791d5a42ca39c91d17190d5a6b01d4febf7",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-marigold-2.png.meta",
+      "sha256": "90d8ea0d78c56c5defd45d818b59b6349cffd76f47910c2ae499ca013ba30db5",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-meadowcool-0.png.meta",
+      "sha256": "adff31f331dd97b873b3b7c4f32732b605dbafff2fb5d6e601057df5e6d73914",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-meadowcool-1.png.meta",
+      "sha256": "46a35f654b82f06768e10885368e8e17be7880ff2774e986d1c76209f794c0c6",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-meadowcool-2.png.meta",
+      "sha256": "844364a778dc61c411d7a51a5e22be91b9281c80b2a0db8dc1f57582dc4ecd21",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-meadowcool-3.png.meta",
+      "sha256": "b821323d6b05eda8c9ebe2cffdce31177e446867aa517252691f5ec0c8caeb95",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-meadowwarm-0.png.meta",
+      "sha256": "4b5f2f81fd9a681deb031efaa9b47017353e2df089a07e814a53578db4d1a92b",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-meadowwarm-1.png.meta",
+      "sha256": "a519621866b58fa9131c8785d6e71b6888ccb658505070c02613b3c2bd92d7b9",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-meadowwarm-2.png.meta",
+      "sha256": "29a96afb0a479ea5bad98b50d25113cdd8a30d8c640bc49e1c54fd5518cd3c9b",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-meadowwarm-3.png.meta",
+      "sha256": "ba8d7dacf7245c5a2dfa2c4dbe7cfdcb9ce8e15cebd40006d6772468a3e53a8f",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-pear-0.png.meta",
+      "sha256": "703d970894c22cc008a4946e225eddc37656b502bfa89bf6a725a956cb0af0c8",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-pear-1.png.meta",
+      "sha256": "566b368fa3cbfec01aabcf46a990963b076348b7c808ea1bafb81dd8c0b572f7",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-pergola-0.png.meta",
+      "sha256": "77d3e0086647964b2a040d581dc09606788d3fe764f64ed919ab5a889763935a",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-planter-0.png.meta",
+      "sha256": "f29898d103312e164ea79bf4f3b971cdf4a5fb3dc0f322862474b3dd2473056e",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-plantersage-0.png.meta",
+      "sha256": "540599f0bd51d3f55e8acc521fe2a6df65e54858fb3db783a54fb4cd43d25aa2",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-plum-0.png.meta",
+      "sha256": "1026ae025d5058215f7725887980de70a1922c546b468491c22c6271dfac014c",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-plum-1.png.meta",
+      "sha256": "98e0389a98a42f68aca949385df027fbe09c37b9b93c143e66a994e6b2632b06",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-quince-0.png.meta",
+      "sha256": "d1ee62a94aa6d269a0c233f6cc191829c2f48012f7e4150ddda546f742b4e0d7",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-quince-1.png.meta",
+      "sha256": "5c7e9beeec2e18a3c8e65758d1ce530a8f31b99d9a50e8d15d7e1a5b4914cb2f",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-quince-2.png.meta",
+      "sha256": "3d4d5abdaddd03d8151e1cc73215a748abc4b608b72a86af6d723b4938b6faa1",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-reeds-0.png.meta",
+      "sha256": "b95203f4bec649de7f1593b19ecc4fe9ff1da6465970a9d2213f936e38dd640a",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-reeds-1.png.meta",
+      "sha256": "83abd5b1c3567ff533c4ad7e812e4d0add7e924df72e60e312e4d9a32fba62a3",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-rosearch-0.png.meta",
+      "sha256": "14185327578c4afe619d014244cfddf9897adbb75fe60559aa74ad54f98fd9e3",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-round-0.png.meta",
+      "sha256": "f538698bd96fc2f17e510f8844deca71441b863418e38d3f25e0c275b8900153",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-round-1.png.meta",
+      "sha256": "ff7ae5826b33131c5b00af27602b6c933df7375fca40d883a6ee3b2e0ac91147",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-sheaf-0.png.meta",
+      "sha256": "17bf89dd91f9df38ab542a899ec2089bf3986287ca8c2cbc3d5ca50c7d33c01f",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-sheaf-1.png.meta",
+      "sha256": "86ec9203d6907361e902fc2e66499ce472c01dbb287a6d82fb0a96cdcaf6b9d0",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-smallblue-0.png.meta",
+      "sha256": "af7535a8126940684b7c11ce477934c37f9f8bd47ffb6c0cf672ae41e5a68e94",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-smallwhite-0.png.meta",
+      "sha256": "4d051713cc1b6aca898d3482e15bbfd2dc67a893ee7faaa4fba5f2940b706d46",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-smallwhite-1.png.meta",
+      "sha256": "4a3abce2fb9cb4d9e683ec0ed2b36bd97c735b9a4beae4647ea8c912f967b20c",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-specimen-0.png.meta",
+      "sha256": "86ab3077c97d376de845fcfdd925934e107cfe7b48d7f7935945cdb765865087",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-stall2-0.png.meta",
+      "sha256": "c5f0e98efdcc3161511ba63f1cc08e544af2621dec70bedaa83070725b392724",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-stall3-0.png.meta",
+      "sha256": "3ecb21ba3071b811163a3b4dbf729e481e908b516385891827796db6d43c00ed",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-stone-0.png.meta",
+      "sha256": "1a559edf061710226751859dd0a8edae3982e88e0b90b5e043400232219aab32",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-stone-1.png.meta",
+      "sha256": "17ef8257492e83a69e0e1606788cc30ebc20c9b6ba61961134cb08cc230912e3",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-stone-2.png.meta",
+      "sha256": "8a1a7df4afabca29ba9b8c442ff1baa382e02a05d1df336c93552e83dac03da7",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-stonebed-0.png.meta",
+      "sha256": "0b76e5c2c4bdc80476df3734356cbce43eb99d256093d15258ef61c19f2d821c",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-stonebed-1.png.meta",
+      "sha256": "c9de3b3ac6513f777ef6a257d0fa8552c8fd6b208cee4598a060c4738ca9acfe",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-stonebedv-0.png.meta",
+      "sha256": "b87a4c9cb3ad3dba3c76269b2493a2f1d4da67dc0012415ab83e8f205e11fb39",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-stonebedv-1.png.meta",
+      "sha256": "28f101ba2392d33a1b83a4e9f585394df877532dc7ea8ee1d9d58573a3017409",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-stonesage-0.png.meta",
+      "sha256": "52cedd5d4b621a5aa0055b8cfde5382c41af2e1e512da4f08d8790ccddecc73d",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-stonesage-2.png.meta",
+      "sha256": "520d451e5226170df25720bb080d86a814b1e9f821808d76c269190d97734b8c",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-sundial-0.png.meta",
+      "sha256": "f9ef5dc9ddaa32b1f6b2929bd0695a26dc17b1432bff3a5c49f921b953524422",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-teatable-0.png.meta",
+      "sha256": "a5c8fb89f5c4a7cf2a9f8de20d0de033e19e9c33fea4405dc514efbff64407f8",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-tuft-0.png.meta",
+      "sha256": "84f56ac0b264ad673e1589d17b9536d1e76b58ec1b37916a74da47181ca46b55",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-tuft-1.png.meta",
+      "sha256": "6c50d29a01ff611c2865fa2ded03cf20fd6578913d286f1f94eb93781bcc07c3",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-tulip-1.png.meta",
+      "sha256": "1e28de43f7d5a0137b5d01ab6be75b0745df891bd34c5a0644e0c8c9cbfa3fad",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-tulip-2.png.meta",
+      "sha256": "c971d3df447a2b72344e57d0e0716a596af514fe9689af1e84fbef540b1ed15a",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-waymarker-0.png.meta",
+      "sha256": "62a13fa63701b06e7c0ca3295ceedeef7d1b5fd868f05065b5a32856a592c339",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-wildrose-0.png.meta",
+      "sha256": "3b7cf8b38b27a0b00d4efb0b55511c00a099d85f1564dddc1038d76c983649b0",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-wildrose-1.png.meta",
+      "sha256": "288d447391ef166367b11cea13f88162ec80eee34bc2bb2d730d020dfa279bb5",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/r17-wildrose-2.png.meta",
+      "sha256": "948216c701f58bd612dc8760170fb02bf724912614e92cf57ca2a8619a5c686b",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/roads-r17.png.meta",
+      "sha256": "dcbd09d30b7418ffcc818ce1220dcdc82e05f646b90e95d2e11ae1460b579385",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-apple-0.png.meta",
+      "sha256": "ea614536f4b10f0a99c3c2272aeac6b01b52c1f13f4eea52fb07284f69745fa2",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-apple-1.png.meta",
+      "sha256": "957f2c16fe2f554c75c44a0d7dc884f73301fcb7b061f99a895566d140d4e344",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-basket-0.png.meta",
+      "sha256": "d9d18c5db23155b1923117fcfa3cd9221a31578f037bef9c03d842bb748f0207",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-bell-1.png.meta",
+      "sha256": "ab501d068011a1f420d93e71056ca98790aa577b7899b80c4742272aa498d7ba",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-bell-2.png.meta",
+      "sha256": "ba6f073bc44179a02c3fa84e3505c1462c03daea2efe219f8dd650e151ca0767",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-bench-0.png.meta",
+      "sha256": "09640cd4ab9097b49edb248e6950693ea87d22aa53316e5ff75168800bec4406",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-bunting-0.png.meta",
+      "sha256": "b175f2b89c2afecbbdba5a91a8ec5ed7b8ee0fa78def07fc975afa0220fa1261",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-cherry-0.png.meta",
+      "sha256": "b010c0f0c0ddfaa4d6cd7194811a0565cf74e3627b2b52bc126d76c1a1653ae8",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-cherry-1.png.meta",
+      "sha256": "99d2b7d5d09e6c79661703edfecc003f4ad04221c7ba748438ea096469db333a",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-conifer-0.png.meta",
+      "sha256": "a3aac31b0f13aede46cc6cd65d3030d16d5c81ccb702cd5ad8b71fee85a41915",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-conifer-1.png.meta",
+      "sha256": "95ce92dee4d24ddb13f1641588d207769ebf1834bf4419abaa4672939b32eb46",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-conifer-2.png.meta",
+      "sha256": "607f7cbc71b21c32cccb9164f2c0d01eea857397bbe44349195890f22f7e4a07",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-conservatory-0.png.meta",
+      "sha256": "f82084030f41c177ad9d0f3eaa7a175f458a8bafc493d0ccb505179d072459a8",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-crate-0.png.meta",
+      "sha256": "3ba7da7ec98c4ae4f7443cca443540582bb72d43878486ddc1525cb2e5ef4011",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-daisy-0.png.meta",
+      "sha256": "4a087c44aed606ee10fe09523e48fd7901ee2378a1195933ba74df4eed7ffdc5",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-daisy-1.png.meta",
+      "sha256": "934586a72676ec45e7be1e0165a76b87bbe9540c104e520a3e959314522e0be4",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-daisy-2.png.meta",
+      "sha256": "fdf536a662ad90807df1ec35c355922765c5aa47f241ed6e5809304fc2b5412d",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-deciduous-0.png.meta",
+      "sha256": "a488b6624793a0de514c482576cd492093029471ce60d897f042dd89fbd464c4",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-deciduous-1.png.meta",
+      "sha256": "a083864b9c7e7a954243a8af9604a1a96a83093de7ab2a010e030ab3eb3dd947",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-deciduous-2.png.meta",
+      "sha256": "9872d12d52ff7463939fef09ebf635913a56c351fddbb437a7c9502675008628",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-feeder-0.png.meta",
+      "sha256": "5caea9f7e5d6c573335f59071d047e43eba45591c0090d65662e6a29fa907c45",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-fencex-0.png.meta",
+      "sha256": "503faa2e0446657e4eef8c13da86766daa228ae53118f2e1fc4e49774010d0cd",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-fencey-0.png.meta",
+      "sha256": "ca3fe19c87d12caacfd9ebe9fea1fde9fdaa232649e98666178970b89b4907fb",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-flowering-0.png.meta",
+      "sha256": "30f35df742bfb52a9bd538c5a7711a71a9a5fa94a60a5a9811d9d09962dc3de6",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-flowering-1.png.meta",
+      "sha256": "eb899166df4dd3c0546407dea157f17b378a1aa517e8c199f21b04b06c3aa772",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-flowering-2.png.meta",
+      "sha256": "5bbbc3f731a3ee8388f35ac7cec0fae26d2fc6909e92d02ab045a0894484559e",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-flshrub-0.png.meta",
+      "sha256": "5707d2e33d7a979152214bb32fa25a2013463910503d3ca2b269d55c9a1eaee1",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-flshrub-1.png.meta",
+      "sha256": "d716c9727a42570cc5a8fda11b5a084b32389e010a6379b3caef50422a14f35f",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-flshrub-2.png.meta",
+      "sha256": "efd341c880e5f09285bb3974ece21eb3e5010e45488292ac21bc7ab078f88133",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-garland-0.png.meta",
+      "sha256": "dc8a5dabb2355614b9bd009ad2112481e54e385fc50de3bf1b2331a05cad3940",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-goldbush-1.png.meta",
+      "sha256": "b69a11176afa8f7f919914573205d6c53c9db98e742fb10e9d68f767e1ea2442",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-goldtree-0.png.meta",
+      "sha256": "e1dec7435cf0296c9ef1dad6b71caa6f936e6b03102832e328aba5127bbe75f4",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-goldtree-1.png.meta",
+      "sha256": "922c26dcdfbf3aaa787a781f9f566b9d82bab7739c49a4b45366cf0793f2b509",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-goldtree-2.png.meta",
+      "sha256": "5d8d6713c1a1af6483eb602a1a48cd9fae9fde309e35542871e785657051ff70",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-halina-0.png.meta",
+      "sha256": "3942f8c0c077db61d455d49669ef876dc9ab593dfa8e0d1faf8167e810f0f385",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-hive-0.png.meta",
+      "sha256": "fdfb872bc11fb85ceb71d5aec2fca5ef327115cf71a206f3c1c6bee7af1a3624",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-lantern-0.png.meta",
+      "sha256": "c5be5045ae68371262e3d45b7e7ba5877c3cb9acd4109638cd0d8bf265f16751",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-locksign-0.png.meta",
+      "sha256": "1edb64e03d2a4e00939d8308ccd2e5b258d27b8aada929c816d5fecfbb7348b2",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-long-1.png.meta",
+      "sha256": "d860c77606846fbe5c00d4587d77839b88d7be204e4dde83fa7c743cfd1f67cd",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-marigold-1.png.meta",
+      "sha256": "981b5264bf0833a01350ff272ed43fbdb7173c6bca117bfb17e95f2ee9a4951a",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-marigold-2.png.meta",
+      "sha256": "0511b0d4c3cdd762754ce83ea8b939dc4a1794b8b8d53c85eda68c8076701862",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-meadowcool-0.png.meta",
+      "sha256": "1f4dfa9d8baeeca2b8b2e42448cf24ef4556a0ca6c246e35b1f4cb34f1826895",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-meadowcool-1.png.meta",
+      "sha256": "2b8df3946fc6e78314d80412f167c0025c8848558df94707c3712b6d647c3f8f",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-meadowcool-2.png.meta",
+      "sha256": "a2bda9b54670ea8c4678d0d4d18870f04ce7e00cd73fd788f32763bca84f4ac5",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-meadowcool-3.png.meta",
+      "sha256": "6a3e318b871dfa335ec5411f933786aff6720dd88480a391f872e9407d2fa4b3",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-meadowwarm-0.png.meta",
+      "sha256": "733e75648f736d4aecc55752ef0c83397b804bad2be260a4debfc0a6deb5fc13",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-meadowwarm-1.png.meta",
+      "sha256": "f6484637b4635b9059f0d7f98c7d3e02ee1fc1586b4b37dbc45f791594d0548d",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-meadowwarm-2.png.meta",
+      "sha256": "08e24db61c499ff48fe255f320b52c7ca5e673354c4ebff6fa0a8c9d34ab1339",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-meadowwarm-3.png.meta",
+      "sha256": "9c738cf4212e50178b663d03f1e856fb9a1e690f5988a9c3c4acedb72cb84550",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-pear-0.png.meta",
+      "sha256": "0f2b7887096d84eac4b56e43bcf6290199b6a0a18cc2bc9bc00a28de70bbc2cd",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-pear-1.png.meta",
+      "sha256": "d26dfd69eee9a3c5a13dab77317834c8c4f6420d1702a28a8023a90dffb249c4",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-pergola-0.png.meta",
+      "sha256": "e642a05e1a14c05c2d18f094820916ce636400c6e059acfb2202bbd86c70dec5",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-planter-0.png.meta",
+      "sha256": "b05b60037a6f000dcc48d6f6696fa7dd4dd4e816be577ae19aacddee9dc17754",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-plantersage-0.png.meta",
+      "sha256": "a7060fde35737990ecc131098c69fe613c3b8e677f8f926e475c69eba848c3ce",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-plum-0.png.meta",
+      "sha256": "414521091270b752ea908d421ddae303096e3792e70d60e28d861f0312b93fef",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-plum-1.png.meta",
+      "sha256": "6e48805a5735444b28564e99dcc579428bdb7c339ac62d32b5549c74806e4257",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-quince-0.png.meta",
+      "sha256": "3f7a778fa5fbda2a04cbb003c42d2af862aad0739e0317a8ea2a13006d90bce2",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-quince-1.png.meta",
+      "sha256": "2e77fe1eb8ce8813a64963ad38e57b0c4d473c11d1e6badffea50a449bf2d6f8",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-quince-2.png.meta",
+      "sha256": "c00668fca72c4beb5d9e672044255f5dbc4b1c1c1e9e90f22076ff97b4126063",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-reeds-0.png.meta",
+      "sha256": "be43bbdca32f9faad36ba0067c0655d012d8440d8ff4702bc00a8ab0dd55e4a0",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-reeds-1.png.meta",
+      "sha256": "9202d4af15bcbe04b6b3c82b35a2843821888d54b2e398c28e8a552bbc185243",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-rosearch-0.png.meta",
+      "sha256": "2b2eceef8321c9f6d28bdf97f6af225c53cba21f2669cf83d8c5b4300f7aa764",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-round-0.png.meta",
+      "sha256": "0633e72ef1acc138338194d41a23d427b7ad42f55504f1e3d9d320f915eb5acc",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-round-1.png.meta",
+      "sha256": "9465d0f45997cb87345b30b993a272ce6e907567fa156b953a673b4fb7ab830e",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-sheaf-0.png.meta",
+      "sha256": "3dbe8619e09dad05fbe1ea3cce1341f46755776f0f312bc5d3b08dac2ee90651",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-sheaf-1.png.meta",
+      "sha256": "db2bc831cc3b5e45b9a0e141ba6537ccc540e9457d375071a28402d421e6a6ae",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-smallblue-0.png.meta",
+      "sha256": "d3462664960b2d24c2501c79f3a954349f19e04022d467cdd8f0abe21037ec57",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-smallwhite-0.png.meta",
+      "sha256": "a5cc68d4ec708ad40f6cd5f20d5a73970946065243355f3d6a30e935d6c6daf9",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-smallwhite-1.png.meta",
+      "sha256": "4a9af32fc3cca5bc1806cbaab6fa9dcd1ab3cb61387521d13fd59acd2c501c95",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-specimen-0.png.meta",
+      "sha256": "568bcc14413169734e1935429d6d23aebf62c26864d0cb46f5fb3a4a6ea7a855",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-stall2-0.png.meta",
+      "sha256": "d4a302d0628fbc9a4799d8a1f6b704adb69cdff2c229031217d2129b78a81fee",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-stall3-0.png.meta",
+      "sha256": "b00e52b77ff7c9fa3b95e2e0177106dab7ea912912a66b1781a5438582b76c5e",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-stone-0.png.meta",
+      "sha256": "116f4b0cefeb21adbf25ee2c10fcdb202bce294fc3c746e9c4dab7bfb31a1607",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-stone-1.png.meta",
+      "sha256": "ab38482f0940f39195257812b586b24894655e44eee5a88cd2a35c91a996d255",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-stone-2.png.meta",
+      "sha256": "3ccc94d0b2fcd7737e466f135a4072e04ee4aac759eb884215758ece863e0ec3",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-stonebed-0.png.meta",
+      "sha256": "17128e00309a61e1c8e1abaa19f593e1bf9a365abc14ef92ed628dceaccfc2c8",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-stonebed-1.png.meta",
+      "sha256": "3f0dca72ed537b8a7977ba15213052c1f2b82da8f7450d6cbfc7ba0a6c2a4e5c",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-stonebedv-0.png.meta",
+      "sha256": "a9ff7c6f652dcac0908d3f20b36fee0182284b1749d5705be33018176e40d7e0",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-stonebedv-1.png.meta",
+      "sha256": "7f24afb5e55666c1c03181720a31a9c99400935efb9616fe3064b7d8731d2ceb",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-stonesage-0.png.meta",
+      "sha256": "e6efe241a926f6b1c1f0e604d7c85b620c776c38af38d27f8622251ee9f2fb5a",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-stonesage-2.png.meta",
+      "sha256": "f11e790ee629e22cc1cbb9c923c629d9ecb864625f0355312a96b106c3840081",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-sundial-0.png.meta",
+      "sha256": "7f2efabb78df8f38ab9e22be1f3bbf3eec2d0af8792b5eca74babb6363301c5b",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-teatable-0.png.meta",
+      "sha256": "d3e8f991e2a00a64e90e895f8dd008c2d16a38154576f10c4b40120a0165c65f",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-tuft-0.png.meta",
+      "sha256": "ac5d9fcf42f03bb200a230aa178a9169a117d503eff1aebe44df3b54d130c38c",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-tuft-1.png.meta",
+      "sha256": "3da5ea91f2c9a5150bee5c31e92ec4081f61193f20ea082351988a17a2cf7c68",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-tulip-1.png.meta",
+      "sha256": "869aa8100b62a558528f0ed16c11b9d372a2cc9cdcc322bbf3f4fd5ae8bbbf96",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-tulip-2.png.meta",
+      "sha256": "43a9478076b364352fb70593661549e442b43696f83fd9f5d9d162e8a7feb2ea",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-waymarker-0.png.meta",
+      "sha256": "9ea8a55091ad287b73ca5e3a2502c7f05500901a56bf8cd4cb12f346ab9cfa94",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-wildrose-0.png.meta",
+      "sha256": "2158352f9722f57a040f93c0b3d3dfc2cc5484150215e1f6df92d546e95b6fb4",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-wildrose-1.png.meta",
+      "sha256": "2279aa9a57dc7d10b855d96198264f497cb4bab1a6a0afb0e61b7ad388eef286",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-wildrose-2.png.meta",
+      "sha256": "8e90a029c6e60c23d27460efcb6016c87d063e866e21e14c63a973bc8254a12a",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-bell-0.png.meta",
+      "sha256": "4fe9587dd4c811b4721e341feee751b0f813ff1b067882aba82c4ba23a558ff3",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-goldbush-0.png.meta",
+      "sha256": "753dbb782624b9adf759561b7c02e03cc3d320d2388d1b8bbd8f0b8acea5f032",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-long-0.png.meta",
+      "sha256": "1f00df4752a5da026d2c21f5987efc782ab25cc5dc70916caade37e47d6118aa",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-mailbox-0.png.meta",
+      "sha256": "57afcb0ccc8b75c26ef34061111879a5d61a088b657600861425126e4bac9715",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-marigold-0.png.meta",
+      "sha256": "833170f1296a7fea52e76fe8af8a74a947ddeba18f267609d3d5ff1723b2ccbc",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-pebbles-0.png.meta",
+      "sha256": "e9c8016966f97ae2fc0ffe384ea5b0807fa04f53a27f02c53b5675ff5ef0f920",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-stonesage-1.png.meta",
+      "sha256": "dce9cf8a69a58d0d53ad3ea7c1449e73ae7f2e188a84007b12ba941d0396cff3",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "Assets/Scenes/W2/Generated/shadow-r17-tulip-0.png.meta",
+      "sha256": "90217a5148d4fa682bf2501aad8d10c26b7fc4c4494bcdf2cc9c42f3a40bffb9",
+      "equals_entry": true,
+      "staged": false
+    },
+    {
+      "path": "ProjectSettings/ProjectVersion.txt",
+      "sha256": "9207210a75d6f7e920816752a3a9228f1366df762e660fb6c1f8f56ee3af8661",
+      "equals_entry": true,
+      "staged": false
+    }
+  ]
+}

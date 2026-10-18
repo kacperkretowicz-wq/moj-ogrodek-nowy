@@ -1,0 +1,25 @@
+[
+  {
+    "path": "ArtDirection/References/Mapa_2026-10-17/wzorzec_mapy.png",
+    "sha256": "248ff4b9b815b4c450f114c6b52c570712e3282d67293f4c0dcccb357eabfa4f",
+    "head_lfs_oid": "248ff4b9b815b4c450f114c6b52c570712e3282d67293f4c0dcccb357eabfa4f",
+    "unchanged": true
+  },
+  {
+    "path": "ArtDirection/References/Mapa_2026-10-17/wzorzec_mapy.webp",
+    "sha256": "7b1fcb7a2a7c8dc5a353749aa8ddf16fea45ab4e8ae7c4c828cc71fff43699f4",
+    "head_lfs_oid": "7b1fcb7a2a7c8dc5a353749aa8ddf16fea45ab4e8ae7c4c828cc71fff43699f4",
+    "unchanged": true
+  },
+  {
+    "path": "ArtDirection/References/Mapa_2026-10-17/wzorzec_mapy_ai_x4.png",
+    "sha256": "cc8979fb388a7bf9ef52bfac2758d33a951d297a4140e7669e84a474c34236ad",
+    "head_lfs_oid": "cc8979fb388a7bf9ef52bfac2758d33a951d297a4140e7669e84a474c34236ad",
+    "unchanged": true
+  },
+  {
+    "path": "Assets/Scenes/MojOgrodekSprite.unity",
+    "sha256": "a8d5597e5ae990a94c66ad2f3083ee182b2f64e3306d1950dd9f9950af8dfc50",
+    "unchanged": true
+  }
+]

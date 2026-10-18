@@ -1,7 +1,26 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 18.10.2026 — stabilizacja mapy i efekty: walidacja zakończona, lokalny commit
+
+- Gałąź `claude/mapa-wg-zdjecia`, wejście `108c8de`; zabezpieczono 472 pliki wejściowych zmian. Unity6000.6.6f1 wyłącznie batchmode na worktree. Bez telefonu, sterowania Edytorem właściciela, nowych pakietów/pobrań i pushu.
+- Pipeline PASS: 38/38 offline; rekonstrukcja 14 160 168 pikseli z max0; biblioteka95/95 z obu stron atlasu; tab13 poprawna; zasłony Halina4/Basia5/Zdzisław0. Dziesięć płatów w całości w podłożu. QA756 obiektów,8 flag koloru,0 niezgodności atlasu.
+- Lokalna sylwetka074/075 V5:25 522 texele; przywrócono jasne liście018/024/026 i66 texeli obrysu086. Las447 obiektów z3 kompletnych wzorców. Pozostałe12 referencji zachowane, bez akceptacji do klonowania. Nowy atlas1024² zawiera9 własnych pustych tabliczek z identyczną alfą/rect/pivot/PPU.
+- Efekty i reakcje: podświetlenie konstrukcji, wiatr pól/tabliczek, cienie chmur, błyski3 szyb, ryba/ptak/dym, animacje paneli, pula6 monet wydatku, warianty audio oraz haptyka12ms z osobnym wyłącznikiem. NativeGarden nadal jedynym właścicielem ekonomii i zapisu. Naprawiono pusty placeholder prośby Haliny i callback podglądu EditMode.
+- Końcowe Unity: EditMode19/19 PASS; PlayMode1/1, 171 kontroli PASS. Świeży profil6 pustych rabat, szybkie tapy/UI, całe kępy/nogiNPC i rzeczywisty reload14 rabat z120s offline. Zakup m08 przez UI: jedna opłata900,6 monet prezentacji,własna tabliczka i niezmienione bounds.
+- Pomiar PC1080×2340 przed capture: Ogród8.887ms/max77 draw; Mapa14.865ms/max126 draw; 1569 aktywnych SpriteRenderer w punkcie pomiaru. Cztery bramki budżetu+15% PASS. To wynik Edytora PC.
+- Końcowe QA27PNG bez MissingReference/ShouldRunBehaviour/CS/shader errors, przegląd1:1 i4 filmy po90 kolejnych klatek. Filmy mają nominalne30fps; zachowane realne odchylenia capture nie pozwalają uznać ich za pomiar płynności.
+- Android V7 offline IL2CPP ARM64 Succeeded,0błędów; VIBRATE w APK i scalonym manifeście. Nie testowano fizycznej haptyki, odsłuchu, ASTC ani FPS telefonu. Źródła AI,T02 i ton0,25 zachowane;191 W2meta+ProjectVersion i8 dawnych shadowmeta pozostawione poza commitem.
+- Ograniczenia jakości: cienki kremowy ślad proceduralnego podłoża074 i niepełne fizyczne sylwetki innych koron pozostają. Pełny odbiór grafiki całej mapy nie jest zadeklarowany. Wyniki,dowody i dalsze kroki: `Docs/Handoff/MAPA_KONTYNUACJA_2026-10-18.md`.
+
+## 18.10.2026 — QA i poprawki mapy w toku, przekazanie na prośbę właściciela
+
+- Sprawdzone w Unity: 19 bazowych kadrów QA przed zmianami (`Docs/Evidence/Mapa/qa/przed/`). Tylko offline: 24/24 testy (kępy8, wycięcia9, maskaAI7) PASS. Nowe C#/shadery i pipeline NIE zostały jeszcze uruchomione w Unity.
+- Zapisano kod QA, spójnego wiatru/dotyku kęp, ręcznych korekt 22 pominięć wycięć, naprawy strony atlasu tab13/podglądu, filtrowania, sway/pop rabat, kamery, nóg/separacji NPC, ikon/prowadzenia i rozszerzonego scenariusza save/reload. Źródło AI i ton0,25 bez zmian. Brak nowych commitów/pushu.
+- Pierwsze zadanie następcy: naprawić również `unity.py:export_library()` (sztywna strona0), potem pipeline, kompilacja, EditMode/PlayMode i kadry po zmianach. Dawne wyniki11/11 i35 kontroli dotyczą starego stanu.
+- Pełny, aktualny stan i kolejność: `Docs/Handoff/MAPA_NASTEPCA_2026-10-18_przerwana.md`. Chmury, błyski szkła, nowe drobne życie, panele/audio/haptyka nie zostały zapisane; pozostałe punkty2–4 do dokończenia po walidacji podstaw.
+
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
-> Ostatnia aktualizacja: 17.10.2026 (noc, 3) — **Grafika mapy: ostra (zdjęcie wyostrzone AI, assety 3×), czyste wycięcia, kolory stonowane o 25%, nowy chód i trasy postaci, reakcje na dotyk.** Sprawdzone w Unity: EditMode 11/11, PlayMode 35 kontroli PASS; na telefonie ta wersja jeszcze nie mierzona (telefon odłączony).
+> Ostatnia aktualizacja: 18.10.2026 — końcowa walidacja mapy V7: 38 offline,19 EditMode i171 kontroli PlayMode PASS; build Android poprawny, bez pushu. Ograniczenia wycięć opisano jawnie.
 
 ## 17.10.2026 (noc, 3) — Grafika mapy „jak topowe gry”: ostrość, wycięcia, ton, postacie, dotyk (Claude, `claude/mapa-wg-zdjecia`)
 

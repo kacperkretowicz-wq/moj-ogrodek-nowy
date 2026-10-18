@@ -14,6 +14,8 @@ import numpy as np
 from scipy import ndimage
 
 import wyciecia
+import kepy
+import sylwetka074
 from common import ART, OBRAZ, PPU, SCALE, WORK, ensure, load_json, load_ref, save_json, upscale
 
 PAGE = 4096
@@ -131,14 +133,17 @@ def main():
     ensure(WORK)
     img = upscaled_image()
     L = np.load(WORK / 'etykiety.npy')
-    meta = load_json(WORK / 'obiekty_seg.json')
+    meta = sylwetka074.metadane(load_json(WORK / 'obiekty_seg.json'))
     gmask = np.load(WORK / 'podloze.npz')
     Lz = labels_2x(L)
     # Czyste wycięcia: trawa i droga doklejone do drzew, krzewów i płotów wracają do podłoża.
     Lz, st = wyciecia.dopracuj(img, Lz, meta, SCALE, gmask)
     print('wycięcia:', st)
     # Etykiety po wycięciach w 1x (środek każdego bloku) — dla tras postaci (zycie.py: zasłonięcia).
-    np.save(WORK / 'etykiety_czyste.npy', Lz[SCALE // 2::SCALE, SCALE // 2::SCALE][:L.shape[0], :L.shape[1]].astype(np.int32))
+    czyste = Lz[SCALE // 2::SCALE, SCALE // 2::SCALE][:L.shape[0], :L.shape[1]].astype(np.int32)
+    np.save(WORK / 'etykiety_czyste.npy', czyste)
+    wiatr = kepy.grupuj(L, load_ref(), meta, czyste)
+    print('wiatr:', len(set(o['kepa_wiatru'] for o in wiatr.values())), 'kęp,', len(wiatr), 'segmentów')
     H, W = Lz.shape
 
     # Podłoże.
@@ -169,6 +174,7 @@ def main():
         alpha = np.zeros(m.shape, np.uint8)
         alpha[m | over] = 255
         alpha[halo] = 128
+        sylwetka074.przytnij_alfe(alpha, o['id'], x0, y0)
         rgba = np.dstack([img[y0:y1, x0:x1], alpha])
         rgba[alpha == 0, :3] = 0
         yy, xx = np.nonzero(alpha)
@@ -243,6 +249,7 @@ def main():
             'pozycja': [round((bx - cx) / PPU, 4), round((cy - by) / PPU, 4)],
             'kolejnosc': int(round(by / SCALE)) + (2000 if o.get('przod') else 0),
             'box_zdjecie': o['box'],
+            **wiatr.get(o['id'], {}),
         })
     save_json(WORK / 'uklad.json', {
         'ppu': PPU, 'skala': SCALE, 'rozmiar_2x': [W, H], 'strony': used_h,

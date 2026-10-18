@@ -17,7 +17,7 @@ tabliczka, płot, most…) jest osobnym obiektem Unity z własnym sprite'em.
    (pod obiektami gładko uzupełniona), atlas obiektów 2×4096² (strony według wiersza rysowania — paczki sprite'ów
    przerywa tylko granica stron), 2 px zakładki między sąsiadami (bez szczelin przy mipmapach).
 3. `biblioteka.py` — czyste drzewa do ponownego użycia (świerki, liściaste, jabłonie, kwitnące).
-4. `las.py` — las nad i pod zdjęciem (463 drzewa z biblioteki, drogi przedłużone w las), żeby
+4. `las.py` — las nad i pod zdjęciem (447 drzew z biblioteki, drogi przedłużone w las), żeby
    na wysokich telefonach nie było pustki.
 5. `unity.py` — `.meta` (deterministyczne GUID), `Assets/Art/Mapa/mapa_uklad.json`, biblioteka
    pojedynczych sprite'ów, scena `Assets/Scenes/Mapa/MapaOgrodu.unity` (YAML Unity 6) i wpis
@@ -92,3 +92,118 @@ domu sąsiadki Haliny, zgodnie z zasadą „Halina = sąsiadka i mentorka”.
   miękka; ostrzejsza wersja wymaga zdjęcia w wyższej rozdzielczości (pipeline przyjmie je bez zmian).
 - (Stan 17.10 wieczór) Rabaty działają na mapie: `MapaGra` wczytuje `MojOgrodekSprite` addytywnie jako silnik
   (NativeGarden) i podpina jego rabaty pod rabaty zdjęcia — szczegóły w `Docs/Handoff/MAPA_PRZEKAZANIE.md`.
+
+## Walidacja pipeline (18.10.2026, offline)
+
+- `unity.py:export_library` i polana wybieraja strone atlasu wedlug `strona` oraz wysokosc tej strony.
+  Kontrola 95 eksportowanych wycinkow biblioteki: 60 ze strony 0, 35 ze strony 1; bez roznic pikseli.
+- `polana.tabliczka` wykrywa szeroka deske po liczbie nieprzezroczystych pikseli w wierszu.
+  Ciemny slupek nie powieksza obszaru cyfr; tabliczka 13 miesci napis na desce.
+- Aktualny pipeline: 753 sprite ze zdjecia (10 swiadomie oddanych w calosci podlozu), 3 obiekty polany,
+  406 kep / 667 segmentow wiatru, 16 rabat, 14 miejsc, 447 drzew lasu, biblioteka 111 assetow.
+- `roznica.json`: max 0. `zaslony_tras.py`: Halina 4, Basia 5, Zdzislaw 0 (bez regresji).
+- QA wyciec: 756 obiektow, 8 flag koloru do przegladu, 0 pominiec, 0 niezgodnosci atlasu.
+  Raport po: `Docs/Evidence/Mapa/qa/wyciecia-po/indeks.html`; liczby i kontrola cropow:
+  `Docs/Evidence/Mapa/qa/pipeline-po.json`. To kontrola offline, bez shaderow, ruchu i ASTC.
+- Testy regresji: `python -m unittest discover -s Tools/Mapa -p test_atlasy.py` (dwie strony roznej
+  wysokosci i cyfry nad ciemnym slupkiem). Pozostale zestawy: `test_kepy.py`, `test_qa_wyciecia.py`
+  oraz `python Docs/Evidence/Mapa/qa/ai/test_maska.py`.
+
+## Przeglad rzeczywistych kadrów po efektach
+
+Po ukonczeniu eksportu Unity `Docs/Evidence/Mapa/qa/po-efekty` uruchom:
+`python Tools/Mapa/qa_kadry.py`. Narzedzie wymaga kompletu 27 PNG i zapisuje w
+`Docs/Evidence/Mapa/qa/porownania-efekty` indeks wszystkich kadrów, trzy porownania szyb,
+porownanie chmur, wyciete roznice RGB x4 oraz `metryki.json` z hashami wejsc i metrykami.
+Crop obejmuje kazdy rzeczywiscie zmieniony piksel i margines 24 px; pary zachowuja rozdzielczosc 1:1.
+Obrazy zrodlowe nie sa zmieniane. Istniejacy katalog wynikowy domyslnie powoduje odmowe;
+ponowne przeliczenie wymaga innego `--out` albo jawnego `--overwrite`.
+
+
+## Lokalne korekty masek (18.10.2026, koncowy eksport offline)
+
+`sylwetka074.py` odtwarza zaakceptowany kontur V5 w skali 3x z
+`sylwetka074.json`: 25 522 texele korony i pnia, bez drogi, slupka plotu
+ani zielonego klina przy szyjce pnia. Regula sprawdza identyfikatory,
+boxy szesciu zrodel i hash kolorow ROI; nie zmienia zrodel AI.
+074/075 maja wspolna lokalna stope [465.67, 572] i sortowanie 572.
+Ich finalna alfa jest zamknieta do V5, a sasiedzi nie kopiuja tej sylwetki
+przez over/halo. `swierk_01` korzysta z tej samej maski i stopy.
+
+Po przegladzie jasnych lisci/owocu dodano lokalne `zachowaj` z boxguardem
+dla `drzewo-lisciaste-018`, `024`, `026`; model koloru mylil je z podlozem.
+Osobna regula `chronione_texele3` po zwyklym cleanup zachowuje dokladnie
+66 zrodlowych texeli brzegu iglaste086: 6 w lisciaste198 i 60 w lisciaste207.
+Wlasciciele rawID zostaja; strzezone sa skala 3, box, zakres i rawID.
+Pozostala czesc masek podlega dotychczasowemu czyszczeniu.
+
+Testy z rzeczywistymi fixtures:
+
+- `python -m unittest discover -s Tools/Mapa -p test_sylwetka074.py` (5),
+- `python -m unittest discover -s Tools/Mapa -p test_liscie.py` (2),
+- `python -m unittest discover -s Tools/Mapa -p test_chronione_texele.py` (3).
+
+Caly zestaw: `python -m unittest discover -s Tools/Mapa -p "test_*.py"`
+(31 testow) oraz `python Docs/Evidence/Mapa/qa/ai/test_maska.py` (7).
+Przebieg masek: 36/36 PASS; `sprawdz_unity.py` PASS; rekonstrukcja
+14 160 168 pikseli max 0; zaslony Halina 4 / Basia 5 / Zdzislaw 0.
+Kontrola 95 wycinkow biblioteki: 60 ze strony 0, 35 ze strony 1,
+0 niezgodnosci; tabliczka 13 zgodna. Rzeczywista alfa atlasow 074/075:
+25 522 texele, 0 brakujacych, 0 poza konturem, 0 kopii u sasiadow.
+
+Pelny raport `Docs/Evidence/Mapa/qa/wyciecia-po/indeks.html` jest odswiezony:
+756 obiektow, 8 flag koloru do przegladu, 0 pominiec, 0 niezgodnosci atlasu,
+10 obiektow w calosci oddanych podlozu, 13 zachowanych po przegladzie.
+To kontrola offline, bez shaderow, ASTC i ruchu; brak flagi nie oznacza
+wizualnego odbioru. Hashe obejmuja takze modul i kontur sylwetka074.
+
+GrabCut ma staly seed 17; pozostale 14 bibliotecznych PNG sa identyczne
+z poprzednim deterministycznym eksportem. Las klonuje tylko kompletne
+swierk_01/04/07 (wagi 3/3/2): 447 obiektow, jeden atlas 1024x512.
+Wszystkie 15 PNG pozostaje jako referencje; 12 innych masek nie
+zatwierdzono do samodzielnego klonowania.
+
+Pozostale ograniczenia sa jawne. W probie ruchu 074 V5 zniknely duze
+szczeliny i obca wlasnosc pnia, ale nadal widac cienki kremowy footprint
+proceduralnego podmalowania ground. Pomiar prawdziwych renderow:
+895/895 odslonietych pikseli w dodatniej pozie i 772/866 w ujemnej zgadza
+sie z gotowym ground po tonie z bledem <= 3 RGB; probki nie sa zachowanym
+source obrysu. Nie poszerzamy maski na trawe i nie zmniejszamy ruchu.
+Dowod: `Docs/Evidence/Mapa/qa/sylwetka074/ograniczenie-podmalowania/`.
+086 nadal zawiera skaly/czesc lisci; ochrona 66 texeli nie jest odbiorem
+calej sylwetki. Odrzuconych lukow lisciaste051/053 nie wdrozono, a iglaste050/052
+maja potwierdzone niepelne wlasnosci segmentacji. Lokalna korekta nie
+stanowi ogolnego odbioru jakosci wszystkich wyciec. Dowody i szczegoly:
+`Docs/Evidence/Mapa/qa/sylwetka074/`, `qa/liscie018-024-026/`, `qa/obrys086/`
+i `qa/ograniczenia-innych-kep/`. Finalny ruch/budzet Unity odbiera osobno.
+
+## Puste tabliczki po zakupie (18.10.2026)
+
+Kazde z dziewieciu miejsc liczbowych dostaje w `MapaMiejsce.tabliczkaBezLiczby`
+wlasny wariant sprite. Jeden `Polana/tabliczki_bez_liczb.png` 1024x1024
+(SpriteMultiple, PPU300, deterministyczne GUID/fileID, limit2048) zachowuje
+rozmiar rect, pivot i cala alfe runtime wzorca, lacznie z halo128 i istniejacymi
+ubytkami maski. Tab13 pochodzi z osobnego PNG polany. Dotychczasowy globalny
+blank tab1 nie odpowiadal geometrii innych tabliczek i usuwal nawet halo tab1.
+
+`tabliczki.py` zmienia wylacznie lokalny glif na papier: atrament, AA/poswiate
+i zamkniete oczka cyfry; nie zmienia ramy, gwozdzi ani slupka. ROI i rozmiary
+maja jawne guardy. Nie poprawia istniejacych zrodlowych ubytkow wyciecia
+papieru ani podloza. Regresje na rzeczywistych roznych tab8/12 przechodza przez
+PNG/meta eksportera i sprawdzaja alpha, RGB poza maska, pivot, rect, PPU i IDs:
+`python -m unittest discover -s Tools/Mapa -p test_tabliczki.py` (2 PASS).
+Pelny zestaw offline po tej korekcie: 38/38 PASS (31 Tools +7 maska AI).
+Po imporcie wymagany pozostaje test Unity zakupu i zgodnosci world bounds.
+
+## Koncowa walidacja Unity V7 (18.10.2026)
+
+38/38 offline, EditMode19/19 oraz PlayMode171 kontroli PASS. Zakup m08 przez
+prawdziwy przycisk UI wybiera wlasny blank i zachowuje world bounds po animacji.
+Pomiar PC przed capture: Ogrod8,887ms/max77 draw,Mapa14,865ms/max126;
+budzet+15% PASS. Android offline IL2CPP ARM64 poprawny,VIBRATE w gotowym APK.
+Ostatni eksport po Unity jest bajtowo zgodny ze zrodlami runtime,
+scena i metadanymi z manifestu383 plikow sprzed importu. Zmieniono tylko
+qa_filmy.py (kadrowanie NPC), README (wyniki) i usunieto pusta linie
+na koncu tabliczki.py (bez zmiany logiki).
+Zmieniono tylko sposob prezentacji dowodu; kod i assety runtime pozostaly te same.
+Pelne wyniki i ograniczenia: Docs/Handoff/MAPA_KONTYNUACJA_2026-10-18.md.

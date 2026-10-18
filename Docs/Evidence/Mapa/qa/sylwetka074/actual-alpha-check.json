@@ -1,0 +1,27 @@
+{
+ "kontur_texele": 25522,
+ "brakujace_texele": 0,
+ "alfa_poza_konturem": 0,
+ "sasiedzi_alfa_wewnatrz": {
+  "plot-8": 0,
+  "drzewo-lisciaste-165": 0,
+  "drzewo-lisciaste-174": 0,
+  "drzewo-lisciaste-179": 0
+ },
+ "segmenty": [
+  {
+   "id": "drzewo-iglaste-074",
+   "kolejnosc": 572,
+   "podstawa_wiatru": 2.64,
+   "wysokosc_kepy": 0.84,
+   "kepa": "drzewo-iglaste-074"
+  },
+  {
+   "id": "drzewo-iglaste-075",
+   "kolejnosc": 572,
+   "podstawa_wiatru": 2.64,
+   "wysokosc_kepy": 0.84,
+   "kepa": "drzewo-iglaste-074"
+  }
+ ]
+}

@@ -17,6 +17,7 @@ public sealed class GardenDrawerTouchLayout : MonoBehaviour
     public Text[] shopTitles;
     public RectTransform closeButton;
     public RectTransform soundButton;
+    public RectTransform hapticsButton; // Optional runtime map preference; protected scene stays unchanged.
     public Text wisdomLabel;
     public RectTransform wisdomTrack,wisdomFill;
     int previousPoints=-1,previousLevel=-1;
@@ -61,7 +62,7 @@ public sealed class GardenDrawerTouchLayout : MonoBehaviour
         Pair(sale,basketBack,inner,bottom+52);
         Place(plantBack,0,bottom+52,Mathf.Min(350,inner),64);
         Place(workshop.expandButton.transform as RectTransform,0,bottom+132,inner,64);
-        Place(soundButton,0,bottom+52,inner,64);
+        if(hapticsButton)Pair(soundButton,hapticsButton,inner,bottom+52);else Place(soundButton,0,bottom+52,inner,64);
         Pair(ownedBack,takeBack,inner,bottom+52);
         float option=(inner-24)/3;
         Place(vessel,-option-12,bottom+148,option,64);Place(undo,0,bottom+148,option,64);Place(shape,option+12,bottom+148,option,64);

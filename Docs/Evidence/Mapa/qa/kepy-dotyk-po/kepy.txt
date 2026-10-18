@@ -1,0 +1,49 @@
+Diagnostyka kep: prawdziwy MapaDotyk, bez Update i bez retuszu.
+Ton 0.25, wiatr zamrozony t=10, efekty t=10, chmury=0; scena nie jest zapisywana.
+Brzegi kadru sa na siatce bounds.min pierwszego sprite. Ulamkowe dx nadal podlega rzeczywistemu filtrowaniu bilinear.
+drzewo-iglaste-074 -> drzewo-iglaste-074: 2 fragmentow [drzewo-iglaste-074,drzewo-iglaste-075], 230x302, PPU 300,000, srodek (-0.04, 3.06, -10.00)
+  Kotwica bounds.min (-0,3416665,2,6400000), brzeg kadru=kotwica+(-24,-24)/PPU; maks. rozbieznosc faz siatek fragmentow (0,000020,0,000038) texela.
+  drzewo-iglaste-074-base.png: wiek=0,000, rzeczywiste dx=0,0000000 world, 0,000 px
+  drzewo-iglaste-074-prawo.png: wiek=0,069, rzeczywiste dx=0,0232418 world, 6,973 px
+  drzewo-iglaste-074-lewo.png: wiek=0,211, rzeczywiste dx=-0,0196735 world, -5,902 px
+drzewo-iglaste-086 -> drzewo-iglaste-086: 4 fragmentow [drzewo-iglaste-086,drzewo-iglaste-089,drzewo-lisciaste-198,drzewo-lisciaste-207], 340x388, PPU 300,000, srodek (3.98, 1.88, -10.00)
+  Kotwica bounds.min (4,1383330,1,5233330), brzeg kadru=kotwica+(-219,-87)/PPU; maks. rozbieznosc faz siatek fragmentow (0,000046,0,000023) texela.
+  drzewo-iglaste-086-base.png: wiek=0,000, rzeczywiste dx=0,0000000 world, 0,000 px
+  drzewo-iglaste-086-prawo.png: wiek=0,069, rzeczywiste dx=0,0232420 world, 6,973 px
+  drzewo-iglaste-086-lewo.png: wiek=0,211, rzeczywiste dx=-0,0196734 world, -5,902 px
+drzewo-iglaste-018 -> drzewo-iglaste-018: 3 fragmentow [drzewo-lisciaste-037,drzewo-iglaste-018,drzewo-lisciaste-017], 342x372, PPU 300,000, srodek (4.22, 7.82, -10.00)
+  Kotwica bounds.min (3,7283330,7,2833330), brzeg kadru=kotwica+(-24,-24)/PPU; maks. rozbieznosc faz siatek fragmentow (0,000153,0,000263) texela.
+  drzewo-iglaste-018-base.png: wiek=0,000, rzeczywiste dx=0,0000000 world, 0,000 px
+  drzewo-iglaste-018-prawo.png: wiek=0,069, rzeczywiste dx=0,0232420 world, 6,973 px
+  drzewo-iglaste-018-lewo.png: wiek=0,211, rzeczywiste dx=-0,0196734 world, -5,902 px
+drzewo-iglaste-051 -> drzewo-iglaste-050: 2 fragmentow [drzewo-iglaste-050,drzewo-iglaste-051], 248x282, PPU 300,000, srodek (-0.36, 5.32, -10.00)
+  Kotwica bounds.min (-0,6916666,4,9333330), brzeg kadru=kotwica+(-25,-24)/PPU; maks. rozbieznosc faz siatek fragmentow (0,000018,0,000153) texela.
+  drzewo-iglaste-051-base.png: wiek=0,000, rzeczywiste dx=0,0000000 world, 0,000 px
+  drzewo-iglaste-051-prawo.png: wiek=0,069, rzeczywiste dx=0,0232418 world, 6,973 px
+  drzewo-iglaste-051-lewo.png: wiek=0,211, rzeczywiste dx=-0,0196735 world, -5,902 px
+drzewo-iglaste-053 -> drzewo-iglaste-052: 2 fragmentow [drzewo-iglaste-053,drzewo-iglaste-052], 194x222, PPU 300,000, srodek (-0.99, 5.38, -10.00)
+  Kotwica bounds.min (-1,2316670,5,0933330), brzeg kadru=kotwica+(-24,-24)/PPU; maks. rozbieznosc faz siatek fragmentow (0,000021,0,000034) texela.
+  drzewo-iglaste-053-base.png: wiek=0,000, rzeczywiste dx=0,0000000 world, 0,000 px
+  drzewo-iglaste-053-prawo.png: wiek=0,069, rzeczywiste dx=0,0232418 world, 6,973 px
+  drzewo-iglaste-053-lewo.png: wiek=0,211, rzeczywiste dx=-0,0196736 world, -5,902 px
+drzewo-lisciaste-018 -> drzewo-lisciaste-018: 3 fragmentow [drzewo-lisciaste-029,drzewo-lisciaste-018,jablon-003], 440x272, PPU 300,000, srodek (1.58, 7.81, -10.00)
+  Kotwica bounds.min (1,3383330,7,4533330), brzeg kadru=kotwica+(-147,-30)/PPU; maks. rozbieznosc faz siatek fragmentow (0,000092,0,000175) texela.
+  drzewo-lisciaste-018-base.png: wiek=0,000, rzeczywiste dx=0,0000000 world, 0,000 px
+  drzewo-lisciaste-018-prawo.png: wiek=0,069, rzeczywiste dx=0,0232418 world, 6,973 px
+  drzewo-lisciaste-018-lewo.png: wiek=0,211, rzeczywiste dx=-0,0196736 world, -5,902 px
+drzewo-lisciaste-024 -> drzewo-lisciaste-024: 2 fragmentow [drzewo-lisciaste-024,jablon-004], 304x302, PPU 300,000, srodek (1.21, 7.58, -10.00)
+  Kotwica bounds.min (0,8916665,7,4833330), brzeg kadru=kotwica+(-58,-123)/PPU; maks. rozbieznosc faz siatek fragmentow (0,000031,0,000023) texela.
+  drzewo-lisciaste-024-base.png: wiek=0,000, rzeczywiste dx=0,0000000 world, 0,000 px
+  drzewo-lisciaste-024-prawo.png: wiek=0,069, rzeczywiste dx=0,0232418 world, 6,973 px
+  drzewo-lisciaste-024-lewo.png: wiek=0,211, rzeczywiste dx=-0,0196736 world, -5,902 px
+BRAK RUNTIME drzewo-lisciaste-026 -> drzewo-lisciaste-026: 1 fragmentow; MapaDotyk nie ma wspolnej kepy. Bez zastepczego przesuwania.
+drzewo-lisciaste-051 -> drzewo-lisciaste-051: 5 fragmentow [drzewo-lisciaste-065,drzewo-lisciaste-058,drzewo-lisciaste-051,drzewo-lisciaste-059,krzew-kwitnacy-004], 356x296, PPU 300,000, srodek (0.06, 6.67, -10.00)
+  Kotwica bounds.min (-0,0916664,6,2766670), brzeg kadru=kotwica+(-133,-29)/PPU; maks. rozbieznosc faz siatek fragmentow (0,000122,0,000282) texela.
+  drzewo-lisciaste-051-base.png: wiek=0,000, rzeczywiste dx=0,0000000 world, 0,000 px
+  drzewo-lisciaste-051-prawo.png: wiek=0,069, rzeczywiste dx=0,0232418 world, 6,973 px
+  drzewo-lisciaste-051-lewo.png: wiek=0,211, rzeczywiste dx=-0,0196735 world, -5,902 px
+drzewo-lisciaste-053 -> drzewo-lisciaste-053: 3 fragmentow [jablon-006,jablon-005,drzewo-lisciaste-053], 416x446, PPU 300,000, srodek (1.42, 6.83, -10.00)
+  Kotwica bounds.min (0,8083334,6,3733330), brzeg kadru=kotwica+(-24,-87)/PPU; maks. rozbieznosc faz siatek fragmentow (0,000214,0,000130) texela.
+  drzewo-lisciaste-053-base.png: wiek=0,000, rzeczywiste dx=0,0000000 world, 0,000 px
+  drzewo-lisciaste-053-prawo.png: wiek=0,069, rzeczywiste dx=0,0232418 world, 6,973 px
+  drzewo-lisciaste-053-lewo.png: wiek=0,211, rzeczywiste dx=-0,0196736 world, -5,902 px

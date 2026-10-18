@@ -35,8 +35,9 @@ public class NativeGarden : MonoBehaviour
     public bool IsRaining {get;private set;}
     public int ActiveRewardFlights {get;private set;}
     public string SaveProfilePath=>savePath;
+    public bool LoadedProfile {get;private set;}
     public int CompletedActions {get;private set;}
-    public event Action<int> Planted,Watered;
+    public event Action<int> Planted,Watered,Drained;
     public event Action<int,int> Harvested;
     public GardenHarvestReceipt LastHarvest {get;private set;}
     public string LastHarvestQuality=>LastHarvest.quality??"plain";
@@ -73,7 +74,7 @@ public class NativeGarden : MonoBehaviour
     GardenCameraGesture cameraGesture;
     Vector3 halinaHome,halinaScale;
     GardenNavigation navigation;GardenSelection selection;GardenCounterPulse counterPulse;GardenWaterImpact waterImpact;GardenChronicle chronicle;GardenSeedShop seedShop;
-    bool busy,visitorClaimed,visitorLeaving; float tick,guestTime; int displayedCoins;
+    bool busy,visitorClaimed,visitorLeaving; float tick,guestTime,nextHudCare; int displayedCoins;
     Vector3[] flowerScale; Vector3 visitorOrigin; string savePath;
     CozyProceduralAnimator cozyVisitor;
     public CozyPlayerWork cozyPlayerWork;
@@ -88,16 +89,20 @@ public class NativeGarden : MonoBehaviour
         Application.targetFrameRate=60;halinaHome=halina.position;halinaScale=halina.localScale;navigation=GetComponent<GardenNavigation>();selection=GetComponent<GardenSelection>();counterPulse=coinsLabel.GetComponent<GardenCounterPulse>();waterImpact=GetComponent<GardenWaterImpact>();chronicle=sheet.GetComponent<GardenChronicle>();seedShop=sheet.GetComponent<GardenSeedShop>();
         expansion=GetComponent<GardenExpansion>();bouquetService=GetComponent<GardenBouquets>();cameraGesture=gardenCamera.GetComponent<GardenCameraGesture>();
         savePath=GardenSaveRepository.ResolvePath(Path.Combine(Application.persistentDataPath,"moj-ogrodek-unity-prototype-v1.json"));saveRepository=new GardenSaveRepository(savePath,id=>speciesCatalog&&speciesCatalog.Find(id)!=null);
-        var loaded=saveRepository.Load();if(loaded!=null)state=loaded;
+        var loaded=saveRepository.Load();LoadedProfile=loaded!=null;if(loaded!=null)state=loaded;
         if(state?.plants==null)ResetState();
+        // Map startup creates its empty profile before the first disk write. Loaded gardens
+        // and the authored protected scene retain their plants; NativeGarden owns the save.
+        if(!LoadedProfile && Ember.Mapa.MapaGra.Instancja)
+            foreach(var plant in state.plants){plant.planted=false;plant.growth=0f;}
         if(!ReconcilePlotObjects(state.plants.Length))throw new InvalidOperationException("Cannot restore the saved garden layout.");
         EnsureStock();BindSavedSpecies();cameraGesture?.FitGarden(beds.Length);
         displayedCoins=state.coins;
         CheckProgression(false);
         RefreshWeatherSprites();
         story=GetComponent<GardenStory>();neighborOrders=GetComponent<GardenNeighborOrders>();story?.Ensure();neighborOrders?.Ensure();
-        waterButton.onClick.AddListener(WaterSelected);
-        harvestButton.onClick.AddListener(HarvestSelected);
+        waterButton.onClick.AddListener(WaterFromHud);
+        harvestButton.onClick.AddListener(HarvestFromHud);
         sellButton.onClick.AddListener(SellInventory);
         weatherButton.onClick.AddListener(ToggleWeather);
         for(int i=0;i<tabs.Length;i++){int tab=i;tabs[i].onClick.AddListener(()=>ShowPage(tab));}
@@ -182,8 +187,13 @@ public class NativeGarden : MonoBehaviour
         return new GardenCultivationRules.Weather(16,1,14,82);
     }
     public void SelectBed(int i){SelectedBed=Mathf.Clamp(i,0,beds.Length-1);selection?.Select(SelectedBed);UpdateHud();}
+    // Share a short input guard across HUD care buttons: draining must not turn a
+    // second rapid click into watering after the first click changes the button action.
+    bool AcceptHudCare(){if(busy||Time.unscaledTime<nextHudCare)return false;nextHudCare=Time.unscaledTime+.18f;return true;}
+    void WaterFromHud(){if(AcceptHudCare())WaterSelected();}
+    void HarvestFromHud(){if(AcceptHudCare())HarvestSelected();}
     public void WaterSelected(){SettleBeforeAction();if(busy||!state.plants[SelectedBed].planted)return;if(state.plants[SelectedBed].moisture>beds[SelectedBed].rule.moistureMax){DrainSelected();return;}StartCoroutine(Water(SelectedBed));}
-    public void DrainSelected(){SettleBeforeAction();if(busy||!state.plants[SelectedBed].planted)return;var p=state.plants[SelectedBed];var rule=beds[SelectedBed].rule;if(p.moisture<=rule.moistureMax)return;p.moisture=rule.moistureMax-5;p.stress=0;AddCarePoints(2);story?.Record("drain",1);CompletedActions++;UpdateBed(SelectedBed);UpdateHud();Save();Status("Odsączono mokrą ziemię. Wilgotność wróciła do bezpiecznego zakresu.");}
+    public void DrainSelected(){SettleBeforeAction();if(busy||!state.plants[SelectedBed].planted)return;var p=state.plants[SelectedBed];var rule=beds[SelectedBed].rule;if(p.moisture<=rule.moistureMax)return;p.moisture=rule.moistureMax-5;p.stress=0;AddCarePoints(2);story?.Record("drain",1);CompletedActions++;UpdateBed(SelectedBed);UpdateHud();Save();Status("Odsączono mokrą ziemię. Wilgotność wróciła do bezpiecznego zakresu.");Drained?.Invoke(SelectedBed);}
     public Vector3 WateringPosition(int index)=>GardenNavigation.World(GardenNavigation.Ground(beds[index].root.position)+new Vector2(-1.64f,-.27f));
     Animator NeighbourAnimator(Collider2D[] hits)
     {

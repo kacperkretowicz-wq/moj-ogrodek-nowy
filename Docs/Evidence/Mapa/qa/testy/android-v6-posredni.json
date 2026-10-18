@@ -1,0 +1,10 @@
+{
+  "stage": "Android V6 intermediate before individual blank-sign fix",
+  "result": "Succeeded",
+  "errors": 0,
+  "minutes": 4.1,
+  "apkPath": "Logs\\Builds\\MojOgrodek-final-v6-offline.apk",
+  "apkBytes": 99985329,
+  "sha256": "2c54f44472477093a21d675501fecb6fa97cf797ac345a41b8d200f1eaa6d2d9",
+  "deviceInstalled": false
+}

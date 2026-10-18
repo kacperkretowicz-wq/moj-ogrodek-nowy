@@ -32,6 +32,16 @@ namespace Ember.Mapa
         float bujniecie = 1f, susza, suszaCel, wilgoc = 0.5f, wilgocCel = 0.5f, wybor;
         bool wybrana;
         LineRenderer obrys;
+        // Animujemy rodzicow roslin; skala dzieci SpriteRenderer nalezy do MapaGra.Przypnij.
+        Quaternion[] bazoweRotacje = new Quaternion[0];
+        Vector3[] bazoweSkale = new Vector3[0];
+        Sprite[] poprzednieSprite = new Sprite[0];
+        bool posadzona, poprzednioPosadzona, stanAnimacjiZnany, silnaSusza;
+        float popWiek = 1f;
+        const float CzasPopu = 0.44f;
+
+        public int LiczbaPopowRoslin { get; private set; }
+        public bool PopRoslinTrwa => popWiek < 1f;
         static Material materialObrysu;
         static readonly Color ZiemiaSucha = new Color(0.86f, 0.78f, 0.7f, 1f);
         static readonly Color ZiemiaMokra = new Color(0.42f, 0.33f, 0.28f, 1f);
@@ -41,15 +51,29 @@ namespace Ember.Mapa
         public float Gora => Mathf.Max(Mathf.Max(wnetrze[0].y, wnetrze[1].y), Mathf.Max(wnetrze[2].y, wnetrze[3].y)) + 0.12f;
         public int Kolejnosc => obiekt && obiekt.obraz ? obiekt.obraz.sortingOrder : 0;
 
+        // Diagnostyka odczytuje faktyczny Transform, a nie tylko stan animacji.
+        public float KatRosliny(int i)
+        {
+            if (i < 0 || i >= miejscaRoslin.Length || i >= bazoweRotacje.Length || !miejscaRoslin[i]) return 0f;
+            var obrot = Quaternion.Inverse(bazoweRotacje[i]) * miejscaRoslin[i].localRotation;
+            return Mathf.DeltaAngle(0f, obrot.eulerAngles.z);
+        }
+
+        public float SkalaPopuRosliny(int i)
+        {
+            if (i < 0 || i >= miejscaRoslin.Length || i >= bazoweSkale.Length || !miejscaRoslin[i] || Mathf.Abs(bazoweSkale[i].x) < 0.0001f) return 1f;
+            return miejscaRoslin[i].localScale.x / bazoweSkale[i].x;
+        }
+
         // Dotyk rabaty: wnętrze powiększone o deskę ramy.
         public bool Zawiera(Vector2 p)
         {
             Vector2 c = Srodek;
-            var q = new Vector2[4];
-            for (int i = 0; i < 4; i++) q[i] = c + (wnetrze[i] - c) * 1.28f;
+            // Inverse of the enlarged frame: no temporary polygon during input Update.
+            p = c + (p - c) / 1.28f;
             bool w = false;
             for (int i = 0, j = 3; i < 4; j = i++)
-                if ((q[i].y > p.y) != (q[j].y > p.y) && p.x < (q[j].x - q[i].x) * (p.y - q[i].y) / (q[j].y - q[i].y) + q[i].x) w = !w;
+                if ((wnetrze[i].y > p.y) != (wnetrze[j].y > p.y) && p.x < (wnetrze[j].x - wnetrze[i].x) * (p.y - wnetrze[i].y) / (wnetrze[j].y - wnetrze[i].y) + wnetrze[i].x) w = !w;
             return w;
         }
 
@@ -57,6 +81,7 @@ namespace Ember.Mapa
         public void Wlacz()
         {
             if (Aktywna) return;
+            ZapamietajUkladRoslin();
             Aktywna = true;
             if (obiekt && obiekt.obraz)
             {
@@ -70,6 +95,7 @@ namespace Ember.Mapa
         public void Wylacz()
         {
             Aktywna = false;
+            ZerujAnimacjeRoslin();
             if (obiekt && obiekt.obraz && oryginal) obiekt.obraz.sprite = oryginal;
             if (ziemia) ziemia.enabled = false;
             foreach (var r in rosliny) if (r) r.enabled = false;
@@ -92,8 +118,75 @@ namespace Ember.Mapa
         // Stan z NativeGarden: wilgotność 0–100 i próg suszy gatunku.
         public void UstawStan(bool posadzona, float wilgotnosc, float minimum)
         {
+            this.posadzona = posadzona;
+            silnaSusza = posadzona && wilgotnosc < minimum * 0.5f;
             wilgocCel = Mathf.Clamp01(wilgotnosc / 100f);
             suszaCel = posadzona && wilgotnosc < minimum ? Mathf.Clamp01((minimum - wilgotnosc) / Mathf.Max(8f, minimum) + 0.45f) : 0f;
+        }
+
+        void ZapamietajUkladRoslin()
+        {
+            if (bazoweRotacje.Length != miejscaRoslin.Length)
+            {
+                bazoweRotacje = new Quaternion[miejscaRoslin.Length];
+                bazoweSkale = new Vector3[miejscaRoslin.Length];
+            }
+            if (poprzednieSprite.Length != rosliny.Length) poprzednieSprite = new Sprite[rosliny.Length];
+            for (int i = 0; i < miejscaRoslin.Length; i++)
+            {
+                var t = miejscaRoslin[i];
+                bazoweRotacje[i] = t ? t.localRotation : Quaternion.identity;
+                bazoweSkale[i] = t ? t.localScale : Vector3.one;
+            }
+            // Pierwsze podpiecie zapisu i RefreshBedVisual nie sa sadzeniem ani wzrostem.
+            stanAnimacjiZnany = false;
+            popWiek = 1f;
+        }
+
+        void ZerujAnimacjeRoslin()
+        {
+            popWiek = 1f;
+            stanAnimacjiZnany = false;
+            for (int i = 0; i < miejscaRoslin.Length && i < bazoweSkale.Length; i++)
+            {
+                var t = miejscaRoslin[i];
+                if (!t) continue;
+                t.localRotation = bazoweRotacje[i];
+                t.localScale = bazoweSkale[i];
+            }
+        }
+
+        void OnDisable() => ZerujAnimacjeRoslin();
+
+        void AktualizujPop(float dt)
+        {
+            bool zmianaPosadzenia = stanAnimacjiZnany && posadzona != poprzednioPosadzona;
+            bool zmianaFazy = false;
+            for (int i = 0; i < rosliny.Length && i < poprzednieSprite.Length; i++)
+            {
+                var r = rosliny[i];
+                var s = r ? r.sprite : null;
+                // Silna susza podmienia fazy na -weak w LateUpdate. Nie traktujemy tego
+                // jako nowego wzrostu przy kazdym odswiezeniu zegara NativeGarden.
+                if (stanAnimacjiZnany && posadzona && !silnaSusza && r && r.enabled && s && poprzednieSprite[i] && s != poprzednieSprite[i]) zmianaFazy = true;
+                poprzednieSprite[i] = s;
+            }
+            if (zmianaPosadzenia && !posadzona)
+            {
+                // Plon leci do koszyka w NativeGarden. Pusta rabata dostaje reakcje ramy,
+                // a ukryte rosliny wracaja do bazy, bez pozostalosci animacji po zbiorze.
+                popWiek = 1f;
+                Bujnij(1.4f);
+            }
+            else if (zmianaPosadzenia || zmianaFazy)
+            {
+                popWiek = 0f;
+                LiczbaPopowRoslin++;
+            }
+            poprzednioPosadzona = posadzona;
+            stanAnimacjiZnany = true;
+            if (posadzona) popWiek = Mathf.Min(1f, popWiek + dt / CzasPopu);
+            else popWiek = 1f;
         }
 
         void ZbudujObrys()
@@ -127,6 +220,10 @@ namespace Ember.Mapa
             if (!Aktywna) return;
             wilgoc = Mathf.MoveTowards(wilgoc, wilgocCel, dt * 0.6f);
             susza = Mathf.MoveTowards(susza, suszaCel, dt * 0.8f);
+            AktualizujPop(dt);
+            // Krotki sinus ze slabnacym odbiciem, konczacy sie dokladnie skala bazowa.
+            float wygaszenie = 1f - popWiek;
+            float pop = 1f + 0.22f * Mathf.Sin(popWiek * Mathf.PI * 2f) * wygaszenie * wygaszenie;
             // Po podlaniu ziemia ciemnieje, potem z wysychaniem jaśnieje.
             var pogoda = MapaWiatr.Instancja ? MapaWiatr.Instancja.KolorPogody : Color.white;
             if (ziemia) ziemia.color = Color.Lerp(ZiemiaSucha, ZiemiaMokra, Mathf.SmoothStep(0f, 1f, wilgoc)) * pogoda;
@@ -135,12 +232,20 @@ namespace Ember.Mapa
                 var r = rosliny[i];
                 if (!r) continue;
                 r.color = Color.Lerp(Color.white, RoslinaSucha, susza * 0.5f) * pogoda;
-                if (i < miejscaRoslin.Length && miejscaRoslin[i])
+                if (i < miejscaRoslin.Length && i < bazoweSkale.Length && miejscaRoslin[i])
                 {
-                    // Sucha roślina lekko się pochyla i przysiada.
+                    var t = miejscaRoslin[i];
+                    if (!posadzona || !r.enabled)
+                    {
+                        t.localRotation = bazoweRotacje[i];
+                        t.localScale = bazoweSkale[i];
+                        continue;
+                    }
+                    // Wiatr jest lagodny i ma stala faze na rosline; susza ogranicza ruch.
+                    float kat = Mathf.Sin(Time.time * 1.6f + indeks * 0.73f + i * 1.91f) * 2f * (1f - 0.7f * susza);
                     float strona = (i % 2 == 0) ? 1f : -1f;
-                    miejscaRoslin[i].localRotation = Quaternion.Euler(0, 0, -7f * susza * strona);
-                    miejscaRoslin[i].localScale = new Vector3(1f, 1f - 0.08f * susza, 1f);
+                    t.localRotation = bazoweRotacje[i] * Quaternion.Euler(0, 0, -7f * susza * strona + kat);
+                    t.localScale = Vector3.Scale(bazoweSkale[i], new Vector3(pop, (1f - 0.08f * susza) * pop, 1f));
                 }
             }
             wybor = Mathf.MoveTowards(wybor, wybrana ? 1f : 0f, dt / 0.18f);

@@ -61,7 +61,10 @@ public sealed class GardenNeighborOrders : MonoBehaviour
         orders.seq = Math.Max(orders.seq, orders.current?.id ?? 0);
         orders.seq = Math.Max(0, orders.seq);
         if (orders.giftIds == null) orders.giftIds = Array.Empty<string>();
-        if (orders.current == null) New();
+        // Unity serializes an unset inline DTO as an all-empty object rather than null.
+        // Treat only that authored placeholder as missing; keep real saved requests intact.
+        if (orders.current == null || (orders.current.id == 0 && orders.current.count == 0 &&
+            string.IsNullOrWhiteSpace(orders.current.itemId))) New();
     }
 
     public GardenNeighborOrder New(double nowMs = -1)
@@ -117,7 +120,7 @@ public sealed class GardenNeighborOrders : MonoBehaviour
     public int Have()
     {
         var order = Current;
-        if (order == null) return 0;
+        if (order == null || order.count <= 0 || string.IsNullOrWhiteSpace(order.itemId)) return 0;
         return garden.InventoryCount(order.itemId);
     }
 

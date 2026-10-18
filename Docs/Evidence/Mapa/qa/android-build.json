@@ -1,0 +1,20 @@
+{
+  "unity": "6000.6.6f1",
+  "stage": "Final V7 after own blank-sign geometry fix",
+  "result": "Succeeded",
+  "errors": 0,
+  "backend": "IL2CPP",
+  "architecture": "ARM64",
+  "offline": true,
+  "buildMinutes": 4.4,
+  "apkPath": "Logs/Builds/MojOgrodek-final-v7-offline.apk",
+  "apkBytes": 100466563,
+  "apkSha256": "bb5ed8b478e44fce1a54c504ea578694166b8f301ee44c8d0c9d6b37a494f2ef",
+  "manifestSha256": "764486698899003edafba6060bd5d11775b96e3bc4f9b8bb839ae2965f366289",
+  "sceneSha256": "b32ac9f410a40754e78f8bf1d7674d740ebff4897b47a85e7f45dab4e83292f4",
+  "vibrateInMergedManifest": true,
+  "vibrateInApk": true,
+  "deviceInstalled": false,
+  "physicalHapticsTested": false,
+  "note": "APK file bytes are reported; Unity totalSize includes companion build output. Device graphics/FPS/ASTC, audio listening and physical vibration were not tested."
+}

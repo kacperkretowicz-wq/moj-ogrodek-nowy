@@ -1,0 +1,6 @@
+atlas mapa_obiekty_0.png.meta: 526 sprite, 4096x4096
+atlas mapa_obiekty_1.png.meta: 227 sprite, 4096x4096
+atlas mapa_las.png.meta: 3 sprite, 1024x512
+atlas tabliczki_bez_liczb.png.meta: 9 sprite, 1024x1024
+scena: bloki 5096 klasy {29: 1, 104: 1, 157: 1, 196: 1, 1: 1487, 4: 1487, 20: 1, 81: 1, 114: 796, 212: 1319, 1660057539: 1}
+WYNIK: PASS

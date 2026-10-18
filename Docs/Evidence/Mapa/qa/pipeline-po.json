@@ -1,0 +1,690 @@
+{
+ "tryb": "offline",
+ "sprite_ze_zdjecia": 753,
+ "oddane_w_calosci_podlozu": [
+  "drzewo-lisciaste-084",
+  "drzewo-lisciaste-098",
+  "drzewo-lisciaste-136",
+  "drzewo-lisciaste-139",
+  "drzewo-lisciaste-183",
+  "drzewo-lisciaste-191",
+  "drzewo-lisciaste-261",
+  "drzewo-lisciaste-344",
+  "drzewo-lisciaste-363",
+  "drzewo-lisciaste-433"
+ ],
+ "strony": [
+  4096,
+  4096
+ ],
+ "biblioteka_kontrolowane": 95,
+ "biblioteka_strony": {
+  "1": 35,
+  "0": 60
+ },
+ "biblioteka_niezgodne": 0,
+ "tabliczka13": {
+  "strona_wzoru": 1,
+  "zgodna": true,
+  "wykrywanie_deski": "szerokosc nieprzezroczystego wiersza, bez ciemnego slupka"
+ },
+ "zaslony": {
+  "halina": 4,
+  "basia": 5,
+  "zdzislaw": 0
+ },
+ "testy_offline": {
+  "kepy": 8,
+  "qa_wyciecia": 9,
+  "maska": 7,
+  "atlasy": 2,
+  "sylwetka074": 5,
+  "liscie": 2,
+  "chronione_texele": 3,
+  "razem": 36,
+  "wynik": "PASS"
+ },
+ "kontrole": [
+  {
+   "id": "drogowskaz-sw",
+   "asset": "drogowskaz_drogowskaz-sw",
+   "strona": 1,
+   "zgodny": true
+  },
+  {
+   "id": "tab-15",
+   "asset": "tabliczka_tab-15",
+   "strona": 1,
+   "zgodny": true
+  },
+  {
+   "id": "tab-4",
+   "asset": "tabliczka_tab-4",
+   "strona": 1,
+   "zgodny": true
+  },
+  {
+   "id": "tab-5",
+   "asset": "tabliczka_tab-5",
+   "strona": 1,
+   "zgodny": true
+  },
+  {
+   "id": "tab-1",
+   "asset": "tabliczka_tab-1",
+   "strona": 1,
+   "zgodny": true
+  },
+  {
+   "id": "drogowskaz-e",
+   "asset": "drogowskaz_drogowskaz-e",
+   "strona": 1,
+   "zgodny": true
+  },
+  {
+   "id": "tab-wkrotce",
+   "asset": "tabliczka_tab-wkrotce",
+   "strona": 1,
+   "zgodny": true
+  },
+  {
+   "id": "tab-10",
+   "asset": "tabliczka_tab-10",
+   "strona": 1,
+   "zgodny": true
+  },
+  {
+   "id": "tab-8",
+   "asset": "tabliczka_tab-8",
+   "strona": 1,
+   "zgodny": true
+  },
+  {
+   "id": "tab-9",
+   "asset": "tabliczka_tab-9",
+   "strona": 1,
+   "zgodny": true
+  },
+  {
+   "id": "drogowskaz-nw",
+   "asset": "drogowskaz_drogowskaz-nw",
+   "strona": 1,
+   "zgodny": true
+  },
+  {
+   "id": "tab-12",
+   "asset": "tabliczka_tab-12",
+   "strona": 1,
+   "zgodny": true
+  },
+  {
+   "id": "rabata-16",
+   "asset": "rabata_warzywna_rabata-16",
+   "strona": 1,
+   "zgodny": true
+  },
+  {
+   "id": "donice-15b",
+   "asset": "doniczka_donice-15b",
+   "strona": 1,
+   "zgodny": true
+  },
+  {
+   "id": "kamien-s",
+   "asset": "kamien_kamien-s",
+   "strona": 1,
+   "zgodny": true
+  },
+  {
+   "id": "rabata-15",
+   "asset": "rabata_warzywna_rabata-15",
+   "strona": 1,
+   "zgodny": true
+  },
+  {
+   "id": "oranzeria",
+   "asset": "oranzeria_oranzeria",
+   "strona": 1,
+   "zgodny": true
+  },
+  {
+   "id": "donice-15a",
+   "asset": "doniczka_donice-15a",
+   "strona": 1,
+   "zgodny": true
+  },
+  {
+   "id": "kamienie-sw",
+   "asset": "kamien_kamienie-sw",
+   "strona": 1,
+   "zgodny": true
+  },
+  {
+   "id": "kamien-sw2",
+   "asset": "kamien_kamien-sw2",
+   "strona": 1,
+   "zgodny": true
+  },
+  {
+   "id": "rabata-9",
+   "asset": "rabata_warzywna_rabata-9",
+   "strona": 1,
+   "zgodny": true
+  },
+  {
+   "id": "rabata-10",
+   "asset": "rabata_warzywna_rabata-10",
+   "strona": 1,
+   "zgodny": true
+  },
+  {
+   "id": "lodka",
+   "asset": "lodka_lodka",
+   "strona": 1,
+   "zgodny": true
+  },
+  {
+   "id": "wiadro",
+   "asset": "wiadro_wiadro",
+   "strona": 1,
+   "zgodny": true
+  },
+  {
+   "id": "tunel-foliowy",
+   "asset": "tunel_tunel-foliowy",
+   "strona": 1,
+   "zgodny": true
+  },
+  {
+   "id": "rabata-8",
+   "asset": "rabata_warzywna_rabata-8",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "rabata-7",
+   "asset": "rabata_warzywna_rabata-7",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "skrzynka-4",
+   "asset": "skrzynie_skrzynka-4",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "domek-rybaka",
+   "asset": "dom_domek-rybaka",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "lawka-4",
+   "asset": "lawka_lawka-4",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "kamien-1",
+   "asset": "kamien_kamien-1",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "rabata-6",
+   "asset": "rabata_kwiatowa_rabata-6",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "kamien-rdzen",
+   "asset": "kamien_kamien-rdzen",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "rabata-4",
+   "asset": "rabata_kwiatowa_rabata-4",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "rabata-5",
+   "asset": "rabata_kwiatowa_rabata-5",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "doniczka-10",
+   "asset": "doniczka_doniczka-10",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "rabata-10a",
+   "asset": "rabata_warzywna_rabata-10a",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "rabata-2",
+   "asset": "rabata_kwiatowa_rabata-2",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "skrzynie",
+   "asset": "skrzynie_skrzynie",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "pole-kwiatow",
+   "asset": "pole_kwiatow_pole-kwiatow",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "rabata-3",
+   "asset": "rabata_kwiatowa_rabata-3",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "rabata-10b",
+   "asset": "rabata_warzywna_rabata-10b",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "klatka",
+   "asset": "klatka_klatka",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "rabata-1",
+   "asset": "rabata_kwiatowa_rabata-1",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "wiata",
+   "asset": "wiata_wiata",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "kurnik",
+   "asset": "kurnik_kurnik",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "dom-gracza",
+   "asset": "dom_dom-gracza",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "szopa",
+   "asset": "szopa_szopa",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "beczka-rdzen",
+   "asset": "beczki_beczka-rdzen",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "stodola",
+   "asset": "stodola_stodola",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "kamienie-rzeka",
+   "asset": "kamien_kamienie-rzeka",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "kamien-w1",
+   "asset": "kamien_kamien-w1",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "kamien-w2",
+   "asset": "kamien_kamien-w2",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "stragan-9",
+   "asset": "stragan_stragan-9",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "lawka-9",
+   "asset": "lawka_lawka-9",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "altanka-9",
+   "asset": "altanka_altanka-9",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "szklarnia-drewniana",
+   "asset": "szklarnia_szklarnia-drewniana",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "beczki-9",
+   "asset": "beczki_beczki-9",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "ul-3",
+   "asset": "ul_ul-3",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "ul-2",
+   "asset": "ul_ul-2",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "dom-haliny",
+   "asset": "dom_dom-haliny",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "kamien-nw1",
+   "asset": "kamien_kamien-nw1",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "kamien-nw2",
+   "asset": "kamien_kamien-nw2",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "ul-1",
+   "asset": "ul_ul-1",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "plot-15c",
+   "asset": "plot_plot-15c",
+   "strona": 1,
+   "zgodny": true
+  },
+  {
+   "id": "plot-15a",
+   "asset": "plot_plot-15a",
+   "strona": 1,
+   "zgodny": true
+  },
+  {
+   "id": "plot-15b",
+   "asset": "plot_plot-15b",
+   "strona": 1,
+   "zgodny": true
+  },
+  {
+   "id": "plot-4a",
+   "asset": "plot_plot-4a",
+   "strona": 1,
+   "zgodny": true
+  },
+  {
+   "id": "pomost",
+   "asset": "pomost_pomost",
+   "strona": 1,
+   "zgodny": true
+  },
+  {
+   "id": "plot-1a",
+   "asset": "plot_plot-1a",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "plot-4b",
+   "asset": "plot_plot-4b",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "plot-1b",
+   "asset": "plot_plot-1b",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "most",
+   "asset": "most_most",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "plot-zagroda-b",
+   "asset": "plot_plot-zagroda-b",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "plot-zagroda-c",
+   "asset": "plot_plot-zagroda-c",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "plot-zagroda-a",
+   "asset": "plot_plot-zagroda-a",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "plot-rdzen",
+   "asset": "plot_plot-rdzen",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "dzialka-8",
+   "asset": "ogrodzona_dzialka_dzialka-8",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "plot-8",
+   "asset": "plot_plot-8",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "plot-9a",
+   "asset": "plot_plot-9a",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "plot-9b",
+   "asset": "plot_plot-9b",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "plot-12b",
+   "asset": "plot_plot-12b",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "plot-12d",
+   "asset": "plot_plot-12d",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "plot-12a",
+   "asset": "plot_plot-12a",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "plot-12c",
+   "asset": "plot_plot-12c",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "drzewo-lisciaste-211",
+   "asset": "drzewo-lisciaste_01",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "drzewo-lisciaste-429",
+   "asset": "drzewo-lisciaste_02",
+   "strona": 1,
+   "zgodny": true
+  },
+  {
+   "id": "drzewo-lisciaste-334",
+   "asset": "drzewo-lisciaste_03",
+   "strona": 1,
+   "zgodny": true
+  },
+  {
+   "id": "drzewo-lisciaste-444",
+   "asset": "drzewo-lisciaste_04",
+   "strona": 1,
+   "zgodny": true
+  },
+  {
+   "id": "drzewo-lisciaste-424",
+   "asset": "drzewo-lisciaste_05",
+   "strona": 1,
+   "zgodny": true
+  },
+  {
+   "id": "drzewo-lisciaste-335",
+   "asset": "drzewo-lisciaste_06",
+   "strona": 1,
+   "zgodny": true
+  },
+  {
+   "id": "krzew-kwitnacy-012",
+   "asset": "krzew-kwitnacy_01",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "trzcina-010",
+   "asset": "trzcina_01",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "trzcina-011",
+   "asset": "trzcina_02",
+   "strona": 0,
+   "zgodny": true
+  },
+  {
+   "id": "trzcina-007",
+   "asset": "trzcina_03",
+   "strona": 0,
+   "zgodny": true
+  }
+ ],
+ "qa_wyciec": {
+  "obiekty": 756,
+  "podejrzane": 7,
+  "pominiete": 0,
+  "niezgodny_atlas": 0
+ },
+ "koncowa_kontrola_offline": {
+  "testy": 26,
+  "biblioteka": 95,
+  "biblioteka_niezgodne": 0,
+  "tabliczka13_zgodna": true,
+  "bez_generacji_assets": true,
+  "uwaga": "raport wyciecia-po pochodzi sprzed korekty napisu13; maski atlasow od tego czasu bez zmian"
+ },
+ "roznica": {
+  "piksele": 14160168,
+  "roznica_srednia": 0.0,
+  "roznica_p99": 0,
+  "roznica_max": 0,
+  "piksele_roznica_gt_8": 0,
+  "sprite": 753
+ },
+ "alfa_sylwetki074": {
+  "kontur_texele": 25522,
+  "brakujace_texele": 0,
+  "alfa_poza_konturem": 0,
+  "sasiedzi_alfa_wewnatrz": {
+   "plot-8": 0,
+   "drzewo-lisciaste-165": 0,
+   "drzewo-lisciaste-174": 0,
+   "drzewo-lisciaste-179": 0
+  },
+  "segmenty": [
+   {
+    "id": "drzewo-iglaste-074",
+    "kolejnosc": 572,
+    "podstawa_wiatru": 2.64,
+    "wysokosc_kepy": 0.84,
+    "kepa": "drzewo-iglaste-074"
+   },
+   {
+    "id": "drzewo-iglaste-075",
+    "kolejnosc": 572,
+    "podstawa_wiatru": 2.64,
+    "wysokosc_kepy": 0.84,
+    "kepa": "drzewo-iglaste-074"
+   }
+  ]
+ },
+ "qa_wyciecia": {
+  "obiekty": 756,
+  "podejrzane": 8,
+  "pominiete": 0,
+  "oddane_w_calosci_podlozu": 10,
+  "zachowane_po_przegladzie": 13,
+  "flaga_kolor": 8,
+  "niezgodny_atlas": 0,
+  "kontekst_drzewa_lasu": 447
+ },
+ "lokalne_liscie": [
+  "drzewo-lisciaste-018",
+  "drzewo-lisciaste-024",
+  "drzewo-lisciaste-026"
+ ],
+ "obrys086": {
+  "texele": 66,
+  "raw198": 6,
+  "raw207": 60,
+  "odbior_calej_sylwetki": false
+ },
+ "ograniczenia": "Kremowy slad podmalowania 074 oraz potwierdzone wady innych kep pozostaja; brak ogolnego odbioru jakosci wyciec."
+}

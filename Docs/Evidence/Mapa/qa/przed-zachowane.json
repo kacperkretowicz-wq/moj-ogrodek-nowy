@@ -1,0 +1,127 @@
+{
+  "files": 20,
+  "pngs": 19,
+  "all_unchanged": true,
+  "entries": [
+    {
+      "path": "Docs/Evidence/Mapa/qa/przed/dom-max.png",
+      "sha256_before": "fdb24160c905d2315d9f2e0d1711a944a6a9e252334864519232f521b991623f",
+      "sha256_now": "fdb24160c905d2315d9f2e0d1711a944a6a9e252334864519232f521b991623f",
+      "unchanged": true
+    },
+    {
+      "path": "Docs/Evidence/Mapa/qa/przed/m01.png",
+      "sha256_before": "eb3e38b6bbf2422afb5e1c16185ce298974f85d127a17c9097fe479607d55298",
+      "sha256_now": "eb3e38b6bbf2422afb5e1c16185ce298974f85d127a17c9097fe479607d55298",
+      "unchanged": true
+    },
+    {
+      "path": "Docs/Evidence/Mapa/qa/przed/m04.png",
+      "sha256_before": "041f3302be4ffa4ecfeed81f036f841e42b53c8fefdbf4058c67032486fe852a",
+      "sha256_now": "041f3302be4ffa4ecfeed81f036f841e42b53c8fefdbf4058c67032486fe852a",
+      "unchanged": true
+    },
+    {
+      "path": "Docs/Evidence/Mapa/qa/przed/m05.png",
+      "sha256_before": "980f479dd2dac2f5699bf1cde3722a70240833d403504b66771a60ae18cb2f85",
+      "sha256_now": "980f479dd2dac2f5699bf1cde3722a70240833d403504b66771a60ae18cb2f85",
+      "unchanged": true
+    },
+    {
+      "path": "Docs/Evidence/Mapa/qa/przed/m08.png",
+      "sha256_before": "43673bb9946993aca8c96150c6fd7dae8e8f6ba15fec866bc7ba402fe6cc2da9",
+      "sha256_now": "43673bb9946993aca8c96150c6fd7dae8e8f6ba15fec866bc7ba402fe6cc2da9",
+      "unchanged": true
+    },
+    {
+      "path": "Docs/Evidence/Mapa/qa/przed/m09.png",
+      "sha256_before": "44ea3ea05fa06ff94774b5ecb1aa81ca1d8634df77929e59f2c677dd56468fcf",
+      "sha256_now": "44ea3ea05fa06ff94774b5ecb1aa81ca1d8634df77929e59f2c677dd56468fcf",
+      "unchanged": true
+    },
+    {
+      "path": "Docs/Evidence/Mapa/qa/przed/m10.png",
+      "sha256_before": "53bb7bedc49953777df53d711127389f10d69a017496d26ae3c00d58e8409bf6",
+      "sha256_now": "53bb7bedc49953777df53d711127389f10d69a017496d26ae3c00d58e8409bf6",
+      "unchanged": true
+    },
+    {
+      "path": "Docs/Evidence/Mapa/qa/przed/m12.png",
+      "sha256_before": "eb8015c672c4d488a07299b1a84345b2021b734159b10dd3d1cef51b17cb7f97",
+      "sha256_now": "eb8015c672c4d488a07299b1a84345b2021b734159b10dd3d1cef51b17cb7f97",
+      "unchanged": true
+    },
+    {
+      "path": "Docs/Evidence/Mapa/qa/przed/m13.png",
+      "sha256_before": "e9b284d6b89ed78e2d63cfb0cd7e86f0200a6c8da1282580fd01fd6968fae384",
+      "sha256_now": "e9b284d6b89ed78e2d63cfb0cd7e86f0200a6c8da1282580fd01fd6968fae384",
+      "unchanged": true
+    },
+    {
+      "path": "Docs/Evidence/Mapa/qa/przed/m15.png",
+      "sha256_before": "6955a12724a9d1306417a3178893ae221a035ae5ac8262096f99fbfd46640d01",
+      "sha256_now": "6955a12724a9d1306417a3178893ae221a035ae5ac8262096f99fbfd46640d01",
+      "unchanged": true
+    },
+    {
+      "path": "Docs/Evidence/Mapa/qa/przed/mapa.png",
+      "sha256_before": "985ca3dcfe7384c8df16761e9ee04f7db188ade4d45a8fc9ecd40779cb4dc3bd",
+      "sha256_now": "985ca3dcfe7384c8df16761e9ee04f7db188ade4d45a8fc9ecd40779cb4dc3bd",
+      "unchanged": true
+    },
+    {
+      "path": "Docs/Evidence/Mapa/qa/przed/ogrod.png",
+      "sha256_before": "82ae571c22a3b8e071aa0cda5eb58c44fb4ad60bb8aabba3e1b787efc3fb9822",
+      "sha256_now": "82ae571c22a3b8e071aa0cda5eb58c44fb4ad60bb8aabba3e1b787efc3fb9822",
+      "unchanged": true
+    },
+    {
+      "path": "Docs/Evidence/Mapa/qa/przed/qa.txt",
+      "sha256_before": "18dba3ae8494cda5f355691f7bc10ad56da543b9dc5c533d6c156fe8b314926a",
+      "sha256_now": "18dba3ae8494cda5f355691f7bc10ad56da543b9dc5c533d6c156fe8b314926a",
+      "unchanged": true
+    },
+    {
+      "path": "Docs/Evidence/Mapa/qa/przed/ton-15.png",
+      "sha256_before": "20882261250e327c87bbad4ae83bc1d012bcb19b845f7643919509a1c16a953b",
+      "sha256_now": "20882261250e327c87bbad4ae83bc1d012bcb19b845f7643919509a1c16a953b",
+      "unchanged": true
+    },
+    {
+      "path": "Docs/Evidence/Mapa/qa/przed/ton-25.png",
+      "sha256_before": "82ae571c22a3b8e071aa0cda5eb58c44fb4ad60bb8aabba3e1b787efc3fb9822",
+      "sha256_now": "82ae571c22a3b8e071aa0cda5eb58c44fb4ad60bb8aabba3e1b787efc3fb9822",
+      "unchanged": true
+    },
+    {
+      "path": "Docs/Evidence/Mapa/qa/przed/ton-35.png",
+      "sha256_before": "0a73eb498508e1cb58ffb85db4146e5843c4c9869c9438aa2ab10a1c42b9447f",
+      "sha256_now": "0a73eb498508e1cb58ffb85db4146e5843c4c9869c9438aa2ab10a1c42b9447f",
+      "unchanged": true
+    },
+    {
+      "path": "Docs/Evidence/Mapa/qa/przed/wiatr-00.png",
+      "sha256_before": "82ae571c22a3b8e071aa0cda5eb58c44fb4ad60bb8aabba3e1b787efc3fb9822",
+      "sha256_now": "82ae571c22a3b8e071aa0cda5eb58c44fb4ad60bb8aabba3e1b787efc3fb9822",
+      "unchanged": true
+    },
+    {
+      "path": "Docs/Evidence/Mapa/qa/przed/wiatr-03.png",
+      "sha256_before": "47e6315f537e1b6a68d601e83df07eb2e9e74c0055f7e4babe0ddb78db1a52c2",
+      "sha256_now": "47e6315f537e1b6a68d601e83df07eb2e9e74c0055f7e4babe0ddb78db1a52c2",
+      "unchanged": true
+    },
+    {
+      "path": "Docs/Evidence/Mapa/qa/przed/wiatr-roznica-x4.png",
+      "sha256_before": "bb5b686359f66bb7ec7e6ceb6d606fbcf80561617a881a5b7f3f570839a03e5a",
+      "sha256_now": "bb5b686359f66bb7ec7e6ceb6d606fbcf80561617a881a5b7f3f570839a03e5a",
+      "unchanged": true
+    },
+    {
+      "path": "Docs/Evidence/Mapa/qa/przed/zagroda.png",
+      "sha256_before": "501f846f8ecf36642ea26ae0fe633d24a162664e37ca11abcc5d40f58daa1021",
+      "sha256_now": "501f846f8ecf36642ea26ae0fe633d24a162664e37ca11abcc5d40f58daa1021",
+      "unchanged": true
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+[
+ {
+  "etap": "buduj",
+  "exit_code": 0,
+  "sekundy": 107.16
+ },
+ {
+  "etap": "biblioteka",
+  "exit_code": 0,
+  "sekundy": 12.47
+ },
+ {
+  "etap": "las",
+  "exit_code": 0,
+  "sekundy": 34.84
+ },
+ {
+  "etap": "rabaty",
+  "exit_code": 0,
+  "sekundy": 3.98
+ },
+ {
+  "etap": "zycie",
+  "exit_code": 0,
+  "sekundy": 3.03
+ },
+ {
+  "etap": "unity",
+  "exit_code": 0,
+  "sekundy": 13.16
+ },
+ {
+  "etap": "podglad",
+  "exit_code": 0,
+  "sekundy": 42.48
+ },
+ {
+  "etap": "telefon",
+  "exit_code": 0,
+  "sekundy": 15.39
+ },
+ {
+  "etap": "ui_podglad",
+  "exit_code": 0,
+  "sekundy": 1.72
+ },
+ {
+  "etap": "sprawdz_unity",
+  "exit_code": 0,
+  "sekundy": 26.0
+ },
+ {
+  "etap": "library_alpha",
+  "exit_code": 0,
+  "sekundy": 2.36
+ },
+ {
+  "etap": "zaslony",
+  "exit_code": 0,
+  "sekundy": 13.78
+ },
+ {
+  "etap": "testy_tools",
+  "exit_code": 0,
+  "sekundy": 2.64
+ },
+ {
+  "etap": "testy_maska",
+  "exit_code": 0,
+  "sekundy": 0.73
+ },
+ {
+  "etap": "qa_wyciecia",
+  "exit_code": 0,
+  "sekundy": 32.09
+ }
+]

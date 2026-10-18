@@ -1,0 +1,155 @@
+{
+ "wynik": "PASS",
+ "atlas": [
+  1024,
+  1024
+ ],
+ "sprite": 9,
+ "wszystkie9_zgodne": true,
+ "kontrole": [
+  {
+   "id": "tab-1",
+   "rect": [
+    211,
+    252
+   ],
+   "pivot": {
+    "x": 0.488483,
+    "y": 0.003968
+   },
+   "ppu": 300,
+   "alpha_zmienione": 0,
+   "rgb_poza_glifem": 0,
+   "rgba_zgodne": true,
+   "sha256_alfa": "9c5df10f90a663bf071e0c0dc6b7839cf1b26012fefaedc8722fcf39f23797bf"
+  },
+  {
+   "id": "tab-4",
+   "rect": [
+    219,
+    253
+   ],
+   "pivot": {
+    "x": 0.478265,
+    "y": 0
+   },
+   "ppu": 300,
+   "alpha_zmienione": 0,
+   "rgb_poza_glifem": 0,
+   "rgba_zgodne": true,
+   "sha256_alfa": "403d1fba2d0929109e265dc4d151a3ef348588154b9d4a32944cd7b4a1da8ca6"
+  },
+  {
+   "id": "tab-5",
+   "rect": [
+    217,
+    244
+   ],
+   "pivot": {
+    "x": 0.542995,
+    "y": 0.008197
+   },
+   "ppu": 300,
+   "alpha_zmienione": 0,
+   "rgb_poza_glifem": 0,
+   "rgba_zgodne": true,
+   "sha256_alfa": "60a8906fcd84e3a136bc5878526d60ce2b2dd4d9b1bb5f0a22567f2d0e76c28d"
+  },
+  {
+   "id": "tab-8",
+   "rect": [
+    213,
+    248
+   ],
+   "pivot": {
+    "x": 0.484695,
+    "y": 0.004032
+   },
+   "ppu": 300,
+   "alpha_zmienione": 0,
+   "rgb_poza_glifem": 0,
+   "rgba_zgodne": true,
+   "sha256_alfa": "7d566791efe5938e3c4c7f3e1781693b90605d34ff9e7c304ac42a1d260bc54a"
+  },
+  {
+   "id": "tab-9",
+   "rect": [
+    225,
+    295
+   ],
+   "pivot": {
+    "x": 0.642222,
+    "y": 0.00678
+   },
+   "ppu": 300,
+   "alpha_zmienione": 0,
+   "rgb_poza_glifem": 0,
+   "rgba_zgodne": true,
+   "sha256_alfa": "6a41b36810ae956e2f22d614ff3d24e4b603318ecd7b4e52b8ed01affd8e7b18"
+  },
+  {
+   "id": "tab-10",
+   "rect": [
+    238,
+    259
+   ],
+   "pivot": {
+    "x": 0.477311,
+    "y": 0.007722
+   },
+   "ppu": 300,
+   "alpha_zmienione": 0,
+   "rgb_poza_glifem": 0,
+   "rgba_zgodne": true,
+   "sha256_alfa": "434da7fa5d7a3f5b3c22e58e7d70af01a725669c6342425ee6f60e795e93d710"
+  },
+  {
+   "id": "tab-12",
+   "rect": [
+    226,
+    313
+   ],
+   "pivot": {
+    "x": 0.719027,
+    "y": 0.00639
+   },
+   "ppu": 300,
+   "alpha_zmienione": 0,
+   "rgb_poza_glifem": 0,
+   "rgba_zgodne": true,
+   "sha256_alfa": "7b21e85cbef7c63e564472e43e6ed9f4737412ac1e19137649d601e234e1606e"
+  },
+  {
+   "id": "tab-13",
+   "rect": [
+    219,
+    253
+   ],
+   "pivot": {
+    "x": 0.478265,
+    "y": 0
+   },
+   "ppu": 300,
+   "alpha_zmienione": 0,
+   "rgb_poza_glifem": 0,
+   "rgba_zgodne": true,
+   "sha256_alfa": "f1167c4da1558e7b350adf13538b33a0633f4d1befde64cdeefec7f1abdd751d"
+  },
+  {
+   "id": "tab-15",
+   "rect": [
+    219,
+    238
+   ],
+   "pivot": {
+    "x": 0.477854,
+    "y": 0.008403
+   },
+   "ppu": 300,
+   "alpha_zmienione": 0,
+   "rgb_poza_glifem": 0,
+   "rgba_zgodne": true,
+   "sha256_alfa": "4bd4798f13cadc4511b4975c27692a48c7459ea8be7b9ab0ff12f2c52bf11f9e"
+  }
+ ]
+}

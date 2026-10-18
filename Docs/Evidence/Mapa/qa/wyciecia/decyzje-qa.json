@@ -1,0 +1,462 @@
+{
+  "tryb": "tylko offline, przed pipeline",
+  "statystyka": {
+    "obiekty": 688,
+    "piksele_obiektow": 7263135,
+    "oddane_podlozu": 1233824,
+    "pominiete": 0,
+    "podloze_qa": 10,
+    "zachowane_qa": 12,
+    "droga_brzeg_qa": 1
+  },
+  "decyzje": {
+    "drzewo-lisciaste-084": {
+      "kwalifikuje_sie": true,
+      "pominiety": false,
+      "status": "podloze_qa",
+      "proponowane_oddanie": 1.0,
+      "oddano_px": 15129,
+      "regula_qa": {
+        "box": [
+          197,
+          230,
+          274,
+          289
+        ],
+        "tryb": "podloze",
+        "powod": "QA 2026-10-18: płat drogi/trawy między roślinami, nie korona; przegląd alfa i kontekstu źródła."
+      },
+      "piksele_wejscia": 15129
+    },
+    "drzewo-lisciaste-098": {
+      "kwalifikuje_sie": true,
+      "pominiety": false,
+      "status": "podloze_qa",
+      "proponowane_oddanie": 1.0,
+      "oddano_px": 6984,
+      "regula_qa": {
+        "box": [
+          290,
+          270,
+          327,
+          308
+        ],
+        "tryb": "podloze",
+        "powod": "QA 2026-10-18: płat drogi/trawy między roślinami, nie korona; przegląd alfa i kontekstu źródła."
+      },
+      "piksele_wejscia": 6984
+    },
+    "drzewo-lisciaste-136": {
+      "kwalifikuje_sie": true,
+      "pominiety": false,
+      "status": "podloze_qa",
+      "proponowane_oddanie": 1.0,
+      "oddano_px": 7164,
+      "regula_qa": {
+        "box": [
+          776,
+          383,
+          835,
+          419
+        ],
+        "tryb": "podloze",
+        "powod": "QA 2026-10-18: płat drogi/trawy między roślinami, nie korona; przegląd alfa i kontekstu źródła."
+      },
+      "piksele_wejscia": 7164
+    },
+    "drzewo-lisciaste-139": {
+      "kwalifikuje_sie": true,
+      "pominiety": false,
+      "status": "podloze_qa",
+      "proponowane_oddanie": 1.0,
+      "oddano_px": 9657,
+      "regula_qa": {
+        "box": [
+          824,
+          400,
+          878,
+          436
+        ],
+        "tryb": "podloze",
+        "powod": "QA 2026-10-18: płat drogi/trawy między roślinami, nie korona; przegląd alfa i kontekstu źródła."
+      },
+      "piksele_wejscia": 9657
+    },
+    "drzewo-lisciaste-183": {
+      "kwalifikuje_sie": true,
+      "pominiety": false,
+      "status": "podloze_qa",
+      "proponowane_oddanie": 1.0,
+      "oddano_px": 4275,
+      "regula_qa": {
+        "box": [
+          280,
+          546,
+          338,
+          562
+        ],
+        "tryb": "podloze",
+        "powod": "QA 2026-10-18: płat drogi/trawy między roślinami, nie korona; przegląd alfa i kontekstu źródła."
+      },
+      "piksele_wejscia": 4275
+    },
+    "drzewo-lisciaste-191": {
+      "kwalifikuje_sie": true,
+      "pominiety": false,
+      "status": "podloze_qa",
+      "proponowane_oddanie": 1.0,
+      "oddano_px": 756,
+      "regula_qa": {
+        "box": [
+          869,
+          579,
+          883,
+          588
+        ],
+        "tryb": "podloze",
+        "powod": "QA 2026-10-18: płat drogi/trawy między roślinami, nie korona; przegląd alfa i kontekstu źródła."
+      },
+      "piksele_wejscia": 756
+    },
+    "drzewo-lisciaste-261": {
+      "kwalifikuje_sie": true,
+      "pominiety": false,
+      "status": "podloze_qa",
+      "proponowane_oddanie": 1.0,
+      "oddano_px": 4266,
+      "regula_qa": {
+        "box": [
+          83,
+          929,
+          107,
+          977
+        ],
+        "tryb": "podloze",
+        "powod": "QA 2026-10-18: płat drogi/trawy między roślinami, nie korona; przegląd alfa i kontekstu źródła."
+      },
+      "piksele_wejscia": 4266
+    },
+    "drzewo-lisciaste-344": {
+      "kwalifikuje_sie": true,
+      "pominiety": false,
+      "status": "podloze_qa",
+      "proponowane_oddanie": 1.0,
+      "oddano_px": 4761,
+      "regula_qa": {
+        "box": [
+          254,
+          1224,
+          277,
+          1280
+        ],
+        "tryb": "podloze",
+        "powod": "QA 2026-10-18: płat drogi/trawy między roślinami, nie korona; przegląd alfa i kontekstu źródła."
+      },
+      "piksele_wejscia": 4761
+    },
+    "drzewo-lisciaste-363": {
+      "kwalifikuje_sie": true,
+      "pominiety": false,
+      "status": "podloze_qa",
+      "proponowane_oddanie": 1.0,
+      "oddano_px": 1017,
+      "regula_qa": {
+        "box": [
+          426,
+          1313,
+          449,
+          1326
+        ],
+        "tryb": "podloze",
+        "powod": "QA 2026-10-18: płat drogi/trawy między roślinami, nie korona; przegląd alfa i kontekstu źródła."
+      },
+      "piksele_wejscia": 1017
+    },
+    "drzewo-lisciaste-433": {
+      "kwalifikuje_sie": true,
+      "pominiety": false,
+      "status": "podloze_qa",
+      "proponowane_oddanie": 1.0,
+      "oddano_px": 4113,
+      "regula_qa": {
+        "box": [
+          713,
+          1595,
+          742,
+          1623
+        ],
+        "tryb": "podloze",
+        "powod": "QA 2026-10-18: płat drogi/trawy między roślinami, nie korona; przegląd alfa i kontekstu źródła."
+      },
+      "piksele_wejscia": 4113
+    },
+    "drzewo-lisciaste-006": {
+      "kwalifikuje_sie": true,
+      "pominiety": false,
+      "status": "zachowany_qa",
+      "proponowane_oddanie": 0.0,
+      "oddano_px": 0,
+      "regula_qa": {
+        "box": [
+          213,
+          0,
+          250,
+          29
+        ],
+        "tryb": "zachowaj",
+        "powod": "QA 2026-10-18: jasna korona przypomina trawę; próg koloru niszczyłby liście."
+      },
+      "piksele_wejscia": 5751
+    },
+    "drzewo-lisciaste-016": {
+      "kwalifikuje_sie": true,
+      "pominiety": false,
+      "status": "zachowany_qa",
+      "proponowane_oddanie": 0.0,
+      "oddano_px": 0,
+      "regula_qa": {
+        "box": [
+          899,
+          0,
+          934,
+          35
+        ],
+        "tryb": "zachowaj",
+        "powod": "QA 2026-10-18: jasna korona przypomina trawę; próg koloru niszczyłby liście."
+      },
+      "piksele_wejscia": 6300
+    },
+    "drzewo-lisciaste-022": {
+      "kwalifikuje_sie": true,
+      "pominiety": false,
+      "status": "zachowany_qa",
+      "proponowane_oddanie": 0.0,
+      "oddano_px": 0,
+      "regula_qa": {
+        "box": [
+          903,
+          29,
+          941,
+          62
+        ],
+        "tryb": "zachowaj",
+        "powod": "QA 2026-10-18: jasna korona przypomina trawę; próg koloru niszczyłby liście."
+      },
+      "piksele_wejscia": 5796
+    },
+    "drzewo-lisciaste-109": {
+      "kwalifikuje_sie": true,
+      "pominiety": false,
+      "status": "zachowany_qa",
+      "proponowane_oddanie": 0.0,
+      "oddano_px": 0,
+      "regula_qa": {
+        "box": [
+          444,
+          305,
+          488,
+          342
+        ],
+        "tryb": "zachowaj",
+        "powod": "QA 2026-10-18: mieszane jasne liście/kwiaty z tłem; zachowaj bezpiecznie do ręcznego konturu zamiast usuwać roślinę."
+      },
+      "piksele_wejscia": 4977
+    },
+    "drzewo-lisciaste-123": {
+      "kwalifikuje_sie": true,
+      "pominiety": false,
+      "status": "zachowany_qa",
+      "proponowane_oddanie": 0.0,
+      "oddano_px": 0,
+      "regula_qa": {
+        "box": [
+          734,
+          342,
+          796,
+          382
+        ],
+        "tryb": "zachowaj",
+        "powod": "QA 2026-10-18: mieszane jasne liście/kwiaty z tłem; zachowaj bezpiecznie do ręcznego konturu zamiast usuwać roślinę."
+      },
+      "piksele_wejscia": 8082
+    },
+    "drzewo-lisciaste-188": {
+      "kwalifikuje_sie": true,
+      "pominiety": false,
+      "status": "zachowany_qa",
+      "proponowane_oddanie": 0.0,
+      "oddano_px": 0,
+      "regula_qa": {
+        "box": [
+          0,
+          568,
+          32,
+          597
+        ],
+        "tryb": "zachowaj",
+        "powod": "QA 2026-10-18: jasna korona przypomina trawę; próg koloru niszczyłby liście."
+      },
+      "piksele_wejscia": 5427
+    },
+    "drzewo-lisciaste-262": {
+      "kwalifikuje_sie": true,
+      "pominiety": false,
+      "status": "zachowany_qa",
+      "proponowane_oddanie": 0.0,
+      "oddano_px": 0,
+      "regula_qa": {
+        "box": [
+          288,
+          930,
+          332,
+          984
+        ],
+        "tryb": "zachowaj",
+        "powod": "QA 2026-10-18: jasna korona przypomina trawę; próg koloru niszczyłby liście."
+      },
+      "piksele_wejscia": 7695
+    },
+    "drzewo-lisciaste-270": {
+      "kwalifikuje_sie": true,
+      "pominiety": false,
+      "status": "zachowany_qa",
+      "proponowane_oddanie": 0.0,
+      "oddano_px": 0,
+      "regula_qa": {
+        "box": [
+          0,
+          980,
+          34,
+          1008
+        ],
+        "tryb": "zachowaj",
+        "powod": "QA 2026-10-18: jasna korona przypomina trawę; próg koloru niszczyłby liście."
+      },
+      "piksele_wejscia": 4698
+    },
+    "drzewo-lisciaste-313": {
+      "kwalifikuje_sie": true,
+      "pominiety": false,
+      "status": "zachowany_qa",
+      "proponowane_oddanie": 0.0,
+      "oddano_px": 0,
+      "regula_qa": {
+        "box": [
+          0,
+          1125,
+          33,
+          1159
+        ],
+        "tryb": "zachowaj",
+        "powod": "QA 2026-10-18: jasna korona przypomina trawę; próg koloru niszczyłby liście."
+      },
+      "piksele_wejscia": 6120
+    },
+    "drzewo-lisciaste-437": {
+      "kwalifikuje_sie": true,
+      "pominiety": false,
+      "status": "zachowany_qa",
+      "proponowane_oddanie": 0.0,
+      "oddano_px": 0,
+      "regula_qa": {
+        "box": [
+          41,
+          1623,
+          84,
+          1665
+        ],
+        "tryb": "zachowaj",
+        "powod": "QA 2026-10-18: jasna korona przypomina trawę; próg koloru niszczyłby liście."
+      },
+      "piksele_wejscia": 7668
+    },
+    "drzewo-lisciaste-438": {
+      "kwalifikuje_sie": true,
+      "pominiety": false,
+      "status": "zachowany_qa",
+      "proponowane_oddanie": 0.0,
+      "oddano_px": 0,
+      "regula_qa": {
+        "box": [
+          130,
+          1628,
+          160,
+          1652
+        ],
+        "tryb": "zachowaj",
+        "powod": "QA 2026-10-18: jasna korona przypomina trawę; próg koloru niszczyłby liście."
+      },
+      "piksele_wejscia": 4437
+    },
+    "drzewo-lisciaste-443": {
+      "kwalifikuje_sie": true,
+      "pominiety": false,
+      "status": "zachowany_qa",
+      "proponowane_oddanie": 0.0,
+      "oddano_px": 0,
+      "regula_qa": {
+        "box": [
+          754,
+          1641,
+          798,
+          1672
+        ],
+        "tryb": "zachowaj",
+        "powod": "QA 2026-10-18: jasna korona przypomina trawę; próg koloru niszczyłby liście."
+      },
+      "piksele_wejscia": 6246
+    },
+    "dom-haliny": {
+      "kwalifikuje_sie": true,
+      "pominiety": false,
+      "status": "droga_brzeg_qa",
+      "proponowane_oddanie": 0.009146,
+      "oddano_px": 1651,
+      "regula_qa": {
+        "box": [
+          620,
+          122,
+          836,
+          286
+        ],
+        "tryb": "droga_brzeg",
+        "poly": [
+          [
+            636,
+            268
+          ],
+          [
+            655,
+            268
+          ],
+          [
+            670,
+            274
+          ],
+          [
+            653,
+            278
+          ],
+          [
+            641,
+            276
+          ]
+        ],
+        "maks_udzial": 0.04,
+        "powod": "QA 2026-10-18: jasny plac pod gankiem; lokalna próbka (641,272), delta Lab <=12 tylko w polygonie pod schodkiem, limit 4%; białe nogi i ściany poza tą korektą.",
+        "kolor_drogi_bgr": [
+          145,
+          203,
+          250
+        ],
+        "probka_zdjecie": [
+          641,
+          272
+        ],
+        "promien_lab": 12
+      },
+      "piksele_wejscia": 180522,
+      "limit_oddania": 0.04
+    }
+  }
+}

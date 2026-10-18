@@ -37,6 +37,8 @@ namespace Ember.Mapa
         // Prostokąt dotyku w układzie świata.
         public Rect obszar;
         public SpriteRenderer tabliczka;
+        // Wlasny pusty wariant: identyczna geometria i alfa jak tabliczka ze zdjecia.
+        public Sprite tabliczkaBezLiczby;
         public bool rdzen;
 
         public MapaStan Stan { get; private set; }
@@ -94,12 +96,13 @@ namespace Ember.Mapa
             }
             if (znacznik) znacznik.gameObject.SetActive(Stan == MapaStan.DoKupienia);
 
-            // Kupione miejsce: tabliczka bez liczby (z biblioteki zdjęcia) z zielonym znakiem.
-            bool odblok = Stan == MapaStan.Odblokowane && tabliczka && tabliczkaPusta;
+            // Wlasny wariant zachowuje obrys tej tabliczki; argument pozostaje dla zgodnosci.
+            var pusta = tabliczkaBezLiczby ? tabliczkaBezLiczby : tabliczkaPusta;
+            bool odblok = Stan == MapaStan.Odblokowane && tabliczka && pusta;
             if (odblok && !odznaka)
             {
                 tabliczkaZdjecia = tabliczka.sprite;
-                tabliczka.sprite = tabliczkaPusta;
+                tabliczka.sprite = pusta;
                 var go = new GameObject("Odblokowane");
                 go.transform.SetParent(tabliczka.transform, false);
                 var b = tabliczka.bounds;

@@ -1,0 +1,53 @@
+{
+  "clips": [
+    {
+      "klip": "01-kepy-wiatr",
+      "klatki": 90,
+      "kolejneKlatki": true,
+      "unscaledDeltaMean": 0.04137278449618154,
+      "unscaledDeltaMax": 0.12502560019493103,
+      "tempoZgodne": false,
+      "zleconeReadbacki": 95,
+      "zakonczoneReadbacki": 95,
+      "bledyReadbacku": 0,
+      "scenaSha256": "b32ac9f410a40754e78f8bf1d7674d740ebff4897b47a85e7f45dab4e83292f4"
+    },
+    {
+      "klip": "02-npc-nogi-powitanie",
+      "klatki": 90,
+      "kolejneKlatki": true,
+      "unscaledDeltaMean": 0.03333712878326575,
+      "unscaledDeltaMax": 0.04531940072774887,
+      "tempoZgodne": false,
+      "zleconeReadbacki": 95,
+      "zakonczoneReadbacki": 95,
+      "bledyReadbacku": 0,
+      "scenaSha256": "b32ac9f410a40754e78f8bf1d7674d740ebff4897b47a85e7f45dab4e83292f4"
+    },
+    {
+      "klip": "03-sadzenie-pop",
+      "klatki": 90,
+      "kolejneKlatki": true,
+      "unscaledDeltaMean": 0.03333427670101325,
+      "unscaledDeltaMax": 0.04710490256547928,
+      "tempoZgodne": false,
+      "zleconeReadbacki": 95,
+      "zakonczoneReadbacki": 95,
+      "bledyReadbacku": 0,
+      "scenaSha256": "b32ac9f410a40754e78f8bf1d7674d740ebff4897b47a85e7f45dab4e83292f4"
+    },
+    {
+      "klip": "04-panel-zakup",
+      "klatki": 90,
+      "kolejneKlatki": true,
+      "unscaledDeltaMean": 0.03332692097044653,
+      "unscaledDeltaMax": 0.06272619962692261,
+      "tempoZgodne": false,
+      "zleconeReadbacki": 95,
+      "zakonczoneReadbacki": 95,
+      "bledyReadbacku": 0,
+      "scenaSha256": "b32ac9f410a40754e78f8bf1d7674d740ebff4897b47a85e7f45dab4e83292f4"
+    }
+  ],
+  "purpose": "Pose/action review. Nominal 30fps playback; measured capture timings are not steady FPS proof. No audio."
+}

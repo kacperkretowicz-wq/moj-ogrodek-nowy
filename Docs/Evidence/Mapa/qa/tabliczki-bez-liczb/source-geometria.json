@@ -1,0 +1,235 @@
+[
+ {
+  "id": "tab-1",
+  "liczba": "1",
+  "pivot": {
+   "x": 0.488483,
+   "y": 0.003968
+  },
+  "rect": {
+   "x": 4,
+   "y": 3279,
+   "w": 211,
+   "h": 252
+  },
+  "pozycja": [
+   -3.0781,
+   -2.59
+  ],
+  "kolejnosc": 3095,
+  "ppu": 300,
+  "source": "Assets\\Art\\Mapa\\Obiekty\\mapa_obiekty_1.png",
+  "alpha": {
+   "0": 28026,
+   "128": 2190,
+   "255": 22956
+  }
+ },
+ {
+  "id": "tab-4",
+  "liczba": "4",
+  "pivot": {
+   "x": 0.478265,
+   "y": 0.0
+  },
+  "rect": {
+   "x": 3763,
+   "y": 3839,
+   "w": 219,
+   "h": 253
+  },
+  "pozycja": [
+   -0.4192,
+   -3.71
+  ],
+  "kolejnosc": 3207,
+  "ppu": 300,
+  "source": "Assets\\Art\\Mapa\\Obiekty\\mapa_obiekty_1.png",
+  "alpha": {
+   "0": 21997,
+   "128": 1227,
+   "255": 32183
+  }
+ },
+ {
+  "id": "tab-5",
+  "liczba": "5",
+  "pivot": {
+   "x": 0.542995,
+   "y": 0.008197
+  },
+  "rect": {
+   "x": 913,
+   "y": 3287,
+   "w": 217,
+   "h": 244
+  },
+  "pozycja": [
+   2.1511,
+   -2.64
+  ],
+  "kolejnosc": 3100,
+  "ppu": 300,
+  "source": "Assets\\Art\\Mapa\\Obiekty\\mapa_obiekty_1.png",
+  "alpha": {
+   "0": 21311,
+   "128": 1438,
+   "255": 30199
+  }
+ },
+ {
+  "id": "tab-8",
+  "liczba": "8",
+  "pivot": {
+   "x": 0.484695,
+   "y": 0.004032
+  },
+  "rect": {
+   "x": 445,
+   "y": 3283,
+   "w": 213,
+   "h": 248
+  },
+  "pozycja": [
+   2.1858,
+   3.47
+  ],
+  "kolejnosc": 2489,
+  "ppu": 300,
+  "source": "Assets\\Art\\Mapa\\Obiekty\\mapa_obiekty_1.png",
+  "alpha": {
+   "0": 24260,
+   "128": 1319,
+   "255": 27245
+  }
+ },
+ {
+  "id": "tab-9",
+  "liczba": "9",
+  "pivot": {
+   "x": 0.642222,
+   "y": 0.00678
+  },
+  "rect": {
+   "x": 2043,
+   "y": 3797,
+   "w": 225,
+   "h": 295
+  },
+  "pozycja": [
+   -2.73,
+   4.62
+  ],
+  "kolejnosc": 2374,
+  "ppu": 300,
+  "source": "Assets\\Art\\Mapa\\Obiekty\\mapa_obiekty_1.png",
+  "alpha": {
+   "0": 33888,
+   "128": 1309,
+   "255": 31178
+  }
+ },
+ {
+  "id": "tab-10",
+  "liczba": "10",
+  "pivot": {
+   "x": 0.477311,
+   "y": 0.007722
+  },
+  "rect": {
+   "x": 3517,
+   "y": 3833,
+   "w": 238,
+   "h": 259
+  },
+  "pozycja": [
+   -3.273,
+   0.72
+  ],
+  "kolejnosc": 2764,
+  "ppu": 300,
+  "source": "Assets\\Art\\Mapa\\Obiekty\\mapa_obiekty_1.png",
+  "alpha": {
+   "0": 20371,
+   "128": 881,
+   "255": 40390
+  }
+ },
+ {
+  "id": "tab-12",
+  "liczba": "12",
+  "pivot": {
+   "x": 0.719027,
+   "y": 0.00639
+  },
+  "rect": {
+   "x": 1545,
+   "y": 3779,
+   "w": 226,
+   "h": 313
+  },
+  "pozycja": [
+   2.03,
+   6.44
+  ],
+  "kolejnosc": 2192,
+  "ppu": 300,
+  "source": "Assets\\Art\\Mapa\\Obiekty\\mapa_obiekty_1.png",
+  "alpha": {
+   "0": 28295,
+   "128": 828,
+   "255": 41615
+  }
+ },
+ {
+  "id": "tab-13",
+  "liczba": "13",
+  "pivot": {
+   "x": 0.478265,
+   "y": 0.0
+  },
+  "rect": {
+   "x": 3763,
+   "y": 3839,
+   "w": 219,
+   "h": 253
+  },
+  "pozycja": [
+   2.7508,
+   -9.24
+  ],
+  "kolejnosc": 3760,
+  "ppu": 300,
+  "source": "Assets\\Art\\Mapa\\Polana\\tabliczka_13.png",
+  "alpha": {
+   "0": 23224,
+   "255": 32183
+  }
+ },
+ {
+  "id": "tab-15",
+  "liczba": "15",
+  "pivot": {
+   "x": 0.477854,
+   "y": 0.008403
+  },
+  "rect": {
+   "x": 1138,
+   "y": 3293,
+   "w": 219,
+   "h": 238
+  },
+  "pozycja": [
+   1.6005,
+   -5.38
+  ],
+  "kolejnosc": 3374,
+  "ppu": 300,
+  "source": "Assets\\Art\\Mapa\\Obiekty\\mapa_obiekty_1.png",
+  "alpha": {
+   "0": 21495,
+   "128": 1298,
+   "255": 29329
+  }
+ }
+]

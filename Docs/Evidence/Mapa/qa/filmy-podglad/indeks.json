@@ -1,0 +1,268 @@
+{
+  "source_directory": "C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\wt-mapa\\Logs\\MapaFilm-20261018-v7",
+  "method": "Thumbnail index of selected real Unity frames. Source PNG files are unchanged; crops retain their original 1:1 pixels.",
+  "source_size": [
+    1080,
+    2340
+  ],
+  "thumbnail_size": [
+    216,
+    468
+  ],
+  "frame_indices": [
+    0,
+    12,
+    24,
+    36,
+    55,
+    75,
+    89
+  ],
+  "contact_sheets": [
+    "01-kepy-wiatr-indeks.png",
+    "02-npc-nogi-powitanie-indeks.png",
+    "03-sadzenie-pop-indeks.png",
+    "04-panel-zakup-indeks.png"
+  ],
+  "crops_1_to_1": [
+    {
+      "file": "04-panel-miejsca-15-1to1.png",
+      "source": "C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\wt-mapa\\Logs\\MapaFilm-20261018-v7\\04-panel-zakup\\frame_0015.png",
+      "frame": 15,
+      "box": [
+        0,
+        380,
+        1080,
+        870
+      ],
+      "scale": 1
+    },
+    {
+      "file": "04-dolny-hud-15-1to1.png",
+      "source": "C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\wt-mapa\\Logs\\MapaFilm-20261018-v7\\04-panel-zakup\\frame_0015.png",
+      "frame": 15,
+      "box": [
+        0,
+        1850,
+        1080,
+        2340
+      ],
+      "scale": 1
+    },
+    {
+      "file": "04-panel-miejsca-40-1to1.png",
+      "source": "C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\wt-mapa\\Logs\\MapaFilm-20261018-v7\\04-panel-zakup\\frame_0040.png",
+      "frame": 40,
+      "box": [
+        0,
+        380,
+        1080,
+        870
+      ],
+      "scale": 1
+    },
+    {
+      "file": "04-dolny-hud-40-1to1.png",
+      "source": "C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\wt-mapa\\Logs\\MapaFilm-20261018-v7\\04-panel-zakup\\frame_0040.png",
+      "frame": 40,
+      "box": [
+        0,
+        1850,
+        1080,
+        2340
+      ],
+      "scale": 1
+    },
+    {
+      "file": "04-panel-miejsca-60-1to1.png",
+      "source": "C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\wt-mapa\\Logs\\MapaFilm-20261018-v7\\04-panel-zakup\\frame_0060.png",
+      "frame": 60,
+      "box": [
+        0,
+        380,
+        1080,
+        870
+      ],
+      "scale": 1
+    },
+    {
+      "file": "04-dolny-hud-60-1to1.png",
+      "source": "C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\wt-mapa\\Logs\\MapaFilm-20261018-v7\\04-panel-zakup\\frame_0060.png",
+      "frame": 60,
+      "box": [
+        0,
+        1850,
+        1080,
+        2340
+      ],
+      "scale": 1
+    },
+    {
+      "file": "04-panel-miejsca-80-1to1.png",
+      "source": "C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\wt-mapa\\Logs\\MapaFilm-20261018-v7\\04-panel-zakup\\frame_0080.png",
+      "frame": 80,
+      "box": [
+        0,
+        380,
+        1080,
+        870
+      ],
+      "scale": 1
+    },
+    {
+      "file": "04-dolny-hud-80-1to1.png",
+      "source": "C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\wt-mapa\\Logs\\MapaFilm-20261018-v7\\04-panel-zakup\\frame_0080.png",
+      "frame": 80,
+      "box": [
+        0,
+        1850,
+        1080,
+        2340
+      ],
+      "scale": 1
+    },
+    {
+      "file": "01-kepa-szczyty-1to1.png",
+      "source": "C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\wt-mapa\\Logs\\MapaFilm-20261018-v7\\01-kepy-wiatr\\frame_0000.png",
+      "frame": 0,
+      "box": [
+        350,
+        940,
+        750,
+        1460
+      ],
+      "scale": 1,
+      "sha256_source": "5362359f81e3c4caa0dbbdc5d262e67bcb6f24a9accf811fb1ad7fe287543bc8"
+    },
+    {
+      "file": "01-kepa-szczyty-1to1.png",
+      "source": "C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\wt-mapa\\Logs\\MapaFilm-20261018-v7\\01-kepy-wiatr\\frame_0006.png",
+      "frame": 6,
+      "box": [
+        350,
+        940,
+        750,
+        1460
+      ],
+      "scale": 1,
+      "sha256_source": "87f3f5b30bc89a19af8ff3265d36c1b6dc611e8d8212cbb79f91b11910683661"
+    },
+    {
+      "file": "01-kepa-szczyty-1to1.png",
+      "source": "C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\wt-mapa\\Logs\\MapaFilm-20261018-v7\\01-kepy-wiatr\\frame_0016.png",
+      "frame": 16,
+      "box": [
+        350,
+        940,
+        750,
+        1460
+      ],
+      "scale": 1,
+      "sha256_source": "f24e867b82d501b8a0e1db1e56b2e55f016c4e1ac879703c8f66f5e237d99ea2"
+    },
+    {
+      "file": "02-nogi-1to1.png",
+      "source": "C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\wt-mapa\\Logs\\MapaFilm-20261018-v7\\02-npc-nogi-powitanie\\frame_0000.png",
+      "frame": 0,
+      "box": [
+        400,
+        850,
+        700,
+        1220
+      ],
+      "scale": 1,
+      "sha256_source": "69744f0264731a9354bf83122e833b5a407e131a233769a0de755fa1d0a98a64"
+    },
+    {
+      "file": "02-nogi-1to1.png",
+      "source": "C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\wt-mapa\\Logs\\MapaFilm-20261018-v7\\02-npc-nogi-powitanie\\frame_0012.png",
+      "frame": 12,
+      "box": [
+        400,
+        850,
+        700,
+        1220
+      ],
+      "scale": 1,
+      "sha256_source": "e2bbaec9241c076f4c82ae291b3027e46687142208a16ec90bbb60892702271d"
+    },
+    {
+      "file": "02-nogi-1to1.png",
+      "source": "C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\wt-mapa\\Logs\\MapaFilm-20261018-v7\\02-npc-nogi-powitanie\\frame_0036.png",
+      "frame": 36,
+      "box": [
+        400,
+        850,
+        700,
+        1220
+      ],
+      "scale": 1,
+      "sha256_source": "382bb06cbe60177c44c10db274b276bdcf82c1c9f386e2acb58672b80893545c"
+    },
+    {
+      "file": "02-nogi-1to1.png",
+      "source": "C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\wt-mapa\\Logs\\MapaFilm-20261018-v7\\02-npc-nogi-powitanie\\frame_0055.png",
+      "frame": 55,
+      "box": [
+        400,
+        850,
+        700,
+        1220
+      ],
+      "scale": 1,
+      "sha256_source": "a1e0dadcb5c096757cb977849a4cb44a360445466e75c8be03837fe395f48f23"
+    },
+    {
+      "file": "02-nogi-1to1.png",
+      "source": "C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\wt-mapa\\Logs\\MapaFilm-20261018-v7\\02-npc-nogi-powitanie\\frame_0075.png",
+      "frame": 75,
+      "box": [
+        400,
+        850,
+        700,
+        1220
+      ],
+      "scale": 1,
+      "sha256_source": "7810068f70ca26701712fccd12f91ea79bf786311953094cd9499de7a8c7cb09"
+    },
+    {
+      "file": "02-nogi-1to1.png",
+      "source": "C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\wt-mapa\\Logs\\MapaFilm-20261018-v7\\02-npc-nogi-powitanie\\frame_0089.png",
+      "frame": 89,
+      "box": [
+        400,
+        850,
+        700,
+        1220
+      ],
+      "scale": 1,
+      "sha256_source": "782858972da2178ce8ad6c16118f9ae78b3117fc6beba70940a6719ef07bbf01"
+    },
+    {
+      "file": "04-monety-42-48-1to1.png",
+      "source": "C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\wt-mapa\\Logs\\MapaFilm-20261018-v7\\04-panel-zakup\\frame_0042.png",
+      "frame": 42,
+      "box": [
+        140,
+        180,
+        940,
+        1100
+      ],
+      "scale": 1,
+      "sha256_source": "b122b746756575ddf4850d328b5f65fdcd4ea88658f8ddb0a71d211d45abb8a5"
+    },
+    {
+      "file": "04-monety-42-48-1to1.png",
+      "source": "C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\wt-mapa\\Logs\\MapaFilm-20261018-v7\\04-panel-zakup\\frame_0048.png",
+      "frame": 48,
+      "box": [
+        140,
+        180,
+        940,
+        1100
+      ],
+      "scale": 1,
+      "sha256_source": "fae549905fc5800e1f232f1afeea3bf7d02b0921949d90ef8a4a0ffc92b320cb"
+    }
+  ]
+}

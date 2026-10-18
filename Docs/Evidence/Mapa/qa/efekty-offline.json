@@ -1,0 +1,39 @@
+{
+ "tryb": "offline",
+ "ryba": {
+  "proby": 3535,
+  "poza_woda": 0,
+  "trasa_px": [
+   [
+    850,
+    1244
+   ],
+   [
+    858,
+    1264
+   ]
+  ]
+ },
+ "szklo": [
+  {
+   "id": "szklarnia-drewniana",
+   "maska_px": 1901,
+   "poza_alfa": 0,
+   "poza_szyba": 0
+  },
+  {
+   "id": "tunel-foliowy",
+   "maska_px": 2701,
+   "poza_alfa": 0,
+   "poza_szyba": 0
+  },
+  {
+   "id": "oranzeria",
+   "maska_px": 593,
+   "poza_alfa": 0,
+   "poza_szyba": 0
+  }
+ ],
+ "zastrzezenie": "C# i shadery wymagaja kompilacji i odbioru w Unity; maski sprawdzone na PNG, przed ASTC.",
+ "crlf": true
+}

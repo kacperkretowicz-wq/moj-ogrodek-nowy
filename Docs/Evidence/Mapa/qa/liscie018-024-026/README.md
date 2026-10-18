@@ -1,0 +1,1 @@
+Lokalne zachowaj dla lisciaste018/024/026 po przegladzie jasnych lisci i owocu. Pliki kandydat-* dokumentuja zatwierdzony wariant offline przed eksportem, nie render Unity. Aktualne rzeczywiste alfy, hashe i kadry miejsc sa w ../wyciecia-po/raport.json. Reguly maja guardy box. To nie jest odbior calego grupowania fizycznych drzew.

@@ -13,36 +13,53 @@ public class MapaGraTests
 {
     const string Klucz = "MojOgrodek.ValidationSavePath";
     string poprzedni, katalog;
+    GameObject scenariusz;
+    const string AudioPref = "MojOgrodek.Validation.AudioEnabled", HapticPref = "MojOgrodek.Validation.HapticsEnabled";
+    bool byloAudio, bylaHaptyka;
+    int stareAudio, staraHaptyka;
 
     [SetUp]
     public void SetUp()
     {
 #if UNITY_EDITOR
         poprzedni = UnityEditor.SessionState.GetString(Klucz, "");
+        byloAudio = PlayerPrefs.HasKey(AudioPref); bylaHaptyka = PlayerPrefs.HasKey(HapticPref);
+        stareAudio = PlayerPrefs.GetInt(AudioPref); staraHaptyka = PlayerPrefs.GetInt(HapticPref);
         katalog = Path.Combine(Path.GetTempPath(), "Ogrodek-Mapa-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(katalog);
         UnityEditor.SessionState.SetString(Klucz, Path.Combine(katalog, "save.json"));
 #endif
     }
 
-    [TearDown]
-    public void TearDown()
+    [UnityTearDown]
+    public IEnumerator TearDown()
     {
+        if (scenariusz) UnityEngine.Object.Destroy(scenariusz);
+        yield return null;
 #if UNITY_EDITOR
         UnityEditor.SessionState.SetString(Klucz, poprzedni ?? "");
+        if (byloAudio) PlayerPrefs.SetInt(AudioPref, stareAudio); else PlayerPrefs.DeleteKey(AudioPref);
+        if (bylaHaptyka) PlayerPrefs.SetInt(HapticPref, staraHaptyka); else PlayerPrefs.DeleteKey(HapticPref);
+        PlayerPrefs.Save();
 #endif
     }
 
     [UnityTest]
+    // Zewnetrzne 180 s NUnit przerwalo ukonczony capture (172.78 s + load).
+    // Techniczny limit runnera obejmuje load/teardown; wewnetrzne limity nadal wynosza 150/300 s.
+    [Timeout(360000)]
     public IEnumerator ScenariuszGraczaNaMapie()
     {
         var load = SceneManager.LoadSceneAsync("MapaOgrodu", LoadSceneMode.Single);
         yield return load;
         var typ = AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("Ember.Mapa.MapaScenariusz")).First(t => t != null);
-        var go = new GameObject("Scenariusz testu");
-        var sc = (MonoBehaviour)go.AddComponent(typ);
+        scenariusz = new GameObject("Scenariusz testu");
+        var sc = (MonoBehaviour)scenariusz.AddComponent(typ);
         var gotowe = typ.GetProperty("Gotowe");
-        float limit = Time.realtimeSinceStartup + 150f;
+        var argumenty = Environment.GetCommandLineArgs();
+        int filmArg = Array.IndexOf(argumenty, "-mapaFilmDir");
+        // Zmierzony zapis 360 PNG przekroczyl 150 s; dodatkowy czas dotyczy tylko dowodow filmowych.
+        float limit = Time.realtimeSinceStartup + (filmArg >= 0 && filmArg + 1 < argumenty.Length ? 300f : 150f);
         while (!(bool)gotowe.GetValue(sc) && Time.realtimeSinceStartup < limit) yield return null;
         string raport = (string)typ.GetProperty("Raport").GetValue(sc);
         Debug.Log("Mapa: scenariusz\n" + raport);

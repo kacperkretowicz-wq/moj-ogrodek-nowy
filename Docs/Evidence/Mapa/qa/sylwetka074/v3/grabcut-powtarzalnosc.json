@@ -1,0 +1,61 @@
+{
+ "seed": 17,
+ "kontrole": [
+  {
+   "nazwa": "swierk_02",
+   "powtorzenie_zgodne": true
+  },
+  {
+   "nazwa": "swierk_03",
+   "powtorzenie_zgodne": true
+  },
+  {
+   "nazwa": "swierk_04",
+   "powtorzenie_zgodne": true
+  },
+  {
+   "nazwa": "swierk_05",
+   "powtorzenie_zgodne": true
+  },
+  {
+   "nazwa": "swierk_06",
+   "powtorzenie_zgodne": true
+  },
+  {
+   "nazwa": "swierk_07",
+   "powtorzenie_zgodne": true
+  },
+  {
+   "nazwa": "swierk_08",
+   "powtorzenie_zgodne": true
+  },
+  {
+   "nazwa": "drzewo_kwitnace_rozowe",
+   "powtorzenie_zgodne": true
+  },
+  {
+   "nazwa": "drzewo_kwitnace_biale",
+   "powtorzenie_zgodne": true
+  },
+  {
+   "nazwa": "jablon_01",
+   "powtorzenie_zgodne": true
+  },
+  {
+   "nazwa": "jablon_02",
+   "powtorzenie_zgodne": true
+  },
+  {
+   "nazwa": "drzewo_lisciaste_01",
+   "powtorzenie_zgodne": true
+  },
+  {
+   "nazwa": "drzewo_lisciaste_02",
+   "powtorzenie_zgodne": true
+  },
+  {
+   "nazwa": "drzewo_lisciaste_03",
+   "powtorzenie_zgodne": true
+  }
+ ]
+}

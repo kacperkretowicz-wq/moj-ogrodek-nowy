@@ -60,6 +60,16 @@ namespace Ember.Mapa
         Button dymekPrzycisk;
         float dymekWiek;
         int dymekRabata = -1;
+        float kolejnaAkcja;
+        SpriteRenderer[] ikonyStanu;
+        string[] celeRabat;
+        LineRenderer wskazowka;
+        Material materialWskazowki;
+        MapaMiejsce pierwszaPara;
+        readonly Dictionary<string, MapaMiejsce> miejscaPoId = new Dictionary<string, MapaMiejsce>();
+        public string WskazanyCel { get; private set; }
+        public int WidoczneIkonyStanu { get; private set; }
+        public Sprite IkonaStanu(int indeks) => ikonyStanu != null && indeks >= 0 && indeks < ikonyStanu.Length && ikonyStanu[indeks] && ikonyStanu[indeks].enabled ? ikonyStanu[indeks].sprite : null;
 
         void Awake()
         {
@@ -68,6 +78,8 @@ namespace Ember.Mapa
             foreach (var r in rabaty) if (r) poIndeksie[r.indeks] = r;
             foreach (var s in slabe) if (s != null && s.sprite && !string.IsNullOrEmpty(s.gatunek)) slabaPoGatunku[s.gatunek] = s.sprite;
             dotyk = GetComponent<MapaDotyk>();
+            foreach (var m in GetComponentsInChildren<MapaMiejsce>(true)) miejscaPoId[m.id] = m;
+            miejscaPoId.TryGetValue("m01", out pierwszaPara);
             // Rabaty poza grą (do czasu podpięcia) pokazują obrazek zdjęcia.
             foreach (var r in rabaty) if (r && r.ziemia) r.ziemia.enabled = false;
         }
@@ -75,6 +87,7 @@ namespace Ember.Mapa
         void OnDestroy()
         {
             if (Instancja == this) Instancja = null;
+            if (materialWskazowki) Destroy(materialWskazowki);
         }
 
         IEnumerator Start()
@@ -153,6 +166,7 @@ namespace Ember.Mapa
             for (int i = 0; i < stareRabaty.Length; i++) stareRabaty[i] = Kopia(ogrod.beds[i]);
             Przypnij();
             ZbudujDymek();
+            ZbudujWskazniki();
 
             Gotowa = true;
             Podlaczono?.Invoke();
@@ -315,6 +329,14 @@ namespace Ember.Mapa
             var g = Ogrod;
             var o = m ? m.Nastepna : null;
             if (!g || o == null) { komunikat = "Nie ma czego kupić."; return false; }
+            if (Kupione(o)) { komunikat = "To miejsce jest już Twoje."; return false; }
+            if (o.rodzaj != "para")
+                foreach (string id in m.wymagaMiejsc)
+                {
+                    bool gotowe = miejscaPoId.TryGetValue(id, out var wymagane);
+                    if (gotowe) foreach (var oferta in wymagane.oferty) if (!Kupione(oferta)) { gotowe = false; break; }
+                    if (!gotowe) { komunikat = "Najpierw odblokuj: " + (wymagane ? wymagane.nazwa : id) + "."; return false; }
+                }
             if (Mathf.Max(1, g.WisdomLevel) < o.stopien) { komunikat = "Potrzebny stopień " + o.stopien + "."; return false; }
             if (g.IsWorking) { komunikat = "Poczekaj, aż pielęgnacja się skończy."; return false; }
             if (o.rodzaj == "para")
@@ -331,7 +353,7 @@ namespace Ember.Mapa
                     Przypnij();
                 }
                 komunikat = g.expansion.LastResult;
-                if (ok) { WykonaneAkcje++; Dzwieki?.Touch(); }
+                if (ok) { WykonaneAkcje++; Dzwieki?.PurchaseConfirmed(); }
                 ZmianaStanu?.Invoke();
                 return ok;
             }
@@ -344,6 +366,7 @@ namespace Ember.Mapa
             g.RefreshState();
             komunikat = "Odblokowano: " + o.nazwa + ".";
             WykonaneAkcje++;
+            Dzwieki?.PurchaseConfirmed();
             ZmianaStanu?.Invoke();
             return true;
         }
@@ -358,7 +381,7 @@ namespace Ember.Mapa
         public void Bujnij(Transform t)
         {
             if (dotyk) dotyk.Bujnij(t);
-            Dzwieki?.Touch();
+            Dzwieki?.TouchMaterial(GardenAudioMaterial.Wood);
         }
 
         // --- Dotyk na mapie ---
@@ -371,6 +394,14 @@ namespace Ember.Mapa
             foreach (var r in rabaty)
                 if (r && r.Zawiera(p) && (!best || r.Kolejnosc > best.Kolejnosc)) best = r;
             return best;
+        }
+
+        // Read-only arbitration: repeated care/object taps take priority over background zoom.
+        public bool CzyPriorytetDotyku(Vector2 p)
+        {
+            var r = RabataW(p);
+            return (Gotowa && Ogrod && r && r.Aktywna && r.indeks < Ogrod.beds.Length)
+                || (dotyk && dotyk.CzyTrafia(p));
         }
 
         // true = dotyk obsłużony (rabata, drzewo, postać); false = panel miejsca.
@@ -415,20 +446,25 @@ namespace Ember.Mapa
         public void Akcja()
         {
             var g = Ogrod;
-            if (!g || g.IsWorking) return;
+            if (!g || g.IsWorking || Time.unscaledTime < kolejnaAkcja) return;
             int i = g.SelectedBed;
             var rodzaj = Nastepna(i);
+            if (rodzaj == Rodzaj.Brak) return;
+            kolejnaAkcja = Time.unscaledTime + 0.18f;
+            bool posadzona = g.state.plants[i].planted;
+            float wilgotnosc = g.state.plants[i].moisture;
+            int zbiory = g.state.harvests;
             var r = Rabata(i);
             switch (rodzaj)
             {
                 case Rodzaj.Posadz: g.HarvestSelected(); break;
                 case Rodzaj.Zbierz: g.HarvestSelected(); break;
-                case Rodzaj.Odsacz: g.DrainSelected(); Dzwieki?.Touch(); break;
+                case Rodzaj.Odsacz: g.DrainSelected(); break;
                 case Rodzaj.Podlej: g.WaterSelected(); break;
                 case Rodzaj.Rosnie: g.Status("Rośnie i ma dość wody. Wróć, gdy zakwitnie."); break;
             }
             if (r) r.Bujnij(rodzaj == Rodzaj.Zbierz ? 1.4f : 1f);
-            WykonaneAkcje++;
+            if (g.IsWorking || posadzona != g.state.plants[i].planted || wilgotnosc != g.state.plants[i].moisture || zbiory != g.state.harvests) WykonaneAkcje++;
             dymekWiek = 0f;
             ZmianaStanu?.Invoke();
         }
@@ -538,6 +574,98 @@ namespace Ember.Mapa
             }
         }
 
+        void ZbudujWskazniki()
+        {
+            ikonyStanu = new SpriteRenderer[rabaty.Length];
+            celeRabat = new string[rabaty.Length];
+            for (int i = 0; i < ikonyStanu.Length; i++)
+            {
+                var go = new GameObject("Stan rabaty " + i);
+                go.transform.SetParent(transform, false);
+                ikonyStanu[i] = go.AddComponent<SpriteRenderer>();
+                ikonyStanu[i].sortingOrder = 5100;
+                ikonyStanu[i].enabled = false;
+                celeRabat[i] = "rabata-" + i;
+            }
+            var strzalka = new GameObject("Wskazowka Kroniki", typeof(LineRenderer));
+            strzalka.transform.SetParent(transform, false);
+            wskazowka = strzalka.GetComponent<LineRenderer>();
+            materialWskazowki = new Material(Shader.Find("Sprites/Default"));
+            wskazowka.sharedMaterial = materialWskazowki;
+            wskazowka.useWorldSpace = true;
+            wskazowka.positionCount = 5;
+            wskazowka.numCapVertices = 3;
+            wskazowka.numCornerVertices = 3;
+            wskazowka.sortingOrder = 5200;
+            wskazowka.startColor = wskazowka.endColor = new Color(1f, 0.9f, 0.55f);
+            wskazowka.enabled = false;
+        }
+
+        void OdswiezWskazniki()
+        {
+            if (!cam || ikonyStanu == null) return;
+            var g = Ogrod;
+            bool arkusz = g.sheet && g.sheet.activeSelf;
+            WidoczneIkonyStanu = 0;
+            for (int i = 0; i < ikonyStanu.Length; i++)
+            {
+                var sr = ikonyStanu[i];
+                var r = Rabata(i);
+                bool widac = !arkusz && cam.orthographicSize >= 6f && r && r.Aktywna && i < g.state.plants.Length && g.state.plants[i].planted;
+                var rodzaj = widac ? Nastepna(i) : Rodzaj.Brak;
+                Sprite s = rodzaj == Rodzaj.Podlej || rodzaj == Rodzaj.Odsacz ? g.dropSprite : rodzaj == Rodzaj.Zbierz ? g.carePointSprite : widac ? IkonaAkcji(Rodzaj.Rosnie, i) : null;
+                sr.enabled = widac && s;
+                if (!sr.enabled) continue;
+                sr.sprite = s;
+                float wys = 60f * cam.orthographicSize * 2f / Mathf.Max(1, cam.pixelHeight);
+                sr.transform.localScale = Vector3.one * (wys / Mathf.Max(0.01f, s.bounds.size.y));
+                sr.transform.position = new Vector3(r.Srodek.x, r.Gora + wys * 0.65f, 0);
+                WidoczneIkonyStanu++;
+            }
+            WskazanyCel = null;
+            Vector2 cel = Vector2.zero;
+            if (!arkusz && !g.IsWorking && g.story)
+            {
+                // Pierwszy zbior prowadzi do realnej oferty rozbudowy, z tej samej ekonomii.
+                if (g.state.harvests > 0 && g.beds.Length == 6 && pierwszaPara && pierwszaPara.Stan == MapaStan.DoKupienia && g.state.coins >= 40)
+                {
+                    WskazanyCel = "m01";
+                    cel = pierwszaPara.tabliczka ? (Vector2)pierwszaPara.tabliczka.bounds.max + Vector2.left * pierwszaPara.tabliczka.bounds.extents.x : pierwszaPara.obszar.center;
+                }
+                else
+                {
+                    var rozdzial = g.story.Current;
+                    if (rozdzial?.tasks != null)
+                        for (int t = 0; t < rozdzial.tasks.Length && WskazanyCel == null; t++)
+                        {
+                            if (g.story.TaskProgress(t) >= rozdzial.tasks[t].count) continue;
+                            string rodzaj = rozdzial.tasks[t].kind;
+                            for (int i = 0; i < g.beds.Length; i++)
+                            {
+                                var r = Rabata(i);
+                                var akcja = Nastepna(i);
+                                if (!r || !r.Aktywna) continue;
+                                bool pasuje = rodzaj == "plant" ? akcja == Rodzaj.Posadz : rodzaj == "water" ? akcja == Rodzaj.Podlej : rodzaj == "harvest" && akcja == Rodzaj.Zbierz;
+                                if (!pasuje) continue;
+                                WskazanyCel = celeRabat[i];
+                                cel = new Vector2(r.Srodek.x, r.Gora);
+                                break;
+                            }
+                        }
+                }
+            }
+            wskazowka.enabled = WskazanyCel != null;
+            if (!wskazowka.enabled) return;
+            float skala = Mathf.Clamp(cam.orthographicSize / 4.3f, 0.7f, 2f);
+            cel.y += (0.12f + Mathf.Sin(Time.unscaledTime * 4f) * 0.035f) * skala;
+            wskazowka.widthMultiplier = 0.035f * skala;
+            wskazowka.SetPosition(0, cel + Vector2.up * 0.32f * skala);
+            wskazowka.SetPosition(1, cel);
+            wskazowka.SetPosition(2, cel + new Vector2(-0.1f, 0.12f) * skala);
+            wskazowka.SetPosition(3, cel);
+            wskazowka.SetPosition(4, cel + new Vector2(0.1f, 0.12f) * skala);
+        }
+
         void LateUpdate()
         {
             if (!Gotowa || !Ogrod) return;
@@ -560,6 +688,7 @@ namespace Ember.Mapa
                 suche[i] = sucha;
             }
             OdswiezDymek();
+            OdswiezWskazniki();
         }
 
         void OdswiezDymek()
@@ -596,7 +725,7 @@ namespace Ember.Mapa
             if (dymekTekst.text != napis) dymekTekst.text = napis;
             var ikona = IkonaAkcji(rodzaj, i);
             if (dymekIkona.sprite != ikona) { dymekIkona.sprite = ikona; dymekIkona.enabled = ikona; }
-            dymekPrzycisk.interactable = rodzaj != Rodzaj.Rosnie;
+            dymekPrzycisk.interactable = rodzaj != Rodzaj.Rosnie && Time.unscaledTime >= kolejnaAkcja;
         }
     }
 }

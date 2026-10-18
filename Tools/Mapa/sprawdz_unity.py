@@ -97,7 +97,8 @@ def main():
 
     # Atlas: internalID i prostokąty.
     atlas_ids = {}
-    for meta in list((ART / 'Obiekty').glob('*.png.meta')) + [ART / 'Las/mapa_las.png.meta']:
+    for meta in list((ART / 'Obiekty').glob('*.png.meta')) + [ART / 'Las/mapa_las.png.meta',
+                                                                            ART / 'Polana/tabliczki_bez_liczb.png.meta']:
         d = yaml.load(meta.read_text(encoding='utf-8'), Loader=Loader)['TextureImporter']
         img = cv2.imread(str(meta.with_suffix('')), cv2.IMREAD_UNCHANGED)
         h, w = img.shape[:2]

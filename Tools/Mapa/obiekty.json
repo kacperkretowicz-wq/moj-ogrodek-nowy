@@ -926,5 +926,734 @@
   {"id": "halina", "wzor": "Pani Halina", "punkty": [[600, 330], [470, 560], [400, 805]]},
   {"id": "basia", "wzor": "Basia", "punkty": [[330, 815], [300, 520]]},
   {"id": "zdzislaw", "wzor": "Pan Zdzisław", "punkty": [[640, 985], [830, 1005]]}
- ]
+ ],
+ "wyciecia_qa": {
+  "drzewo-lisciaste-084": {
+   "box": [
+    197,
+    230,
+    274,
+    289
+   ],
+   "tryb": "podloze",
+   "powod": "QA 2026-10-18: płat drogi/trawy między roślinami, nie korona; przegląd alfa i kontekstu źródła."
+  },
+  "drzewo-lisciaste-098": {
+   "box": [
+    290,
+    270,
+    327,
+    308
+   ],
+   "tryb": "podloze",
+   "powod": "QA 2026-10-18: płat drogi/trawy między roślinami, nie korona; przegląd alfa i kontekstu źródła."
+  },
+  "drzewo-lisciaste-136": {
+   "box": [
+    776,
+    383,
+    835,
+    419
+   ],
+   "tryb": "podloze",
+   "powod": "QA 2026-10-18: płat drogi/trawy między roślinami, nie korona; przegląd alfa i kontekstu źródła."
+  },
+  "drzewo-lisciaste-139": {
+   "box": [
+    824,
+    400,
+    878,
+    436
+   ],
+   "tryb": "podloze",
+   "powod": "QA 2026-10-18: płat drogi/trawy między roślinami, nie korona; przegląd alfa i kontekstu źródła."
+  },
+  "drzewo-lisciaste-183": {
+   "box": [
+    280,
+    546,
+    338,
+    562
+   ],
+   "tryb": "podloze",
+   "powod": "QA 2026-10-18: płat drogi/trawy między roślinami, nie korona; przegląd alfa i kontekstu źródła."
+  },
+  "drzewo-lisciaste-191": {
+   "box": [
+    869,
+    579,
+    883,
+    588
+   ],
+   "tryb": "podloze",
+   "powod": "QA 2026-10-18: płat drogi/trawy między roślinami, nie korona; przegląd alfa i kontekstu źródła."
+  },
+  "drzewo-lisciaste-261": {
+   "box": [
+    83,
+    929,
+    107,
+    977
+   ],
+   "tryb": "podloze",
+   "powod": "QA 2026-10-18: płat drogi/trawy między roślinami, nie korona; przegląd alfa i kontekstu źródła."
+  },
+  "drzewo-lisciaste-344": {
+   "box": [
+    254,
+    1224,
+    277,
+    1280
+   ],
+   "tryb": "podloze",
+   "powod": "QA 2026-10-18: płat drogi/trawy między roślinami, nie korona; przegląd alfa i kontekstu źródła."
+  },
+  "drzewo-lisciaste-363": {
+   "box": [
+    426,
+    1313,
+    449,
+    1326
+   ],
+   "tryb": "podloze",
+   "powod": "QA 2026-10-18: płat drogi/trawy między roślinami, nie korona; przegląd alfa i kontekstu źródła."
+  },
+  "drzewo-lisciaste-433": {
+   "box": [
+    713,
+    1595,
+    742,
+    1623
+   ],
+   "tryb": "podloze",
+   "powod": "QA 2026-10-18: płat drogi/trawy między roślinami, nie korona; przegląd alfa i kontekstu źródła."
+  },
+  "drzewo-lisciaste-006": {
+   "box": [
+    213,
+    0,
+    250,
+    29
+   ],
+   "tryb": "zachowaj",
+   "powod": "QA 2026-10-18: jasna korona przypomina trawę; próg koloru niszczyłby liście."
+  },
+  "drzewo-lisciaste-016": {
+   "box": [
+    899,
+    0,
+    934,
+    35
+   ],
+   "tryb": "zachowaj",
+   "powod": "QA 2026-10-18: jasna korona przypomina trawę; próg koloru niszczyłby liście."
+  },
+  "drzewo-lisciaste-018": {
+   "box": [
+    564,
+    19,
+    647,
+    77
+   ],
+   "tryb": "zachowaj",
+   "powod": "QA 2026-10-18: rzeczywiste jasne liście i owoc; model koloru błędnie oddawał je podłożu. Przegląd źródła i alfa 018/024/026."
+  },
+  "drzewo-lisciaste-022": {
+   "box": [
+    903,
+    29,
+    941,
+    62
+   ],
+   "tryb": "zachowaj",
+   "powod": "QA 2026-10-18: jasna korona przypomina trawę; próg koloru niszczyłby liście."
+  },
+  "drzewo-lisciaste-024": {
+   "box": [
+    560,
+    37,
+    633,
+    87
+   ],
+   "tryb": "zachowaj",
+   "powod": "QA 2026-10-18: rzeczywiste jasne liście i owoc; model koloru błędnie oddawał je podłożu. Przegląd źródła i alfa 018/024/026."
+  },
+  "drzewo-lisciaste-026": {
+   "box": [
+    631,
+    44,
+    668,
+    76
+   ],
+   "tryb": "zachowaj",
+   "powod": "QA 2026-10-18: rzeczywiste jasne liście i owoc; model koloru błędnie oddawał je podłożu. Przegląd źródła i alfa 018/024/026."
+  },
+  "drzewo-lisciaste-109": {
+   "box": [
+    444,
+    305,
+    488,
+    342
+   ],
+   "tryb": "kontur",
+   "powod": "QA 2026-10-18: ręczny kontur jasnych liści/kwietnych kamieni w dolnej części segmentu; górny płat trawy oddany podłożu bez klasyfikacji koloru rośliny.",
+   "poly": [
+    [
+     444,
+     326
+    ],
+    [
+     448,
+     323
+    ],
+    [
+     454,
+     326
+    ],
+    [
+     459,
+     326
+    ],
+    [
+     463,
+     324
+    ],
+    [
+     468,
+     323
+    ],
+    [
+     476,
+     324
+    ],
+    [
+     481,
+     323
+    ],
+    [
+     486,
+     326
+    ],
+    [
+     483,
+     331
+    ],
+    [
+     475,
+     334
+    ],
+    [
+     470,
+     336
+    ],
+    [
+     467,
+     342
+    ],
+    [
+     444,
+     342
+    ]
+   ]
+  },
+  "drzewo-lisciaste-123": {
+   "box": [
+    734,
+    342,
+    796,
+    382
+   ],
+   "tryb": "kontur",
+   "powod": "QA 2026-10-18: osobne ręczne kontury dwóch żółtych kęp kwiatów, bez trawy między nimi i długiego paska pod świerkiem; kolor płatków nie decyduje o usuwaniu.",
+   "polys": [
+    [
+     [
+      734,
+      356
+     ],
+     [
+      739,
+      356
+     ],
+     [
+      743,
+      359
+     ],
+     [
+      741,
+      363
+     ],
+     [
+      742,
+      366
+     ],
+     [
+      740,
+      372
+     ],
+     [
+      734,
+      373
+     ]
+    ],
+    [
+     [
+      775,
+      353
+     ],
+     [
+      778,
+      351
+     ],
+     [
+      785,
+      350
+     ],
+     [
+      789,
+      352
+     ],
+     [
+      791,
+      355
+     ],
+     [
+      793,
+      359
+     ],
+     [
+      793,
+      363
+     ],
+     [
+      790,
+      368
+     ],
+     [
+      784,
+      370
+     ],
+     [
+      779,
+      368
+     ],
+     [
+      773,
+      366
+     ],
+     [
+      771,
+      363
+     ],
+     [
+      773,
+      359
+     ]
+    ]
+   ]
+  },
+  "drzewo-lisciaste-188": {
+   "box": [
+    0,
+    568,
+    32,
+    597
+   ],
+   "tryb": "zachowaj",
+   "powod": "QA 2026-10-18: jasna korona przypomina trawę; próg koloru niszczyłby liście."
+  },
+  "drzewo-lisciaste-262": {
+   "box": [
+    288,
+    930,
+    332,
+    984
+   ],
+   "tryb": "zachowaj",
+   "powod": "QA 2026-10-18: jasna korona przypomina trawę; próg koloru niszczyłby liście."
+  },
+  "drzewo-lisciaste-270": {
+   "box": [
+    0,
+    980,
+    34,
+    1008
+   ],
+   "tryb": "zachowaj",
+   "powod": "QA 2026-10-18: jasna korona przypomina trawę; próg koloru niszczyłby liście."
+  },
+  "drzewo-lisciaste-313": {
+   "box": [
+    0,
+    1125,
+    33,
+    1159
+   ],
+   "tryb": "zachowaj",
+   "powod": "QA 2026-10-18: jasna korona przypomina trawę; próg koloru niszczyłby liście."
+  },
+  "drzewo-lisciaste-437": {
+   "box": [
+    41,
+    1623,
+    84,
+    1665
+   ],
+   "tryb": "zachowaj",
+   "powod": "QA 2026-10-18: jasna korona przypomina trawę; próg koloru niszczyłby liście."
+  },
+  "drzewo-lisciaste-438": {
+   "box": [
+    130,
+    1628,
+    160,
+    1652
+   ],
+   "tryb": "zachowaj",
+   "powod": "QA 2026-10-18: jasna korona przypomina trawę; próg koloru niszczyłby liście."
+  },
+  "drzewo-lisciaste-443": {
+   "box": [
+    754,
+    1641,
+    798,
+    1672
+   ],
+   "tryb": "zachowaj",
+   "powod": "QA 2026-10-18: jasna korona przypomina trawę; próg koloru niszczyłby liście."
+  },
+  "drzewo-lisciaste-198": {
+   "box": [
+    864,
+    592,
+    892,
+    630
+   ],
+   "skala": 3,
+   "chronione_texele3": [
+    [
+     2673,
+     1797
+    ],
+    [
+     2674,
+     1797
+    ],
+    [
+     2673,
+     1798
+    ],
+    [
+     2674,
+     1798
+    ],
+    [
+     2673,
+     1799
+    ],
+    [
+     2674,
+     1799
+    ]
+   ],
+   "powod": "QA 2026-10-18: zatwierdzone 66 źródłowych texeli brzegu iglaka086, z zachowaniem pierwotnych ID198/207; reszta segmentów podlega zwykłemu czyszczeniu.",
+   "tryb": "automat"
+  },
+  "drzewo-lisciaste-207": {
+   "box": [
+    820,
+    629,
+    897,
+    704
+   ],
+   "skala": 3,
+   "chronione_texele3": [
+    [
+     2584,
+     1974
+    ],
+    [
+     2585,
+     1974
+    ],
+    [
+     2584,
+     1975
+    ],
+    [
+     2585,
+     1975
+    ],
+    [
+     2584,
+     1976
+    ],
+    [
+     2585,
+     1976
+    ],
+    [
+     2585,
+     1977
+    ],
+    [
+     2586,
+     1977
+    ],
+    [
+     2587,
+     1977
+    ],
+    [
+     2588,
+     1977
+    ],
+    [
+     2586,
+     1978
+    ],
+    [
+     2587,
+     1978
+    ],
+    [
+     2588,
+     1978
+    ],
+    [
+     2586,
+     1979
+    ],
+    [
+     2587,
+     1979
+    ],
+    [
+     2588,
+     1979
+    ],
+    [
+     2588,
+     1980
+    ],
+    [
+     2589,
+     1980
+    ],
+    [
+     2590,
+     1980
+    ],
+    [
+     2591,
+     1980
+    ],
+    [
+     2592,
+     1980
+    ],
+    [
+     2593,
+     1980
+    ],
+    [
+     2594,
+     1980
+    ],
+    [
+     2590,
+     1981
+    ],
+    [
+     2591,
+     1981
+    ],
+    [
+     2592,
+     1981
+    ],
+    [
+     2593,
+     1981
+    ],
+    [
+     2594,
+     1981
+    ],
+    [
+     2597,
+     1983
+    ],
+    [
+     2598,
+     1983
+    ],
+    [
+     2599,
+     1983
+    ],
+    [
+     2600,
+     1983
+    ],
+    [
+     2599,
+     1984
+    ],
+    [
+     2600,
+     1984
+    ],
+    [
+     2600,
+     1985
+    ],
+    [
+     2602,
+     1986
+    ],
+    [
+     2603,
+     1986
+    ],
+    [
+     2604,
+     1986
+    ],
+    [
+     2605,
+     1986
+    ],
+    [
+     2606,
+     1986
+    ],
+    [
+     2604,
+     1987
+    ],
+    [
+     2605,
+     1987
+    ],
+    [
+     2606,
+     1987
+    ],
+    [
+     2605,
+     1988
+    ],
+    [
+     2606,
+     1988
+    ],
+    [
+     2606,
+     1989
+    ],
+    [
+     2607,
+     1989
+    ],
+    [
+     2608,
+     1989
+    ],
+    [
+     2609,
+     1989
+    ],
+    [
+     2608,
+     1990
+    ],
+    [
+     2609,
+     1990
+    ],
+    [
+     2609,
+     1991
+    ],
+    [
+     2611,
+     1992
+    ],
+    [
+     2612,
+     1992
+    ],
+    [
+     2613,
+     1992
+    ],
+    [
+     2614,
+     1992
+    ],
+    [
+     2615,
+     1992
+    ],
+    [
+     2613,
+     1993
+    ],
+    [
+     2614,
+     1993
+    ],
+    [
+     2615,
+     1993
+    ]
+   ],
+   "powod": "QA 2026-10-18: zatwierdzone 66 źródłowych texeli brzegu iglaka086, z zachowaniem pierwotnych ID198/207; reszta segmentów podlega zwykłemu czyszczeniu.",
+   "tryb": "automat"
+  },
+  "dom-haliny": {
+   "box": [
+    620,
+    122,
+    836,
+    286
+   ],
+   "tryb": "droga_brzeg",
+   "poly": [
+    [
+     636,
+     268
+    ],
+    [
+     655,
+     268
+    ],
+    [
+     670,
+     274
+    ],
+    [
+     653,
+     278
+    ],
+    [
+     641,
+     276
+    ]
+   ],
+   "maks_udzial": 0.04,
+   "powod": "QA 2026-10-18: jasny plac pod gankiem; lokalna próbka (641,272), delta Lab <=12 tylko w polygonie pod schodkiem, limit 4%; białe nogi i ściany poza tą korektą.",
+   "kolor_drogi_bgr": [
+    145,
+    203,
+    250
+   ],
+   "probka_zdjecie": [
+    641,
+    272
+   ],
+   "promien_lab": 12
+  }
+ }
 }

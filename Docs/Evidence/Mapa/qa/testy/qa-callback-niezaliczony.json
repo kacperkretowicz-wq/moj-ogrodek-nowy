@@ -1,0 +1,12 @@
+{
+  "source": "Logs/UnityBatch/final-qa.log",
+  "accepted": false,
+  "cli_exit_code": 0,
+  "pngs": 27,
+  "missing_reference_exceptions": 27,
+  "should_run_behaviour": 0,
+  "shader_errors": 0,
+  "cause": "EditMode preview manually calls Awake, then reopens scene without explicit cleanup. Static Camera.onPreCull keeps destroyed MapaWiatr.",
+  "preserved_images": "Logs/MapaContinuation20261018/qa-efekty-z-wyjatkiem-callback",
+  "resolution": "Explicit preview cleanup + destroyed-target guard; repeat QA and tests required."
+}

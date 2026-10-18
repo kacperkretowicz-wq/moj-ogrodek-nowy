@@ -16,10 +16,9 @@ from common import ART, OBRAZ, PPU, SCALE, WORK, ensure, load_json, save_json
 
 GORA, DOL, BOK = 280, 280, 0            # pasy w pikselach zdjęcia (boki zbędne: telefon pokazuje pełną szerokość)
 W1, H1 = 941, 1672
-# Drzewa użyte w lesie i ich wagi losowania.
-SKLAD = [('swierk_01', 3), ('swierk_02', 3), ('swierk_03', 3), ('swierk_04', 3), ('swierk_06', 3), ('swierk_07', 2),
-         ('drzewo_lisciaste_02', 3), ('drzewo_lisciaste_03', 2), ('drzewo_lisciaste_01', 2),
-         ('jablon_01', 0.3), ('drzewo_kwitnace_rozowe', 0.3)]
+# Tylko kompletne sylwetki odebrane na magencie (18.10.2026).
+# Pozostale 12 PNG zostaje w bibliotece jako referencje; nie klonujemy ich w lesie.
+SKLAD = [('swierk_01', 3), ('swierk_04', 3), ('swierk_07', 2)]
 PAD = 4
 # Kolejność rysowania rzędu przykrywającego górną krawędź zdjęcia (ponad drzewami z podstawą do ~wiersza 200).
 PRZYKRYCIE = 200

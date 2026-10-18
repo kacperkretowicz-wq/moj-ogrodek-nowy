@@ -1,0 +1,4 @@
+unity-ogrod-1080x2340.jpg: pozycja -0,155,0,240 rozmiar 4,333
+unity-mapa-1080x2340.jpg: pozycja 0,000,0,000 rozmiar 10,194
+unity-ogrod-1080x1920.jpg: pozycja -0,155,0,240 rozmiar 3,556
+unity-mapa-1080x1920.jpg: pozycja 0,000,0,000 rozmiar 8,364

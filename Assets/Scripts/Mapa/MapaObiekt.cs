@@ -19,6 +19,14 @@ namespace Ember.Mapa
         public bool przod;
         public SpriteRenderer obraz;
 
+        // Dane wspólnej kępy (Tools/Mapa/kepy.py). Puste id / wysokość 0 zachowują
+        // obsługę starszych scen i samodzielnych drzew bez danych segmentacji.
+        public string kepaWiatru;
+        public float podstawaWiatru;
+        [Range(0f, 1f)] public float fazaKepy;
+        public float amplitudaKepy = 1f;
+        public float wysokoscKepy;
+
         // Kolejność rysowania dla obiektów ruchomych (np. NPC): ta sama skala co obiekty mapy,
         // czyli numer wiersza zdjęcia, w którym obiekt dotyka ziemi.
         public static int Kolejnosc(float swiatY, float gornaKrawedzMapy)

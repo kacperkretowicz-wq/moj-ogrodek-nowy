@@ -19,20 +19,92 @@ namespace Ember.Mapa
         MapaZycie zycie;
         readonly Dictionary<Transform, float> drzewaCzas = new Dictionary<Transform, float>();
         int jablekDzis;
+        Material materialBlasku, poprzedniMaterial;
+        SpriteRenderer podswietlony;
+        float blaskWiek = 1f;
+        static readonly int BlaskId = Shader.PropertyToID("_MapaDotykBlask");
+        public string PodswietlonyObiekt { get; private set; }
+        public float SilaPodswietlenia { get; private set; }
 
-        struct Anim { public Transform t; public float wiek; public bool potrzasanie; public float sila; }
+        struct Anim
+        {
+            public Transform t;
+            public float wiek, sila;
+            public bool potrzasanie;
+            public Quaternion rotacja;
+            public Vector3 skala;
+        }
         readonly Anim[] anim = new Anim[12];
+
+        // Osobny stan na całą kępę: liczba fragmentów nie zużywa puli animacji.
+        // Pozycje świata pozwalają przesunąć identycznie fragmenty pod różnymi rodzicami miejsc.
+        sealed class Kepa
+        {
+            public string id;
+            public Transform[] fragmenty;
+            public Vector3[] pozycje;
+            public float wiek = 1f;
+        }
+        Kepa[] kepy;
+        readonly Dictionary<Transform, Kepa> kepaObiektu = new Dictionary<Transform, Kepa>();
+        public string OstatniaDotknietaKepa { get; private set; }
+        public int OstatniaLiczbaSegmentow { get; private set; }
 
         sealed class Jablko { public GameObject go; public SpriteRenderer sr; public Vector3 start, cel; public float wiek; public bool aktywne; }
         readonly Jablko[] jablka = new Jablko[4];
 
         void Start()
         {
+            Przygotuj();
+            npc = GetComponentsInChildren<MapaNpc>(true);
+            zycie = GetComponent<MapaZycie>();
+            woda = GetComponentInChildren<MapaWoda>(true);
+            var wiatr = GetComponent<MapaWiatr>();
+            if (wiatr && wiatr.material) materialBlasku = new Material(wiatr.material) { name = "Mapa dotyk - pula blasku" };
+        }
+
+        void Przygotuj()
+        {
+            if (obiekty != null) return;
             obiekty = GetComponentsInChildren<MapaObiekt>(true);
+            var czesci = new Dictionary<string, List<Transform>>();
+            foreach (var o in obiekty)
+            {
+                if (!o.obraz || !MapaWiatr.Kolysze(o) || string.IsNullOrEmpty(o.kepaWiatru)) continue;
+                if (!czesci.TryGetValue(o.kepaWiatru, out var lista))
+                    czesci[o.kepaWiatru] = lista = new List<Transform>();
+                lista.Add(o.transform);
+            }
+            var grupy = new List<Kepa>();
+            foreach (var para in czesci)
+            {
+                if (para.Value.Count < 2) continue;
+                var k = new Kepa { id = para.Key, fragmenty = para.Value.ToArray(), pozycje = new Vector3[para.Value.Count] };
+                for (int i = 0; i < k.fragmenty.Length; i++)
+                {
+                    var t = k.fragmenty[i];
+                    k.pozycje[i] = t.position;
+                    kepaObiektu[t] = k;
+                }
+                grupy.Add(k);
+            }
+            kepy = grupy.ToArray();
+        }
+
+        // Hit query has no animation, reward or dialogue side effects.
+        public bool CzyTrafia(Vector2 p)
+        {
+            if (!isActiveAndEnabled) return false;
+            if (npc != null) foreach (var n in npc) if (n && n.Zawiera(p)) return true;
+            if (zycie && zycie.Krolik && zycie.Krolik.gameObject.activeSelf &&
+                (p - (Vector2)zycie.Krolik.position - Vector2.up * 0.08f).sqrMagnitude <= 0.0256f) return true;
+            return Trafiony(p) || TrafionaKonstrukcja(p) || NaWodzie(p);
         }
 
         public bool Obsluz(Vector2 p)
         {
+            if (!isActiveAndEnabled) return false;
+            Przygotuj();
             // Królik z deszczu: prezent przez NativeGarden.ClaimGuest (ta sama nagroda co w ogrodzie).
             zycie ??= GetComponent<MapaZycie>();
             if (zycie && zycie.KrolikTrafiony(p)) { MapaGra.Instancja?.Dzwieki?.Touch(); return true; }
@@ -41,7 +113,7 @@ namespace Ember.Mapa
             foreach (var n in npc)
             {
                 if (!n.Zawiera(p)) continue;
-                n.Przywitaj();
+                n.Przywitaj(p);
                 var g = MapaGra.Instancja;
                 g?.Dzwieki?.Touch();
                 if (g && g.Gotowa && g.Ogrod)
@@ -59,18 +131,34 @@ namespace Ember.Mapa
                 if (b)
                 {
                     Animuj(b.transform, false, 0.9f);
+                    Podswietl(b);
                     var br = b.obraz.bounds;
                     if (zycie && b.typ != "lodka") zycie.Kurz(new Vector3(br.center.x, b.transform.position.y, 0), br.size.x, b.obraz.sortingOrder);
-                    MapaGra.Instancja?.Dzwieki?.Touch();
+                    MapaGra.Instancja?.Dzwieki?.TouchMaterial(GardenAudioMaterial.Wood);
                 }
-                // Woda: kręgi pod palcem.
-                if (zycie && NaWodzie(p)) zycie.Fala(p);
+                // Woda: kręgi pod palcem, jeden dzwiek najwyzszego trafienia.
+                if (zycie && NaWodzie(p))
+                {
+                    zycie.Fala(p);
+                    if (!b) MapaGra.Instancja?.Dzwieki?.TouchMaterial(GardenAudioMaterial.Water);
+                }
                 return false;
             }
             var gra = MapaGra.Instancja;
-            gra?.Dzwieki?.Touch();
+            gra?.Dzwieki?.TouchMaterial(GardenAudioMaterial.Foliage);
             bool drzewo = o.kategoria == "drzewo_lisciaste" || o.kategoria == "drzewo_iglaste" || o.kategoria == "jablon";
-            Animuj(o.transform, drzewo, 1f);
+            OstatniaDotknietaKepa = o.kepaWiatru;
+            if (kepaObiektu.TryGetValue(o.transform, out var kepa))
+            {
+                OstatniaLiczbaSegmentow = kepa.fragmenty.Length;
+                kepa.wiek = 0.035f;
+                PrzesunKepe(kepa); // Odpowiedź widoczna już w klatce dotyku.
+            }
+            else
+            {
+                OstatniaLiczbaSegmentow = 1;
+                Animuj(o.transform, drzewo, 1f);
+            }
             // Liście (iglaste: ciemna zieleń, liściaste: zieleń, kwitnące: płatki) z potrząśniętej korony.
             if (zycie)
             {
@@ -135,10 +223,23 @@ namespace Ember.Mapa
             return best;
         }
 
-        public void Bujnij(Transform t) => Animuj(t, false, 0.8f);
+        public void Bujnij(Transform t)
+        {
+            if (!t || !isActiveAndEnabled) return;
+            Przygotuj();
+            if (kepaObiektu.TryGetValue(t, out var k))
+            {
+                OstatniaDotknietaKepa = k.id;
+                OstatniaLiczbaSegmentow = k.fragmenty.Length;
+                k.wiek = 0.035f;
+                PrzesunKepe(k);
+            }
+            else Animuj(t, false, 0.8f);
+        }
 
         void Animuj(Transform t, bool potrzasanie, float sila)
         {
+            if (!t || !isActiveAndEnabled) return;
             int wolny = -1;
             for (int i = 0; i < anim.Length; i++)
             {
@@ -146,15 +247,99 @@ namespace Ember.Mapa
                 if (wolny < 0 && (anim[i].t == null || anim[i].wiek >= 1f)) wolny = i;
             }
             if (wolny < 0) wolny = 0;
-            if (anim[wolny].t && anim[wolny].t != t) Zeruj(anim[wolny].t);
-            anim[wolny] = new Anim { t = t, wiek = 0f, potrzasanie = potrzasanie, sila = sila };
+            // Także ponowny dotyk tego samego obiektu zaczyna od jego bazowej skali/rotacji.
+            if (anim[wolny].t && anim[wolny].wiek < 1f) Zeruj(ref anim[wolny]);
+            anim[wolny] = new Anim { t = t, wiek = 0.035f, potrzasanie = potrzasanie, sila = sila,
+                rotacja = t.localRotation, skala = t.localScale };
+            Naloz(ref anim[wolny]);
         }
 
-        static void Zeruj(Transform t)
+        static void Zeruj(ref Anim a)
         {
-            if (!t) return;
-            t.localRotation = Quaternion.identity;
-            t.localScale = new Vector3(Mathf.Sign(t.localScale.x) * Mathf.Abs(t.localScale.y), t.localScale.y, 1f);
+            if (!a.t) return;
+            a.t.localRotation = a.rotacja;
+            a.t.localScale = a.skala;
+            a.wiek = 1f;
+        }
+
+        static void Naloz(ref Anim a)
+        {
+            float wyg = 1f - a.wiek;
+            if (a.potrzasanie)
+                a.t.localRotation = a.rotacja * Quaternion.Euler(0, 0, Mathf.Sin(a.wiek * Mathf.PI * 7f) * 4.5f * a.sila * wyg);
+            else
+            {
+                float e = Mathf.Sin(a.wiek * Mathf.PI * 2.5f) * wyg * 0.07f * a.sila;
+                a.t.localScale = Vector3.Scale(a.skala, new Vector3(1f + e, 1f - e * 0.7f, 1f));
+            }
+        }
+
+        static void PrzesunKepe(Kepa k)
+        {
+            // Tylko wspólna translacja X: bez osobnych pivotów i bez zmiany worldY,
+            // od którego shader liczy wysokość nad zakodowaną podstawą kępy.
+            float dx = Mathf.Sin(k.wiek * Mathf.PI * 7f) * (1f - k.wiek) * 0.025f;
+            for (int i = 0; i < k.fragmenty.Length; i++)
+                if (k.fragmenty[i]) k.fragmenty[i].position = k.pozycje[i] + Vector3.right * dx;
+        }
+
+        static void ZerujKepe(Kepa k)
+        {
+            for (int i = 0; i < k.fragmenty.Length; i++)
+                if (k.fragmenty[i]) k.fragmenty[i].position = k.pozycje[i];
+            k.wiek = 1f;
+        }
+
+        void Podswietl(MapaObiekt obiekt)
+        {
+            if (!materialBlasku || !obiekt || !obiekt.obraz) return;
+            ZerujPodswietlenie();
+            podswietlony = obiekt.obraz;
+            poprzedniMaterial = podswietlony.sharedMaterial;
+            // Glass shares the base material between flashes. Copy its cached window
+            // parameters so a flash can still run during the warm touch highlight.
+            var zrodlo = poprzedniMaterial;
+            var wiatr = MapaWiatr.Instancja;
+            if (wiatr)
+                for (int i = 0; i < wiatr.LiczbaSzklanychBudowli; i++)
+                    if (wiatr.ObrazSzkla(i) == podswietlony) { zrodlo = wiatr.MaterialSzkla(i); break; }
+            materialBlasku.CopyPropertiesFromMaterial(zrodlo);
+            podswietlony.sharedMaterial = materialBlasku;
+            PodswietlonyObiekt = obiekt.id;
+            blaskWiek = 0.035f;
+            AktualizujPodswietlenie(0f);
+        }
+
+        void AktualizujPodswietlenie(float dt)
+        {
+            if (!podswietlony) return;
+            blaskWiek = Mathf.Min(1f, blaskWiek + dt / 0.6f);
+            if (blaskWiek >= 1f) { ZerujPodswietlenie(); return; }
+            SilaPodswietlenia = Mathf.Sin(blaskWiek * Mathf.PI) * 0.16f;
+            materialBlasku.SetFloat(BlaskId, SilaPodswietlenia);
+        }
+
+        void ZerujPodswietlenie()
+        {
+            if (podswietlony) podswietlony.sharedMaterial = poprzedniMaterial;
+            if (materialBlasku) materialBlasku.SetFloat(BlaskId, 0f);
+            podswietlony = null; poprzedniMaterial = null;
+            PodswietlonyObiekt = null; SilaPodswietlenia = 0f; blaskWiek = 1f;
+        }
+
+        void OnDestroy()
+        {
+            ZerujPodswietlenie();
+            if (materialBlasku) Destroy(materialBlasku);
+        }
+
+        void OnDisable()
+        {
+            ZerujPodswietlenie();
+            for (int i = 0; i < anim.Length; i++)
+                if (anim[i].t && anim[i].wiek < 1f) Zeruj(ref anim[i]);
+            if (kepy != null)
+                foreach (var k in kepy) if (k.wiek < 1f) ZerujKepe(k);
         }
 
         void ProbujJablko(MapaObiekt o)
@@ -191,25 +376,23 @@ namespace Ember.Mapa
         void Update()
         {
             float dt = Time.deltaTime;
+            AktualizujPodswietlenie(Time.unscaledDeltaTime);
             for (int i = 0; i < anim.Length; i++)
             {
                 ref var a = ref anim[i];
                 if (!a.t || a.wiek >= 1f) continue;
                 a.wiek = Mathf.Min(1f, a.wiek + dt / (a.potrzasanie ? 0.7f : 0.42f));
-                float wyg = 1f - a.wiek;
-                if (a.potrzasanie)
-                {
-                    // Potrząśnięcie od pnia: szybkie wahnięcia gasnące w czasie.
-                    a.t.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(a.wiek * Mathf.PI * 7f) * 4.5f * a.sila * wyg);
-                }
-                else
-                {
-                    float e = Mathf.Sin(a.wiek * Mathf.PI * 2.5f) * wyg * 0.07f * a.sila;
-                    float sx = Mathf.Sign(a.t.localScale.x == 0 ? 1 : a.t.localScale.x);
-                    a.t.localScale = new Vector3(sx * (1f + e), 1f - e * 0.7f, 1f);
-                }
-                if (a.wiek >= 1f) Zeruj(a.t);
+                if (a.wiek >= 1f) Zeruj(ref a);
+                else Naloz(ref a);
             }
+            if (kepy != null)
+                foreach (var k in kepy)
+                {
+                    if (k.wiek >= 1f) continue;
+                    k.wiek = Mathf.Min(1f, k.wiek + dt / 0.7f);
+                    if (k.wiek >= 1f) ZerujKepe(k);
+                    else PrzesunKepe(k);
+                }
             var gra = MapaGra.Instancja;
             foreach (var j in jablka)
             {

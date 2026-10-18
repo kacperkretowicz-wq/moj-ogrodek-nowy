@@ -4,6 +4,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
 
 // Mapa wg zdjęcia właściciela (Tools/Mapa). Typy Ember.Mapa leżą w Assembly-CSharp,
 // więc test sprawdza je po nazwie, jak T02ProtectedGardenTests.
@@ -36,9 +37,13 @@ public class MapaOgroduTests
     public void KazdyObiektMapyMaSpriteZAtlasu()
     {
         var obiekty = Komponenty("MapaObiekt");
-        // 763 wycinki zdjęcia + leśna polana pod zdjęciem (Rabaty 13–14 i tabliczka 13, miejsce m13).
+        // 10 potwierdzonych płatów trawy/drogi należy w całości do podłoża, nie do sprite'ów.
+        var podloze = new[] { "084", "098", "136", "139", "183", "191", "261", "344", "363", "433" }
+            .Select(n => "drzewo-lisciaste-" + n).ToArray();
         var polana = obiekty.Where(o => (string)o.GetType().GetField("miejsce").GetValue(o) == "m13").ToArray();
-        Assert.That(obiekty.Length - polana.Length, Is.EqualTo(763), "Liczba obiektów wyciętych ze zdjęcia");
+        Assert.That(obiekty.Length - polana.Length, Is.EqualTo(753), "Liczba obiektów wyciętych ze zdjęcia po oddaniu 10 płatów podłożu");
+        var ids = obiekty.Select(o => (string)o.GetType().GetField("id").GetValue(o)).ToArray();
+        Assert.That(ids.Intersect(podloze), Is.Empty, "Płaty podłoża nie mogą pozostać jako kołyszące się obiekty");
         Assert.That(polana.Length, Is.EqualTo(3), "Obiekty leśnej polany");
         foreach (var o in obiekty)
         {
@@ -104,4 +109,139 @@ public class MapaOgroduTests
         Assert.That(granice.Contains(ogrod.min) && granice.Contains(ogrod.max), Is.True);
         Assert.That(granice.width, Is.EqualTo(9.41f).Within(0.01f));
     }
+    [Test]
+    public void PodgladZwalniaSzkloPoZamknieciuIPonownymOtwarciuSceny()
+    {
+        const System.Reflection.BindingFlags inst = System.Reflection.BindingFlags.Instance |
+            System.Reflection.BindingFlags.NonPublic;
+        var wzorzecWiatru = Komponenty("MapaWiatr").Single();
+        var typ = wzorzecWiatru.GetType();
+        var awake = typ.GetMethod("Awake", inst);
+        var zwolnij = typ.GetMethod("ZwolnijZasoby");
+        var callback = typ.GetField("szkloPrzedRenderem", inst);
+        var materialSzkla = typ.GetMethod("MaterialSzkla");
+        var instancja = typ.GetField("<Instancja>k__BackingField", System.Reflection.BindingFlags.Static |
+            System.Reflection.BindingFlags.NonPublic);
+        object poprzedniaInstancja = instancja.GetValue(null);
+        var baza = (Material)typ.GetField("material").GetValue(wzorzecWiatru);
+        Assert.That(baza && baza.shader && baza.shader.isSupported, Is.True);
+        var szklane = Komponenty("MapaObiekt").Where(o => new[] { "szklarnia-drewniana", "tunel-foliowy", "oranzeria" }
+            .Contains((string)o.GetType().GetField("id").GetValue(o))).ToArray();
+        Assert.That(szklane.Length, Is.EqualTo(3));
+        string[] globalne = { "_MapaChmurySila", "_MapaSzkloCzas", "_MapaOdbarwienie", "_MapaWiatrSila", "_MapaWiatrWysokosc" };
+        float[] poprzednie = globalne.Select(Shader.GetGlobalFloat).ToArray();
+        var pogoda = Shader.GetGlobalVector("_MapaPogoda");
+        var efekty = Shader.GetGlobalVector("_MapaEfektyCzasQA");
+        var aktywna = SceneManager.GetActiveScene();
+        Scene pierwsza = default, druga = default;
+        MonoBehaviour wiatr = null, ponownie = null;
+        Camera cam = null;
+        var rt = RenderTexture.GetTemporary(8, 8, 0, RenderTextureFormat.ARGB32);
+
+        MonoBehaviour OtworzPodglad(out Scene scena, out Camera kamera)
+        {
+            // Scena podgladu nie wymaga zapisu i nie blokuje kolejnego otwarcia.
+            scena = EditorSceneManager.NewPreviewScene();
+            var korzen = new GameObject("Podglad lifecycle wiatru");
+            SceneManager.MoveGameObjectToScene(korzen, scena);
+            var wynik = (MonoBehaviour)korzen.AddComponent(typ);
+            typ.GetField("material").SetValue(wynik, baza);
+            foreach (var wzorzec in szklane)
+            {
+                var t = wzorzec.GetType();
+                var dziecko = new GameObject((string)t.GetField("id").GetValue(wzorzec));
+                dziecko.transform.SetParent(korzen.transform, false);
+                var obraz = dziecko.AddComponent<SpriteRenderer>();
+                obraz.sprite = ((SpriteRenderer)t.GetField("obraz").GetValue(wzorzec)).sprite;
+                obraz.sharedMaterial = baza;
+                var obiekt = dziecko.AddComponent(t);
+                t.GetField("id").SetValue(obiekt, dziecko.name);
+                t.GetField("obraz").SetValue(obiekt, obraz);
+            }
+            var kameraGo = new GameObject("Kamera podgladu lifecycle");
+            SceneManager.MoveGameObjectToScene(kameraGo, scena);
+            kamera = kameraGo.AddComponent<Camera>();
+            kamera.enabled = false; kamera.scene = scena; kamera.cullingMask = 0; kamera.targetTexture = rt;
+            return wynik;
+        }
+
+        int Subskrypcje(object cel) => Camera.onPreCull == null ? 0 :
+            Camera.onPreCull.GetInvocationList().Count(d => ReferenceEquals(d.Target, cel));
+        Material[] Kopie(MonoBehaviour cel) => Enumerable.Range(0, 3)
+            .Select(i => (Material)materialSzkla.Invoke(cel, new object[] { i })).ToArray();
+
+        try
+        {
+            wiatr = OtworzPodglad(out pierwsza, out cam);
+            awake.Invoke(wiatr, null);
+            var kopie = Kopie(wiatr);
+            awake.Invoke(wiatr, null);
+            Assert.That(Subskrypcje(wiatr), Is.EqualTo(1), "Powtorny Awake nie powiela callbacka");
+            for (int i = 0; i < 3; i++) Assert.That(ReferenceEquals(Kopie(wiatr)[i], kopie[i]), Is.True);
+            Shader.SetGlobalVector("_MapaEfektyCzasQA", new Vector4(1, 7, 0, 0));
+            cam.Render();
+            Assert.That(kopie.All(m => m), Is.True);
+            Assert.That(wiatr.GetComponentsInChildren<SpriteRenderer>().Any(sr => sr.sharedMaterial == kopie[0]), Is.True);
+            zwolnij.Invoke(wiatr, null);
+            zwolnij.Invoke(wiatr, null);
+            Assert.That(Subskrypcje(wiatr), Is.Zero);
+            Assert.That(kopie.All(m => !m), Is.True, "Kopie materialow musza zostac zwolnione w EditMode");
+            Assert.That(Kopie(wiatr).All(m => ReferenceEquals(m, null)), Is.True);
+            Assert.That(wiatr.GetComponentsInChildren<SpriteRenderer>().All(sr => sr.sharedMaterial == baza), Is.True);
+
+            awake.Invoke(wiatr, null);
+            var porzucone = Kopie(wiatr);
+            Assert.That(Subskrypcje(wiatr), Is.EqualTo(1));
+            Assert.That(callback.GetValue(wiatr), Is.Not.Null);
+            // Rzeczywista regresja: reczny Awake, a potem zamkniecie bez wywolania cleanup.
+            // Unity moze pominac OnDestroy takiego komponentu w EditMode.
+            EditorSceneManager.ClosePreviewScene(pierwsza);
+            ponownie = OtworzPodglad(out druga, out cam);
+            awake.Invoke(ponownie, null);
+            cam.Render();
+            Assert.That(Subskrypcje(wiatr), Is.Zero, "Stary wrapper nie moze zostac w Camera.onPreCull");
+            Assert.That(Subskrypcje(ponownie), Is.EqualTo(1));
+            Assert.That(porzucone.All(m => !m), Is.True, "Fallback zwalnia tez pozostawione materialy");
+            Assert.That(ReferenceEquals(instancja.GetValue(null), ponownie), Is.True,
+                "Cleanup starej sceny nie moze wyczyscic instancji nowego podgladu");
+            LogAssert.NoUnexpectedReceived();
+        }
+        finally
+        {
+            if (!ReferenceEquals(wiatr, null)) zwolnij.Invoke(wiatr, null);
+            if (!ReferenceEquals(ponownie, null)) zwolnij.Invoke(ponownie, null);
+            if (pierwsza.IsValid() && pierwsza.isLoaded) EditorSceneManager.ClosePreviewScene(pierwsza);
+            if (druga.IsValid() && druga.isLoaded) EditorSceneManager.ClosePreviewScene(druga);
+            if (aktywna.IsValid() && aktywna.isLoaded) SceneManager.SetActiveScene(aktywna);
+            RenderTexture.ReleaseTemporary(rt);
+            instancja.SetValue(null, poprzedniaInstancja);
+            for (int i = 0; i < globalne.Length; i++) Shader.SetGlobalFloat(globalne[i], poprzednie[i]);
+            Shader.SetGlobalVector("_MapaPogoda", pogoda);
+            Shader.SetGlobalVector("_MapaEfektyCzasQA", efekty);
+        }
+    }
+
+    [Test]
+    public void TabliczkiBezLiczbZachowujaGeometrieOryginalow()
+    {
+        var miejsca = Komponenty("MapaMiejsce").Where(m => (int)m.GetType().GetField("stopien").GetValue(m) > 0).ToArray();
+        Assert.That(miejsca.Length, Is.EqualTo(9), "Wszystkie liczbowe tabliczki musza miec wlasny pusty wariant");
+        foreach (var m in miejsca)
+        {
+            var t = m.GetType();
+            string id = (string)t.GetField("id").GetValue(m);
+            var obraz = (SpriteRenderer)t.GetField("tabliczka").GetValue(m);
+            var pusta = (Sprite)t.GetField("tabliczkaBezLiczby").GetValue(m);
+            Assert.That(obraz && obraz.sprite, Is.True, id + " bez oryginalnej tabliczki");
+            Assert.That(pusta, Is.Not.Null, id + " musi miec wlasny pusty wariant");
+            var oryginal = obraz.sprite;
+            Assert.That(pusta == oryginal, Is.False, id + " pusty wariant nie moze byc oryginalem z cyfra");
+            Assert.That(pusta.rect.width, Is.EqualTo(oryginal.rect.width), id + " rect.width");
+            Assert.That(pusta.rect.height, Is.EqualTo(oryginal.rect.height), id + " rect.height");
+            Assert.That(pusta.pivot.x, Is.EqualTo(oryginal.pivot.x).Within(0.0001f), id + " pivot.x");
+            Assert.That(pusta.pivot.y, Is.EqualTo(oryginal.pivot.y).Within(0.0001f), id + " pivot.y");
+            Assert.That(pusta.pixelsPerUnit, Is.EqualTo(oryginal.pixelsPerUnit).Within(0.0001f), id + " PPU");
+        }
+    }
+
 }

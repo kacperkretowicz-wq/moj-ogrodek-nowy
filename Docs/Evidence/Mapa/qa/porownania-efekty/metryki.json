@@ -1,0 +1,483 @@
+{
+  "version": 1,
+  "kind": "Derived comparison of real Unity PNGs; no synthetic frames or retouching.",
+  "source": "C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\wt-mapa\\Docs\\Evidence\\Mapa\\qa\\po-efekty",
+  "output": "C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\wt-mapa\\Docs\\Evidence\\Mapa\\qa\\porownania-efekty",
+  "source_png_count": 27,
+  "contact_sheet": "contact-sheet.png",
+  "all_pairs_have_differences": true,
+  "metric_definition": "Absolute per-channel RGB differences on original-size frames; bbox includes every pixel with any channel delta > 0.",
+  "inputs": [
+    {
+      "file": "chmury-bez.png",
+      "sha256": "44e9aed6df45c944f9388030ef2ab23dc7f6576bbf938fd563afe651ad83b5a9",
+      "bytes": 4694402,
+      "mtime_ns": 1792320820331514100,
+      "size": [
+        1080,
+        2340
+      ]
+    },
+    {
+      "file": "chmury-cien.png",
+      "sha256": "7d73b02903fdb7980964d989faf10ce4b6e2640fda7b12db2949d0e54bbe3ff6",
+      "bytes": 4682622,
+      "mtime_ns": 1792320821061330800,
+      "size": [
+        1080,
+        2340
+      ]
+    },
+    {
+      "file": "dom-max.png",
+      "sha256": "8789dd641c9aad46adbdbdbf23594c73e738c9e23b38502f0c01446b2dbfe78f",
+      "bytes": 3126505,
+      "mtime_ns": 1792320813228495400,
+      "size": [
+        1080,
+        2340
+      ]
+    },
+    {
+      "file": "m01.png",
+      "sha256": "64bc506e784278c4f37c2f6e2c1067073288d994b4a96e5a37550827c2d38d3c",
+      "bytes": 2893078,
+      "mtime_ns": 1792320807673248200,
+      "size": [
+        1080,
+        2340
+      ]
+    },
+    {
+      "file": "m04.png",
+      "sha256": "3380cd5d007a960f8e908857e5cac30ea66360e661e67e131344642c11f8fef3",
+      "bytes": 2961139,
+      "mtime_ns": 1792320808062129900,
+      "size": [
+        1080,
+        2340
+      ]
+    },
+    {
+      "file": "m05.png",
+      "sha256": "9c4c30c9c843034e1f482ecf0d46d796ff0fcf35e077d721bc134fa9965b1e53",
+      "bytes": 3124623,
+      "mtime_ns": 1792320808454886100,
+      "size": [
+        1080,
+        2340
+      ]
+    },
+    {
+      "file": "m08.png",
+      "sha256": "457365bba3cc08d012276e9a9471e3ea488e7cdc59d77f91f1fb8b6f40129adb",
+      "bytes": 3034080,
+      "mtime_ns": 1792320809001236400,
+      "size": [
+        1080,
+        2340
+      ]
+    },
+    {
+      "file": "m09.png",
+      "sha256": "c27e106e9d619d05e67fd3c393a398cdf69750de1dd656fad980a14e716899d7",
+      "bytes": 3094525,
+      "mtime_ns": 1792320809402540700,
+      "size": [
+        1080,
+        2340
+      ]
+    },
+    {
+      "file": "m10.png",
+      "sha256": "73e96f26dd50fdf9a0c68e83632b6641ad6e21435af213733c7ac6d44a3ac054",
+      "bytes": 3089257,
+      "mtime_ns": 1792320809935260800,
+      "size": [
+        1080,
+        2340
+      ]
+    },
+    {
+      "file": "m12.png",
+      "sha256": "1bbaa444f40034a9db978b272d6fd2a2cb4ac98399b7c3436841ae2d16475f60",
+      "bytes": 3196280,
+      "mtime_ns": 1792320810871180900,
+      "size": [
+        1080,
+        2340
+      ]
+    },
+    {
+      "file": "m13.png",
+      "sha256": "4325bffab0fb970cf2a7598ece882361becf0e51266701917dcd0cf6ad3f209a",
+      "bytes": 2636006,
+      "mtime_ns": 1792320811600619300,
+      "size": [
+        1080,
+        2340
+      ]
+    },
+    {
+      "file": "m15.png",
+      "sha256": "cb48d6fda5376c69dcb8e09f501d1b9f18e0dfb8cffc8248b7d65d6c5a0a1a8b",
+      "bytes": 3068665,
+      "mtime_ns": 1792320812105810600,
+      "size": [
+        1080,
+        2340
+      ]
+    },
+    {
+      "file": "mapa.png",
+      "sha256": "7d73b02903fdb7980964d989faf10ce4b6e2640fda7b12db2949d0e54bbe3ff6",
+      "bytes": 4682622,
+      "mtime_ns": 1792320807263306600,
+      "size": [
+        1080,
+        2340
+      ]
+    },
+    {
+      "file": "ogrod.png",
+      "sha256": "d55e4172f1820a9d9268aca9153788ce80cd035e74751ddfdb2fc38aba97e330",
+      "bytes": 3654138,
+      "mtime_ns": 1792320805990631500,
+      "size": [
+        1080,
+        2340
+      ]
+    },
+    {
+      "file": "szklo-0-bez-blysku.png",
+      "sha256": "90df4566158feca68f4b130489f046f5e5c8bfa50301e5b085437cab9c7302b1",
+      "bytes": 3152571,
+      "mtime_ns": 1792320817735252600,
+      "size": [
+        1080,
+        2340
+      ]
+    },
+    {
+      "file": "szklo-0-blysk.png",
+      "sha256": "8bc6d01fdcac7ad08c0cc9eaff7c9e1aef4e2493be49100f115e7c25752d8da6",
+      "bytes": 3152830,
+      "mtime_ns": 1792320818201509300,
+      "size": [
+        1080,
+        2340
+      ]
+    },
+    {
+      "file": "szklo-1-bez-blysku.png",
+      "sha256": "16350c05f2e22202c3a904280568382e588615e202d9ccb586ab3586c335766f",
+      "bytes": 3024333,
+      "mtime_ns": 1792320818550810400,
+      "size": [
+        1080,
+        2340
+      ]
+    },
+    {
+      "file": "szklo-1-blysk.png",
+      "sha256": "f2c5473173d17fc8c96e41b7d8461dfb9d461e778ab4914a33bfbebb44ec9ef7",
+      "bytes": 3024822,
+      "mtime_ns": 1792320818930905500,
+      "size": [
+        1080,
+        2340
+      ]
+    },
+    {
+      "file": "szklo-2-bez-blysku.png",
+      "sha256": "b9487e96bd064972f45775faf6821bcaf85cad188f2b947ae145f4208027ed6e",
+      "bytes": 3130228,
+      "mtime_ns": 1792320819373953500,
+      "size": [
+        1080,
+        2340
+      ]
+    },
+    {
+      "file": "szklo-2-blysk.png",
+      "sha256": "d1e46509200e3004924077925e15b79bc68c198662d37c3b7c8cbea1a2ad5579",
+      "bytes": 3130451,
+      "mtime_ns": 1792320819796038200,
+      "size": [
+        1080,
+        2340
+      ]
+    },
+    {
+      "file": "ton-15.png",
+      "sha256": "bba17d622c84e218deec3cd6fef339d5ca3bc6a8ba0ddc8aecf437f9f2ded0d4",
+      "bytes": 3699595,
+      "mtime_ns": 1792320816290866600,
+      "size": [
+        1080,
+        2340
+      ]
+    },
+    {
+      "file": "ton-25.png",
+      "sha256": "d55e4172f1820a9d9268aca9153788ce80cd035e74751ddfdb2fc38aba97e330",
+      "bytes": 3654138,
+      "mtime_ns": 1792320816941747800,
+      "size": [
+        1080,
+        2340
+      ]
+    },
+    {
+      "file": "ton-35.png",
+      "sha256": "542e13b2593e35e153808f71898f2156c6a13b19d2c44b617eb5839522216fe7",
+      "bytes": 3602190,
+      "mtime_ns": 1792320817375195900,
+      "size": [
+        1080,
+        2340
+      ]
+    },
+    {
+      "file": "wiatr-00.png",
+      "sha256": "d55e4172f1820a9d9268aca9153788ce80cd035e74751ddfdb2fc38aba97e330",
+      "bytes": 3654138,
+      "mtime_ns": 1792320813638105700,
+      "size": [
+        1080,
+        2340
+      ]
+    },
+    {
+      "file": "wiatr-03.png",
+      "sha256": "d0067ee9318444625c824d6c0870132aff492ac00fc22ff9237037917e87c9af",
+      "bytes": 3653600,
+      "mtime_ns": 1792320814563323500,
+      "size": [
+        1080,
+        2340
+      ]
+    },
+    {
+      "file": "wiatr-roznica-x4.png",
+      "sha256": "7c4c640036ce38748917873756cc8038477689f6158a895e2e5ab1357cd70637",
+      "bytes": 1027904,
+      "mtime_ns": 1792320815098901500,
+      "size": [
+        1080,
+        2340
+      ]
+    },
+    {
+      "file": "zagroda.png",
+      "sha256": "d90b03c950e19e3ae878fdb959e41065ea962d31c43d4f60631114e10d28e348",
+      "bytes": 3060826,
+      "mtime_ns": 1792320812563226100,
+      "size": [
+        1080,
+        2340
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "name": "szklo-0",
+      "before": "szklo-0-bez-blysku.png",
+      "after": "szklo-0-blysk.png",
+      "size": [
+        1080,
+        2340
+      ],
+      "changed_pixels": 2372,
+      "changed_percent": 0.093859,
+      "pixels_delta_gt_8": 914,
+      "pixels_delta_gt_24": 207,
+      "mean_absolute_rgb": 0.00730096549540994,
+      "p99_max_rgb": 0.0,
+      "max_absolute_rgb": 37,
+      "mean_signed_rgb": [
+        0.006079851184040308,
+        0.007038224022835493,
+        0.007928537204861641
+      ],
+      "changed_bbox_xyxy_exclusive": [
+        485,
+        1116,
+        590,
+        1531
+      ],
+      "crop_xyxy_exclusive": [
+        461,
+        1092,
+        614,
+        1555
+      ],
+      "margin_px": 24,
+      "difference_gain": 4,
+      "montage": "szklo-0-porownanie.png",
+      "difference": "szklo-0-roznica-x4.png",
+      "has_difference": true
+    },
+    {
+      "name": "szklo-1",
+      "before": "szklo-1-bez-blysku.png",
+      "after": "szklo-1-blysk.png",
+      "size": [
+        1080,
+        2340
+      ],
+      "changed_pixels": 2708,
+      "changed_percent": 0.107154,
+      "pixels_delta_gt_8": 1264,
+      "pixels_delta_gt_24": 295,
+      "mean_absolute_rgb": 0.009889073546480954,
+      "p99_max_rgb": 0.0,
+      "max_absolute_rgb": 37,
+      "mean_signed_rgb": [
+        0.00859370082616806,
+        0.009871399030089378,
+        0.011202121153473854
+      ],
+      "changed_bbox_xyxy_exclusive": [
+        361,
+        1057,
+        434,
+        1136
+      ],
+      "crop_xyxy_exclusive": [
+        337,
+        1033,
+        458,
+        1160
+      ],
+      "margin_px": 24,
+      "difference_gain": 4,
+      "montage": "szklo-1-porownanie.png",
+      "difference": "szklo-1-roznica-x4.png",
+      "has_difference": true
+    },
+    {
+      "name": "szklo-2",
+      "before": "szklo-2-bez-blysku.png",
+      "after": "szklo-2-blysk.png",
+      "size": [
+        1080,
+        2340
+      ],
+      "changed_pixels": 594,
+      "changed_percent": 0.023504,
+      "pixels_delta_gt_8": 279,
+      "pixels_delta_gt_24": 41,
+      "mean_absolute_rgb": 0.0019477419014456052,
+      "p99_max_rgb": 0.0,
+      "max_absolute_rgb": 31,
+      "mean_signed_rgb": [
+        0.0018965653143823147,
+        0.0021877968683838844,
+        0.0017588635673746467
+      ],
+      "changed_bbox_xyxy_exclusive": [
+        474,
+        1197,
+        508,
+        1234
+      ],
+      "crop_xyxy_exclusive": [
+        450,
+        1173,
+        532,
+        1258
+      ],
+      "margin_px": 24,
+      "difference_gain": 4,
+      "montage": "szklo-2-porownanie.png",
+      "difference": "szklo-2-roznica-x4.png",
+      "has_difference": true
+    },
+    {
+      "name": "chmury",
+      "before": "chmury-bez.png",
+      "after": "chmury-cien.png",
+      "size": [
+        1080,
+        2340
+      ],
+      "changed_pixels": 662399,
+      "changed_percent": 26.210787,
+      "pixels_delta_gt_8": 249110,
+      "pixels_delta_gt_24": 0,
+      "mean_absolute_rgb": 1.5184164292497626,
+      "p99_max_rgb": 16.0,
+      "max_absolute_rgb": 18,
+      "mean_signed_rgb": [
+        -1.6772408485412598,
+        -1.642078161239624,
+        -1.235930323600769
+      ],
+      "changed_bbox_xyxy_exclusive": [
+        0,
+        510,
+        1080,
+        1984
+      ],
+      "crop_xyxy_exclusive": [
+        0,
+        486,
+        1080,
+        2008
+      ],
+      "margin_px": 24,
+      "difference_gain": 4,
+      "montage": "chmury-porownanie.png",
+      "difference": "chmury-roznica-x4.png",
+      "has_difference": true
+    }
+  ],
+  "before_source": "C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\wt-mapa\\Docs\\Evidence\\Mapa\\qa\\przed",
+  "crown_comparisons": [
+    {
+      "montage": "korony-gora-przed-po.png",
+      "before": "C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\wt-mapa\\Docs\\Evidence\\Mapa\\qa\\przed\\ogrod.png",
+      "after": "C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\wt-mapa\\Docs\\Evidence\\Mapa\\qa\\po-efekty\\ogrod.png",
+      "before_sha256": "82ae571c22a3b8e071aa0cda5eb58c44fb4ad60bb8aabba3e1b787efc3fb9822",
+      "after_sha256": "d55e4172f1820a9d9268aca9153788ce80cd035e74751ddfdb2fc38aba97e330",
+      "size": [
+        1080,
+        2340
+      ],
+      "crop_xyxy_exclusive": [
+        120,
+        200,
+        920,
+        760
+      ],
+      "scale": 1,
+      "changed_pixels": 447856,
+      "changed_percent": 99.967857,
+      "mean_absolute_rgb": 8.93815550595238,
+      "max_absolute_rgb": 144
+    },
+    {
+      "montage": "korony-dol-przed-po.png",
+      "before": "C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\wt-mapa\\Docs\\Evidence\\Mapa\\qa\\przed\\ogrod.png",
+      "after": "C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\wt-mapa\\Docs\\Evidence\\Mapa\\qa\\po-efekty\\ogrod.png",
+      "before_sha256": "82ae571c22a3b8e071aa0cda5eb58c44fb4ad60bb8aabba3e1b787efc3fb9822",
+      "after_sha256": "d55e4172f1820a9d9268aca9153788ce80cd035e74751ddfdb2fc38aba97e330",
+      "size": [
+        1080,
+        2340
+      ],
+      "crop_xyxy_exclusive": [
+        100,
+        1500,
+        1000,
+        2060
+      ],
+      "scale": 1,
+      "changed_pixels": 218701,
+      "changed_percent": 43.393056,
+      "mean_absolute_rgb": 1.5048478835978836,
+      "max_absolute_rgb": 165
+    }
+  ]
+}

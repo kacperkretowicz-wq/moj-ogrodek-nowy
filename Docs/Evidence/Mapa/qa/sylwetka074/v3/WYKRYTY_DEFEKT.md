@@ -1,0 +1,1 @@
+V3 nie stanowi finalnego odbioru. FilmPMv5 ujawnil statyczny cienki slad AA lewej korony i zielony klin trawy przy pniu. Przy y3=1681 V3 obejmowal17 texeli prawdziwej trawy przed rzeczywistym pniem. V4 odejmuje120 texeli klina i dodaje199 brakujacych AA, najwyzej2 texele po lewej koronie. Ponowny odbior ruchu jest wymagany.

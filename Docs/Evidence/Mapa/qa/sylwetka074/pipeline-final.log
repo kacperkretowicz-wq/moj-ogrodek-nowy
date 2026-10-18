@@ -1,0 +1,86 @@
+START buduj
+wycięcia: {'obiekty': 687, 'piksele_obiektow': 7246719, 'oddane_podlozu': 1227320, 'pominiete': 0, 'podloze_qa': 10, 'zachowane_qa': 13, 'kontury_qa': 2, 'droga_brzeg_qa': 1, 'sylwetka074': {'kontur_texele': 25522, 'zmienione_texele': 4494, 'box': [430, 484, 501, 578], 'podstawa': [465.67, 572], 'dotkniete_etykiety': [0, 79, 349, 351, 354, 364, 370]}}
+wiatr: 406 kęp, 667 segmentów
+strony atlasu: 2 [4096, 4096] sprite: 753
+START biblioteka
+swierk_01 186 256 pivot 0.48 0.01
+swierk_02 177 261 pivot 0.46 0.01
+swierk_03 154 205 pivot 0.52 0.01
+swierk_04 189 264 pivot 0.48 0.01
+swierk_05 166 202 pivot 0.20 0.01
+swierk_06 161 240 pivot 0.54 0.01
+swierk_07 125 171 pivot 0.47 0.01
+swierk_08 109 154 pivot 0.41 0.01
+drzewo_kwitnace_rozowe 205 197 pivot 0.49 0.01
+drzewo_kwitnace_biale 301 291 pivot 0.43 0.01
+jablon_01 245 205 pivot 0.49 0.01
+jablon_02 241 272 pivot 0.59 0.01
+drzewo_lisciaste_01 114 163 pivot 0.32 0.01
+drzewo_lisciaste_02 158 162 pivot 0.46 0.01
+drzewo_lisciaste_03 238 268 pivot 0.26 0.01
+START las
+drzewa lasu: 447 arkusz 1024 512
+START rabaty
+rabaty: 16
+START zycie
+kominy: 4 npc: [('halina', 35), ('basia', 23), ('zdzislaw', 9)]
+START unity
+scena: Assets/Scenes/Mapa/MapaOgrodu.unity obiekty: 753 + polana 3 miejsca: 14 woda: 260 biblioteka: 111
+START podglad
+{'piksele': 14160168, 'roznica_srednia': 0.0, 'roznica_p99': 0, 'roznica_max': 0, 'piksele_roznica_gt_8': 0, 'sprite': 753}
+START telefon
+START ui_podglad
+START sprawdz_unity
+atlas mapa_obiekty_0.png.meta: 526 sprite, 4096x4096
+atlas mapa_obiekty_1.png.meta: 227 sprite, 4096x4096
+atlas mapa_las.png.meta: 3 sprite, 1024x512
+scena: bloki 5096 klasy {29: 1, 104: 1, 157: 1, 196: 1, 1: 1487, 4: 1487, 20: 1, 81: 1, 114: 796, 212: 1319, 1660057539: 1}
+WYNIK: PASS
+START library_alpha
+{'biblioteka_kontrolowane': 95, 'biblioteka_strony': {'1': 35, '0': 60}, 'biblioteka_niezgodne': 0, 'tabliczka13_zgodna': True}
+{'kontur_texele': 25522, 'brakujace_texele': 0, 'alfa_poza_konturem': 0, 'sasiedzi_alfa_wewnatrz': {'plot-8': 0, 'drzewo-lisciaste-165': 0, 'drzewo-lisciaste-174': 0, 'drzewo-lisciaste-179': 0}, 'segmenty': [{'id': 'drzewo-iglaste-074', 'kolejnosc': 572, 'podstawa_wiatru': 2.64, 'wysokosc_kepy': 0.84, 'kepa': 'drzewo-iglaste-074'}, {'id': 'drzewo-iglaste-075', 'kolejnosc': 572, 'podstawa_wiatru': 2.64, 'wysokosc_kepy': 0.84, 'kepa': 'drzewo-iglaste-074'}]}
+START zaslony
+halina punktów 469 zasłonięte >25%: 4
+    (289, 795, np.float64(0.27), 'drzewo-lisciaste-236')
+    (289, 797, np.float64(0.27), 'drzewo-lisciaste-236')
+    (289, 799, np.float64(0.27), 'drzewo-lisciaste-236')
+    (289, 801, np.float64(0.26), 'drzewo-lisciaste-236')
+basia punktów 314 zasłonięte >25%: 5
+    (289, 801, np.float64(0.26), 'drzewo-lisciaste-236')
+    (289, 799, np.float64(0.27), 'drzewo-lisciaste-236')
+    (289, 797, np.float64(0.27), 'drzewo-lisciaste-236')
+    (289, 795, np.float64(0.27), 'drzewo-lisciaste-236')
+    (289, 793, np.float64(0.26), 'drzewo-lisciaste-236')
+zdzislaw punktów 108 zasłonięte >25%: 0
+START testy_tools
+.............................
+----------------------------------------------------------------------
+Ran 29 tests in 1.310s
+
+OK
+START testy_maska
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.127s
+
+OK
+START qa_wyciecia
+QA: maski robocze i model koloru...
+QA: odtwarzanie decyzji czyszczenia...
+QA: rzeczywiste wycięcia atlasów i zgodność cache...
+QA: miejsce rdzen
+QA: miejsce m01
+QA: miejsce m04
+QA: miejsce m05
+QA: miejsce m08
+QA: miejsce m09
+QA: miejsce m10
+QA: miejsce m12
+QA: miejsce m13
+QA: miejsce m15
+QA: miejsce zagroda
+QA: miejsce wies
+QA: miejsce szlak-zachod
+QA: miejsce szlak-poludnie
+{"obiekty": 756, "podejrzane": 8, "pominiete": 0, "oddane_w_calosci_podlozu": 10, "zachowane_po_przegladzie": 13, "flaga_kolor": 8, "niezgodny_atlas": 0, "kontekst_drzewa_lasu": 447}
+QA offline: C:\Users\Zdalny\Desktop\Nowy folder (4)\wt-mapa\Docs\Evidence\Mapa\qa\wyciecia-po\indeks.html

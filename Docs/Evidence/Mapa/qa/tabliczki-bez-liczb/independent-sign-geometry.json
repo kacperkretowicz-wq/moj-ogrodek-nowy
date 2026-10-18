@@ -1,0 +1,629 @@
+{
+ "method": "Independent PNG + Unity importer .meta and scene Transform read; no Unity import, no generated Assets.",
+ "world_texel": "1/300 world unit per axis; area unit 1/90000 world unit squared.",
+ "exact_area_method": "Piecewise-constant source alpha; exact union of both texel grids. Fractional pivots preserved.",
+ "discrete_method": "Original native texel centers, nearest sampling at 300 PPU; no shader, filtering, ASTC or extra badge.",
+ "runtime_source": "Assets/Scripts/Mapa/MapaMiejsce.cs:102 replaces sprite only; scene transforms have scale 1.",
+ "blank": {
+  "id": "tabliczka_pusta",
+  "texture": "Assets/Art/Mapa/Biblioteka/tabliczka_pusta.png",
+  "importer": "Assets/Art/Mapa/Biblioteka/tabliczka_pusta.png.meta",
+  "atlas_rect_bottom_origin": {
+   "x": 0,
+   "y": 0,
+   "width": 211,
+   "height": 252
+  },
+  "texture_size": [
+   211,
+   252
+  ],
+  "rect_size": [
+   211,
+   252
+  ],
+  "pivot": {
+   "x": 0.488483,
+   "y": 0.003968
+  },
+  "pivot_pixels": [
+   103.069913,
+   0.999936
+  ],
+  "ppu": 300.0,
+  "local_world_bounds": [
+   -0.3435663766666667,
+   -0.00333312,
+   0.3597669566666667,
+   0.83666688
+  ],
+  "alpha_histogram": {
+   "0": 30216,
+   "255": 22956
+  },
+  "alpha_bboxes": {
+   "nonzero": {
+    "pixels_top_origin_exclusive": [
+     0,
+     0,
+     210,
+     251
+    ],
+    "local_world_bounds": [
+     -0.3435663766666667,
+     2.1333333333336743e-07,
+     0.3564336233333333,
+     0.83666688
+    ]
+   },
+   "opaque255": {
+    "pixels_top_origin_exclusive": [
+     0,
+     0,
+     210,
+     251
+    ],
+    "local_world_bounds": [
+     -0.3435663766666667,
+     2.1333333333336743e-07,
+     0.3564336233333333,
+     0.83666688
+    ]
+   }
+  }
+ },
+ "boards": {
+  "tab-1": {
+   "id": "tab-1",
+   "texture": "Assets/Art/Mapa/Obiekty/mapa_obiekty_1.png",
+   "importer": "Assets/Art/Mapa/Obiekty/mapa_obiekty_1.png.meta",
+   "atlas_rect_bottom_origin": {
+    "serializedVersion": 2,
+    "x": 4,
+    "y": 3279,
+    "width": 211,
+    "height": 252
+   },
+   "texture_size": [
+    4096,
+    4096
+   ],
+   "rect_size": [
+    211,
+    252
+   ],
+   "pivot": {
+    "x": 0.488483,
+    "y": 0.003968
+   },
+   "pivot_pixels": [
+    103.069913,
+    0.999936
+   ],
+   "ppu": 300.0,
+   "local_world_bounds": [
+    -0.3435663766666667,
+    -0.00333312,
+    0.3597669566666667,
+    0.83666688
+   ],
+   "alpha_histogram": {
+    "0": 28026,
+    "128": 2190,
+    "255": 22956
+   },
+   "alpha_bboxes": {
+    "nonzero": {
+     "pixels_top_origin_exclusive": [
+      0,
+      0,
+      211,
+      252
+     ],
+     "local_world_bounds": [
+      -0.3435663766666667,
+      -0.00333312,
+      0.3597669566666667,
+      0.83666688
+     ]
+    },
+    "opaque255": {
+     "pixels_top_origin_exclusive": [
+      0,
+      0,
+      210,
+      251
+     ],
+     "local_world_bounds": [
+      -0.3435663766666667,
+      2.1333333333336743e-07,
+      0.3564336233333333,
+      0.83666688
+     ]
+    }
+   },
+   "scene_transform": {
+    "world_position": [
+     -3.0781,
+     -2.59,
+     0.0
+    ],
+    "world_scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "chain": [
+     {
+      "transform_fileID": 2849,
+      "local_position": {
+       "x": -3.0781,
+       "y": -2.59,
+       "z": 0
+      },
+      "local_scale": {
+       "x": 1,
+       "y": 1,
+       "z": 1
+      }
+     },
+     {
+      "transform_fileID": 1017,
+      "local_position": {
+       "x": 0,
+       "y": 0,
+       "z": 0
+      },
+      "local_scale": {
+       "x": 1,
+       "y": 1,
+       "z": 1
+      }
+     },
+     {
+      "transform_fileID": 1013,
+      "local_position": {
+       "x": 0,
+       "y": 0,
+       "z": 0
+      },
+      "local_scale": {
+       "x": 1,
+       "y": 1,
+       "z": 1
+      }
+     },
+     {
+      "transform_fileID": 1007,
+      "local_position": {
+       "x": 0,
+       "y": 0,
+       "z": 0
+      },
+      "local_scale": {
+       "x": 1,
+       "y": 1,
+       "z": 1
+      }
+     }
+    ]
+   },
+   "mapa_uklad": {
+    "id": "tab-1",
+    "typ": "tabliczka",
+    "kategoria": "tabliczka",
+    "miejsce": "m01",
+    "strona": 1,
+    "x": -3.0781,
+    "y": -2.59,
+    "kolejnosc": 3095,
+    "chroniony": false,
+    "przod": true
+   }
+  },
+  "tab-8": {
+   "id": "tab-8",
+   "texture": "Assets/Art/Mapa/Obiekty/mapa_obiekty_1.png",
+   "importer": "Assets/Art/Mapa/Obiekty/mapa_obiekty_1.png.meta",
+   "atlas_rect_bottom_origin": {
+    "serializedVersion": 2,
+    "x": 445,
+    "y": 3283,
+    "width": 213,
+    "height": 248
+   },
+   "texture_size": [
+    4096,
+    4096
+   ],
+   "rect_size": [
+    213,
+    248
+   ],
+   "pivot": {
+    "x": 0.484695,
+    "y": 0.004032
+   },
+   "pivot_pixels": [
+    103.24003499999999,
+    0.999936
+   ],
+   "ppu": 300.0,
+   "local_world_bounds": [
+    -0.34413344999999995,
+    -0.00333312,
+    0.36586655,
+    0.8233335466666667
+   ],
+   "alpha_histogram": {
+    "0": 24260,
+    "128": 1319,
+    "255": 27245
+   },
+   "alpha_bboxes": {
+    "nonzero": {
+     "pixels_top_origin_exclusive": [
+      0,
+      0,
+      213,
+      248
+     ],
+     "local_world_bounds": [
+      -0.34413344999999995,
+      -0.00333312,
+      0.36586655,
+      0.8233335466666667
+     ]
+    },
+    "opaque255": {
+     "pixels_top_origin_exclusive": [
+      1,
+      1,
+      213,
+      247
+     ],
+     "local_world_bounds": [
+      -0.3408001166666666,
+      2.1333333333336743e-07,
+      0.36586655,
+      0.8200002133333334
+     ]
+    }
+   },
+   "scene_transform": {
+    "world_position": [
+     2.1858,
+     3.47,
+     0.0
+    ],
+    "world_scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "chain": [
+     {
+      "transform_fileID": 3145,
+      "local_position": {
+       "x": 2.1858,
+       "y": 3.47,
+       "z": 0
+      },
+      "local_scale": {
+       "x": 1,
+       "y": 1,
+       "z": 1
+      }
+     },
+     {
+      "transform_fileID": 1023,
+      "local_position": {
+       "x": 0,
+       "y": 0,
+       "z": 0
+      },
+      "local_scale": {
+       "x": 1,
+       "y": 1,
+       "z": 1
+      }
+     },
+     {
+      "transform_fileID": 1013,
+      "local_position": {
+       "x": 0,
+       "y": 0,
+       "z": 0
+      },
+      "local_scale": {
+       "x": 1,
+       "y": 1,
+       "z": 1
+      }
+     },
+     {
+      "transform_fileID": 1007,
+      "local_position": {
+       "x": 0,
+       "y": 0,
+       "z": 0
+      },
+      "local_scale": {
+       "x": 1,
+       "y": 1,
+       "z": 1
+      }
+     }
+    ]
+   },
+   "mapa_uklad": {
+    "id": "tab-8",
+    "typ": "tabliczka",
+    "kategoria": "tabliczka",
+    "miejsce": "m08",
+    "strona": 1,
+    "x": 2.1858,
+    "y": 3.47,
+    "kolejnosc": 2489,
+    "chroniony": false,
+    "przod": true
+   }
+  },
+  "tab-12": {
+   "id": "tab-12",
+   "texture": "Assets/Art/Mapa/Obiekty/mapa_obiekty_1.png",
+   "importer": "Assets/Art/Mapa/Obiekty/mapa_obiekty_1.png.meta",
+   "atlas_rect_bottom_origin": {
+    "serializedVersion": 2,
+    "x": 1545,
+    "y": 3779,
+    "width": 226,
+    "height": 313
+   },
+   "texture_size": [
+    4096,
+    4096
+   ],
+   "rect_size": [
+    226,
+    313
+   ],
+   "pivot": {
+    "x": 0.719027,
+    "y": 0.00639
+   },
+   "pivot_pixels": [
+    162.500102,
+    2.00007
+   ],
+   "ppu": 300.0,
+   "local_world_bounds": [
+    -0.5416670066666667,
+    -0.0066669,
+    0.21166632666666668,
+    1.0366664333333333
+   ],
+   "alpha_histogram": {
+    "0": 28295,
+    "128": 828,
+    "255": 41615
+   },
+   "alpha_bboxes": {
+    "nonzero": {
+     "pixels_top_origin_exclusive": [
+      0,
+      0,
+      226,
+      313
+     ],
+     "local_world_bounds": [
+      -0.5416670066666667,
+      -0.0066669,
+      0.21166632666666663,
+      1.0366664333333333
+     ]
+    },
+    "opaque255": {
+     "pixels_top_origin_exclusive": [
+      0,
+      0,
+      226,
+      313
+     ],
+     "local_world_bounds": [
+      -0.5416670066666667,
+      -0.0066669,
+      0.21166632666666663,
+      1.0366664333333333
+     ]
+    }
+   },
+   "scene_transform": {
+    "world_position": [
+     2.03,
+     6.44,
+     0.0
+    ],
+    "world_scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "chain": [
+     {
+      "transform_fileID": 3585,
+      "local_position": {
+       "x": 2.03,
+       "y": 6.44,
+       "z": 0
+      },
+      "local_scale": {
+       "x": 1,
+       "y": 1,
+       "z": 1
+      }
+     },
+     {
+      "transform_fileID": 1029,
+      "local_position": {
+       "x": 0,
+       "y": 0,
+       "z": 0
+      },
+      "local_scale": {
+       "x": 1,
+       "y": 1,
+       "z": 1
+      }
+     },
+     {
+      "transform_fileID": 1013,
+      "local_position": {
+       "x": 0,
+       "y": 0,
+       "z": 0
+      },
+      "local_scale": {
+       "x": 1,
+       "y": 1,
+       "z": 1
+      }
+     },
+     {
+      "transform_fileID": 1007,
+      "local_position": {
+       "x": 0,
+       "y": 0,
+       "z": 0
+      },
+      "local_scale": {
+       "x": 1,
+       "y": 1,
+       "z": 1
+      }
+     }
+    ]
+   },
+   "mapa_uklad": {
+    "id": "tab-12",
+    "typ": "tabliczka",
+    "kategoria": "tabliczka",
+    "miejsce": "m12",
+    "strona": 1,
+    "x": 2.03,
+    "y": 6.44,
+    "kolejnosc": 2192,
+    "chroniony": false,
+    "przod": true
+   }
+  }
+ },
+ "wrong_shared_blank1_swap": {
+  "tab-1": {
+   "blank_top_left_offset_in_original_texels": [
+    0.0,
+    0.0
+   ],
+   "blank_bottom_left_shift_world": [
+    0.0,
+    0.0
+   ],
+   "nearest_original_world_grid": {
+    "changed_alpha_texels": 2190,
+    "support_xor_texels": 2190,
+    "lost_support_texels": 2190,
+    "gained_support_texels": 0
+   },
+   "exact_area_in_world_texel_units": {
+    "changed_alpha_area": 2190.0,
+    "support_xor_area": 2190.0,
+    "lost_support_area": 2190.0,
+    "gained_support_area": 0.0,
+    "integral_absolute_alpha_change": 1099.2941176470588
+   }
+  },
+  "tab-8": {
+   "blank_top_left_offset_in_original_texels": [
+    0.1701219999999921,
+    -4.0
+   ],
+   "blank_bottom_left_shift_world": [
+    0.000567073333333307,
+    0.0
+   ],
+   "nearest_original_world_grid": {
+    "changed_alpha_texels": 8874,
+    "support_xor_texels": 8412,
+    "lost_support_texels": 7010,
+    "gained_support_texels": 1402
+   },
+   "exact_area_in_world_texel_units": {
+    "changed_alpha_area": 8870.257316,
+    "support_xor_area": 8390.564628,
+    "lost_support_area": 6999.282314,
+    "gained_support_area": 1391.2823140000005,
+    "integral_absolute_alpha_change": 8211.462442713726
+   }
+  },
+  "tab-12": {
+   "blank_top_left_offset_in_original_texels": [
+    59.430189,
+    59.999866
+   ],
+   "blank_bottom_left_shift_world": [
+    0.19810063,
+    0.00333378
+   ],
+   "nearest_original_world_grid": {
+    "changed_alpha_texels": 33590,
+    "support_xor_texels": 33091,
+    "lost_support_texels": 26289,
+    "gained_support_texels": 6802
+   },
+   "exact_area_in_world_texel_units": {
+    "changed_alpha_area": 33642.46615377337,
+    "support_xor_area": 33141.744230709344,
+    "lost_support_area": 26314.372115354672,
+    "gained_support_area": 6827.372115354673,
+    "integral_absolute_alpha_change": 33228.12606780057
+   }
+  }
+ },
+ "inputs": [
+  {
+   "path": "Assets/Art/Mapa/mapa_uklad.json",
+   "bytes": 359623,
+   "sha256": "573eb54b87088fec575a8dd4b53017276d98fc35c2560d32354e664b3c4f5c04"
+  },
+  {
+   "path": "Assets/Scenes/Mapa/MapaOgrodu.unity",
+   "bytes": 3968604,
+   "sha256": "821115fe496a4c5fcdc66e7ae09e78dd25efb49a3da9b9aaca775272c6072906"
+  },
+  {
+   "path": "Assets/Scripts/Mapa/MapaMiejsce.cs",
+   "bytes": 6998,
+   "sha256": "f2fee3309673eb8ff84e51dd45b8c3a597396016a1ae474951db3222c9f09b70"
+  },
+  {
+   "path": "Assets/Art/Mapa/Biblioteka/tabliczka_pusta.png",
+   "bytes": 28556,
+   "sha256": "af7c4bc3d2a9ba194f081ba7a6e341b329ce87806c8858955c2d708f093509e1"
+  },
+  {
+   "path": "Assets/Art/Mapa/Biblioteka/tabliczka_pusta.png.meta",
+   "bytes": 4409,
+   "sha256": "5e73f73e31dbef3405ade149bc8894aff13edb54df20bbfd0c7d3144941d824d"
+  },
+  {
+   "path": "Assets/Art/Mapa/Obiekty/mapa_obiekty_1.png",
+   "bytes": 6024831,
+   "sha256": "3c49bbdb4455b13d44409b0ef220161a86ebaf012b1031a81b59b6a81478ac33"
+  },
+  {
+   "path": "Assets/Art/Mapa/Obiekty/mapa_obiekty_1.png.meta",
+   "bytes": 150010,
+   "sha256": "4337cb5611888aa2f3de2b5848d07b86bdd54bf8767791c12e0f87889af99c79"
+  }
+ ]
+}

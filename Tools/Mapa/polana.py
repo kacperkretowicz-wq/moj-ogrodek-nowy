@@ -135,9 +135,13 @@ def tabliczka(rgba, liczba):
     a = rgba[..., 3]
     hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
     inner = cv2.erode((a == 255).astype(np.uint8), np.ones((15, 15), np.uint8)).astype(bool)
-    rows = np.nonzero(inner.any(1))[0]
+    # The broad plank has many opaque pixels per row; the narrow post is excluded.
+    # A fixed fraction of the full sprite height included the post on the page-1 sign.
+    widths = inner.sum(axis=1)
+    rows = np.flatnonzero(widths >= 0.6 * widths.max())
     board = inner.copy()
-    board[int(rows.min() + 0.75 * (rows.max() - rows.min())):] = False  # bez słupka
+    board[:rows.min()] = False
+    board[rows.max() + 1:] = False
     # Cyfry zdjęcia są prawie czarne; cienie deski są jaśniejsze (V > 100).
     ciemne = board & (hsv[..., 2] < 95)
     n, lab, st, _ = cv2.connectedComponentsWithStats(ciemne.astype(np.uint8), 8)

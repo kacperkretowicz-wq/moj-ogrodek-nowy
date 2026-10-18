@@ -1,0 +1,10 @@
+{
+  "png": 27,
+  "errors": {
+    "MissingReferenceException": 0,
+    "ShouldRunBehaviour": 0,
+    "shader": 0,
+    "CS": 0
+  },
+  "exit": 0
+}

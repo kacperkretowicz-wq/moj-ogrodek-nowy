@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="18" result="Failed(Child)" total="18" passed="17" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-18 10:03:25Z" end-time="2026-10-18 10:04:27Z" duration="62,7324254">
+  <test-suite type="TestSuite" id="1000" name="Mój Ogródek — Unity Prototype" fullname="Mój Ogródek — Unity Prototype" runstate="Runnable" testcasecount="257" result="Failed" site="Child" start-time="2026-10-18 10:03:25Z" end-time="2026-10-18 10:04:27Z" duration="62.732425" total="18" passed="17" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1337" name="Ogrodek.Editor.Tests.dll" fullname="C:/Users/Zdalny/Desktop/Nowy folder (4)/wt-mapa/Library/ScriptAssemblies/Ogrodek.Editor.Tests.dll" runstate="Runnable" testcasecount="23" result="Failed" site="Child" start-time="2026-10-18 10:03:25Z" end-time="2026-10-18 10:04:27Z" duration="62.674841" total="18" passed="17" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="20592" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1308" name="MapaAndroidPermissionsTests" fullname="MapaAndroidPermissionsTests" classname="MapaAndroidPermissionsTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-18 10:03:25Z" end-time="2026-10-18 10:03:25Z" duration="0.361200" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1309" name="AddsVibrateOnceAndPreservesExistingPermissionsAndActivity" fullname="MapaAndroidPermissionsTests.AddsVibrateOnceAndPreservesExistingPermissionsAndActivity" methodname="AddsVibrateOnceAndPreservesExistingPermissionsAndActivity" classname="MapaAndroidPermissionsTests" runstate="Runnable" seed="1984007068" result="Passed" start-time="2026-10-18 10:03:25Z" end-time="2026-10-18 10:03:25Z" duration="0.234149" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1310" name="ExistingPermissionWithAnotherNamespacePrefixIsLeftByteForByte" fullname="MapaAndroidPermissionsTests.ExistingPermissionWithAnotherNamespacePrefixIsLeftByteForByte" methodname="ExistingPermissionWithAnotherNamespacePrefixIsLeftByteForByte" classname="MapaAndroidPermissionsTests" runstate="Runnable" seed="57345594" result="Passed" start-time="2026-10-18 10:03:25Z" end-time="2026-10-18 10:03:25Z" duration="0.010071" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1312" name="InvalidRootFailsInsteadOfWritingAnUnusableManifest" fullname="MapaAndroidPermissionsTests.InvalidRootFailsInsteadOfWritingAnUnusableManifest" methodname="InvalidRootFailsInsteadOfWritingAnUnusableManifest" classname="MapaAndroidPermissionsTests" runstate="Runnable" seed="1322420909" result="Passed" start-time="2026-10-18 10:03:25Z" end-time="2026-10-18 10:03:25Z" duration="0.022358" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1311" name="MissingApplicationStillReceivesARootPermission" fullname="MapaAndroidPermissionsTests.MissingApplicationStillReceivesARootPermission" methodname="MissingApplicationStillReceivesARootPermission" classname="MapaAndroidPermissionsTests" runstate="Runnable" seed="312053318" result="Passed" start-time="2026-10-18 10:03:25Z" end-time="2026-10-18 10:03:25Z" duration="0.032623" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1313" name="MapaAudioPreferencesTests" fullname="MapaAudioPreferencesTests" classname="MapaAudioPreferencesTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-18 10:03:25Z" end-time="2026-10-18 10:03:25Z" duration="0.042257" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1315" name="AcceptedPulseIsTwelveMillisecondsWhileEditorNeverClaimsHardwareFeedback" fullname="MapaAudioPreferencesTests.AcceptedPulseIsTwelveMillisecondsWhileEditorNeverClaimsHardwareFeedback" methodname="AcceptedPulseIsTwelveMillisecondsWhileEditorNeverClaimsHardwareFeedback" classname="MapaAudioPreferencesTests" runstate="Runnable" seed="398051114" result="Passed" start-time="2026-10-18 10:03:25Z" end-time="2026-10-18 10:03:25Z" duration="0.029192" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1314" name="SoundAndHapticsPersistIndependentlyWithoutWritingPlayerPreferences" fullname="MapaAudioPreferencesTests.SoundAndHapticsPersistIndependentlyWithoutWritingPlayerPreferences" methodname="SoundAndHapticsPersistIndependentlyWithoutWritingPlayerPreferences" classname="MapaAudioPreferencesTests" runstate="Runnable" seed="2070283627" result="Passed" start-time="2026-10-18 10:03:25Z" end-time="2026-10-18 10:03:25Z" duration="0.008925" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1316" name="MapaOgroduTests" fullname="MapaOgroduTests" classname="MapaOgroduTests" runstate="Runnable" testcasecount="6" result="Failed" site="Child" start-time="2026-10-18 10:03:25Z" end-time="2026-10-18 10:03:33Z" duration="7.804623" total="6" passed="5" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1321" name="KameraStartujeWKadrzeOgroduWGranicachMapy" fullname="MapaOgroduTests.KameraStartujeWKadrzeOgroduWGranicachMapy" methodname="KameraStartujeWKadrzeOgroduWGranicachMapy" classname="MapaOgroduTests" runstate="Runnable" seed="1201045658" result="Passed" start-time="2026-10-18 10:03:25Z" end-time="2026-10-18 10:03:31Z" duration="6.070748" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1319" name="KazdaRabataZapisuMaRabateNaMapie" fullname="MapaOgroduTests.KazdaRabataZapisuMaRabateNaMapie" methodname="KazdaRabataZapisuMaRabateNaMapie" classname="MapaOgroduTests" runstate="Runnable" seed="905967545" result="Passed" start-time="2026-10-18 10:03:31Z" end-time="2026-10-18 10:03:32Z" duration="0.403836" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1317" name="KazdyObiektMapyMaSpriteZAtlasu" fullname="MapaOgroduTests.KazdyObiektMapyMaSpriteZAtlasu" methodname="KazdyObiektMapyMaSpriteZAtlasu" classname="MapaOgroduTests" runstate="Runnable" seed="955111040" result="Passed" start-time="2026-10-18 10:03:32Z" end-time="2026-10-18 10:03:32Z" duration="0.372516" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1320" name="MapaJestPierwszaSceną_OgrodZostajeWBuildzie" fullname="MapaOgroduTests.MapaJestPierwszaSceną_OgrodZostajeWBuildzie" methodname="MapaJestPierwszaSceną_OgrodZostajeWBuildzie" classname="MapaOgroduTests" runstate="Runnable" seed="419284716" result="Passed" start-time="2026-10-18 10:03:32Z" end-time="2026-10-18 10:03:32Z" duration="0.277762" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1318" name="MiejscaMajaTabliczkiIStopnieZKatalogu" fullname="MapaOgroduTests.MiejscaMajaTabliczkiIStopnieZKatalogu" methodname="MiejscaMajaTabliczkiIStopnieZKatalogu" classname="MapaOgroduTests" runstate="Runnable" seed="561583555" result="Passed" start-time="2026-10-18 10:03:32Z" end-time="2026-10-18 10:03:32Z" duration="0.304390" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1322" name="PodgladZwalniaSzkloPoZamknieciuIPonownymOtwarciuSceny" fullname="MapaOgroduTests.PodgladZwalniaSzkloPoZamknieciuIPonownymOtwarciuSceny" methodname="PodgladZwalniaSzkloPoZamknieciuIPonownymOtwarciuSceny" classname="MapaOgroduTests" runstate="Runnable" seed="321194900" result="Failed" label="Error" start-time="2026-10-18 10:03:32Z" end-time="2026-10-18 10:03:33Z" duration="0.366024" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[System.InvalidOperationException : Cannot create a new scene additively with an untitled scene unsaved.]]></message>
+            <stack-trace><![CDATA[  at (wrapper managed-to-native) UnityEditor.SceneManagement.EditorSceneManager.NewScene_Injected(UnityEditor.SceneManagement.NewSceneSetup,UnityEditor.SceneManagement.NewSceneMode,UnityEngine.SceneManagement.Scene&)
+  at UnityEditor.SceneManagement.EditorSceneManager.NewScene (UnityEditor.SceneManagement.NewSceneSetup setup, UnityEditor.SceneManagement.NewSceneMode mode) [0x00000] in <d751d9fe5106449e86315aaf0dfa88b7>:0 
+  at MapaOgroduTests+<>c__DisplayClass12_0.<PodgladZwalniaSzkloPoZamknieciuIPonownymOtwarciuSceny>g__OtworzPodglad|1 (UnityEngine.SceneManagement.Scene& scena, UnityEngine.Camera& kamera) [0x00000] in C:\Users\Zdalny\Desktop\Nowy folder (4)\wt-mapa\Assets\Tests\EditMode\MapaOgroduTests.cs:143 
+  at MapaOgroduTests.PodgladZwalniaSzkloPoZamknieciuIPonownymOtwarciuSceny () [0x001d6] in C:\Users\Zdalny\Desktop\Nowy folder (4)\wt-mapa\Assets\Tests\EditMode\MapaOgroduTests.cs:174 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 ]]></stack-trace>
+          </failure>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1325" name="T02ProtectedGardenTests" fullname="T02ProtectedGardenTests" classname="T02ProtectedGardenTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-10-18 10:03:33Z" end-time="2026-10-18 10:04:27Z" duration="54.460636" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1326" name="ApplyTwiceAndDryRunKeepEveryProtectedFieldAndSceneBytes" fullname="T02ProtectedGardenTests.ApplyTwiceAndDryRunKeepEveryProtectedFieldAndSceneBytes" methodname="ApplyTwiceAndDryRunKeepEveryProtectedFieldAndSceneBytes" classname="T02ProtectedGardenTests" runstate="Runnable" seed="78093462" result="Passed" start-time="2026-10-18 10:03:33Z" end-time="2026-10-18 10:04:13Z" duration="39.815045" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1331" name="BaselineDriftIsRejectedWithoutAutomaticRollback" fullname="T02ProtectedGardenTests.BaselineDriftIsRejectedWithoutAutomaticRollback" methodname="BaselineDriftIsRejectedWithoutAutomaticRollback" classname="T02ProtectedGardenTests" runstate="Runnable" seed="493166118" result="Passed" start-time="2026-10-18 10:04:13Z" end-time="2026-10-18 10:04:13Z" duration="0.468799" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1327" name="EveryProtectedRootAncestorAndDescendantIsBlocked" fullname="T02ProtectedGardenTests.EveryProtectedRootAncestorAndDescendantIsBlocked" methodname="EveryProtectedRootAncestorAndDescendantIsBlocked" classname="T02ProtectedGardenTests" runstate="Runnable" seed="665518426" result="Passed" start-time="2026-10-18 10:04:13Z" end-time="2026-10-18 10:04:14Z" duration="0.293138" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1330" name="ImportPolicyProtectsCatalogPhasesAndFailsClosedOnCorruptManifest" fullname="T02ProtectedGardenTests.ImportPolicyProtectsCatalogPhasesAndFailsClosedOnCorruptManifest" methodname="ImportPolicyProtectsCatalogPhasesAndFailsClosedOnCorruptManifest" classname="T02ProtectedGardenTests" runstate="Runnable" seed="2144209173" result="Passed" start-time="2026-10-18 10:04:14Z" end-time="2026-10-18 10:04:19Z" duration="4.786668" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1329" name="ProtectedTextureReimportPreservesMetaAndFullBaseline" fullname="T02ProtectedGardenTests.ProtectedTextureReimportPreservesMetaAndFullBaseline" methodname="ProtectedTextureReimportPreservesMetaAndFullBaseline" classname="T02ProtectedGardenTests" runstate="Runnable" seed="1812090102" result="Passed" start-time="2026-10-18 10:04:19Z" end-time="2026-10-18 10:04:20Z" duration="1.300386" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1328" name="ReportListsEachProtectedBedScaleTableScaleAndImporterField" fullname="T02ProtectedGardenTests.ReportListsEachProtectedBedScaleTableScaleAndImporterField" methodname="ReportListsEachProtectedBedScaleTableScaleAndImporterField" classname="T02ProtectedGardenTests" runstate="Runnable" seed="1902265860" result="Passed" start-time="2026-10-18 10:04:20Z" end-time="2026-10-18 10:04:27Z" duration="7.439968" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: C:/Users/Zdalny/AppData/LocalLow/Ember Isles/Mój Ogródek — Unity Prototype\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

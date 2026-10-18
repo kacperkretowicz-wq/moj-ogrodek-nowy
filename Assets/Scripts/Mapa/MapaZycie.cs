@@ -43,6 +43,20 @@ namespace Ember.Mapa
         Transform lodka;
         Vector3 lodkaPoz;
 
+        // Dwie stale pozycje dekoracyjne; czas i ruch nie zmieniaja ekonomii gry.
+        SpriteRenderer ryba, ptakNaPlocie;
+        Sprite rybaSprite, ptakSiedzacySprite;
+        Vector3 ptakZerdz;
+        float rybaWiek = -1f, rybaZa = 4.5f, ptakCykl;
+        bool ptakLeci;
+        public SpriteRenderer Ryba => ryba;
+        public SpriteRenderer PtakNaPlocie => ptakNaPlocie;
+        public bool RybaWidoczna => ryba && ryba.gameObject.activeSelf;
+        public bool PtakSiedzi => ptakNaPlocie && !ptakLeci;
+        public int LiczbaPojawienRyby { get; private set; }
+        public int LiczbaPrzeplyniecRyby { get; private set; }
+        public int LiczbaPrzelotowPtaka { get; private set; }
+
         // Królik z deszczu (gość NativeGarden): kopia sprite'a na mapie, dotyk = ClaimGuest.
         public Vector2 krolikMiejsce = new Vector2(-1.7f, -1.25f);
         Transform krolik;
@@ -93,6 +107,18 @@ namespace Ember.Mapa
                     }
                 }
                 if (o.typ == "lodka") { lodka = o.transform; lodkaPoz = lodka.localPosition; }
+                if (o.id == "plot-rdzen" && o.obraz)
+                {
+                    var b = o.obraz.bounds;
+                    // Wierzch istniejacego slupka: wycinek ze zdjecia, bez przesuwania plotu.
+                    ptakZerdz = new Vector3(b.min.x + 0.11f, b.max.y - 0.10f, 0);
+                    ptakSiedzacySprite = PtakSiedzacy();
+                    var c = Nowa(korzen, "Ptak na plocie", ptakSiedzacySprite, o.obraz.sortingOrder + 2);
+                    ptakNaPlocie = c.sr;
+                    c.t.position = ptakZerdz;
+                    c.t.localScale = Vector3.one * 0.85f;
+                    c.t.gameObject.SetActive(true);
+                }
                 if (o.typ == "pole_kwiatow" && o.obraz)
                 {
                     var b = o.obraz.bounds;
@@ -118,6 +144,9 @@ namespace Ember.Mapa
                 krople[i] = c.t;
                 c.t.gameObject.SetActive(false);
             }
+            rybaSprite = RybiCien();
+            ryba = Nowa(korzen, "Ryba pod powierzchnia", rybaSprite, -997).sr;
+            ryba.transform.localScale = Vector3.one * 0.7f;
             if (MapaWiatr.Instancja) MapaWiatr.Instancja.Tonuj(korzen.gameObject);
             var gra = MapaGra.Instancja;
             if (gra) { gra.Podlaczono += DodajMotyle; gra.Podlaczono += DodajKrolika; }
@@ -164,6 +193,8 @@ namespace Ember.Mapa
         {
             var gra = MapaGra.Instancja;
             if (gra) { gra.Podlaczono -= DodajMotyle; gra.Podlaczono -= DodajKrolika; }
+            ZwolnijGrafike(rybaSprite);
+            ZwolnijGrafike(ptakSiedzacySprite);
         }
 
         // Motyle nad polem kwiatów: kopie oryginalnego motyla ogrodu (animacja skrzydeł),
@@ -224,7 +255,11 @@ namespace Ember.Mapa
                 s.sr.color = new Color(1f, 0.9f, 0.45f, 1f);
                 s.t.gameObject.SetActive(true);
             }
-            if (m.tabliczka) MapaGra.Instancja?.Bujnij(m.tabliczka.transform);
+            if (m.tabliczka)
+            {
+                var dotyk = GetComponent<MapaDotyk>();
+                if (dotyk) dotyk.Bujnij(m.tabliczka.transform);
+            }
         }
 
         // Potrząśnięte drzewo: kilka liści (albo płatków kwitnącego) z korony, opadają wirując.
@@ -325,6 +360,10 @@ namespace Ember.Mapa
                 f.sr.color = new Color(1f, 1f, 1f, 0.7f * (1f - k));
                 if (k >= 1f) f.t.gameObject.SetActive(false);
             }
+            // Dym bierze jeden wspolny podmuch na klatke, ten sam lagodny wzor co shader.
+            var wiatrDymu = MapaWiatr.Instancja;
+            float dryfDymu = wiatrDymu ? wiatrDymu.PodmuchDymu : 0.035f;
+            float dymUstep = 1f - Mathf.Exp(-dt * 1.6f);
             // Dym: co ~0,55 s nowy kłąb z każdego komina, unosi się i rozwiewa z wiatrem.
             for (int i = 0; i < kominy.Length; i++)
             {
@@ -347,7 +386,7 @@ namespace Ember.Mapa
                 d.wiek += dt;
                 float k = d.wiek / d.zycie;
                 d.p += d.v * dt;
-                d.v.x += 0.012f * dt;
+                d.v.x = Mathf.Lerp(d.v.x, dryfDymu + 0.014f * k, dymUstep);
                 d.t.position = d.p;
                 d.t.localScale = Vector3.one * (d.rozmiar + k * 0.16f) / 0.32f;
                 d.sr.color = new Color(0.97f, 0.96f, 0.94f, 0.55f * Mathf.Sin(Mathf.Min(1f, k * 3f) * Mathf.PI * 0.5f) * (1f - k));
@@ -425,8 +464,112 @@ namespace Ember.Mapa
                 lodka.localPosition = lodkaPoz + new Vector3(0, Mathf.Sin(t * 1.3f) * 0.008f, 0);
                 lodka.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(t * 0.9f) * 1.4f);
             }
+            DrobneZycie(dt, t);
             AktualizujKrolika(dt);
             Deszcz(dt);
+        }
+
+        // Publiczne wejscia prezentacyjne pozwalaja sprawdzic caly cykl bez losowego czekania.
+        public void PokazRybe()
+        {
+            if (!ryba || rybaWiek >= 0f || !isActiveAndEnabled) return;
+            rybaWiek = 0f;
+            LiczbaPojawienRyby++;
+            // Prepare before activation: no white one-frame flash at the origin.
+            ryba.transform.position = (LiczbaPojawienRyby & 1) == 0
+                ? new Vector3(3.875f, -4.28f, 0) : new Vector3(3.795f, -4.08f, 0);
+            ryba.color = new Color(.22f, .43f, .49f, 0f);
+            ryba.gameObject.SetActive(true);
+        }
+
+        public void PrzestraszPtaka()
+        {
+            if (!ptakNaPlocie || !isActiveAndEnabled) return;
+            ptakCykl = 12f;
+            if (!ptakLeci) LiczbaPrzelotowPtaka++;
+            ptakLeci = true;
+        }
+
+        void DrobneZycie(float dt, float czas)
+        {
+            if (ryba)
+            {
+                if (rybaWiek < 0f)
+                {
+                    rybaZa -= dt;
+                    if (rybaZa <= 0f) PokazRybe();
+                }
+                else
+                {
+                    rybaWiek += dt;
+                    float k = Mathf.Clamp01(rybaWiek / 2.8f);
+                    // Oba konce i lagodny luk leza w masce stawu (850,1244)->(858,1264).
+                    var a = new Vector3(3.795f, -4.08f, 0);
+                    var b = new Vector3(3.875f, -4.28f, 0);
+                    if ((LiczbaPojawienRyby & 1) == 0) { var tmp = a; a = b; b = tmp; }
+                    ryba.transform.position = Vector3.Lerp(a, b, k) + Vector3.left * Mathf.Sin(k * Mathf.PI) * 0.015f;
+                    var kierunek = b - a;
+                    ryba.transform.localRotation = Quaternion.Euler(0, 0, Mathf.Atan2(kierunek.y, kierunek.x) * Mathf.Rad2Deg);
+                    ryba.color = new Color(0.22f, 0.43f, 0.49f, Mathf.Sin(k * Mathf.PI) * 0.4f);
+                    if (k >= 1f)
+                    {
+                        Fala(ryba.transform.position);
+                        ryba.gameObject.SetActive(false);
+                        rybaWiek = -1f;
+                        rybaZa = 13f;
+                        LiczbaPrzeplyniecRyby++;
+                    }
+                }
+            }
+            if (!ptakNaPlocie) return;
+            float poprzedni = ptakCykl;
+            ptakCykl = Mathf.Repeat(ptakCykl + dt, 20f);
+            bool lot = ptakCykl >= 12f && ptakCykl < 16.2f;
+            if (poprzedni < 12f && ptakCykl >= 12f) LiczbaPrzelotowPtaka++;
+            ptakLeci = lot;
+            if (lot)
+            {
+                ptakNaPlocie.sprite = ptak;
+                ptakNaPlocie.color = new Color(0.28f, 0.24f, 0.20f, 0.94f);
+                float k = (ptakCykl - 12f) / 4.2f;
+                // Lagodny luk wraca dokladnie na to samo miejsce na slupku.
+                ptakNaPlocie.transform.position = ptakZerdz + new Vector3(-Mathf.Sin(k * Mathf.PI) * 0.7f,
+                    Mathf.Sin(k * Mathf.PI) * 0.5f + Mathf.Sin(k * Mathf.PI * 2f) * 0.05f, 0);
+                ptakNaPlocie.transform.localScale = new Vector3(k < 0.5f ? -0.85f : 0.85f,
+                    0.45f + Mathf.Abs(Mathf.Sin(czas * 12f)) * 0.4f, 1);
+                ptakNaPlocie.transform.localRotation = Quaternion.identity;
+            }
+            else
+            {
+                ptakNaPlocie.sprite = ptakSiedzacySprite;
+                ptakNaPlocie.color = Color.white;
+                ptakNaPlocie.transform.position = ptakZerdz;
+                ptakNaPlocie.transform.localScale = Vector3.one * 0.85f;
+                ptakNaPlocie.transform.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(czas * 2.4f) * 1.5f);
+            }
+        }
+
+        void OnDisable()
+        {
+            if (ryba) ryba.gameObject.SetActive(false);
+            if (ptakNaPlocie) ptakNaPlocie.gameObject.SetActive(false);
+            rybaWiek = -1f;
+            rybaZa = 4.5f;
+            ptakCykl = 0f;
+            ptakLeci = false;
+        }
+
+        void OnEnable()
+        {
+            if (ptakNaPlocie) ptakNaPlocie.gameObject.SetActive(true);
+        }
+
+        static void ZwolnijGrafike(Sprite sprite)
+        {
+            if (!sprite) return;
+            var tekstura = sprite.texture;
+            Destroy(sprite);
+            if (tekstura) Destroy(tekstura);
         }
 
         void AktualizujKrolika(float dt)
@@ -571,6 +714,50 @@ namespace Ember.Mapa
             tex.filterMode = FilterMode.Bilinear;
             tex.Apply();
             return Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 100f);
+        }
+
+        static Sprite RybiCien()
+        {
+            const int w = 32, h = 16;
+            var tex = new Texture2D(w, h, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+            var px = new Color32[w * h];
+            for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
+            {
+                float dx = (x - 18f) / 11f, dy = (y - 7.5f) / 5f;
+                float body = Mathf.Clamp01((1f - dx * dx - dy * dy) * 3f);
+                float tail = x >= 2 && x <= 10 ? Mathf.Clamp01(1f - Mathf.Abs(y - 7.5f) / (6f - x * 0.45f)) : 0f;
+                px[y * w + x] = new Color(1, 1, 1, Mathf.Max(body, tail));
+            }
+            tex.SetPixels32(px); tex.Apply();
+            return Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 200f);
+        }
+
+        static Sprite PtakSiedzacy()
+        {
+            const int w = 64, h = 48;
+            var tex = new Texture2D(w, h, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+            var px = new Color32[w * h];
+            var kontur = new Color32(92, 61, 46, 255);
+            for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
+            {
+                float xx = x * 0.5f, yy = y * 0.5f;
+                float dx = (xx - 14f) / 8f, dy = (yy - 11f) / 6f;
+                float hx = (xx - 21f) / 4.3f, hy = (yy - 16f) / 4.3f;
+                float body = dx * dx + dy * dy, head = hx * hx + hy * hy;
+                Color32 c = new Color32(0, 0, 0, 0);
+                if (body <= 1.08f || head <= 1.12f) c = kontur;
+                if (body < 0.84f || head < 0.78f) c = new Color32(127, 151, 159, 255);
+                if (body < 0.8f && xx > 15 && yy < 13) c = new Color32(218, 145, 77, 255);
+                if (xx > 23.5f && xx < 28f && Mathf.Abs(yy - 16f) < (28f - xx) * 0.35f) c = kontur;
+                if (xx > 2 && xx < 9 && Mathf.Abs(yy - 10) < (9f - xx) * 0.43f) c = kontur;
+                if (yy > 1.2f && yy < 6 && (Mathf.Abs(xx - 13) < 0.6f || Mathf.Abs(xx - 18) < 0.6f)) c = kontur;
+                if ((xx - 22f) * (xx - 22f) + (yy - 17f) * (yy - 17f) < 0.5f) c = kontur;
+                px[y * w + x] = c;
+            }
+            tex.SetPixels32(px); tex.Apply();
+            return Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.45f, 0.04f), 400f);
         }
 
         static Sprite Pszczola()

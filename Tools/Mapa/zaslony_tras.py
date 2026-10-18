@@ -5,8 +5,8 @@ przez obiekty rysowane przed postacią. Przelicza czyste wycięcia (jak buduj.py
 """
 import numpy as np, cv2, json
 from common import WORK, SCALE, OBRAZ, load_json
-import buduj, wyciecia
-img = cv2.imread(str(OBRAZ)); L = np.load(WORK / 'etykiety.npy'); meta = load_json(WORK / 'obiekty_seg.json')
+import buduj, wyciecia, sylwetka074
+img = cv2.imread(str(OBRAZ)); L = np.load(WORK / 'etykiety.npy'); meta = sylwetka074.metadane(load_json(WORK / 'obiekty_seg.json'))
 Lz, _ = wyciecia.dopracuj(img, buduj.labels_2x(L), meta, SCALE, np.load(WORK / 'podloze.npz'))
 rows = np.zeros(len(meta) + 1); typ = [''] + [m['typ'] for m in meta]; ids = [''] + [m['id'] for m in meta]
 for k, m in enumerate(meta, 1): rows[k] = m['podstawa'][1] + (2000 if m.get('przod') else 0)

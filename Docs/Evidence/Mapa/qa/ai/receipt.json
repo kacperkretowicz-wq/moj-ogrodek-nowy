@@ -1,0 +1,70 @@
+{
+  "reference_sha256": "248ff4b9b815b4c450f114c6b52c570712e3282d67293f4c0dcccb357eabfa4f",
+  "current_ai_sha256": "cc8979fb388a7bf9ef52bfac2758d33a951d297a4140e7669e84a474c34236ad",
+  "executable_sha256": "07e49f7cbb4ede01ae4dd4c399d3a7e5846e3d2085c3128eff881e55cb7b1a0c",
+  "model": "realesr-animevideov3",
+  "scale": 4,
+  "context_px": 24,
+  "crops": [
+    {
+      "id": "kwiaty",
+      "box_1x": [
+        435,
+        165,
+        128,
+        128
+      ],
+      "command": [
+        "C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\narzedzia\\realesrgan\\rozpakowane\\realesrgan-ncnn-vulkan.exe",
+        "-i",
+        "C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\wt-mapa\\Docs\\Evidence\\Mapa\\qa\\ai\\kwiaty-kontekst-1x.png",
+        "-o",
+        "C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\wt-mapa\\Docs\\Evidence\\Mapa\\qa\\ai\\kwiaty-v3-kontekst-4x.png",
+        "-n",
+        "realesr-animevideov3",
+        "-s",
+        "4",
+        "-m",
+        "C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\narzedzia\\realesrgan\\rozpakowane\\models",
+        "-j",
+        "1:1:1"
+      ],
+      "seconds": 4.878,
+      "output_size": [
+        512,
+        512
+      ],
+      "output_sha256": "c25582e7f787f0dcab05a8b1d5db6125aaf268663a4c40ad964a667e26ac298e"
+    },
+    {
+      "id": "fiolet-drzewa",
+      "box_1x": [
+        300,
+        540,
+        128,
+        128
+      ],
+      "command": [
+        "C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\narzedzia\\realesrgan\\rozpakowane\\realesrgan-ncnn-vulkan.exe",
+        "-i",
+        "C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\wt-mapa\\Docs\\Evidence\\Mapa\\qa\\ai\\fiolet-drzewa-kontekst-1x.png",
+        "-o",
+        "C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\wt-mapa\\Docs\\Evidence\\Mapa\\qa\\ai\\fiolet-drzewa-v3-kontekst-4x.png",
+        "-n",
+        "realesr-animevideov3",
+        "-s",
+        "4",
+        "-m",
+        "C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\narzedzia\\realesrgan\\rozpakowane\\models",
+        "-j",
+        "1:1:1"
+      ],
+      "seconds": 4.689,
+      "output_size": [
+        512,
+        512
+      ],
+      "output_sha256": "155120e022a63f23721f0a306dda7d694c575072cc0ba4649ad3e43b5a9f67ee"
+    }
+  ]
+}

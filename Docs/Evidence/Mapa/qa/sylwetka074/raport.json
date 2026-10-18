@@ -1,0 +1,126 @@
+{
+ "tryb": "offline; dynamiczny odbior w Unity osobno",
+ "przyczyna": [
+  "Dziury dolnej korony 074/075 przypisane do plot-8 juz w segmentacji zrodlowej.",
+  "Pien nalezal do drzewo-lisciaste-179, innej kepy wiatru.",
+  "Fragmenty obrysu pozostawione w known oraz kopie z over/halo sasiednich sprite powodowaly statyczny slad."
+ ],
+ "regula": {
+  "box": [
+   430,
+   484,
+   501,
+   578
+  ],
+  "kontur_texele": 25522,
+  "sha256_bgr_roi": "4aafae0c1f4ada672675d7e71d13e923dd96d74af752d3762bd031d1a18305e5",
+  "podstawa": [
+   465.67,
+   572
+  ],
+  "zrodla_ai_zmienione": false
+ },
+ "testy_offline": {
+  "kepy": 8,
+  "qa_wyciecia": 9,
+  "maska": 7,
+  "atlasy": 2,
+  "sylwetka074": 5,
+  "liscie": 2,
+  "chronione_texele": 3,
+  "razem": 36,
+  "wynik": "PASS"
+ },
+ "zaslony": {
+  "halina": 4,
+  "basia": 5,
+  "zdzislaw": 0
+ },
+ "las": {
+  "drzewa": 447,
+  "atlas": [
+   1024,
+   512
+  ],
+  "produkcja": [
+   "swierk_01",
+   "swierk_04",
+   "swierk_07"
+  ],
+  "wagi": [
+   3,
+   3,
+   2
+  ],
+  "inne_maski": "12 zachowanych referencji, niezatwierdzone do samodzielnego klonowania"
+ },
+ "ograniczenie": "Kremowy slad podmalowania 074 oraz potwierdzone wady innych kep pozostaja; brak ogolnego odbioru jakosci wyciec.",
+ "pipeline": "PASS: buduj, biblioteka, las, rabaty, zycie, unity, podglad, telefon, ui_podglad, sprawdz_unity",
+ "rekonstrukcja": {
+  "piksele": 14160168,
+  "roznica_srednia": 0.0,
+  "roznica_p99": 0,
+  "roznica_max": 0,
+  "piksele_roznica_gt_8": 0,
+  "sprite": 753
+ },
+ "biblioteka": {
+  "biblioteka_kontrolowane": 95,
+  "biblioteka_strony": {
+   "1": 35,
+   "0": 60
+  },
+  "biblioteka_niezgodne": 0,
+  "tabliczka13_zgodna": true
+ },
+ "alfa_atlasow": {
+  "kontur_texele": 25522,
+  "brakujace_texele": 0,
+  "alfa_poza_konturem": 0,
+  "sasiedzi_alfa_wewnatrz": {
+   "plot-8": 0,
+   "drzewo-lisciaste-165": 0,
+   "drzewo-lisciaste-174": 0,
+   "drzewo-lisciaste-179": 0
+  },
+  "segmenty": [
+   {
+    "id": "drzewo-iglaste-074",
+    "kolejnosc": 572,
+    "podstawa_wiatru": 2.64,
+    "wysokosc_kepy": 0.84,
+    "kepa": "drzewo-iglaste-074"
+   },
+   {
+    "id": "drzewo-iglaste-075",
+    "kolejnosc": 572,
+    "podstawa_wiatru": 2.64,
+    "wysokosc_kepy": 0.84,
+    "kepa": "drzewo-iglaste-074"
+   }
+  ]
+ },
+ "pelny_raport_wyciec": {
+  "obiekty": 756,
+  "podejrzane": 8,
+  "pominiete": 0,
+  "oddane_w_calosci_podlozu": 10,
+  "zachowane_po_przegladzie": 13,
+  "flaga_kolor": 8,
+  "niezgodny_atlas": 0,
+  "kontekst_drzewa_lasu": 447
+ },
+ "wersja_maski": "V5",
+ "odbior_ruchu": "V5: duze szczeliny i obcy pien naprawione; kremowy footprint proceduralnego ground nadal widoczny i zmierzony. Finalne Unity po lisciach/086 osobno.",
+ "lokalne_liscie": [
+  "drzewo-lisciaste-018",
+  "drzewo-lisciaste-024",
+  "drzewo-lisciaste-026"
+ ],
+ "lokalny_obrys086": {
+  "texele": 66,
+  "raw198": 6,
+  "raw207": 60,
+  "odbior_calej_sylwetki": false
+ }
+}

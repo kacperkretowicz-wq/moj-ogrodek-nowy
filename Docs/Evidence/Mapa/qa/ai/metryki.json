@@ -1,0 +1,62 @@
+{
+  "kwiaty": {
+    "Oryginał 1× (nearest 4×)": {
+      "laplacian_variance": 334.489,
+      "size": [
+        512,
+        512
+      ]
+    },
+    "Klasyczne 4× (pipeline bez AI)": {
+      "laplacian_variance": 14.49,
+      "size": [
+        512,
+        512
+      ]
+    },
+    "Obecne AI: x4plus-anime": {
+      "laplacian_variance": 384.678,
+      "size": [
+        512,
+        512
+      ]
+    },
+    "Alternatywa: animevideov3": {
+      "laplacian_variance": 54.569,
+      "size": [
+        512,
+        512
+      ]
+    }
+  },
+  "fiolet-drzewa": {
+    "Oryginał 1× (nearest 4×)": {
+      "laplacian_variance": 167.193,
+      "size": [
+        512,
+        512
+      ]
+    },
+    "Klasyczne 4× (pipeline bez AI)": {
+      "laplacian_variance": 8.204,
+      "size": [
+        512,
+        512
+      ]
+    },
+    "Obecne AI: x4plus-anime": {
+      "laplacian_variance": 497.496,
+      "size": [
+        512,
+        512
+      ]
+    },
+    "Alternatywa: animevideov3": {
+      "laplacian_variance": 38.311,
+      "size": [
+        512,
+        512
+      ]
+    }
+  }
+}

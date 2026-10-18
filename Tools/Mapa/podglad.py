@@ -121,15 +121,20 @@ def compose_ze_lasem(uklad):
         img = cv2.imread(str(ART / f'Las/las_{k}.png')).astype(np.float32)
         canvas[(py - gy) * SCALE:(py - gy) * SCALE + img.shape[0], (px - gx) * SCALE:(px - gx) * SCALE + img.shape[1]] = img
     canvas[off:off + H, :W] = cv2.imread(str(ART / 'Podloze/mapa_podloze.png')).astype(np.float32)
-    atlas = cv2.imread(str(ART / 'Obiekty/mapa_obiekty_0.png'), cv2.IMREAD_UNCHANGED)
+    atlasy = {}
     sheet = cv2.imread(str(ART / 'Las/mapa_las.png'), cv2.IMREAD_UNCHANGED)
     items = []
     # Zdjęcie + leśna polana pod nim (kopie rabat 15–16, tabliczka 13 z własnej tekstury).
     for s in uklad['sprite'] + polana.dodatki(uklad):
-        r = s['rect']; y_top = atlas.shape[0] - (r['y'] + r['h'])
-        spr = atlas[y_top:y_top + r['h'], r['x']:r['x'] + r['w']]
         if s.get('tekstura'):
             spr = cv2.imread(str(ROOT / s['tekstura']), cv2.IMREAD_UNCHANGED)
+        else:
+            p = s['strona']
+            if p not in atlasy:
+                atlasy[p] = cv2.imread(str(ART / f'Obiekty/mapa_obiekty_{p}.png'), cv2.IMREAD_UNCHANGED)
+            atlas = atlasy[p]
+            r = s['rect']; y_top = atlas.shape[0] - (r['y'] + r['h'])
+            spr = atlas[y_top:y_top + r['h'], r['x']:r['x'] + r['w']]
         px = s['pozycja'][0] * PPU + W / 2; py = H / 2 - s['pozycja'][1] * PPU + off
         items.append((s['kolejnosc'], 0, spr, px, py, s['pivot']['x'], s['pivot']['y'], 1.0, False, 1.0))
     las_spr = {s['nazwa']: s for s in las['sprite']}

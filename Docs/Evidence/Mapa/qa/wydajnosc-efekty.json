@@ -1,0 +1,202 @@
+{
+  "platform": "Unity 6000.6.6f1 Editor batchmode Windows, D3D12; not phone",
+  "window_frames": 180,
+  "warmup_frames": 10,
+  "target_frame_rate": -1,
+  "vsync": 0,
+  "fixture": "Same six planted core beds as historic run; exact species/growth/moisture in report",
+  "history": {
+    "ogrod": {
+      "ms": 15.04,
+      "draw_calls": 69
+    },
+    "mapa": {
+      "ms": 20.99,
+      "draw_calls": 121
+    },
+    "sprite_renderers": 1649
+  },
+  "limits": "At most +15%; last draw call counter retained for historical comparability, min/mean/max additionally measured. Batches Count returned 0 and is not accepted as valid batch measurement.",
+  "source": "testy/efekty-film-7-wynik.txt",
+  "final": true,
+  "current": {
+    "ogrod": {
+      "ms": 8.887,
+      "setpass_last": 66,
+      "draw_last": 75,
+      "draw_mean": 75.13,
+      "draw_min": 73,
+      "draw_max": 77,
+      "sprite_renderers": 1569,
+      "limit_ms": 17.296,
+      "limit_draw": 79.35,
+      "ms_change_percent": -40.910904255319146,
+      "draw_max_change_percent": 11.594202898550732,
+      "pass": true
+    },
+    "mapa": {
+      "ms": 14.865,
+      "setpass_last": 120,
+      "draw_last": 126,
+      "draw_mean": 125.75,
+      "draw_min": 125,
+      "draw_max": 126,
+      "sprite_renderers": 1569,
+      "limit_ms": 24.138499999999997,
+      "limit_draw": 139.14999999999998,
+      "ms_change_percent": -29.180562172463077,
+      "draw_max_change_percent": 4.132231404958686,
+      "pass": true
+    }
+  },
+  "all_pass": true,
+  "earlier_trials": [
+    {
+      "source": "testy/efekty-pm-wynik.txt",
+      "data": {
+        "ogrod": {
+          "ms": 10.96,
+          "draw_last": 78,
+          "draw_mean": 77.27,
+          "draw_min": 76,
+          "draw_max": 78,
+          "limit_ms": 17.296,
+          "limit_draw": 79.35,
+          "ms_change_percent": -27.127659574468076,
+          "draw_max_change_percent": 13.043478260869556,
+          "pass": true
+        },
+        "mapa": {
+          "ms": 14.98,
+          "draw_last": 133,
+          "draw_mean": 133.0,
+          "draw_min": 133,
+          "draw_max": 133,
+          "limit_ms": 24.138499999999997,
+          "limit_draw": 139.14999999999998,
+          "ms_change_percent": -28.632682229633154,
+          "draw_max_change_percent": 9.917355371900815,
+          "pass": true
+        },
+        "sprite_renderers": 1570
+      },
+      "status": "Initial passing window, superseded by measured repeat with max81 and batching fix"
+    },
+    {
+      "source": "testy/efekty-film-3-wynik.txt",
+      "ogrod_draw_last": 80,
+      "ogrod_draw_mean": 78.89,
+      "ogrod_draw_min": 76,
+      "ogrod_draw_max": 81,
+      "ogrod_ms": 9.18,
+      "mapa_draw": 133,
+      "mapa_ms": 14.85,
+      "budget_pass": false,
+      "action": "Optimize inactive glass material batching, then remeasure; initial passing window is not the final acceptance."
+    },
+    {
+      "source": "testy/efekty-film-4-wynik.txt",
+      "data": {
+        "ogrod": {
+          "ms": 9.34,
+          "setpass_last": 65,
+          "draw_last": 74,
+          "draw_mean": 76.21,
+          "draw_min": 74,
+          "draw_max": 77,
+          "sprite_renderers": 1575,
+          "limit_ms": 17.296,
+          "limit_draw": 79.35,
+          "ms_change_percent": -37.898936170212764,
+          "draw_max_change_percent": 11.594202898550732,
+          "pass": true
+        },
+        "mapa": {
+          "ms": 15.69,
+          "setpass_last": 122,
+          "draw_last": 128,
+          "draw_mean": 128.01,
+          "draw_min": 127,
+          "draw_max": 129,
+          "sprite_renderers": 1575,
+          "limit_ms": 24.138499999999997,
+          "limit_draw": 139.14999999999998,
+          "ms_change_percent": -25.2501191043354,
+          "draw_max_change_percent": 6.6115702479338845,
+          "pass": true
+        }
+      },
+      "status": "Passing window before V3 mask and forest production selection; superseded by PMv5."
+    },
+    {
+      "source": "testy/efekty-film-5-wynik.txt",
+      "data": {
+        "ogrod": {
+          "ms": 10.805,
+          "setpass_last": 64,
+          "draw_last": 73,
+          "draw_mean": 74.95,
+          "draw_min": 73,
+          "draw_max": 77,
+          "sprite_renderers": 1576,
+          "limit_ms": 17.296,
+          "limit_draw": 79.35,
+          "ms_change_percent": -28.158244680851062,
+          "draw_max_change_percent": 11.594202898550732,
+          "pass": true
+        },
+        "mapa": {
+          "ms": 15.186,
+          "setpass_last": 119,
+          "draw_last": 125,
+          "draw_mean": 125.11,
+          "draw_min": 124,
+          "draw_max": 127,
+          "sprite_renderers": 1576,
+          "limit_ms": 24.138499999999997,
+          "limit_draw": 139.14999999999998,
+          "ms_change_percent": -27.65126250595521,
+          "draw_max_change_percent": 4.958677685950419,
+          "pass": true
+        }
+      },
+      "note": "Earlier V5 before final masks and preview cleanup; retained as history."
+    },
+    {
+      "source": "testy/efekty-film-6-wynik.txt",
+      "data": {
+        "ogrod": {
+          "ms": 11.663,
+          "setpass_last": 61,
+          "draw_last": 70,
+          "draw_mean": 70.09,
+          "draw_min": 68,
+          "draw_max": 71,
+          "sprite_renderers": 1574,
+          "limit_ms": 17.296,
+          "limit_draw": 79.35,
+          "ms_change_percent": -22.4534574468085,
+          "draw_max_change_percent": 2.898550724637672,
+          "pass": true
+        },
+        "mapa": {
+          "ms": 15.489,
+          "setpass_last": 122,
+          "draw_last": 128,
+          "draw_mean": 128.0,
+          "draw_min": 128,
+          "draw_max": 128,
+          "sprite_renderers": 1574,
+          "limit_ms": 24.138499999999997,
+          "limit_draw": 139.14999999999998,
+          "ms_change_percent": -26.207717960933774,
+          "draw_max_change_percent": 5.785123966942152,
+          "pass": true
+        }
+      },
+      "note": "PMv6 before own blank-sign geometry fix; preserved as history."
+    }
+  ],
+  "fix": "Cached glass variants assigned only during the exact shader pulse; common material between flashes. Camera.onPreCull sets one shared CPU/shader clock; pooled touch highlight retains glass parameters. Final window measured before recording/PNG encoding.",
+  "note": "Final PC window with own sign atlas, measured before capture; no concurrent heavy pipeline. Active renderer count is time-dependent. Not phone performance."
+}

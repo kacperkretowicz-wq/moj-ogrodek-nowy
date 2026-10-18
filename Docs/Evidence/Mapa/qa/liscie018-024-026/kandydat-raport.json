@@ -1,0 +1,131 @@
+{
+ "tryb": "Kandydat offline, bez zmian Tools/Assets/sceny. Alfa z dokladnego algorytmu eksportu; rekonstrukcja w pamieci bez pakowania atlasu.",
+ "box": [
+  554,
+  14,
+  703,
+  98
+ ],
+ "reguly": {
+  "drzewo-lisciaste-018": {
+   "box": [
+    564,
+    19,
+    647,
+    77
+   ],
+   "tryb": "zachowaj",
+   "powod": "Kandydat offline: rzeczywiste jasne liscie usuwane przez model koloru."
+  },
+  "drzewo-lisciaste-024": {
+   "box": [
+    560,
+    37,
+    633,
+    87
+   ],
+   "tryb": "zachowaj",
+   "powod": "Kandydat offline: rzeczywiste jasne liscie usuwane przez model koloru."
+  },
+  "drzewo-lisciaste-026": {
+   "box": [
+    631,
+    44,
+    668,
+    76
+   ],
+   "tryb": "zachowaj",
+   "powod": "Kandydat offline: rzeczywiste jasne liscie usuwane przez model koloru."
+  }
+ },
+ "trace": {
+  "drzewo-lisciaste-018": {
+   "kwalifikuje_sie": true,
+   "pominiety": false,
+   "status": "zachowany_qa",
+   "proponowane_oddanie": 0.0,
+   "oddano_px": 0,
+   "regula_qa": {
+    "box": [
+     564,
+     19,
+     647,
+     77
+    ],
+    "tryb": "zachowaj",
+    "powod": "Kandydat offline: rzeczywiste jasne liscie usuwane przez model koloru."
+   },
+   "piksele_wejscia": 14463
+  },
+  "drzewo-lisciaste-024": {
+   "kwalifikuje_sie": true,
+   "pominiety": false,
+   "status": "zachowany_qa",
+   "proponowane_oddanie": 0.0,
+   "oddano_px": 0,
+   "regula_qa": {
+    "box": [
+     560,
+     37,
+     633,
+     87
+    ],
+    "tryb": "zachowaj",
+    "powod": "Kandydat offline: rzeczywiste jasne liscie usuwane przez model koloru."
+   },
+   "piksele_wejscia": 9756
+  },
+  "drzewo-lisciaste-026": {
+   "kwalifikuje_sie": true,
+   "pominiety": false,
+   "status": "zachowany_qa",
+   "proponowane_oddanie": 0.0,
+   "oddano_px": 0,
+   "regula_qa": {
+    "box": [
+     631,
+     44,
+     668,
+     76
+    ],
+    "tryb": "zachowaj",
+    "powod": "Kandydat offline: rzeczywiste jasne liscie usuwane przez model koloru."
+   },
+   "piksele_wejscia": 5256
+  }
+ },
+ "rekonstrukcja_max": 0,
+ "stat": {
+  "obiekty": 687,
+  "piksele_obiektow": 7246719,
+  "oddane_podlozu": 1227386,
+  "pominiete": 0,
+  "podloze_qa": 10,
+  "zachowane_qa": 13,
+  "kontury_qa": 2,
+  "droga_brzeg_qa": 1,
+  "sylwetka074": {
+   "kontur_texele": 25522,
+   "zmienione_texele": 4494,
+   "box": [
+    430,
+    484,
+    501,
+    578
+   ],
+   "podstawa": [
+    465.67,
+    572
+   ],
+   "dotkniete_etykiety": [
+    0,
+    79,
+    349,
+    351,
+    354,
+    364,
+    370
+   ]
+  }
+ }
+}

@@ -9,6 +9,7 @@ import sys
 
 import cv2
 import numpy as np
+import sylwetka074
 
 from common import ART, OBRAZ, SCALE, WORK, ensure, save_json
 
@@ -45,6 +46,8 @@ def wytnij(img2, box):
     cy0, cy1 = y0 - Y0 + (y1 - y0) // 4, y0 - Y0 + 3 * (y1 - y0) // 4
     gm[cy0:cy1, cx0:cx1] = cv2.GC_FGD
     bgd, fgd = np.zeros((1, 65), np.float64), np.zeros((1, 65), np.float64)
+    # GrabCut inicjalizuje GMM losowo; kazde wyciecie ma powtarzalny seed.
+    cv2.setRNGSeed(17)
     cv2.grabCut(sub, gm, None, bgd, fgd, 8, cv2.GC_INIT_WITH_MASK)
     fg = ((gm == cv2.GC_FGD) | (gm == cv2.GC_PR_FGD)).astype(np.uint8)
     # Cienkie linie (żyłka wędki, druty płotu) nie należą do drzewa.
@@ -80,7 +83,7 @@ def main():
     lib = ensure(ART / 'Biblioteka')
     out = []
     for name, box in DRZEWA:
-        rgba, pivot = wytnij(img2, box)
+        rgba, pivot = sylwetka074.biblioteka(img2) if name == 'swierk_01' else wytnij(img2, box)
         cv2.imwrite(str(lib / f'{name}.png'), rgba, [cv2.IMWRITE_PNG_COMPRESSION, 9])
         out.append({'nazwa': name, 'pivot': pivot, 'w': rgba.shape[1], 'h': rgba.shape[0],
                     'rodzaj': 'iglaste' if name.startswith('swierk') else 'lisciaste'})

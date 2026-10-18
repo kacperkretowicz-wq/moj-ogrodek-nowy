@@ -9,6 +9,7 @@ BasiaArmSegments.png.meta (arkusz sprite'ów).
 import hashlib
 import math
 import re
+import sys
 
 import cv2
 import numpy as np
@@ -17,6 +18,7 @@ from scipy import ndimage
 from pathlib import Path
 
 import polana
+import tabliczki
 from common import ART, PPU, ROOT, SCALE, SCENE_DIR, TOOLS, WORK, ensure, load_json, save_json
 
 FONT_GUID = 'abe5dd6e88c71484b946fcd91fbb5429'  # Assets/Fonts/Baloo2-Bold.ttf
@@ -202,8 +204,8 @@ TextureImporter:
   maxTextureSize: {size}
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
-    aniso: 1
+    filterMode: {2 if mip else 1}
+    aniso: {2 if mip else 1}
     mipBias: 0
     wrapU: 1
     wrapV: 1
@@ -299,8 +301,7 @@ def export_library(uklad, L):
     for old in list(lib.glob('*.png')) + list(lib.glob('*.png.meta')):
         if old.name.split('.')[0] not in drzewa:
             old.unlink()
-    page = cv2.imread(str(ART / 'Obiekty/mapa_obiekty_0.png'), cv2.IMREAD_UNCHANGED)
-    ph = page.shape[0]
+    pages = {}
     meta = load_json(WORK / 'obiekty_seg.json')
     index = {o['id']: k for k, o in enumerate(meta, start=1)}
     chosen = []
@@ -319,8 +320,12 @@ def export_library(uklad, L):
             chosen.append((s, f"{cat.replace('_', '-')}_{n:02d}"))
     out = []
     for s, name in chosen:
+        p = s['strona']
+        if p not in pages:
+            pages[p] = cv2.imread(str(ART / f'Obiekty/mapa_obiekty_{p}.png'), cv2.IMREAD_UNCHANGED)
+        page = pages[p]
         r = s['rect']
-        y_top = ph - (r['y'] + r['h'])
+        y_top = page.shape[0] - (r['y'] + r['h'])
         rgba = page[y_top:y_top + r['h'], r['x']:r['x'] + r['w']].copy()
         # Biblioteka: bez półprzezroczystej otoczki podłoża (czysty kontur).
         rgba[rgba[..., 3] < 255] = 0
@@ -333,6 +338,61 @@ def export_library(uklad, L):
         g = guid('Assets/Art/Mapa/Biblioteka/' + name + '.png')
         write(lib / f'{name}.png.meta', texture_meta(g, 1, pivot=(pv['x'], pv['y']), alignment=9, size=2048))
     return out
+
+
+def export_blank_signs(uklad, dodatki):
+    """Jeden wspolny atlas; pelne runtime rect z halo, bez zmiany pivotow/PPU."""
+    sources = [s for s in uklad['sprite'] + dodatki
+               if s['typ'] == 'tabliczka' and str(s.get('liczba', '')).isdigit()]
+    pages, variants, masks = {}, {}, {}
+    for s in sources:
+        if s.get('tekstura'):
+            rgba = cv2.imread(str(ROOT / s['tekstura']), cv2.IMREAD_UNCHANGED)
+        else:
+            p = s['strona']
+            if p not in pages:
+                pages[p] = cv2.imread(str(ART / f'Obiekty/mapa_obiekty_{p}.png'), cv2.IMREAD_UNCHANGED)
+            page = pages[p]
+            r = s['rect']
+            y = page.shape[0] - r['y'] - r['h']
+            rgba = page[y:y + r['h'], r['x']:r['x'] + r['w']].copy()
+        variants[s['id']], masks[s['id']] = tabliczki.bez_liczby(rgba, s['id'])
+    width, pad = 1024, 8
+    x = y = pad
+    row_h = 0
+    placements = {}
+    for s in sorted(sources, key=lambda s: (-s['rect']['h'], s['id'])):
+        h, w = variants[s['id']].shape[:2]
+        if x + w + pad > width:
+            x, y, row_h = pad, y + row_h + 2 * pad, 0
+        placements[s['id']] = (x, y, w, h)
+        x += w + 2 * pad
+        row_h = max(row_h, h)
+    height = 1 << (y + row_h + pad - 1).bit_length()
+    if height > 2048:
+        raise ValueError('Puste tabliczki przekroczyly pojedynczy atlas 2048')
+    atlas = np.zeros((height, width, 4), np.uint8)
+    sprites, bindings, report = [], {}, []
+    key = 'Assets/Art/Mapa/Polana/tabliczki_bez_liczb.png'
+    g = guid(key)
+    for s in sources:
+        identifier = s['id']
+        x, y, w, h = placements[identifier]
+        rgba = variants[identifier]
+        atlas[y:y + h, x:x + w] = rgba
+        name = identifier + '-bez-liczby'
+        iid = stable('mapa/tabliczka-bez-liczby/' + identifier)
+        sprites.append((name, (x, height - y - h, w, h), (s['pivot']['x'], s['pivot']['y']), iid))
+        bindings[identifier] = f'{{fileID: {iid}, guid: {g}, type: 3}}'
+        report.append({'id': identifier, 'sprite': name, 'internalID': iid,
+                       'rect': dict(zip(('x', 'y', 'w', 'h'), (x, height - y - h, w, h))),
+                       'pivot': s['pivot'], 'ppu': PPU,
+                       'sha256_alfa': hashlib.sha256(rgba[..., 3].tobytes()).hexdigest(),
+                       'maska_glifu_px': int(masks[identifier].sum())})
+    cv2.imwrite(str(ROOT / key), atlas, [cv2.IMWRITE_PNG_COMPRESSION, 9])
+    write(ROOT / (key + '.meta'), texture_meta(g, 2, sprites=sprites, size=2048, ppu=PPU))
+    save_json(WORK / 'tabliczki_bez_liczb.json', {'atlas': key, 'rozmiar': [width, height], 'sprite': report})
+    return bindings
 
 
 # ---------------------------------------------------------------- scena
@@ -826,6 +886,19 @@ def gra_dodatki(sc, root, obj_go, mo_ids, sr_ids, sg, kam_id, cam_id, las_go):
                 f"  otwieraRozmowe: {int(cfg['rozmowa'])}\n")
 
 
+def script_metas():
+    """Deterministic C# metadata only; do not touch PlayMode script GUIDs."""
+    paths = (sorted((ROOT / 'Assets/Scripts/Mapa').glob('*.cs'))
+             + sorted((ROOT / 'Assets/Editor/Mapa').glob('*.cs'))
+             + sorted((ROOT / 'Assets/Tests/EditMode').glob('Mapa*Tests.cs')))
+    scripts = {}
+    for path in paths:
+        rel = path.relative_to(ROOT).as_posix()
+        scripts[path.stem] = guid(rel)
+        write(path.with_suffix('.cs.meta'), SCRIPT_META.format(g=scripts[path.stem]).replace('\n', '\r\n'))
+    return scripts
+
+
 def main():
     uklad = load_json(WORK / 'uklad.json')
     spec = load_json(TOOLS / 'obiekty.json')
@@ -839,12 +912,7 @@ def main():
                    'Assets/Art/Mapa/Polana', 'Assets/Scenes/Mapa', 'Assets/Scripts/Mapa', 'Assets/Editor/Mapa']:
         ensure(ROOT / folder)
         write(ROOT / (folder + '.meta'), FOLDER_META.format(g=guid(folder)))
-    # Skrypty.
-    sg = {}
-    for p in sorted((ROOT / 'Assets/Scripts/Mapa').glob('*.cs')) + sorted((ROOT / 'Assets/Editor/Mapa').glob('*.cs'))             + [ROOT / 'Assets/Tests/EditMode/MapaOgroduTests.cs']:
-        rel = p.relative_to(ROOT).as_posix()
-        sg[p.stem] = guid(rel)
-        write(p.with_suffix('.cs.meta'), SCRIPT_META.format(g=sg[p.stem]))
+    sg = script_metas()
 
     # Tekstury.
     g_ground = guid('Assets/Art/Mapa/Podloze/mapa_podloze.png')
@@ -880,17 +948,23 @@ def main():
     # Leśna polana pod zdjęciem (polana.py): kopie rabat 15–16 i tabliczka „13” z własnej tekstury.
     dod = polana.dodatki(uklad)
     g_dod = {}
-    page0 = cv2.imread(str(ART / 'Obiekty/mapa_obiekty_0.png'), cv2.IMREAD_UNCHANGED)
+    strony_polany = {}
     for s in dod:
         if not s.get('tekstura'):
             continue
+        strona = s['strona']
+        if strona not in strony_polany:
+            strony_polany[strona] = cv2.imread(str(ART / f'Obiekty/mapa_obiekty_{strona}.png'), cv2.IMREAD_UNCHANGED)
+        page = strony_polany[strona]
         r = s['rect']
-        y_top = page0.shape[0] - (r['y'] + r['h'])
-        rgba = page0[y_top:y_top + r['h'], r['x']:r['x'] + r['w']].copy()
+        y_top = page.shape[0] - (r['y'] + r['h'])
+        rgba = page[y_top:y_top + r['h'], r['x']:r['x'] + r['w']].copy()
         rgba[rgba[..., 3] < 255] = 0
         cv2.imwrite(str(ROOT / s['tekstura']), polana.tabliczka(rgba, s['liczba']), [cv2.IMWRITE_PNG_COMPRESSION, 9])
         g_dod[s['id']] = guid(s['tekstura'])
         write(ROOT / (s['tekstura'] + '.meta'), texture_meta(g_dod[s['id']], 1, pivot=(s['pivot']['x'], s['pivot']['y']), alignment=9, size=256))
+
+    puste_tabliczki = export_blank_signs(uklad, dod)
 
     # Miejsca: obszar dotyku = suma ramek konstrukcji miejsca; cena = suma wpisów katalogu.
     struct = [s for s in uklad['sprite'] if s['zrodlo'] == 'adnotacja'] + dod
@@ -923,7 +997,9 @@ def main():
 
     obiekty = [{'id': s['id'], 'typ': s['typ'], 'kategoria': s['kategoria'], 'miejsce': s['miejsce'],
                 'strona': s['strona'], 'x': s['pozycja'][0], 'y': s['pozycja'][1], 'kolejnosc': s['kolejnosc'],
-                'chroniony': s['chroniony'], 'przod': s['przod']} for s in uklad['sprite']]
+                'chroniony': s['chroniony'], 'przod': s['przod'],
+                **{k: s[k] for k in ('kepa_wiatru', 'podstawa_wiatru', 'faza_kepy', 'amplituda_kepy', 'wysokosc_kepy') if k in s}}
+               for s in uklad['sprite']]
     # Obiekty polany: sprite wzoru z atlasu (rabaty) albo własna tekstura (tabliczka, strona -1).
     for s in dod:
         obiekty.append({'id': s['id'], 'typ': s['typ'], 'kategoria': s['kategoria'], 'miejsce': s['miejsce'],
@@ -1035,10 +1111,13 @@ def main():
         sr = sc.sprite(g, ref, s['kolejnosc'], s['rect']['w'] / PPU, s['rect']['h'] / PPU)
         sr_ids[s['id']] = sr
         obj_go[s['id']] = g
+        wiatr = (f"  kepaWiatru: {ystr(s['kepa_wiatru'])}\n  podstawaWiatru: {f(s['podstawa_wiatru'])}\n"
+                 f"  fazaKepy: {f(s['faza_kepy'])}\n  amplitudaKepy: {f(s['amplituda_kepy'])}\n"
+                 f"  wysokoscKepy: {f(s['wysokosc_kepy'])}\n") if s.get('kepa_wiatru') else ''
         mo_ids[s['id']] = sc.mono(g, sg['MapaObiekt'],
                 f"  id: {ystr(s['id'])}\n  typ: {ystr(s['typ'])}\n  kategoria: {ystr(s['kategoria'])}\n"
                 f"  miejsce: {ystr(s['miejsce'])}\n  chroniony: {int(s['chroniony'])}\n  przod: {int(s['przod'])}\n"
-                f"  obraz: {{fileID: {sr}}}\n")
+                f"  obraz: {{fileID: {sr}}}\n" + wiatr)
     for s in dod:
         g = sc.go(s['id'], parent=place_go[s['miejsce']], pos=(s['pozycja'][0], s['pozycja'][1], 0))
         if s.get('tekstura'):
@@ -1065,7 +1144,9 @@ def main():
                 f"  oferty:{(' []' + chr(10)) if not oferty else chr(10) + oferty}"
                 f"  wymagaMiejsc:{(' []' + chr(10)) if not wym else chr(10) + wym}"
                 + rect_yaml('obszar', (o['x'], o['y'], o['w'], o['h'])) +
-                f"  tabliczka: {{fileID: {sr_ids.get(m['tabliczka'], 0)}}}\n  rdzen: {int(m['rdzen'])}\n")
+                f"  tabliczka: {{fileID: {sr_ids.get(m['tabliczka'], 0)}}}\n"
+                f"  tabliczkaBezLiczby: {puste_tabliczki.get(m['tabliczka'], '{fileID: 0}')}\n"
+                f"  rdzen: {int(m['rdzen'])}\n")
     las_go = sc.go('Las poza zdjęciem', parent=root)
     for pas in unity_uklad['las']['pasy']:
         k = pas['nazwa']
@@ -1100,4 +1181,7 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    if sys.argv[1:] == ['--meta-skrypty']:
+        print('meta C#:', len(script_metas()))
+    else:
+        main()

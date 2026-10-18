@@ -6,35 +6,11 @@ TextureImporter:
       213: -4385794178080198020
     second: swierk_01
   - first:
-      213: 6954426922261070968
-    second: swierk_02
-  - first:
-      213: 7693137614912070653
-    second: swierk_03
-  - first:
       213: 5633612666783308353
     second: swierk_04
   - first:
-      213: 6933846036134673815
-    second: swierk_06
-  - first:
       213: -490056801499555832
     second: swierk_07
-  - first:
-      213: -7030052698229524141
-    second: drzewo_lisciaste_02
-  - first:
-      213: 8993783496162711042
-    second: drzewo_lisciaste_03
-  - first:
-      213: 853751838423816778
-    second: drzewo_lisciaste_01
-  - first:
-      213: -8332932161705635234
-    second: jablon_01
-  - first:
-      213: -3546700876358416948
-    second: drzewo_kwitnace_rozowe
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -67,8 +43,8 @@ TextureImporter:
   maxTextureSize: 1024
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
-    aniso: 1
+    filterMode: 2
+    aniso: 2
     mipBias: 0
     wrapU: 1
     wrapV: 1
@@ -175,11 +151,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 4
-        y: 764
-        width: 181
+        y: 252
+        width: 186
         height: 256
       alignment: 9
-      pivot: {x: 0.481095, y: 0.007812}
+      pivot: {x: 0.483925, y: 0.007812}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -193,55 +169,11 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: swierk_02
-      rect:
-        serializedVersion: 2
-        x: 193
-        y: 759
-        width: 177
-        height: 261
-      alignment: 9
-      pivot: {x: 0.460143, y: 0.007663}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 029cc5c3fc8b5878991ed21fe2c779a5
-      internalID: 6954426922261070968
-      vertices: []
-      indices:
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: swierk_03
-      rect:
-        serializedVersion: 2
-        x: 378
-        y: 815
-        width: 154
-        height: 205
-      alignment: 9
-      pivot: {x: 0.52033, y: 0.009756}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1e2a8418f646b2fe31c5e0fea9102f65
-      internalID: 7693137614912070653
-      vertices: []
-      indices:
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: swierk_04
       rect:
         serializedVersion: 2
-        x: 540
-        y: 756
+        x: 198
+        y: 244
         width: 189
         height: 264
       alignment: 9
@@ -259,37 +191,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: swierk_06
-      rect:
-        serializedVersion: 2
-        x: 737
-        y: 807
-        width: 161
-        height: 213
-      alignment: 9
-      pivot: {x: 0.555862, y: 0.00939}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1aab0fa32fc73a4deb47bd091ba24597
-      internalID: 6933846036134673815
-      vertices: []
-      indices:
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: swierk_07
       rect:
         serializedVersion: 2
-        x: 4
-        y: 577
+        x: 395
+        y: 337
         width: 125
         height: 171
       alignment: 9
-      pivot: {x: 0.473061, y: 0.011696}
+      pivot: {x: 0.472385, y: 0.011696}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -298,116 +208,6 @@ TextureImporter:
       bones: []
       spriteID: 68eeec400be5637d79c0af1b37116d12
       internalID: -490056801499555832
-      vertices: []
-      indices:
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: drzewo_lisciaste_02
-      rect:
-        serializedVersion: 2
-        x: 137
-        y: 586
-        width: 158
-        height: 162
-      alignment: 9
-      pivot: {x: 0.463205, y: 0.012346}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b47c9890a5bb60b67ce529f1340dc2c6
-      internalID: -7030052698229524141
-      vertices: []
-      indices:
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: drzewo_lisciaste_03
-      rect:
-        serializedVersion: 2
-        x: 303
-        y: 480
-        width: 238
-        height: 268
-      alignment: 9
-      pivot: {x: 0.255527, y: 0.007463}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 740a0235ac7a38e750a468525afc7a5f
-      internalID: 8993783496162711042
-      vertices: []
-      indices:
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: drzewo_lisciaste_01
-      rect:
-        serializedVersion: 2
-        x: 549
-        y: 585
-        width: 114
-        height: 163
-      alignment: 9
-      pivot: {x: 0.315358, y: 0.01227}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9e4b0669a69bbf40c93cf6e839cc98da
-      internalID: 853751838423816778
-      vertices: []
-      indices:
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: jablon_01
-      rect:
-        serializedVersion: 2
-        x: 671
-        y: 543
-        width: 245
-        height: 205
-      alignment: 9
-      pivot: {x: 0.492869, y: 0.009756}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a6080a08515ea292218f6d68878b2a76
-      internalID: -8332932161705635234
-      vertices: []
-      indices:
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: drzewo_kwitnace_rozowe
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 275
-        width: 205
-        height: 197
-      alignment: 9
-      pivot: {x: 0.485872, y: 0.010152}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 87696d0ee094ae05415b72c315cb361e
-      internalID: -3546700876358416948
       vertices: []
       indices:
       edges: []
@@ -426,16 +226,8 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      drzewo_kwitnace_rozowe: -3546700876358416948
-      drzewo_lisciaste_01: 853751838423816778
-      drzewo_lisciaste_02: -7030052698229524141
-      drzewo_lisciaste_03: 8993783496162711042
-      jablon_01: -8332932161705635234
       swierk_01: -4385794178080198020
-      swierk_02: 6954426922261070968
-      swierk_03: 7693137614912070653
       swierk_04: 5633612666783308353
-      swierk_06: 6933846036134673815
       swierk_07: -490056801499555832
   mipmapLimitGroupName:
   pSDRemoveMatte: 0

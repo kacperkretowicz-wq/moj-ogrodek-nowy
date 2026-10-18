@@ -1,0 +1,11 @@
+{
+  "manifest_files": 383,
+  "runtime_assets_meta_scene_unchanged": true,
+  "expected_qa_tool_and_doc_changes": [
+    "Tools/Mapa/qa_filmy.py",
+    "Tools/Mapa/README.md",
+    "Tools/Mapa/tabliczki.py"
+  ],
+  "tabliczki_only_removed_extra_final_blank_line": true,
+  "scene_matches_capture": true
+}

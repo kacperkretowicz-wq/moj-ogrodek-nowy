@@ -1,0 +1,30 @@
+﻿id,miejsce,typ,powody,pominiety,status,proponowane_oddanie,udzial_podloza_brzeg,udzial_trawy_brzeg,udzial_drogi_brzeg,udzial_podloza,tekstura,sprite_atlasu
+drzewo-lisciaste-139,las,drzewo_lisciaste,"pominiety_wyciecia, kolor_podloza",True,pominiety_limit_straty,1.0,0.903923,0.01846,0.885463,0.954779,Assets/Art/Mapa/Obiekty/mapa_obiekty_0.png,drzewo-lisciaste-139
+drzewo-lisciaste-191,las,drzewo_lisciaste,"pominiety_wyciecia, kolor_podloza",True,pominiety_limit_straty,1.0,0.901266,0.879747,0.021519,0.901266,Assets/Art/Mapa/Obiekty/mapa_obiekty_0.png,drzewo-lisciaste-191
+drzewo-lisciaste-183,las,drzewo_lisciaste,"pominiety_wyciecia, kolor_podloza",True,pominiety_limit_straty,1.0,0.900746,0.900746,0.0,0.916069,Assets/Art/Mapa/Obiekty/mapa_obiekty_0.png,drzewo-lisciaste-183
+drzewo-lisciaste-123,m12,drzewo_lisciaste,"pominiety_wyciecia, kolor_podloza",True,pominiety_limit_straty,0.982678,0.899695,0.899695,0.001306,0.913755,Assets/Art/Mapa/Obiekty/mapa_obiekty_0.png,drzewo-lisciaste-123
+drzewo-lisciaste-022,las,drzewo_lisciaste,"pominiety_wyciecia, kolor_podloza",True,pominiety_limit_straty,1.0,0.864619,0.864619,0.0,0.91103,Assets/Art/Mapa/Obiekty/mapa_obiekty_0.png,drzewo-lisciaste-022
+drzewo-lisciaste-084,las,drzewo_lisciaste,"pominiety_wyciecia, kolor_podloza",True,pominiety_limit_straty,0.980303,0.864611,0.015485,0.849126,0.938225,Assets/Art/Mapa/Obiekty/mapa_obiekty_0.png,drzewo-lisciaste-084
+drzewo-lisciaste-262,las,drzewo_lisciaste,"pominiety_wyciecia, kolor_podloza",True,pominiety_limit_straty,0.955036,0.84613,0.820128,0.026155,0.870098,Assets/Art/Mapa/Obiekty/mapa_obiekty_0.png,drzewo-lisciaste-262
+drzewo-lisciaste-136,las,drzewo_lisciaste,"pominiety_wyciecia, kolor_podloza",True,pominiety_limit_straty,0.985483,0.845112,0.033504,0.814537,0.891906,Assets/Art/Mapa/Obiekty/mapa_obiekty_0.png,drzewo-lisciaste-136
+drzewo-lisciaste-188,las,drzewo_lisciaste,"pominiety_wyciecia, kolor_podloza",True,pominiety_limit_straty,0.969044,0.835596,0.835596,0.0,0.881759,Assets/Art/Mapa/Obiekty/mapa_obiekty_0.png,drzewo-lisciaste-188
+drzewo-lisciaste-344,las,drzewo_lisciaste,"pominiety_wyciecia, kolor_podloza",True,pominiety_limit_straty,0.965763,0.83141,0.825053,0.006357,0.859673,Assets/Art/Mapa/Obiekty/mapa_obiekty_1.png,drzewo-lisciaste-344
+drzewo-lisciaste-270,las,drzewo_lisciaste,"pominiety_wyciecia, kolor_podloza",True,pominiety_limit_straty,0.979991,0.820204,0.820204,0.0,0.883544,Assets/Art/Mapa/Obiekty/mapa_obiekty_0.png,drzewo-lisciaste-270
+drzewo-lisciaste-098,las,drzewo_lisciaste,"pominiety_wyciecia, kolor_podloza",True,pominiety_limit_straty,0.969502,0.817123,0.817123,0.0,0.881955,Assets/Art/Mapa/Obiekty/mapa_obiekty_0.png,drzewo-lisciaste-098
+drzewo-lisciaste-261,las,drzewo_lisciaste,"pominiety_wyciecia, kolor_podloza",True,pominiety_limit_straty,1.0,0.80156,0.797399,0.004161,0.838519,Assets/Art/Mapa/Obiekty/mapa_obiekty_0.png,drzewo-lisciaste-261
+drzewo-lisciaste-109,las,drzewo_lisciaste,"pominiety_wyciecia, kolor_podloza",True,pominiety_limit_straty,0.928672,0.79891,0.784936,0.013974,0.841782,Assets/Art/Mapa/Obiekty/mapa_obiekty_0.png,drzewo-lisciaste-109
+drzewo-lisciaste-443,las,drzewo_lisciaste,"pominiety_wyciecia, kolor_podloza",True,pominiety_limit_straty,0.939962,0.756926,0.756926,0.0,0.846301,Assets/Art/Mapa/Obiekty/mapa_obiekty_1.png,drzewo-lisciaste-443
+drzewo-lisciaste-433,las,drzewo_lisciaste,"pominiety_wyciecia, kolor_podloza",True,pominiety_limit_straty,0.958425,0.742445,0.707522,0.034923,0.830239,Assets/Art/Mapa/Obiekty/mapa_obiekty_1.png,drzewo-lisciaste-433
+drzewo-lisciaste-437,las,drzewo_lisciaste,"pominiety_wyciecia, kolor_podloza",True,pominiety_limit_straty,0.931925,0.724863,0.724863,0.0,0.832645,Assets/Art/Mapa/Obiekty/mapa_obiekty_1.png,drzewo-lisciaste-437
+drzewo-lisciaste-313,las,drzewo_lisciaste,"pominiety_wyciecia, kolor_podloza",True,pominiety_limit_straty,0.95,0.724013,0.724013,0.0,0.826841,Assets/Art/Mapa/Obiekty/mapa_obiekty_0.png,drzewo-lisciaste-313
+drzewo-lisciaste-016,las,drzewo_lisciaste,"pominiety_wyciecia, kolor_podloza",True,pominiety_limit_straty,0.94127,0.722526,0.722526,0.0,0.842113,Assets/Art/Mapa/Obiekty/mapa_obiekty_0.png,drzewo-lisciaste-016
+drzewo-lisciaste-006,las,drzewo_lisciaste,"pominiety_wyciecia, kolor_podloza",True,pominiety_limit_straty,0.923839,0.682207,0.682207,0.0,0.810974,Assets/Art/Mapa/Obiekty/mapa_obiekty_0.png,drzewo-lisciaste-006
+drzewo-lisciaste-363,m04,drzewo_lisciaste,"pominiety_wyciecia, kolor_podloza",True,pominiety_limit_straty,1.0,0.65894,0.652318,0.006623,0.65894,Assets/Art/Mapa/Obiekty/mapa_obiekty_1.png,drzewo-lisciaste-363
+drzewo-lisciaste-438,las,drzewo_lisciaste,"pominiety_wyciecia, kolor_podloza",True,pominiety_limit_straty,0.92247,0.649177,0.649177,0.0,0.796462,Assets/Art/Mapa/Obiekty/mapa_obiekty_1.png,drzewo-lisciaste-438
+most,wies,most,kolor_podloza,False,nieczyszczony_typ,0.0,0.286076,0.034811,0.251265,0.32197,Assets/Art/Mapa/Obiekty/mapa_obiekty_0.png,most
+drzewo-lisciaste-001,las,drzewo_lisciaste,kolor_podloza,False,oczyszczony,0.0,0.27414,0.27414,0.0,0.480597,Assets/Art/Mapa/Obiekty/mapa_obiekty_0.png,drzewo-lisciaste-001
+lawka-4,m04,lawka,kolor_podloza,False,oczyszczony,0.093134,0.179163,0.0,0.179163,0.280886,Assets/Art/Mapa/Obiekty/mapa_obiekty_0.png,lawka-4
+drzewo-lisciaste-147,las,drzewo_lisciaste,kolor_podloza,False,oczyszczony,0.187106,0.117023,0.116789,0.000233,0.303843,Assets/Art/Mapa/Obiekty/mapa_obiekty_0.png,drzewo-lisciaste-147
+drzewo-lisciaste-444,las,drzewo_lisciaste,kolor_podloza,False,oczyszczony,0.073471,0.108358,0.106969,0.001389,0.289323,Assets/Art/Mapa/Obiekty/mapa_obiekty_1.png,drzewo-lisciaste-444
+tab-4,m04,tabliczka,kolor_podloza,False,oczyszczony,0.120418,0.092515,0.0045,0.088235,0.387254,Assets/Art/Mapa/Obiekty/mapa_obiekty_1.png,tab-4
+drzewo-lisciaste-240,rdzen,drzewo_lisciaste,kolor_podloza,False,oczyszczony,0.0,0.043076,0.043076,0.0,0.266803,Assets/Art/Mapa/Obiekty/mapa_obiekty_0.png,drzewo-lisciaste-240

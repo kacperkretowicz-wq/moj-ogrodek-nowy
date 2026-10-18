@@ -1,0 +1,190 @@
+{
+ "seed_grabcut": 17,
+ "obiekty": [
+  {
+   "nazwa": "swierk_01",
+   "pivot": [
+    0.48392473118279566,
+    0.0078125
+   ],
+   "w": 186,
+   "h": 256,
+   "rodzaj": "iglaste",
+   "sha256": "7ffe0fcccf84ee0f228e25a329d4be1c4ed7ec5e07d5cac5435aeeb1ee354837"
+  },
+  {
+   "nazwa": "swierk_02",
+   "pivot": [
+    0.4601427628062011,
+    0.007662835249042099
+   ],
+   "w": 177,
+   "h": 261,
+   "rodzaj": "iglaste",
+   "sha256": "0978fd5a195f703b456c46f1b98f50f24bbfde5f1ab9d3d08d9da1b2414da713"
+  },
+  {
+   "nazwa": "swierk_03",
+   "pivot": [
+    0.5203299844809278,
+    0.009756097560975618
+   ],
+   "w": 154,
+   "h": 205,
+   "rodzaj": "iglaste",
+   "sha256": "a2f0cfc7de58e91130b33e135dd03516eb6f28d5e7bcfd118db3c4bc85ea7070"
+  },
+  {
+   "nazwa": "swierk_04",
+   "pivot": [
+    0.47979686465003313,
+    0.007575757575757569
+   ],
+   "w": 189,
+   "h": 264,
+   "rodzaj": "iglaste",
+   "sha256": "af5c1c6f1d23cc4b2d63fa676c3f075cb29ca1d5406a1394e06efef4c7038688"
+  },
+  {
+   "nazwa": "swierk_05",
+   "pivot": [
+    0.20249486692751714,
+    0.00990099009900991
+   ],
+   "w": 166,
+   "h": 202,
+   "rodzaj": "iglaste",
+   "sha256": "1ff4ac0c38c946f7a2111d6fc97d15bfad20f29dfeeb865746cbe2c7d275310a"
+  },
+  {
+   "nazwa": "swierk_06",
+   "pivot": [
+    0.5423722458977468,
+    0.008333333333333304
+   ],
+   "w": 161,
+   "h": 240,
+   "rodzaj": "iglaste",
+   "sha256": "dd1d8bac91bd4e8557f9b9ef41ced911eb1b45b2530c2ba087324855a0beeb39"
+  },
+  {
+   "nazwa": "swierk_07",
+   "pivot": [
+    0.47238461538461535,
+    0.011695906432748537
+   ],
+   "w": 125,
+   "h": 171,
+   "rodzaj": "iglaste",
+   "sha256": "63a2d729765e3f859bf37ba47765177fb409d0ea70b9380d26d2310515b7401a"
+  },
+  {
+   "nazwa": "swierk_08",
+   "pivot": [
+    0.4139751162498429,
+    0.012987012987012991
+   ],
+   "w": 109,
+   "h": 154,
+   "rodzaj": "iglaste",
+   "sha256": "7884e1b59c7f002e1af068cada2adb2221a1b7259d935ab85ffb399fbbe59fdd"
+  },
+  {
+   "nazwa": "drzewo_kwitnace_rozowe",
+   "pivot": [
+    0.4858723603210473,
+    0.010152284263959421
+   ],
+   "w": 205,
+   "h": 197,
+   "rodzaj": "lisciaste",
+   "sha256": "b44dc2ea458f53c55af821035605f86f3d90d94d62bcb1e12f91926d27f051ea"
+  },
+  {
+   "nazwa": "drzewo_kwitnace_biale",
+   "pivot": [
+    0.4321472642213032,
+    0.0068728522336769515
+   ],
+   "w": 301,
+   "h": 291,
+   "rodzaj": "lisciaste",
+   "sha256": "e5f68a884e3397903f697495161254be98ea4fdd44807457d68c866d2bd05c58"
+  },
+  {
+   "nazwa": "jablon_01",
+   "pivot": [
+    0.49289162473500037,
+    0.009756097560975618
+   ],
+   "w": 245,
+   "h": 205,
+   "rodzaj": "lisciaste",
+   "sha256": "2d700eb3a6df2ee9d4d7b00e57dbf0816c1893a2137f2993816c0ea05f802900"
+  },
+  {
+   "nazwa": "jablon_02",
+   "pivot": [
+    0.5908928895673753,
+    0.007352941176470562
+   ],
+   "w": 241,
+   "h": 272,
+   "rodzaj": "lisciaste",
+   "sha256": "ecef8e5da7de7937a714c40bf0d63c9ab2fc879178bddd816a3a65bdc18fe770"
+  },
+  {
+   "nazwa": "drzewo_lisciaste_01",
+   "pivot": [
+    0.315358067299396,
+    0.012269938650306789
+   ],
+   "w": 114,
+   "h": 163,
+   "rodzaj": "lisciaste",
+   "sha256": "7538b8e9c314fcd8c0b5e4affe88faff23ace2f36aae06b672dcb1709756625a"
+  },
+  {
+   "nazwa": "drzewo_lisciaste_02",
+   "pivot": [
+    0.4633276972992734,
+    0.012345679012345734
+   ],
+   "w": 158,
+   "h": 162,
+   "rodzaj": "lisciaste",
+   "sha256": "2dee96d4c6d9e14d24ccd51f31fcedcf6bcd3e5cc9beafba68cb4d5d84d7b58d"
+  },
+  {
+   "nazwa": "drzewo_lisciaste_03",
+   "pivot": [
+    0.25627026242358747,
+    0.007462686567164201
+   ],
+   "w": 238,
+   "h": 268,
+   "rodzaj": "lisciaste",
+   "sha256": "3d688505a45702b8916c1a380ea878583613a3aa4a8a0d919ed3f6e686add570"
+  }
+ ],
+ "zaakceptowane_do_lasu": [
+  "swierk_01",
+  "swierk_04",
+  "swierk_07"
+ ],
+ "niezatwierdzone_do_samodzielnego_klonowania": [
+  "swierk_02",
+  "swierk_03",
+  "swierk_05",
+  "swierk_06",
+  "swierk_08",
+  "drzewo_kwitnace_rozowe",
+  "drzewo_kwitnace_biale",
+  "jablon_01",
+  "jablon_02",
+  "drzewo_lisciaste_01",
+  "drzewo_lisciaste_02",
+  "drzewo_lisciaste_03"
+ ],
+ "inne14_zgodne_z_poprzednim_eksportem": true
+}

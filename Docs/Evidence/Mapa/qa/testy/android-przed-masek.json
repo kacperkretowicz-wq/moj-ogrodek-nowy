@@ -1,0 +1,18 @@
+{
+  "unity": "6000.6.6f1",
+  "result": "Succeeded",
+  "errors": 0,
+  "backend": "IL2CPP",
+  "architecture": "ARM64",
+  "offline": true,
+  "buildMinutes": 7.5,
+  "apkPath": "Logs\\Builds\\MojOgrodek-final-offline.apk",
+  "apkBytes": 100302864,
+  "apkSha256": "083e31b1ade27975fce9f95285569898c1d95565fc38888ad9a5ffb7f6b6c181",
+  "manifestSha256": "764486698899003edafba6060bd5d11775b96e3bc4f9b8bb839ae2965f366289",
+  "vibrateInMergedManifest": true,
+  "vibrateInApk": true,
+  "deviceInstalled": false,
+  "physicalHapticsTested": false,
+  "note": "Build sprzed poprawki dynamicznych krawedzi kep; finalny build wymaga ponowienia po ewentualnej zmianie produkcyjnych assetow/kodu. APK size is file size; Unity totalSize includes companion build output."
+}

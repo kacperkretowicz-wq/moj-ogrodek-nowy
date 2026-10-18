@@ -1,0 +1,1 @@
+V4 usunal lewy slad i zielony klin pnia. Przed kolejnym Unity wykryto pewne source AA dolnej/prawej korony pozostale w ground, np.(1443,1675),(1437,1678),(1466,1658),(1471,1589). V5 obejmuje dodatkowe151 texeli AA przy maksymalnie2 texelach obwodu; nie przejmuje oliwkowej trawy ani plotu.

@@ -1,0 +1,1099 @@
+{
+  "status": "PROPOZYCJA LOKALNEJ OPCJI, BEZ EKSPORTU; wymaga przegladu root i implementacji przez pipeline",
+  "clump": "drzewo-iglaste-086",
+  "coordinate_space": "absolutne [x3,y3] obrazu wzorzec_3x.png; box pozostaje 1x jak obiekty_seg",
+  "skala": 3,
+  "count": 66,
+  "guard_requirements": [
+    "Zgodny identyfikator oraz dokladny box segmentu",
+    "skala == 3; bez skalowania listy wspolrzednych",
+    "Kazdy chroniony texel musi miec ten sam pierwotny raw_id; inaczej ValueError",
+    "Przywracac wylacznie pierwotnego wlasciciela w texelach, ktore standardowe czyszczenie oddalo podlozu; nie przejmowac innych ID",
+    "Ochrona po standardowym czyszczeniu i usuwaniu malych skladowych; pozostale texele bez zmian",
+    "Nie zmieniac obrazu zrodlowego ani znanych masek podloza"
+  ],
+  "wyciecia_qa_fragment": {
+    "drzewo-lisciaste-198": {
+      "box": [
+        864,
+        592,
+        892,
+        630
+      ],
+      "skala": 3,
+      "chronione_texele3": [
+        [
+          2673,
+          1797
+        ],
+        [
+          2674,
+          1797
+        ],
+        [
+          2673,
+          1798
+        ],
+        [
+          2674,
+          1798
+        ],
+        [
+          2673,
+          1799
+        ],
+        [
+          2674,
+          1799
+        ]
+      ],
+      "powod": "Lokalny kontur iglaste086; reczny przeglad 66 texeli source/raw/clean. Nie zachowuje calego segmentu."
+    },
+    "drzewo-lisciaste-207": {
+      "box": [
+        820,
+        629,
+        897,
+        704
+      ],
+      "skala": 3,
+      "chronione_texele3": [
+        [
+          2584,
+          1974
+        ],
+        [
+          2585,
+          1974
+        ],
+        [
+          2584,
+          1975
+        ],
+        [
+          2585,
+          1975
+        ],
+        [
+          2584,
+          1976
+        ],
+        [
+          2585,
+          1976
+        ],
+        [
+          2585,
+          1977
+        ],
+        [
+          2586,
+          1977
+        ],
+        [
+          2587,
+          1977
+        ],
+        [
+          2588,
+          1977
+        ],
+        [
+          2586,
+          1978
+        ],
+        [
+          2587,
+          1978
+        ],
+        [
+          2588,
+          1978
+        ],
+        [
+          2586,
+          1979
+        ],
+        [
+          2587,
+          1979
+        ],
+        [
+          2588,
+          1979
+        ],
+        [
+          2588,
+          1980
+        ],
+        [
+          2589,
+          1980
+        ],
+        [
+          2590,
+          1980
+        ],
+        [
+          2591,
+          1980
+        ],
+        [
+          2592,
+          1980
+        ],
+        [
+          2593,
+          1980
+        ],
+        [
+          2594,
+          1980
+        ],
+        [
+          2590,
+          1981
+        ],
+        [
+          2591,
+          1981
+        ],
+        [
+          2592,
+          1981
+        ],
+        [
+          2593,
+          1981
+        ],
+        [
+          2594,
+          1981
+        ],
+        [
+          2597,
+          1983
+        ],
+        [
+          2598,
+          1983
+        ],
+        [
+          2599,
+          1983
+        ],
+        [
+          2600,
+          1983
+        ],
+        [
+          2599,
+          1984
+        ],
+        [
+          2600,
+          1984
+        ],
+        [
+          2600,
+          1985
+        ],
+        [
+          2602,
+          1986
+        ],
+        [
+          2603,
+          1986
+        ],
+        [
+          2604,
+          1986
+        ],
+        [
+          2605,
+          1986
+        ],
+        [
+          2606,
+          1986
+        ],
+        [
+          2604,
+          1987
+        ],
+        [
+          2605,
+          1987
+        ],
+        [
+          2606,
+          1987
+        ],
+        [
+          2605,
+          1988
+        ],
+        [
+          2606,
+          1988
+        ],
+        [
+          2606,
+          1989
+        ],
+        [
+          2607,
+          1989
+        ],
+        [
+          2608,
+          1989
+        ],
+        [
+          2609,
+          1989
+        ],
+        [
+          2608,
+          1990
+        ],
+        [
+          2609,
+          1990
+        ],
+        [
+          2609,
+          1991
+        ],
+        [
+          2611,
+          1992
+        ],
+        [
+          2612,
+          1992
+        ],
+        [
+          2613,
+          1992
+        ],
+        [
+          2614,
+          1992
+        ],
+        [
+          2615,
+          1992
+        ],
+        [
+          2613,
+          1993
+        ],
+        [
+          2614,
+          1993
+        ],
+        [
+          2615,
+          1993
+        ]
+      ],
+      "powod": "Lokalny kontur iglaste086; reczny przeglad 66 texeli source/raw/clean. Nie zachowuje calego segmentu."
+    }
+  },
+  "pixels": [
+    {
+      "x3": 2673,
+      "y3": 1797,
+      "raw_id": "drzewo-lisciaste-198",
+      "raw_label": 397,
+      "rgb": [
+        193,
+        160,
+        113
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2674,
+      "y3": 1797,
+      "raw_id": "drzewo-lisciaste-198",
+      "raw_label": 397,
+      "rgb": [
+        249,
+        202,
+        146
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2673,
+      "y3": 1798,
+      "raw_id": "drzewo-lisciaste-198",
+      "raw_label": 397,
+      "rgb": [
+        112,
+        106,
+        66
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2674,
+      "y3": 1798,
+      "raw_id": "drzewo-lisciaste-198",
+      "raw_label": 397,
+      "rgb": [
+        232,
+        199,
+        143
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2673,
+      "y3": 1799,
+      "raw_id": "drzewo-lisciaste-198",
+      "raw_label": 397,
+      "rgb": [
+        32,
+        73,
+        44
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2674,
+      "y3": 1799,
+      "raw_id": "drzewo-lisciaste-198",
+      "raw_label": 397,
+      "rgb": [
+        128,
+        129,
+        86
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2584,
+      "y3": 1974,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        144,
+        179,
+        92
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2585,
+      "y3": 1974,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        40,
+        67,
+        36
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2584,
+      "y3": 1975,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        156,
+        186,
+        91
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2585,
+      "y3": 1975,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        95,
+        127,
+        55
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2584,
+      "y3": 1976,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        154,
+        185,
+        90
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2585,
+      "y3": 1976,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        139,
+        171,
+        76
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2585,
+      "y3": 1977,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        147,
+        181,
+        82
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2586,
+      "y3": 1977,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        124,
+        152,
+        68
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2587,
+      "y3": 1977,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        21,
+        50,
+        20
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2588,
+      "y3": 1977,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        0,
+        24,
+        14
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2586,
+      "y3": 1978,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        145,
+        177,
+        76
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2587,
+      "y3": 1978,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        95,
+        126,
+        52
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2588,
+      "y3": 1978,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        16,
+        45,
+        16
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2586,
+      "y3": 1979,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        157,
+        187,
+        87
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2587,
+      "y3": 1979,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        154,
+        180,
+        84
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2588,
+      "y3": 1979,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        112,
+        140,
+        63
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2588,
+      "y3": 1980,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        164,
+        192,
+        91
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2589,
+      "y3": 1980,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        148,
+        175,
+        80
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2590,
+      "y3": 1980,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        105,
+        138,
+        63
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2591,
+      "y3": 1980,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        55,
+        94,
+        37
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2592,
+      "y3": 1980,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        34,
+        71,
+        26
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2593,
+      "y3": 1980,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        44,
+        80,
+        32
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2594,
+      "y3": 1980,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        67,
+        107,
+        47
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2590,
+      "y3": 1981,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        152,
+        182,
+        83
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2591,
+      "y3": 1981,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        131,
+        167,
+        75
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2592,
+      "y3": 1981,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        136,
+        168,
+        78
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2593,
+      "y3": 1981,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        136,
+        173,
+        81
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2594,
+      "y3": 1981,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        160,
+        203,
+        103
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2597,
+      "y3": 1983,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        173,
+        207,
+        108
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2598,
+      "y3": 1983,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        171,
+        203,
+        106
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2599,
+      "y3": 1983,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        157,
+        191,
+        99
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2600,
+      "y3": 1983,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        81,
+        115,
+        55
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2599,
+      "y3": 1984,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        172,
+        204,
+        108
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2600,
+      "y3": 1984,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        164,
+        197,
+        103
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2600,
+      "y3": 1985,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        172,
+        202,
+        104
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2602,
+      "y3": 1986,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        169,
+        199,
+        101
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2603,
+      "y3": 1986,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        165,
+        193,
+        96
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2604,
+      "y3": 1986,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        104,
+        143,
+        64
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2605,
+      "y3": 1986,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        28,
+        56,
+        26
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2606,
+      "y3": 1986,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        7,
+        34,
+        23
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2604,
+      "y3": 1987,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        160,
+        191,
+        92
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2605,
+      "y3": 1987,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        124,
+        156,
+        69
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2606,
+      "y3": 1987,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        54,
+        80,
+        36
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2605,
+      "y3": 1988,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        164,
+        192,
+        95
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2606,
+      "y3": 1988,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        142,
+        169,
+        78
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2606,
+      "y3": 1989,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        166,
+        197,
+        95
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2607,
+      "y3": 1989,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        157,
+        185,
+        85
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2608,
+      "y3": 1989,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        120,
+        154,
+        67
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2609,
+      "y3": 1989,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        48,
+        73,
+        30
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2608,
+      "y3": 1990,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        163,
+        191,
+        92
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2609,
+      "y3": 1990,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        147,
+        179,
+        82
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2609,
+      "y3": 1991,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        165,
+        194,
+        94
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2611,
+      "y3": 1992,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        162,
+        190,
+        91
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2612,
+      "y3": 1992,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        156,
+        185,
+        84
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2613,
+      "y3": 1992,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        131,
+        161,
+        70
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2614,
+      "y3": 1992,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        67,
+        89,
+        36
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2615,
+      "y3": 1992,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        28,
+        45,
+        22
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2613,
+      "y3": 1993,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        158,
+        190,
+        90
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2614,
+      "y3": 1993,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        153,
+        182,
+        88
+      ],
+      "clean_group_before": false
+    },
+    {
+      "x3": 2615,
+      "y3": 1993,
+      "raw_id": "drzewo-lisciaste-207",
+      "raw_label": 411,
+      "rgb": [
+        126,
+        151,
+        70
+      ],
+      "clean_group_before": false
+    }
+  ]
+}

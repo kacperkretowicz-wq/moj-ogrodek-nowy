@@ -40,6 +40,29 @@ namespace Ember.Mapa
         Text przelaczTekst;
         Sprite kropka, znak;
         MapaGra gra;
+        CanvasGroup panelGrupa;
+        bool panelOtwarty;
+        float panelPostep;
+        UnityEngine.UI.Button przyciskHaptyki;
+        Canvas monetyCanvas;
+        sealed class MonetaZakupu
+        {
+            public RectTransform rt;
+            public UnityEngine.UI.Image obraz;
+            public Vector2 start;
+            public Vector3 cel;
+            public float wiek;
+            public bool aktywna;
+        }
+        readonly MonetaZakupu[] monetyZakupu = new MonetaZakupu[6];
+        public RectTransform PanelMiejsca => panel;
+        public float SkalaPanelu => panel ? panel.localScale.x : 0f;
+        public float AlfaPanelu => panelGrupa ? panelGrupa.alpha : 0f;
+        public bool PanelAnimuje => panel && panel.gameObject.activeSelf && (panelOtwarty ? panelPostep < 1f : panelPostep > 0f);
+        public UnityEngine.UI.Button PrzyciskKupna => kup;
+        public UnityEngine.UI.Button PrzyciskHaptyki => przyciskHaptyki;
+        public int AktywneMonetyZakupu { get; private set; }
+        public int OstatniaPrezentowanaCena { get; private set; }
 
         static readonly Color Krem = new Color(0.98f, 0.95f, 0.87f, 0.97f);
         static readonly Color Braz = new Color(0.36f, 0.24f, 0.18f, 1f);   // #5c3d2e
@@ -75,10 +98,23 @@ namespace Ember.Mapa
             bool arkusz = gra && gra.Gotowa && gra.Ogrod && gra.Ogrod.sheet && gra.Ogrod.sheet.activeSelf;
             if (przelacz && przelacz.gameObject.activeSelf == arkusz) przelacz.gameObject.SetActive(!arkusz);
             if (arkusz && panel && panel.gameObject.activeSelf) Pokaz(null);
+            AnimujPanel(Time.unscaledDeltaTime);
+            AnimujMonety(Time.unscaledDeltaTime);
+        }
+
+        void OnDisable()
+        {
+            panelOtwarty = false; panelPostep = 0f; Wybrane = null;
+            if (panel) { panel.localScale = Vector3.one; panel.gameObject.SetActive(false); }
+            if (panelGrupa) { panelGrupa.alpha = 0f; panelGrupa.blocksRaycasts = panelGrupa.interactable = false; }
+            AktywneMonetyZakupu = 0;
+            foreach (var j in monetyZakupu)
+                if (j != null) { j.aktywna = false; if (j.rt) j.rt.gameObject.SetActive(false); }
         }
 
         void OnDestroy()
         {
+            if (przyciskHaptyki) Destroy(przyciskHaptyki.gameObject);
             if (kamera) kamera.Dotknieto -= Dotkniecie;
             if (gra)
             {
@@ -108,6 +144,8 @@ namespace Ember.Mapa
         void PoPodlaczeniu()
         {
             if (naglowek) naglowek.gameObject.SetActive(false);
+            ZbudujPreferencjeDotyku();
+            ZbudujMonety();
             OdswiezMiejsca();
         }
 
@@ -133,6 +171,7 @@ namespace Ember.Mapa
 
         void Dotkniecie(Vector2 punkt)
         {
+            if (!isActiveAndEnabled) return;
             if (gra && gra.ObsluzDotyk(punkt)) { Pokaz(null); return; }
             MapaMiejsce najlepsze = null;
             float pole = float.MaxValue;
@@ -148,10 +187,20 @@ namespace Ember.Mapa
 
         public void Pokaz(MapaMiejsce m)
         {
+            if (m && !isActiveAndEnabled) return;
+            bool noweOtwarcie = m && (!Wybrane || !panelOtwarty);
             Wybrane = m;
             if (!panel) return;
-            panel.gameObject.SetActive(m != null);
+            panelOtwarty = m != null;
+            if (panelGrupa) panelGrupa.interactable = panelGrupa.blocksRaycasts = panelOtwarty;
             if (m == null) return;
+            if (noweOtwarcie)
+            {
+                panelPostep = 0f;
+                panel.localScale = Vector3.one * 0.9f;
+                if (panelGrupa) panelGrupa.alpha = 0f;
+            }
+            panel.gameObject.SetActive(true);
             tytulPanelu.text = m.nazwa;
             stanPanelu.text = m.Etykieta();
             stanPanelu.color = m.Stan == MapaStan.DoKupienia || m.Stan == MapaStan.Ogrod || m.Stan == MapaStan.Odblokowane ? ZielonyTekst : Braz;
@@ -173,11 +222,12 @@ namespace Ember.Mapa
         {
             var m = Wybrane;
             if (!m || !gra) return;
+            int cena = m.Nastepna != null ? m.Nastepna.monety : 0;
             bool ok = gra.Kup(m, out var komunikat);
             OstatniKomunikat = komunikat;
             OdswiezMiejsca();
             Pokaz(m);
-            if (ok) gra.Odblokowano(m);
+            if (ok) { gra.Odblokowano(m); PokazLotZakupu(m, cena); }
         }
 
         void WejdzDoOgrodu()
@@ -239,6 +289,9 @@ namespace Ember.Mapa
 
             // Panel miejsca: pod górnymi kapsułami i dymkiem statusu HUD.
             panel = Panel("Informacja", safe, new Vector2(0.5f, 1), new Vector2(0, -430), new Vector2(980, 380), Krem);
+            panelGrupa = panel.gameObject.AddComponent<CanvasGroup>();
+            panelGrupa.alpha = 0f;
+            panelGrupa.blocksRaycasts = panelGrupa.interactable = false;
             tytulPanelu = Napis("Nazwa", panel, "", 46, Braz, TextAnchor.UpperLeft);
             Ustaw(tytulPanelu.rectTransform, new Vector2(34, -24), new Vector2(-110, -84));
             stanPanelu = Napis("Stan", panel, "", 34, Braz, TextAnchor.UpperLeft);
@@ -254,6 +307,105 @@ namespace Ember.Mapa
             zamknij = Przycisk("Zamknij", panel, new Vector2(1, 1), new Vector2(-18, -18), new Vector2(76, 76), "×", out _);
             zamknij.onClick.AddListener(() => Pokaz(null));
             panel.gameObject.SetActive(false);
+        }
+
+        void AnimujPanel(float dt)
+        {
+            if (!panel || !panel.gameObject.activeSelf) return;
+            panelPostep = Mathf.MoveTowards(panelPostep, panelOtwarty ? 1f : 0f, dt / (panelOtwarty ? 0.24f : 0.14f));
+            float u = panelPostep - 1f;
+            float odbicie = 1f + 2.70158f * u * u * u + 1.70158f * u * u;
+            panel.localScale = Vector3.one * Mathf.LerpUnclamped(0.9f, 1f, panelOtwarty ? odbicie : panelPostep);
+            panelGrupa.alpha = Mathf.SmoothStep(0f, 1f, panelPostep);
+            if (!panelOtwarty && panelPostep <= 0f) panel.gameObject.SetActive(false);
+        }
+
+        void ZbudujPreferencjeDotyku()
+        {
+            if (przyciskHaptyki || !gra || !gra.Ogrod || !gra.Dzwieki || !gra.Dzwieki.soundLabel) return;
+            var audio = gra.Dzwieki;
+            var layout = gra.Ogrod.GetComponent<GardenDrawerTouchLayout>();
+            if (!layout || !layout.soundButton) return;
+            przyciskHaptyki = Przycisk("Wibracje - ustawienie", layout.soundButton.parent,
+                Vector2.one * 0.5f, Vector2.zero, new Vector2(212, 64), "", out var podpis);
+            podpis.fontSize = 18;
+            podpis.rectTransform.offsetMin = new Vector2(4, 2);
+            podpis.rectTransform.offsetMax = new Vector2(-4, -2);
+            podpis.text = "Wibracje: " + (audio.HapticsEnabled ? "włączone" : "wyłączone");
+            audio.hapticsLabel = podpis;
+            przyciskHaptyki.onClick.AddListener(audio.ToggleHaptics);
+            var grafika = przyciskHaptyki.GetComponent<RoundedGardenPanel>();
+            grafika.radius = 18; grafika.border = 2;
+            layout.hapticsButton = (RectTransform)przyciskHaptyki.transform;
+            var staryPodpis = audio.soundLabel.rectTransform;
+            staryPodpis.anchorMin = Vector2.zero; staryPodpis.anchorMax = Vector2.one;
+            staryPodpis.offsetMin = new Vector2(4, 2); staryPodpis.offsetMax = new Vector2(-4, -2);
+            audio.soundLabel.fontSize = 18;
+            layout.LayoutNow();
+        }
+
+        void ZbudujMonety()
+        {
+            if (!panel || monetyZakupu[0] != null) return;
+            monetyCanvas = panel.GetComponentInParent<Canvas>();
+            for (int i = 0; i < monetyZakupu.Length; i++)
+            {
+                var go = new GameObject("Moneta zakupu " + i, typeof(RectTransform), typeof(UnityEngine.UI.Image));
+                go.transform.SetParent(monetyCanvas.transform, false);
+                var rt = (RectTransform)go.transform;
+                rt.anchorMin = rt.anchorMax = Vector2.one * 0.5f;
+                rt.sizeDelta = new Vector2(48, 48);
+                var obraz = go.GetComponent<UnityEngine.UI.Image>();
+                obraz.raycastTarget = false;
+                monetyZakupu[i] = new MonetaZakupu { rt = rt, obraz = obraz };
+                go.SetActive(false);
+            }
+        }
+
+        void PokazLotZakupu(MapaMiejsce m, int cena)
+        {
+            if (!m || cena <= 0 || !gra || !gra.Ogrod || !monetyCanvas) return;
+            var g = gra.Ogrod;
+            if (!g.coinSprite || !g.coinDestination) return;
+            Camera hudCam = g.hud.renderMode == RenderMode.ScreenSpaceOverlay ? null : g.hud.worldCamera;
+            Vector2 ekran = RectTransformUtility.WorldToScreenPoint(hudCam, g.coinDestination.position);
+            RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)monetyCanvas.transform, ekran,
+                monetyCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : monetyCanvas.worldCamera, out var start);
+            OstatniaPrezentowanaCena = cena;
+            AktywneMonetyZakupu = monetyZakupu.Length;
+            for (int i = 0; i < monetyZakupu.Length; i++)
+            {
+                var j = monetyZakupu[i];
+                j.start = start; j.cel = m.tabliczka ? m.tabliczka.bounds.center : (Vector3)m.obszar.center;
+                j.wiek = -i * 0.035f; j.aktywna = true;
+                j.obraz.sprite = g.coinSprite; j.obraz.color = Color.clear;
+                j.rt.anchoredPosition = start; j.rt.localScale = Vector3.one * 0.7f;
+                j.rt.gameObject.SetActive(true);
+            }
+        }
+
+        void AnimujMonety(float dt)
+        {
+            AktywneMonetyZakupu = 0;
+            if (!gra || !gra.Ogrod || !monetyCanvas) return;
+            foreach (var j in monetyZakupu)
+            {
+                if (j == null || !j.aktywna) continue;
+                j.wiek += dt;
+                if (j.wiek >= 0.68f) { j.aktywna = false; j.rt.gameObject.SetActive(false); continue; }
+                AktywneMonetyZakupu++;
+                if (j.wiek < 0f) continue;
+                float u = j.wiek / 0.68f;
+                float e = u * u * (3f - 2f * u);
+                RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)monetyCanvas.transform,
+                    gra.Ogrod.gardenCamera.WorldToScreenPoint(j.cel),
+                    monetyCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : monetyCanvas.worldCamera, out var koniec);
+                Vector2 ster = (j.start + koniec) * 0.5f + new Vector2(90, 150);
+                j.rt.anchoredPosition = (1f - e) * (1f - e) * j.start + 2f * (1f - e) * e * ster + e * e * koniec;
+                j.rt.localScale = Vector3.one * Mathf.Lerp(0.7f, 0.42f, e);
+                j.rt.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(u * Mathf.PI) * 28f);
+                j.obraz.color = new Color(1, 1, 1, Mathf.Min(1f, (1f - u) * 8f));
+            }
         }
 
         static RectTransform Prostokat(string nazwa, Transform rodzic)

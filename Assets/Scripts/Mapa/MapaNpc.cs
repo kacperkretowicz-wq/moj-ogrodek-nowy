@@ -37,11 +37,25 @@ namespace Ember.Mapa
         float[] dlug = new float[0];
         float[] przystanki = new float[0];
         float s, v, zwrot = 1f, zwrotCel = 1f, fazaKroku;
+        MapaNpc[] sasiedzi = new MapaNpc[0];
+        int priorytet;
+        Vector2 kierunekTrasy = Vector2.right, odsuniecie;
+        Transform lewaGrafika, prawaGrafika;
+        Vector3 lewaPoz, prawaPoz;
+        Quaternion lewaRot, prawaRot;
+        float ruchNog;
+        public bool MaRuchNog => lewaGrafika && prawaGrafika;
+        public float KatLewejNogi => lewaGrafika ? Mathf.DeltaAngle(0f, (Quaternion.Inverse(lewaRot) * lewaGrafika.localRotation).eulerAngles.z) : 0f;
+        public float KatPrawejNogi => prawaGrafika ? Mathf.DeltaAngle(0f, (Quaternion.Inverse(prawaRot) * prawaGrafika.localRotation).eulerAngles.z) : 0f;
+        public Vector2 PozycjaPodstawy => poz;
+        public int KierunekPatrzenia => Postac ? (Postac.localScale.x < 0f ? -1 : 1) : 0;
         SpriteRenderer cien;
         static Sprite cienSprite;
 
         void Start()
         {
+            sasiedzi = transform.parent ? transform.parent.GetComponentsInChildren<MapaNpc>(true) : new[] { this };
+            for (int i = 0; i < sasiedzi.Length; i++) if (sasiedzi[i] == this) priorytet = i;
             var gra = MapaGra.Instancja;
             if (gra)
             {
@@ -98,12 +112,31 @@ namespace Ember.Mapa
             float h = Mathf.Max(0.01f, b.size.y);
             Postac.localScale = Vector3.one * (wysokosc / h);
             skala = Postac.localScale;
+            // Animator nadal posiada kosci left/right-leg (Halina ma tam stale krzywe).
+            // Ruch dodajemy na ich grafice, zachowujac sciezki i kanal Animatora.
+            foreach (var t in Postac.GetComponentsInChildren<Transform>(true))
+            {
+                if (t.name == "left-leg") lewaGrafika = t.Find("art");
+                else if (t.name == "right-leg") prawaGrafika = t.Find("art");
+            }
+            if (lewaGrafika) { lewaPoz = lewaGrafika.localPosition; lewaRot = lewaGrafika.localRotation; }
+            if (prawaGrafika) { prawaPoz = prawaGrafika.localPosition; prawaRot = prawaGrafika.localRotation; }
             grupa = kopia.GetComponent<SortingGroup>();
             if (!grupa) grupa = kopia.AddComponent<SortingGroup>();
             Wygladz();
             s = Random.Range(0f, dlug[dlug.Length - 1]);
+            // Nie zaczynamy sesji wewnatrz juz utworzonej postaci na wspolnej sciezce.
+            for (int proba = 0; proba < 12; proba++)
+            {
+                bool wolne = true;
+                foreach (var n in sasiedzi)
+                    if (n && n != this && n.Postac && ((Vector2)n.poz - Punkt(s)).sqrMagnitude < Mathf.Pow(Mathf.Max(wysokosc, n.wysokosc) * 0.65f, 2f)) { wolne = false; break; }
+                if (wolne) break;
+                s = Mathf.Repeat(s + 0.37f, Mathf.Max(0.001f, dlug[dlug.Length - 1]));
+            }
             kierunek = Random.value < 0.5f ? 1 : -1;
             poz = Punkt(s);
+            kierunekTrasy = KierunekDrogi();
             Postac.position = poz;
             postoj = Random.Range(0.5f, 2f);
             // Miękki cień pod stopami (osobny obiekt: nie podskakuje z postacią).
@@ -213,18 +246,80 @@ namespace Ember.Mapa
         // Dotknięcie: postać zatrzymuje się i wita (animacja Greet).
         public void Przywitaj()
         {
+            var gra = MapaGra.Instancja;
+            Vector2 gracz = gra && gra.kamera ? (Vector2)gra.kamera.transform.position : (Vector2)poz + Vector2.right;
+            Przywitaj(gracz);
+        }
+
+        public void Przywitaj(Vector2 punktGracza)
+        {
             if (!Postac) return;
             Idzie = false;
             v = 0f;
             postoj = 2.5f;
+            float dx = punktGracza.x - poz.x;
+            if (Mathf.Abs(dx) > 0.01f) zwrotCel = Mathf.Sign(dx);
             if (anim && maChod) anim.SetBool("Walking", false);
             if (anim && maPowitanie) anim.SetTrigger("Greet");
+        }
+
+        Vector2 KierunekDrogi()
+        {
+            Vector2 d = Punkt(s + kierunek * 0.06f) - Punkt(s - kierunek * 0.06f);
+            return d.sqrMagnitude > 0.000001f ? d.normalized : kierunekTrasy;
+        }
+
+        float UnikajSasiadow(out Vector2 bok)
+        {
+            bok = Vector2.zero;
+            float tempo = 1f;
+            foreach (var n in sasiedzi)
+            {
+                if (!n || n == this || !n.Postac || !n.isActiveAndEnabled) continue;
+                Vector2 delta = (Vector2)n.poz - (Vector2)poz;
+                float d = delta.magnitude;
+                float odstep = Mathf.Max(wysokosc, n.wysokosc) * 0.55f;
+                if (d >= odstep * 3.2f) continue;
+                float zgodnosc = Vector2.Dot(kierunekTrasy, n.kierunekTrasy);
+                if (zgodnosc < -0.25f)
+                {
+                    // Mijanie bokiem: przeciwne kierunki wybieraja przeciwne boki,
+                    // wiec nie staja bez konca twarza w twarz na tej samej trasie.
+                    float sila = Mathf.Clamp01((odstep * 3.2f - d) / (odstep * 1.7f));
+                    bok += new Vector2(-kierunekTrasy.y, kierunekTrasy.x) * (odstep * 0.62f * sila);
+                }
+                else if (Vector2.Dot(delta, kierunekTrasy) > 0f && (zgodnosc > 0.5f || priorytet > n.priorytet))
+                {
+                    float wBok = Mathf.Abs(delta.x * kierunekTrasy.y - delta.y * kierunekTrasy.x);
+                    if (wBok < odstep) tempo = Mathf.Min(tempo, Mathf.Clamp01((d - odstep * 1.1f) / odstep));
+                }
+            }
+            bok = Vector2.ClampMagnitude(bok, wysokosc * 0.36f);
+            return tempo;
+        }
+
+        bool ZblizaZaBardzo(Vector2 cel, Vector2 przed)
+        {
+            foreach (var n in sasiedzi)
+            {
+                if (!n || n == this || !n.Postac || !n.isActiveAndEnabled) continue;
+                float odstep = Mathf.Max(wysokosc, n.wysokosc) * 0.55f;
+                float d = (cel - (Vector2)n.poz).sqrMagnitude;
+                if (d < odstep * odstep && d < (przed - (Vector2)n.poz).sqrMagnitude - 0.0000001f) return true;
+            }
+            return false;
         }
 
         void Update()
         {
             if (!Postac || droga.Length < 2) return;
             float dt = Time.deltaTime;
+            float poprzednieS = s;
+            Vector2 poprzednieOdsuniecie = odsuniecie;
+            Vector2 poprzedniaPoz = poz;
+            kierunekTrasy = KierunekDrogi();
+            float tempo = UnikajSasiadow(out var bok);
+            odsuniecie = Vector2.MoveTowards(odsuniecie, bok, dt * 0.16f);
             float przysp = predkosc / 0.35f;   // ~0,35 s do pełnej prędkości i do zatrzymania
             if (postoj > 0f)
             {
@@ -236,7 +331,7 @@ namespace Ember.Mapa
                 float cel = NastepnyPostoj();
                 float dist = Mathf.Abs(cel - s);
                 // Hamowanie przed postojem: prędkość, z której zdąży się zatrzymać.
-                float vMax = Mathf.Min(predkosc, Mathf.Sqrt(2f * przysp * dist) + 0.01f);
+                float vMax = Mathf.Min(predkosc * tempo, Mathf.Sqrt(2f * przysp * dist) + 0.01f);
                 v = Mathf.MoveTowards(v, vMax, przysp * dt);
                 float krok = v * dt;
                 if (dist <= krok + 0.0005f)
@@ -250,18 +345,31 @@ namespace Ember.Mapa
                 }
                 else s += kierunek * krok;
             }
+            Vector2 proponowana = Punkt(s) + odsuniecie;
+            if (ZblizaZaBardzo(proponowana, poprzedniaPoz))
+            {
+                s = poprzednieS;
+                v = 0f;
+                proponowana = Punkt(s) + odsuniecie;
+                if (ZblizaZaBardzo(proponowana, poprzedniaPoz))
+                {
+                    odsuniecie = poprzednieOdsuniecie;
+                    proponowana = poprzedniaPoz;
+                }
+            }
             bool idzie = v > 0.01f;
             if (idzie != Idzie)
             {
                 Idzie = idzie;
                 if (anim && maChod) anim.SetBool("Walking", idzie);
             }
-            poz = Punkt(s);
+            poz = proponowana;
             // Obrót tylko przy wyraźnym ruchu w bok (6 cm przed siebie) — bez migotania na zakrętach.
-            float dx = Punkt(s + kierunek * 0.06f).x - poz.x;
+            float dx = kierunekTrasy.x * 0.06f;
             if (Idzie && Mathf.Abs(dx) > 0.012f) zwrotCel = Mathf.Sign(dx);
             zwrot = Mathf.MoveTowards(zwrot, zwrotCel, dt / 0.09f);
             float k = predkosc > 0f ? v / predkosc : 0f;
+            ruchNog = Mathf.MoveTowards(ruchNog, maChod ? 0f : k, dt * 6f);
             fazaKroku += dt * k * Mathf.PI * 2f * 1.7f;   // ~1,7 kroku na sekundę przy pełnej prędkości
             float krokS = Mathf.Abs(Mathf.Sin(fazaKroku));
             float podskok = krokS * wysokosc * 0.028f * k;
@@ -277,6 +385,26 @@ namespace Ember.Mapa
                 cien.sortingOrder = kol - 1;
                 cien.color = new Color(0.12f, 0.09f, 0.05f, 0.3f - podskok * 2f);
             }
+        }
+
+        void LateUpdate()
+        {
+            if (!MaRuchNog) return;
+            float kat = Mathf.Sin(fazaKroku) * 4.5f * ruchNog;
+            var lewy = Quaternion.Euler(0, 0, kat);
+            var prawy = Quaternion.Euler(0, 0, -kat);
+            // Obrot grafiki wokol pivota kosci, bez nadpisywania animowanej kosci.
+            lewaGrafika.localRotation = lewy * lewaRot;
+            lewaGrafika.localPosition = lewy * lewaPoz;
+            prawaGrafika.localRotation = prawy * prawaRot;
+            prawaGrafika.localPosition = prawy * prawaPoz;
+        }
+
+        void OnDisable()
+        {
+            ruchNog = 0f;
+            if (lewaGrafika) { lewaGrafika.localRotation = lewaRot; lewaGrafika.localPosition = lewaPoz; }
+            if (prawaGrafika) { prawaGrafika.localRotation = prawaRot; prawaGrafika.localPosition = prawaPoz; }
         }
     }
 }
