@@ -32,6 +32,10 @@ namespace Ember.Mapa
         public MapaRabata[] rabaty = new MapaRabata[0];
         public MapaSlaba[] slabe = new MapaSlaba[0];
         public Font czcionka;
+        // T14: rysunek straganu L1 (Inbox w7-stall-l1) i klientka Basia (a5-basia-whole), podpięte przez Tools/Mapa.
+        public Sprite stragan, klientka;
+        // Tło sceny straganu (oryginały A03 z Inbox): drzewo, płot, krzew kwitnący, krzew okrągły, kępa trawy, koniczyna.
+        public Sprite[] scenaStraganu = new Sprite[0];
         // Wyłącznie do testów/podglądu: nie wczytuj silnika ogrodu.
         public bool bezOgrodu;
 
@@ -44,6 +48,9 @@ namespace Ember.Mapa
         public event Action Podlaczono;
         public event Action ZmianaStanu;
         public int WykonaneAkcje { get; private set; }
+        public MapaStragan Stragan { get; private set; }
+        public bool PierwszaSprzedaz => Ogrod && Ogrod.state?.stall != null && Ogrod.state.stall.firstSale;
+        public bool StraganOtwarty => Stragan && Stragan.Otwarty;
 
         readonly Dictionary<int, MapaRabata> poIndeksie = new Dictionary<int, MapaRabata>();
         readonly Dictionary<string, Sprite> slabaPoGatunku = new Dictionary<string, Sprite>();
@@ -182,6 +189,7 @@ namespace Ember.Mapa
             ZbudujDymek();
             ZbudujWskazniki();
             ZbudujWskaznikUi();
+            ZbudujStragan(ogrod);
 
             Gotowa = true;
             Podlaczono?.Invoke();
@@ -386,6 +394,46 @@ namespace Ember.Mapa
             return true;
         }
 
+        // --- Stragan (T14): sprzedaż wybranej partii Basi; ekonomia i zapis w NativeGarden.SellAtStall. ---
+
+        void ZbudujStragan(NativeGarden ogrod)
+        {
+            Stragan = gameObject.AddComponent<MapaStragan>();
+            Stragan.Zbuduj(this, czcionka, stragan, klientka, scenaStraganu);
+            // Pierwsza sprzedaż odbywa się w panelu straganu, nie bezimiennym „sprzedaj wszystko” (biblia r.6):
+            // przycisk Koszyka prowadzi na stragan. Stara scena ogrodu zachowuje własne zachowanie.
+            if (ogrod.sellButton)
+            {
+                ogrod.sellButton.onClick.RemoveAllListeners();
+                ogrod.sellButton.onClick.AddListener(() => OtworzStragan());
+                var napis = ogrod.sellButton.GetComponentInChildren<Text>(true);
+                if (napis) napis.text = "Na stragan";
+            }
+        }
+
+        public void OtworzStragan(string klient = GardenStall.FirstCustomer)
+        {
+            if (!Gotowa || !Ogrod || !Stragan) return;
+            ZglosAktywnosc();
+            Stragan.Otworz(klient);
+            ZmianaStanu?.Invoke();
+        }
+
+        // Wywołuje MapaStragan po przyjętej sprzedaży (monety już zapisane przez NativeGarden).
+        public void ZaliczSprzedaz(GardenStallReceipt paragon)
+        {
+            if (!paragon.ok) return;
+            WykonaneAkcje++;
+            // Po pierwszej sprzedaży wskazówka pierwszej rozbudowy (koncepcja §2 p.5: Rabaty 7–8, 40 + 40·k).
+            if (paragon.firstSale && pierwszaPara && pierwszaPara.Stan == MapaStan.DoKupienia && pierwszaPara.Nastepna != null)
+            {
+                int cena = pierwszaPara.Nastepna.monety, brak = cena - Ogrod.state.coins;
+                Ogrod.Status("Pierwsza sprzedaż: +" + paragon.total + " " + GardenStall.Monety(paragon.total) + "! Następny krok: " + pierwszaPara.Nastepna.nazwa + " za " + cena + " " + GardenStall.Monety(cena)
+                    + (brak > 0 ? " — brakuje jeszcze " + brak + "." : " — dotknij tabliczki ze strzałką."));
+            }
+            ZmianaStanu?.Invoke();
+        }
+
         // Animacja odblokowania: iskry i podskok tabliczki (MapaZycie, jeśli jest).
         public void Odblokowano(MapaMiejsce m)
         {
@@ -510,8 +558,10 @@ namespace Ember.Mapa
         {
             if (!PomocBezczynnosci || pomocPokazana || WskazanyCel == null || Ogrod.IsWorking) return;
             pomocPokazana = true;
-            string tekst = WskazanyCel == "koszyk" ? "Plony czekają w Koszyku — sprzedaj je, a kupisz Rabaty 7–8."
-                : WskazanyCel == "sprzedaj" ? "Dotknij „Sprzedaj plony”, aby zamienić koszyk na monety."
+            string tekst = WskazanyCel == "koszyk" ? "Plony czekają w Koszyku — sprzedaj je Basi na straganie."
+                : WskazanyCel == "sprzedaj" ? "Dotknij „Na stragan”, aby sprzedać plony Basi."
+                : WskazanyCel == "stragan-wybierz" ? "Dotknij karty plonów, które chcesz sprzedać."
+                : WskazanyCel == "stragan-sprzedaj" ? "Sprawdź kwotę i dotknij „Sprzedaj”."
                 : WskazanyCel == "m01" ? "Masz już monety na Rabaty 7–8 — dotknij tabliczki ze strzałką."
                 : "Dotknij rabatki wskazanej strzałką.";
             Ogrod.Status(tekst);
@@ -571,7 +621,7 @@ namespace Ember.Mapa
             var kamWskaznika = kanwaWskaznika.renderMode != RenderMode.ScreenSpaceOverlay ? kanwaWskaznika.worldCamera : null;
             RectTransformUtility.ScreenPointToLocalPointInRectangle(kanwa, gora, kamWskaznika, out var lok);
             var rect = kanwa.rect;
-            string napis = WskazanyCel == "koszyk" ? "Sprzedaj plony" : "Sprzedaj tutaj";
+            string napis = WskazanyCel == "koszyk" ? "Sprzedaj plony" : "Na stragan";
             if (wskaznikTekst.text != napis) wskaznikTekst.text = napis;
             float podskok = (PomocBezczynnosci ? 16f : 9f) * (0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * (PomocBezczynnosci ? 7f : 4f)));
             wskaznikUi.anchoredPosition = new Vector2(Mathf.Clamp(lok.x - rect.xMin, 160, rect.width - 160), lok.y - rect.yMin + 8f + podskok);
@@ -717,7 +767,8 @@ namespace Ember.Mapa
         {
             if (!cam || ikonyStanu == null) return;
             var g = Ogrod;
-            bool arkusz = g.sheet && g.sheet.activeSelf;
+            bool stragan = StraganOtwarty;
+            bool arkusz = g.sheet && g.sheet.activeSelf || stragan;
             WidoczneIkonyStanu = 0;
             for (int i = 0; i < ikonyStanu.Length; i++)
             {
@@ -736,13 +787,15 @@ namespace Ember.Mapa
             }
             WskazanyCel = null;
             Vector2 cel = Vector2.zero;
-            // Przy otwartym arkuszu tylko etap sprzedaży (przycisk „Sprzedaj plony” w zakładce Koszyka).
-            if (!g.IsWorking && g.story && (!arkusz || g.sellButton && g.sellButton.gameObject.activeInHierarchy))
+            // Etap 4 T13/T14: przed pierwszą sprzedażą (albo przy braku monet na Rabaty 7–8) plony prowadzą
+            // przez Koszyk na stragan: „Na stragan” → karta partii → „Sprzedaj”. Przy otwartym arkuszu
+            // lub straganie tylko ten etap.
+            bool sprzedajTeraz = g.state.harvests > 0 && g.beds.Length == 6 && pierwszaPara && pierwszaPara.Stan == MapaStan.DoKupienia
+                && g.InventoryValue() > 0 && (!PierwszaSprzedaz || g.state.coins < CenaPierwszejPary);
+            if (!g.IsWorking && g.story && (!arkusz || stragan || g.sellButton && g.sellButton.gameObject.activeInHierarchy))
             {
-                // Brakuje monet na pierwszą parę rabat, a w koszyku są plony: prowadzimy do sprzedaży (etap 4 T13).
-                if (g.state.harvests > 0 && g.beds.Length == 6 && pierwszaPara && pierwszaPara.Stan == MapaStan.DoKupienia
-                    && g.state.coins < CenaPierwszejPary && g.InventoryValue() > 0)
-                    WskazanyCel = arkusz ? "sprzedaj" : "koszyk";
+                if (sprzedajTeraz)
+                    WskazanyCel = stragan ? (Stragan.MaWybor ? "stragan-sprzedaj" : "stragan-wybierz") : arkusz ? "sprzedaj" : "koszyk";
                 // Pierwszy zbior prowadzi do realnej oferty rozbudowy, z tej samej ekonomii.
                 else if (!arkusz && g.state.harvests > 0 && g.beds.Length == 6 && pierwszaPara && pierwszaPara.Stan == MapaStan.DoKupienia && g.state.coins >= CenaPierwszejPary)
                 {
@@ -776,8 +829,15 @@ namespace Ember.Mapa
                         }
                 }
             }
-            bool naUi = WskazanyCel == "koszyk" || WskazanyCel == "sprzedaj";
-            OdswiezWskaznikUi(naUi ? (WskazanyCel == "koszyk" && g.journal ? g.journal.basketButton : g.sellButton) : null);
+            bool naStraganie = WskazanyCel == "stragan-sprzedaj" || WskazanyCel == "stragan-wybierz";
+            bool naUi = WskazanyCel == "koszyk" || WskazanyCel == "sprzedaj" || naStraganie;
+            OdswiezWskaznikUi(naUi && !naStraganie ? (WskazanyCel == "koszyk" && g.journal ? g.journal.basketButton : g.sellButton) : null);
+            if (Stragan)
+            {
+                var celStraganu = WskazanyCel == "stragan-sprzedaj" ? Stragan.PrzyciskSprzedaj : WskazanyCel == "stragan-wybierz" ? Stragan.Karta(0) : null;
+                Stragan.Wskaz(celStraganu ? (RectTransform)celStraganu.transform : null, WskazanyCel == "stragan-sprzedaj" ? "Sprzedaj Basi" : "Wybierz plony");
+                if (celStraganu) CelWskaznikaUi = (RectTransform)celStraganu.transform;
+            }
             PomocPoBezczynnosci();
             wskazowka.enabled = WskazanyCel != null && !naUi;
             if (!wskazowka.enabled) return;
@@ -824,7 +884,7 @@ namespace Ember.Mapa
             int i = g.SelectedBed;
             var r = Rabata(i);
             var rodzaj = Nastepna(i);
-            bool widac = r && r.Aktywna && dymekRabata == i && rodzaj != Rodzaj.Brak && !(g.sheet && g.sheet.activeSelf) && !g.IsWorking && cam
+            bool widac = r && r.Aktywna && dymekRabata == i && rodzaj != Rodzaj.Brak && !(g.sheet && g.sheet.activeSelf) && !StraganOtwarty && !g.IsWorking && cam
                          && cam.orthographicSize < 6f;
             if (widac)
             {

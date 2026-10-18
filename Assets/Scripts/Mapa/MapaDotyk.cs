@@ -119,6 +119,7 @@ namespace Ember.Mapa
                 if (g && g.Gotowa && g.Ogrod)
                 {
                     if (n.otwieraRozmowe) g.Ogrod.ShowTab(4);
+                    else if (n.otwieraStragan) g.OtworzStragan();
                     else if (!string.IsNullOrEmpty(n.powitanie)) g.Ogrod.Status(n.powitanie);
                 }
                 return true;

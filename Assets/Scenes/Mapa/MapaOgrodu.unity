@@ -433,6 +433,15 @@ MonoBehaviour:
   - gatunek: fire_crocus
     sprite: {fileID: 21300000, guid: fba44e2948e57fd4684c58040d22b6ee, type: 3}
   czcionka: {fileID: 12800000, guid: abe5dd6e88c71484b946fcd91fbb5429, type: 3}
+  stragan: {fileID: 21300000, guid: 6948082e870dc2f40b8388b4b212863e, type: 3}
+  klientka: {fileID: 21300000, guid: 7818db8bfcd4d6640af61f5f26a9f665, type: 3}
+  scenaStraganu:
+  - {fileID: 21300000, guid: 6dee73bcaeb4f3e48a26d005061db618, type: 3}
+  - {fileID: 21300000, guid: d257f8eea32a62a4c86c23fb835fffe8, type: 3}
+  - {fileID: 21300000, guid: d06acfb3e589c6845a6d19bc0a4e3247, type: 3}
+  - {fileID: 21300000, guid: 682ccabef0308b048b1ae52a802ee7fe, type: 3}
+  - {fileID: 21300000, guid: 5bea3eea3140e4544b3c332760cc6beb, type: 3}
+  - {fileID: 21300000, guid: 18bebd553b0630042a95a97db5e2090b, type: 3}
   bezOgrodu: 0
 --- !u!114 &6075
 MonoBehaviour:
@@ -148370,6 +148379,7 @@ MonoBehaviour:
   predkosc: 0.22
   powitanie: 
   otwieraRozmowe: 1
+  otwieraStragan: 0
 --- !u!1 &6086
 GameObject:
   m_ObjectHideFlags: 0
@@ -148444,8 +148454,9 @@ MonoBehaviour:
   - {x: -1.705, y: 3.16}
   wysokosc: 0.25
   predkosc: 0.22
-  powitanie: "Basia macha na powitanie i wraca do swoich spraw."
+  powitanie: "Basia macha na powitanie i zagl\u0105da na Tw\u00F3j stragan."
   otwieraRozmowe: 0
+  otwieraStragan: 1
 --- !u!1 &6089
 GameObject:
   m_ObjectHideFlags: 0
@@ -148508,6 +148519,7 @@ MonoBehaviour:
   predkosc: 0.22
   powitanie: "Pan Zdzis\u0142aw kiwa g\u0142ow\u0105: \u201ERyby dzi\u015B bior\u0105 przy mo\u015Bcie\u201D."
   otwieraRozmowe: 0
+  otwieraStragan: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

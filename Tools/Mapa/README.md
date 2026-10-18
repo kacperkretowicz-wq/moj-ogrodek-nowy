@@ -238,3 +238,11 @@ Walidacja Unity V8 (finalna, 18.10.2026): EditMode 19/19, PlayMode 1/1 (198 kont
 w 086/050/052, czubek i pień 050/052 jadą z koroną; pas 074 ciemniejszy (ΔL 38,5 → 15,1 w pozie
 lewo), ale wciąż widoczny przy płocie; krótkie nieruchome kreski obrysu zostały (mniej niż w V5).
 To nie jest odbiór grafiki. Pełne wyniki: `Docs/Handoff/MAPA_NASTEPCA_2026-10-18_v8.md`.
+
+## T14 (18.10.2026): stragan na mapie
+
+`unity.py` podpina do `MapaGra` oryginały z Inbox (T06, bez zmiany importu): `stragan` = `w7-stall-l1`,
+`klientka` = `a5-basia-whole`, `scenaStraganu` = drzewo, płot, krzew kwitnący, krzew okrągły, kępa trawy,
+koniczyna (A03, `Inbox/Props`), oraz `otwieraStragan` Basi (`NPC['basia']['stragan']`). `sprawdz_unity.py`
+dopuszcza te pojedyncze sprite'y. Panel buduje `Assets/Scripts/Mapa/MapaStragan.cs` w kodzie; ekonomia
+i zapis: `GardenStall` + `NativeGarden.SellAtStall`. Dowody: `Docs/Evidence/T14/`.

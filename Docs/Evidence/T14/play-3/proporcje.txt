@@ -1,0 +1,15 @@
+1080x2340: przyciski 10, poza ekranem/safe 0, najmniejszy cel 34 dp (Śledzone zadanie · etykieta), tekstow 18, najmniejszy tekst 9,1 dp (Opieka · jednostka licznika: pkt opieki), mapa 9,41x20,39 w granicach: True
+   Śledzone zadanie · etykieta 34 dp
+1080x1920: przyciski 10, poza ekranem/safe 0, najmniejszy cel 34 dp (Śledzone zadanie · etykieta), tekstow 17, najmniejszy tekst 9,1 dp (Opieka · jednostka licznika: pkt opieki), mapa 9,41x16,73 w granicach: True
+   Śledzone zadanie · etykieta 34 dp
+720x1600: przyciski 10, poza ekranem/safe 0, najmniejszy cel 29 dp (Śledzone zadanie · etykieta), tekstow 17, najmniejszy tekst 8,0 dp (Opieka · jednostka licznika: pkt opieki), mapa 9,41x20,91 w granicach: True
+   Podlej 43 dp
+   Sklep 43 dp
+   Okolica 43 dp
+    41 dp
+   Ogród 43 dp
+   Deszcz 43 dp
+   Kronika 43 dp
+   Śledzone zadanie · etykieta 29 dp
+1080x2340-safe: przyciski 10, poza ekranem/safe 0, najmniejszy cel 34 dp (Śledzone zadanie · etykieta), tekstow 17, najmniejszy tekst 9,1 dp (Opieka · jednostka licznika: pkt opieki), mapa 9,41x20,39 w granicach: True
+   Śledzone zadanie · etykieta 34 dp

@@ -1,5 +1,12 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 18.10.2026 — T14: stragan z Basią i sprzedaż partii na mapie (lokalny commit, bez pushu)
+
+- Pierwsza sprzedaż odbywa się w panelu straganu, nie przyciskiem „sprzedaj wszystko”: w Koszyku na mapie „Na stragan”, dotyk Basi na mapie też otwiera stragan. Scena „Stragan przy furtce” z oryginałów A03/Inbox (stragan L1, Basia, drzewo, płot, krzewy; bez nowych grafik), karty partii (gatunek, jakość, ×liczba, cena/szt.), −/+/Wszystkie, kwota przed potwierdzeniem, Anuluj i koralowe X.
+- Ekonomia: `GardenStall` + `NativeGarden.SellAtStall` (jedyny właściciel monet i zapisu): cena katalog × jakość, przyjęta oferta zużywa wybraną partię i płaci raz (numer oferty odrzuca podwójne dotknięcie i nieaktualną ofertę, zmiana ceny wymaga nowej wyceny); jednorazowe zadanie pierwszej sprzedaży; Kronika `sell`/`serve`; nowe addytywne pole zapisu `stall`. Po pierwszej sprzedaży podpowiedź Rabat 7–8 (40 monet) i strzałka do tabliczki.
+- Sprawdzone: EditMode 23/23 (w tym 4 `MapaStraganTests`: transakcja co do monety, double-tap, cena, limit, zapis/odczyt, LayoutValidator w 3 proporcjach), PlayMode 215 PASS / 0 FAIL (Koszyk → stragan → anuluj → sprzedaż 10 → 74 raz → zapis → reload), budżet PC w limitach. Dowody i checklista: `Docs/Evidence/T14/` (compare-*.png).
+- Ograniczenia: jedna klientka, bez kolejki/typów klientów, popytu i bazaru (T30); stragan L1 bez markizy z R04; panele w palecie mapy (X i miękki tekst wg STYLE_BIBLE); ocena Gemini nie wykonana; telefon nie testowany. Decyzja właściciela: premia pierwszych zakupów Basi. Następnie T15, a T23 po decyzjach — `Docs/Handoff/MAPA_NASTEPCA_2026-10-18_t14.md`.
+
 ## 18.10.2026 — mapa V8: walidacja zakończona, lokalny commit (bez pushu)
 
 - Gałąź `claude/mapa-wg-zdjecia` od `b5c0d80`. V8: podłoże odsłaniane ruchem (`buduj.odsloniecie()`), fizyczne sylwetki iglaków 086/050/052 (`sylwetki.py`, zamknięte kępy wiatru), las z 6 wzorców, obrót NPC bez wąskiej pozy, rdzeń T13 na mapie (jedna reguła podlewania, strzałka na stokrotkę-prezent 25 s, wskazanie sprzedaży, pomoc po bezczynności, Mądrość tylko za potrzebne podlanie, ukryte „+2 rabatki” na mapie), audyt proporcji i strefy dotyku ≥ 48 dp. NativeGarden nadal jedynym właścicielem ekonomii i zapisu.
@@ -27,7 +34,7 @@
 - Pełny, aktualny stan i kolejność: `Docs/Handoff/MAPA_NASTEPCA_2026-10-18_przerwana.md`. Chmury, błyski szkła, nowe drobne życie, panele/audio/haptyka nie zostały zapisane; pozostałe punkty2–4 do dokończenia po walidacji podstaw.
 
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
-> Ostatnia aktualizacja: 18.10.2026 — walidacja mapy V8 (48 offline, 19 EditMode, 198 kontroli PlayMode PASS), lokalny commit bez pushu. Wcześniej: końcowa walidacja mapy V7: 38 offline,19 EditMode i171 kontroli PlayMode PASS; build Android poprawny, bez pushu. Ograniczenia wycięć opisano jawnie.
+> Ostatnia aktualizacja: 18.10.2026 — T14 stragan z Basią (23 EditMode, 215 kontroli PlayMode PASS), lokalny commit bez pushu. Wcześniej: walidacja mapy V8 (48 offline, 19 EditMode, 198 kontroli PlayMode PASS), lokalny commit bez pushu. Wcześniej: końcowa walidacja mapy V7: 38 offline,19 EditMode i171 kontroli PlayMode PASS; build Android poprawny, bez pushu. Ograniczenia wycięć opisano jawnie.
 
 ## 17.10.2026 (noc, 3) — Grafika mapy „jak topowe gry”: ostrość, wycięcia, ton, postacie, dotyk (Claude, `claude/mapa-wg-zdjecia`)
 

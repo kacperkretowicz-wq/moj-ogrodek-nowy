@@ -9,7 +9,7 @@ using UnityEngine.UI;
 [Serializable] public class PlantRule { public string id,name,product,sun,family,rarity,group; public float growMinutes,dryRate,moistureMin,moistureMax,tolerance; public int seedPrice,productPrice,yieldMin,yieldMax,unlockHarvests,reqLevel=1,dewPrice; public bool needsGreenhouse,storyOnly; }
 [Serializable] public class RuleCollection { public PlantRule[] rules; }
 [Serializable] public class GardenPlantState { public string species; public bool planted=true; public float growth=1,moisture=40; public int inventory,cycles,seeds,watered; public long cycleId; public double plantedAtMs,stress,stressTotal,rainMm; public string stressKind,color; public bool careTracked,weak,nibbled,hardened,gift; }
-[Serializable] public class UnityGardenSave { public int schema=5,coins=120,water=24,harvests,wellTotalDrawn,carePoints,wisdom,dew; public uint seed=31051987; public long rainRewardWindow=-1,nextPlantCycleId=1; public double wellReadyAtMs; public bool halinaRoseWatered,tutorialGift; public GardenPlantState[] plants; public GardenStock[] stock; public string[] unlockedSpecies; public GardenStoryState story; public GardenNeighborOrderState neighborOrders; public GardenBouquetState bouquets; public GardenClockState clock; public GardenWeatherHistory weatherHistory; public GardenProgressionState progression; public string[] mapUnlocks; }
+[Serializable] public class UnityGardenSave { public int schema=5,coins=120,water=24,harvests,wellTotalDrawn,carePoints,wisdom,dew; public uint seed=31051987; public long rainRewardWindow=-1,nextPlantCycleId=1; public double wellReadyAtMs; public bool halinaRoseWatered,tutorialGift; public GardenPlantState[] plants; public GardenStock[] stock; public string[] unlockedSpecies; public GardenStoryState story; public GardenNeighborOrderState neighborOrders; public GardenBouquetState bouquets; public GardenClockState clock; public GardenWeatherHistory weatherHistory; public GardenProgressionState progression; public string[] mapUnlocks; public GardenStallState stall; }
 [Serializable] public class GardenBed { public Transform root; public SpriteRenderer soil; public SpriteRenderer[] flowers; public Sprite[] phases; public PlantRule rule; }
 
 public class NativeGarden : MonoBehaviour
@@ -302,6 +302,20 @@ public class NativeGarden : MonoBehaviour
         return total;
     }
     public void SellInventory(){long total=InventoryValue();if(total==0){Status("Koszyk jest pusty. Najpierw zbierz dojrzałe kwiaty.");return;}if(total>int.MaxValue-state.coins){Status("Ten koszyk przekracza limit sprzedaży.");return;}foreach(var stock in state.stock)if(RuleForSpecies(stock.species)!=null){stock.lots=Array.Empty<GardenCropLot>();GardenCropInventory.Sync(stock);}story?.Record("sell",(int)total);Reward(beds[SelectedBed].root.position,(int)total);CompletedActions++;Status("Sprzedano plony za "+total+" monet.");UpdateHud();Save();}
+    // T14: sprzedaż wybranej partii na straganie. Oferta pokazuje kwotę przed potwierdzeniem; przyjęta
+    // oferta zużywa plony i płaci dokładnie raz (GardenStall), potem zapis. flightSource==null: monety
+    // pokazuje wywołujący panel (licznik od razu zgodny ze stanem).
+    public event Action<GardenStallReceipt> Sold;
+    public GardenStallOffer StallOffer(GardenCropSelection selection,int count,string customer=GardenStall.FirstCustomer){EnsureStock();return GardenStall.Quote(state,RuleForSpecies,selection,count,customer);}
+    public bool SellAtStall(GardenStallOffer offer,Vector3? flightSource,out GardenStallReceipt receipt)
+    {
+        EnsureStock();
+        if(!GardenStall.Sell(state,RuleForSpecies,offer,out receipt)){Status(receipt.message);return false;}
+        int total=(int)receipt.total;story?.Record("sell",total);story?.Record("serve",1);CompletedActions++;Save();
+        if(flightSource is Vector3 from)PlayRewardFlights(from,total);
+        else{if(ActiveRewardFlights==0)displayedCoins=state.coins;else displayedCoins=Mathf.Min(displayedCoins,state.coins);counterPulse?.Arrive();}
+        Status(receipt.message);UpdateHud();Sold?.Invoke(receipt);return true;
+    }
     public void Reward(Vector3 source,int amount)
     {
         if(amount<=0||amount>int.MaxValue-state.coins)return;
@@ -376,7 +390,7 @@ public class NativeGarden : MonoBehaviour
         state.unlockedSpecies??=new[]{"rose","daisy","sunflower","lavender","pansy","tulip"};
         state.schema=GardenCultivationClock.SaveSchema;
         GardenCropInventory.Ensure(state);GardenHarvestState.Ensure(state,NowMs());
-        GardenProgressionRules.Ensure(state);
+        GardenProgressionRules.Ensure(state);GardenStall.Ensure(state);
     }
     GardenStock StockFor(string species)
     {

@@ -135,6 +135,14 @@ public static class GardenCropInventory
         foreach (int index in CheapestIndices(stock, rule)) { int take = Math.Min(left, stock.lots[index].count); stock.lots[index].count -= take; left -= take; if (left == 0) break; }
         RemoveEmpty(stock); return true;
     }
+    /// <summary>Atomically removes count units of one exact lot (species/quality/color); nothing changes on failure.</summary>
+    public static bool Take(UnityGardenSave save, GardenCropSelection selection, int count)
+    {
+        if (save == null || selection == null || count < 1 || string.IsNullOrEmpty(selection.species)) return false;
+        var stock = Find(save, selection.species); var lot = FindLot(stock, selection);
+        if (lot == null || lot.count < count) return false;
+        lot.count -= count; RemoveEmpty(stock); return true;
+    }
     static void RemoveEmpty(GardenStock stock)
     { var kept = new List<GardenCropLot>(); foreach (var lot in stock.lots) if (lot.count > 0) kept.Add(lot); stock.lots = kept.ToArray(); Sync(stock); }
 

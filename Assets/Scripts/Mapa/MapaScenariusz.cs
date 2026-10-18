@@ -274,9 +274,9 @@ namespace Ember.Mapa
             Sprawdz(!g.state.plants[0].planted, "Seria 10 szybkich stukniec nie sadzi automatycznie po zbiorze");
             Sprawdz(gra.WykonaneAkcje == akcjePrzedZbiorem + 1 && !r0.PopRoslinTrwa
                 && Mathf.Abs(r0.SkalaPopuRosliny(0) - 1f) < 0.001f, "Zbior jest jedna akcja i resetuje skale ukrytych roslin");
-            Sprawdz(gra.WskazanyCel == "m01", "Po pierwszym zbiorze wskazanie prowadzi do Rabat 7-8");
+            Sprawdz(gra.WskazanyCel == "koszyk", "Po pierwszym zbiorze, przed pierwsza sprzedaza, wskazanie prowadzi przez Koszyk na stragan: " + gra.WskazanyCel);
             yield return new WaitForSeconds(1.2f);
-            yield return SprawdzSprzedaz(gra, g, cam);
+            yield return SprawdzStragan(gra, g, cam);
 
             // Pusta rabata → „Posadź” (nasiona/monety jak w NativeGarden).
             if (!g.state.plants[0].planted)
@@ -567,6 +567,7 @@ namespace Ember.Mapa
                 $"Prezentowa stokrotka dojrzala zywym zegarem w {wiekPrezentu:F0} s od posadzenia (wzrost {g.state.plants[1].growth:F2}; zwykla: 15 min)");
             string sciezkaZapisu = g.SaveProfilePath;
             int zachowaneMonety = g.state.coins, zachowaneZbiory = g.state.harvests;
+            int zachowaneSprzedaze = g.state.stall != null ? g.state.stall.served : -1, zachowaneZarobki = g.state.stall != null ? g.state.stall.coinsEarned : -1;
             g.enabled = false;
             var repo = new GardenSaveRepository(sciezkaZapisu);
             var zapis = repo.Load();
@@ -606,6 +607,9 @@ namespace Ember.Mapa
                     "Reload zachowuje zakup Rabat 13-14 i rosliny na polanie");
                 Sprawdz(oferta05 != null && gra.Kupione(oferta05) && g.state.coins == zachowaneMonety,
                     "Reload zachowuje mapUnlocks oraz monety");
+                Sprawdz(g.state.stall != null && g.state.stall.firstSale && g.state.stall.served == zachowaneSprzedaze && zachowaneSprzedaze >= 1
+                    && g.state.stall.coinsEarned == zachowaneZarobki && gra.PierwszaSprzedaz,
+                    $"Reload zachowuje stragan: pierwsza sprzedaz zaliczona, {zachowaneSprzedaze} obsluzonych, {zachowaneZarobki} monet ze straganu");
                 Sprawdz(g.state.plants[12].growth > 0.2f && g.state.harvests == zachowaneZbiory,
                     "Dwie minuty offline zwiekszaja wzrost bez automatycznego zbioru");
                 GardenCultivationClock.Advance(oczekiwany, g.RuleForSpecies, g.state.clock.lastSimAtMs);
@@ -1460,6 +1464,8 @@ namespace Ember.Mapa
             };
             var stareEkran = ekran; int stareW = szerokosc, stareH = wysokosc;
             var opis = new StringBuilder();
+            // Kadr straganu z kartami: jesli koszyk jest pusty, testowe 3 ladne stokrotki (zabierane po audycie).
+            bool dodanePlony = g.InventoryValue() == 0 && g.AddProducts("daisy", 3, "fine");
             var rogi = new Vector3[4];
             try
             {
@@ -1521,6 +1527,20 @@ namespace Ember.Mapa
                     kam.PokazPunkt(new Vector2(kam.ogrod.center.x, kam.ogrod.center.y), kam.najblizej);
                     yield return new WaitForSeconds(0.6f);
                     Kadr(cam, "proporcje-" + k.nazwa + "-zblizenie");
+                    // T14 LayoutValidator na prawdziwym ekranie: karty >= 52 dp, przyciski >= 48 dp, arkusz nie zaslania straganu.
+                    gra.OtworzStragan();
+                    yield return new WaitForSeconds(0.3f);
+                    Canvas.ForceUpdateCanvases();
+                    var st = gra.Stragan;
+                    if (st && st.Otwarty)
+                    {
+                        var bledyStraganu = st.SprawdzUklad(k.dp / Mathf.Max(0.0001f, st.Kanwa.scaleFactor));
+                        Sprawdz(bledyStraganu.Length == 0, $"Proporcje {k.nazwa}: stragan ({st.LiczbaKart} kart) - karty >= 52 dp, przyciski >= 48 dp, tekst >= 11 dp, arkusz nie zaslania straganu"
+                            + (bledyStraganu.Length > 0 ? ": " + string.Join("; ", bledyStraganu) : ""));
+                        Kadr(cam, "proporcje-" + k.nazwa + "-stragan");
+                        st.Zamknij();
+                    }
+                    else Sprawdz(false, $"Proporcje {k.nazwa}: stragan sie nie otworzyl");
                     string linia = $"{k.nazwa}: przyciski {przyciski}, poza ekranem/safe {poza}, najmniejszy cel {minDp:F0} dp ({najmniejszy}), "
                         + $"tekstow {teksty}, najmniejszy tekst {minTekst:F1} dp ({tekstMin}), mapa {widok.width:F2}x{widok.height:F2} w granicach: {wGranicach}";
                     opis.AppendLine(linia);
@@ -1536,6 +1556,7 @@ namespace Ember.Mapa
             }
             finally
             {
+                if (dodanePlony) g.ConsumeProducts("daisy", 3);
                 ekran = stareEkran; szerokosc = stareW; wysokosc = stareH;
                 cam.targetTexture = stareEkran;
                 NativeGarden.SafeAreaOverride = null;
@@ -1572,40 +1593,120 @@ namespace Ember.Mapa
             Sprawdz(gatunki >= 20 && zle.Count == 0, $"Regula podlewania: {gatunki} gatunkow bez przelania z podpowiedzi i bez petli ({string.Join(", ", zle)})");
         }
 
-        // Etap 4 T13: przy braku monet na Rabaty 7-8 wskazanie prowadzi przez prawdziwy Koszyk do „Sprzedaj plony”;
-        // sprzedaz idzie przez NativeGarden.SellInventory (jedna oplata, zapis), potem wskazanie wraca do m01.
-        IEnumerator SprawdzSprzedaz(MapaGra gra, NativeGarden g, Camera cam)
+        // Etap 4 T13 + T14: pierwsza sprzedaz odbywa sie na straganie Basi, nie bezimiennym „sprzedaj wszystko”.
+        // Koszyk -> „Na stragan” -> wybrana partia, liczba i kwota przed potwierdzeniem -> Sprzedaj (NativeGarden.SellAtStall:
+        // jedna oplata, zapis). Anuluj nic nie sprzedaje, podwojne dotkniecie i nieaktualna oferta nie placa drugi raz.
+        IEnumerator SprawdzStragan(MapaGra gra, NativeGarden g, Camera cam)
         {
             int monetyZapas = g.state.coins;
             long wartosc = g.InventoryValue();
             Sprawdz(wartosc > 0, "Po pierwszym zbiorze koszyk ma plony do sprzedazy (" + wartosc + " monet)");
             if (wartosc <= 0) yield break;
             g.state.coins = 10;
+            g.RefreshState();   // licznik HUD zgodny z ustawionym stanem testu
             yield return null;
             yield return null;
             Sprawdz(gra.WskazanyCel == "koszyk" && gra.WskaznikUiWidoczny && gra.CelWskaznikaUi == (RectTransform)g.journal.basketButton.transform,
-                "Bez monet na Rabaty 7-8 wskazanie prowadzi do prawdziwego przycisku Koszyka: " + gra.WskazanyCel);
+                "Przed pierwsza sprzedaza wskazanie prowadzi do prawdziwego przycisku Koszyka: " + gra.WskazanyCel);
             Kadr(cam, "06b-wskazanie-koszyka");
             g.journal.basketButton.onClick.Invoke();
             yield return null;
             yield return null;
+            var napis = g.sellButton.GetComponentInChildren<UnityEngine.UI.Text>(true);
             Sprawdz(g.sheet.activeSelf && g.sellButton.gameObject.activeInHierarchy && gra.WskazanyCel == "sprzedaj"
-                && gra.CelWskaznikaUi == (RectTransform)g.sellButton.transform, "W Koszyku wskazanie stoi nad „Sprzedaj plony”: " + gra.WskazanyCel);
-            Kadr(cam, "06c-wskazanie-sprzedazy");
-            int akcje = g.CompletedActions;
+                && gra.CelWskaznikaUi == (RectTransform)g.sellButton.transform && napis && napis.text == "Na stragan",
+                "W Koszyku przycisk sprzedazy prowadzi „Na stragan” i ma wskazanie: " + gra.WskazanyCel);
+            Kadr(cam, "06c-wskazanie-straganu");
+            int monety0 = g.state.coins, akcje0 = g.CompletedActions;
             g.sellButton.onClick.Invoke();
-            g.sellButton.onClick.Invoke();
+            yield return null;
+            var st = gra.Stragan;
+            Sprawdz(st && st.Otwarty && !g.sheet.activeSelf && g.state.coins == monety0 && g.InventoryValue() == wartosc && g.CompletedActions == akcje0,
+                "„Na stragan” otwiera panel straganu Basi i niczego nie sprzedaje bez potwierdzenia");
+            if (!st || !st.Otwarty) yield break;
+            yield return new WaitForSeconds(0.45f);
+            var oferta = st.Oferta;
+            Sprawdz(oferta.Valid && oferta.count == oferta.available && st.LiczbaKart >= 1
+                && st.TekstOferty.Contains(oferta.count + " × " + oferta.unitPrice + " = " + oferta.total),
+                $"Stragan pokazuje wybrana partie, liczbe i kwote przed sprzedaza ({st.LiczbaKart} kart): {st.TekstOferty}");
+            Sprawdz(gra.WskazanyCel == "stragan-sprzedaj" && gra.CelWskaznikaUi == (RectTransform)st.PrzyciskSprzedaj.transform,
+                "Wskazanie samouczka stoi nad „Sprzedaj” w straganie: " + gra.WskazanyCel);
+            var bledyUkladu = st.SprawdzUklad(2.625f / Mathf.Max(0.0001f, st.Kanwa.scaleFactor));
+            Sprawdz(bledyUkladu.Length == 0, "Uklad straganu 1080x2340: karty >= 52 dp, przyciski >= 48 dp, arkusz nie zaslania straganu i Basi"
+                + (bledyUkladu.Length > 0 ? ": " + string.Join("; ", bledyUkladu) : ""));
+            Kadr(cam, "06d-stragan-oferta");
+
+            st.PrzyciskAnuluj.onClick.Invoke();
+            yield return null;
+            Sprawdz(!st.Otwarty && g.state.coins == monety0 && g.InventoryValue() == wartosc && g.CompletedActions == akcje0,
+                "Anuluj zamyka stragan bez sprzedazy (monety i koszyk bez zmian)");
+            gra.OtworzStragan();
+            yield return null;
+            oferta = st.Oferta;
+            if (oferta.count > 1)
+            {
+                st.PrzyciskMniej.onClick.Invoke();
+                Sprawdz(st.Oferta.count == oferta.count - 1 && st.Oferta.total == (long)(oferta.count - 1) * oferta.unitPrice,
+                    $"Przycisk − zmniejsza liczbe i kwote ({st.Oferta.count} szt., {st.Oferta.total} monet)");
+                st.PrzyciskWszystkie.onClick.Invoke();
+            }
+            oferta = st.Oferta;
+            int sztukPrzed = g.ProductCount(oferta.selection), akcje = g.CompletedActions, wykonane = gra.WykonaneAkcje;
+            long oczekiwane = monety0 + oferta.total;
+            st.PrzyciskSprzedaj.onClick.Invoke();
+            st.PrzyciskSprzedaj.onClick.Invoke();
             yield return null;
             var zapis = new GardenSaveRepository(g.SaveProfilePath).Load();
-            Sprawdz(g.state.coins == 10 + wartosc && g.InventoryValue() == 0 && g.CompletedActions == akcje + 1
-                && zapis != null && zapis.coins == g.state.coins,
-                $"Prawdziwa sprzedaz w Koszyku: 10 → {g.state.coins} monet raz, zapis na dysku, drugi klik nic nie dodaje");
-            g.CloseSheet();
+            Sprawdz(g.state.coins == oczekiwane && g.ProductCount(oferta.selection) == sztukPrzed - oferta.count
+                && g.CompletedActions == akcje + 1 && gra.WykonaneAkcje == wykonane + 1 && st.OstatniaUdana && st.OstatniaPierwsza,
+                $"Sprzedaz Basi: {monety0} → {g.state.coins} monet (oczekiwane {oczekiwane}) raz mimo podwojnego dotkniecia");
+            Sprawdz(zapis != null && zapis.coins == g.state.coins && zapis.stall != null && zapis.stall.firstSale && zapis.stall.served == 1
+                && zapis.stall.coinsEarned == oferta.total,
+                "Zapis na dysku po sprzedazy: monety i stragan (pierwsza sprzedaz, 1 klientka, zarobek)");
+            Sprawdz(st.AktywneMonety > 0, "Monety sprzedazy leca do licznika HUD (" + st.AktywneMonety + ")");
+            Sprawdz(g.statusLabel && g.statusLabel.text.Contains(MapaGra.CenaPierwszejPary + " monet"),
+                "Po pierwszej sprzedazy podpowiedz pierwszej rozbudowy (Rabaty 7-8, 40 monet): " + (g.statusLabel ? g.statusLabel.text : ""));
+            Sprawdz(!g.SellAtStall(oferta, null, out _) && g.state.coins == oczekiwane,
+                "Nieaktualna oferta (ponowne potwierdzenie tej samej) nie placi drugi raz");
+            Sprawdz(!st.MaWybor, "Po sprzedazy wybor partii znika - kolejna sprzedaz wymaga nowego wyboru");
+            yield return new WaitForSeconds(0.25f);
+            Kadr(cam, "06e-stragan-po-sprzedazy");
+            if (st.LiczbaKart > 0)
+            {
+                yield return new WaitForSeconds(0.3f);
+                st.Karta(0).onClick.Invoke();
+                var druga = st.Oferta;
+                int m2 = g.state.coins;
+                st.PrzyciskSprzedaj.onClick.Invoke();
+                yield return null;
+                Sprawdz(druga.Valid && g.state.coins == m2 + druga.total && st.OstatniaUdana && !st.OstatniaPierwsza && g.state.stall.served == 2,
+                    $"Druga sprzedaz: zwykla transakcja +{druga.total} monet, bez drugiej nagrody pierwszej sprzedazy");
+            }
+            st.Zamknij();
             yield return null;
             yield return null;
-            Sprawdz(g.state.coins < MapaGra.CenaPierwszejPary ? gra.WskazanyCel != "koszyk" : gra.WskazanyCel == "m01",
-                "Po sprzedazy wskazanie nie wraca do pustego Koszyka: " + gra.WskazanyCel);
-            Sprawdz(!gra.WskaznikUiWidoczny, "Etykieta sprzedazy znika po oproznieniu koszyka");
+            Sprawdz(g.state.coins < MapaGra.CenaPierwszejPary ? gra.WskazanyCel != "stragan-sprzedaj" : gra.WskazanyCel == "m01",
+                "Po pierwszej sprzedazy wskazanie prowadzi do pierwszej rozbudowy (gdy stac): " + gra.WskazanyCel);
+            Sprawdz(!gra.WskaznikUiWidoczny || gra.WskazanyCel == "koszyk", "Etykieta straganu znika po zamknieciu");
+
+            // Basia zza plotu: dotyk postaci na mapie otwiera stragan.
+            MapaNpc basia = null;
+            foreach (var n in FindObjectsByType<MapaNpc>(FindObjectsSortMode.None)) if (n.otwieraStragan) basia = n;
+            var dotyk = gra.GetComponent<MapaDotyk>();
+            if (basia && basia.Postac && dotyk)
+            {
+                var kam = FindAnyObjectByType<MapaKamera>();
+                kam.PokazPunkt(basia.Postac.position, 1.6f);
+                yield return new WaitForSeconds(0.5f);
+                bool trafiona = dotyk.Obsluz((Vector2)basia.Postac.position + Vector2.up * 0.1f);
+                yield return new WaitForSeconds(0.3f);
+                Sprawdz(trafiona && st.Otwarty && st.Klient == GardenStall.FirstCustomer, "Dotyk Basi na mapie otwiera jej stragan");
+                Kadr(cam, "06f-stragan-z-mapy");
+                st.Zamknij();
+                kam.UstawOgrod(true);
+                yield return new WaitForSeconds(0.3f);
+            }
+            else Sprawdz(false, "Basia z flaga otwieraStragan jest na mapie");
             g.state.coins = Mathf.Max(g.state.coins, monetyZapas);
             gra.ZglosAktywnosc();
         }

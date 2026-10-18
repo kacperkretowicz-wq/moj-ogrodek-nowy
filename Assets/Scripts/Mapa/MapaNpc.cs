@@ -26,6 +26,8 @@ namespace Ember.Mapa
         public const float SzerokoscMinObrotu = 0.58f;
         [TextArea] public string powitanie = "";
         public bool otwieraRozmowe;
+        // T14: Basia zza płotu — pierwsza klientka; dotyk otwiera stragan.
+        public bool otwieraStragan;
 
         public Transform Postac { get; private set; }
         public bool Idzie { get; private set; }

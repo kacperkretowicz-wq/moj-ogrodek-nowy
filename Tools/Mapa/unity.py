@@ -751,9 +751,24 @@ OFERTY = {'m15': ['para-16', 'szklarnia-3']}
 
 NPC = {
     'halina': {'powitanie': '', 'rozmowa': True, 'wysokosc': 0.27},
-    'basia': {'powitanie': 'Basia macha na powitanie i wraca do swoich spraw.', 'rozmowa': False, 'wysokosc': 0.25},
+    # T14: Basia zza płotu to pierwsza klientka — dotyk otwiera stragan (MapaStragan).
+    'basia': {'powitanie': 'Basia macha na powitanie i zagląda na Twój stragan.', 'rozmowa': False, 'stragan': True, 'wysokosc': 0.25},
     'zdzislaw': {'powitanie': 'Pan Zdzisław kiwa głową: „Ryby dziś biorą przy moście”.', 'rozmowa': False, 'wysokosc': 0.28},
 }
+
+# T14: oryginały z Inbox (T06) — stragan L1 „deska na dwóch beczkach” i Basia; tylko referencje sprite'ów,
+# bez zmiany importu. Sprite single → fileID 21300000.
+STRAGAN_SPRITE = 'Assets/ImportedEmber/Inbox/Buildings/w7-stall-l1_2x-bb7962b32ad1.png'
+KLIENTKA_SPRITE = 'Assets/ImportedEmber/a5-basia-whole.png'
+# Tło sceny straganu (A03, Inbox/Props), kolejność jak MapaGra.scenaStraganu.
+SCENA_STRAGANU = [
+    'Assets/ImportedEmber/Inbox/Props/a2-04-deciduous_2x-0de1097e5e64.png',
+    'Assets/ImportedEmber/Inbox/Props/a2-04-fence_2x-096d3c46cfdf.png',
+    'Assets/ImportedEmber/Inbox/Props/a2-04-flowering_2x-5eea8df187be.png',
+    'Assets/ImportedEmber/Inbox/Props/a2-04-round_2x-3065275b0ba6.png',
+    'Assets/ImportedEmber/Inbox/Props/bd-grass-tuft_2x-85b5138d5071.png',
+    'Assets/ImportedEmber/Inbox/Props/bd-clover_2x-d0b22a47f464.png',
+]
 
 
 def oferta_yaml(w):
@@ -868,7 +883,11 @@ def gra_dodatki(sc, root, obj_go, mo_ids, sr_ids, sg, kam_id, cam_id, las_go):
     slabe = ''.join(f"  - gatunek: {ystr(gat)}\n    sprite: {{fileID: 21300000, guid: {gg}, type: 3}}\n" for gat, gg in slabe_rosliny())
     sc.mono(root, sg['MapaGra'], f"  kamera: {{fileID: {kam_id}}}\n" + ref_list('rabaty', rab_ids) +
             f"  slabe:{(' []' + chr(10)) if not slabe else chr(10) + slabe}"
-            f"  czcionka: {{fileID: 12800000, guid: {FONT_GUID}, type: 3}}\n  bezOgrodu: 0\n")
+            f"  czcionka: {{fileID: 12800000, guid: {FONT_GUID}, type: 3}}\n"
+            f"  stragan: {{fileID: 21300000, guid: {meta_guid(STRAGAN_SPRITE)}, type: 3}}\n"
+            f"  klientka: {{fileID: 21300000, guid: {meta_guid(KLIENTKA_SPRITE)}, type: 3}}\n"
+            "  scenaStraganu:\n" + ''.join(f"  - {{fileID: 21300000, guid: {meta_guid(x)}, type: 3}}\n" for x in SCENA_STRAGANU)
+            + "  bezOgrodu: 0\n")
     sc.mono(root, sg['MapaWiatr'], f"  material: {mats['MapaWiatr']}\n  materialTon: {mats['MapaTon']}\n  odbarwienie: {f(ODBARWIENIE)}\n"
             f"  sila: 0.011\n  wysokosc: 0.9\n  las: {{fileID: {las_go['tr']}}}\n")
     sc.mono(root, sg['MapaDotyk'], f"  jablko: {{fileID: 21300000, guid: {g_jab}, type: 3}}\n  monetyZaJablko: 1\n"
@@ -883,7 +902,7 @@ def gra_dodatki(sc, root, obj_go, mo_ids, sr_ids, sg, kam_id, cam_id, las_go):
         g = sc.go(n['wzor'], parent=postacie)
         sc.mono(g, sg['MapaNpc'], f"  wzor: {ystr(n['wzor'])}\n" + vec2_list('trasa', n['trasa']) + vec2_list('postoje', n['postoje']) +
                 f"  wysokosc: {f(cfg['wysokosc'])}\n  predkosc: 0.22\n  powitanie: {ystr(cfg['powitanie'])}\n"
-                f"  otwieraRozmowe: {int(cfg['rozmowa'])}\n")
+                f"  otwieraRozmowe: {int(cfg['rozmowa'])}\n  otwieraStragan: {int(cfg.get('stragan', False))}\n")
 
 
 def script_metas():
