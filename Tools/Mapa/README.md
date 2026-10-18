@@ -42,14 +42,17 @@ tabliczka, płot, most…) jest osobnym obiektem Unity z własnym sprite'em.
 7. `sprawdz_unity.py` — kontrola offline: YAML, fileID, hierarchia, sprite'y w atlasie, pola skryptów.
 
 ```bash
-PYTHONUTF8=1 python Tools/Mapa/wszystko.py      # całość od zera, ~5 min w 3x
+PYTHONUTF8=1 python Tools/Mapa/wszystko.py      # przebudowa bez segmentacji, ~5 min w 3x (--od-zera: z segmentuj.py)
 ```
 
 Kolory: stonowane o 25% w shaderach mapy (`MapaWiatr.odbarwienie`, globalne `_MapaOdbarwienie` w `Mapa Wiatr`,
 `Mapa Ton`, `Mapa Strumien`; `unity.py` → `ODBARWIENIE`). Tekstury trzymają kolory zdjęcia, więc ton stroi się
 jednym suwakiem w Inspektorze bez przebudowy. Na telefonach tekstury mapy idą w ASTC 4×4 (`unity.py` → `platform`).
 
-Wyniki pośrednie: `Library/MapaWork/` (poza repo). Zależności: numpy, opencv, scikit-image, scipy,
+Wyniki pośrednie: `Library/MapaWork/` (poza repo), kopia w repo: `Tools/Mapa/praca/` — `common.py` odtwarza ją,
+gdy `Library/MapaWork` nie istnieje (nowy komputer), a `zapisz_prace.py` aktualizuje kopię po zmianach pipeline'u.
+Nie uruchamiaj ponownie `segmentuj.py`: zamrożone maski i sylwetki zależą od obecnego podziału zdjęcia.
+Pakiety Pythona: `Tools/Mapa/requirements.txt`. Zależności: numpy, opencv, scikit-image, scipy,
 Pillow, PyYAML (bez pobierania modeli, bez kredytów).
 
 ## Unity

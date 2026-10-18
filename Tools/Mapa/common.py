@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 import os
+import shutil
 
 import cv2
 import numpy as np
@@ -12,8 +13,14 @@ REF = ROOT / 'ArtDirection/References/Mapa_2026-10-17/wzorzec_mapy.png'
 # Segmentacja dalej pracuje na zdjęciu 1x (REF); brak pliku = klasyczne powiększenie (miękkie).
 REF_AI = ROOT / 'ArtDirection/References/Mapa_2026-10-17/wzorzec_mapy_ai_x4.png'
 TOOLS = ROOT / 'Tools/Mapa'
-# Wyniki pośrednie (maski, podglądy) — poza repo, odtwarzalne skryptami.
+# Wyniki pośrednie (maski, podglądy) — w Library/ (poza repo).
 WORK = Path(os.environ.get('MAPA_WORK', ROOT / 'Library/MapaWork'))
+# Kopia danych roboczych w repo (zapisz_prace.py): podział zdjęcia z segmentuj.py, którego nie uruchamiamy ponownie
+# (zamrożone maski i sylwetki zależą od niego), i obrazy robocze. Świeży klon / nowy komputer nie ma Library/ —
+# wtedy odtwarzamy z kopii, żeby pipeline dał tę samą mapę.
+PRACA_REPO = Path(__file__).resolve().parent / 'praca'
+if not WORK.exists() and PRACA_REPO.is_dir():
+    shutil.copytree(PRACA_REPO, WORK)
 ART = ROOT / 'Assets/Art/Mapa'
 SCENE_DIR = ROOT / 'Assets/Scenes/Mapa'
 EVIDENCE = ROOT / 'Docs/Evidence/Mapa'

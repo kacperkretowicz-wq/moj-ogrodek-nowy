@@ -25,6 +25,28 @@ sprawdzonego efektu**, a nie planu. Ocenia głównie wygląd na obrazach wzorcow
 
 Pliki LFS (PNG, JPG, audio): przed klonem `git lfs install`. Katalogi `Library/`, `Logs/`, `Temp/` są generowane i ignorowane.
 
+## 2a. Przeniesienie na inny komputer (sprawdzone 18.10.2026)
+
+W repo jest wszystko, czego Unity potrzebuje: `Assets/`, `Packages/` (pakiety tylko z rejestru Unity — pobiorą się
+same), `ProjectSettings/`, grafiki w LFS (1,96 GB). Lokalne foldery `Library/`, `Logs/`, `Temp/`, `UserSettings/`
+(na PC właściciela ok. 24 GB) to pamięć podręczna i wyniki testów — Unity tworzy je sam przy pierwszym otwarciu.
+
+1. Zainstaluj Git i Git LFS, potem `git lfs install` i
+   `git clone https://github.com/kacperkretowicz-wq/moj-ogrodek-nowy.git` (repo prywatne — konto właściciela).
+2. Unity Hub → Edytor **6000.6.6f1** (projekt zapisany w 6000.6.5f1; oba działają). Do buildu na telefon moduł
+   **Android Build Support** (z OpenJDK i SDK/NDK).
+3. Otwórz folder projektu w Hubie. **Pierwszy import trwa długo** (atlasy 4096², kompresja tekstur — liczyć od
+   kilkudziesięciu minut); kolejne otwarcia są szybkie. Pierwsza scena: `Assets/Scenes/Mapa/MapaOgrodu.unity`.
+4. Pipeline mapy i UI (tylko gdy zmieniasz grafikę): Python 3.12 i
+   `python -m pip install -r Tools/Mapa/requirements.txt`. Dane robocze pipeline'u są w repo
+   (`Tools/Mapa/praca/`, m.in. podział zdjęcia z `segmentuj.py`); przy braku `Library/MapaWork` `common.py` sam je
+   odtwarza — sprawdzone: `unity.py` daje wtedy identyczne pliki Unity (zero zmian w `Assets/`). **Nie uruchamiaj
+   `segmentuj.py`** (zamrożone maski i sylwetki zależą od obecnego podziału). Po zmianach pipeline'u, które
+   commitujesz: `PYTHONUTF8=1 python Tools/Mapa/zapisz_prace.py`.
+5. Poza repo zostają tylko narzędzia opcjonalne: Real-ESRGAN (`narzedzia/realesrgan`, potrzebny wyłącznie do
+   ponownego wyostrzania wzorców — wyostrzone pliki są w repo; oficjalne wydanie xinntao „realesrgan-ncnn-vulkan”
+   v0.2.5.0, model `realesrgan-x4plus-anime`) i stare APK (`builds-android/`, odtwarzalne buildem).
+
 ## 3. Zasady pracy (obowiązkowe)
 
 - Unity **wyłącznie w batchmode** na worktree; nigdy nie ruszaj żywego Edytora właściciela, nie klikaj okien.

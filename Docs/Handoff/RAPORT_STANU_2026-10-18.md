@@ -56,6 +56,9 @@ bez rysowania w kodzie), a potem „w każdym aspekcie jak profesjonalna gra”.
 - **Telefon:** build Android IL2CPP ARM64 działa; HUAWEI P30 Pro 60 FPS na mapie i w Ogrodzie (17.10, przy 720p z Huawei
   APS). Wygląd UI z tej sesji nie był jeszcze sprawdzony na telefonie.
 
+- **Przenośność:** świeży klon na innym komputerze ma wszystko, czego potrzebuje Unity i pipeline mapy (dane
+  robocze w `Tools/Mapa/praca/`, sprawdzone: identyczne pliki Unity). Kroki: instrukcja, sekcja 2a.
+
 ## 3. Znane braki i ograniczenia
 
 - Grafika mapy: pas odsłonięcia przy obiekcie 074 i krótkie nieruchome „duchy” obrysu 050/052/086.

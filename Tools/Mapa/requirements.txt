@@ -1,0 +1,8 @@
+# Pipeline mapy i zestawu UI (Tools/Mapa). Wersje sprawdzone 18.10.2026 na Pythonie 3.12.6:
+#   python -m pip install -r Tools/Mapa/requirements.txt
+numpy==2.4.6
+opencv-python-headless==4.13.0.92
+scikit-image==0.26.0
+scipy==1.17.1
+pillow==11.3.0
+PyYAML==6.0.3
