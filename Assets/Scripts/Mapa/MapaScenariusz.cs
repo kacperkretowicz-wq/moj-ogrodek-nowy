@@ -115,6 +115,9 @@ namespace Ember.Mapa
             }
             kam.UstawOgrod(true);
             raport.AppendLine($"skala {gra.Skala:F3}, rabaty {g.beds.Length}, monety {g.state.coins}, stopień {g.WisdomLevel}");
+            Sprawdz(gra.Wyglad && gra.Wyglad.Podmienione >= 12 && gra.Ui("stragan") && gra.Ui("arkusz"),
+                "Wyglad R04/R01: zestaw UI podpiety, podmienione grafiki HUD i paneli: " + (gra.Wyglad ? gra.Wyglad.Podmienione : 0)
+                + (gra.Wyglad ? " (" + string.Join("; ", gra.Wyglad.Dziennik) + ")" : ""));
             Sprawdz(g.beds.Length >= 6 && gra.Rabata(0) && g.beds[0].soil == gra.Rabata(0).ziemia, "6 rabat NativeGarden podpiętych pod rabaty mapy");
             Sprawdz(g.gardenCamera == cam, "Kamera mapy jest kamerą gry");
             Sprawdz(g.cozyPlayerWork == null, "Bez awatara (konewka jako narzędzie dotyku)");
@@ -312,12 +315,21 @@ namespace Ember.Mapa
             Sprawdz(root.AktywneMonetyZakupu == 0 && g.state.coins == monety - 40, "Monety zakupu wracaja do puli bez drugiego pobrania ani nagrody");
             root.Pokaz(null);
 
-            // Jabłoń: potrząśnięcie i jabłko (mały bonus).
-            MapaObiekt jablon = null;
-            foreach (var o in FindObjectsByType<MapaObiekt>(FindObjectsSortMode.None)) if (o.kategoria == "jablon") { jablon = o; break; }
+            // Jabłoń: potrząśnięcie i jabłko (mały bonus). Jabłonie po kolei nazw (FindObjectsByType nie ma stałej
+            // kolejności): pomijamy drzewo w 180 s odnowienia po wcześniejszym dotyku i dotyk przejęty przez NPC.
+            var jablonie = new List<MapaObiekt>();
+            foreach (var o in FindObjectsByType<MapaObiekt>(FindObjectsSortMode.None)) if (o.kategoria == "jablon") jablonie.Add(o);
+            jablonie.Sort((a, b) => string.CompareOrdinal(a.name, b.name));
             monety = g.state.coins;
             var dotyk = gra.GetComponent<MapaDotyk>();
-            bool trafione = jablon && dotyk.Obsluz(jablon.obraz.bounds.center);
+            bool trafione = false;
+            foreach (var jablon in jablonie)
+            {
+                int zrzucone = dotyk.ZrzuconeJablka;
+                trafione = dotyk.Obsluz(jablon.obraz.bounds.center);
+                if (dotyk.ZrzuconeJablka > zrzucone) break;
+                trafione = false;
+            }
             yield return new WaitForSeconds(1.6f);
             Sprawdz(trafione && g.state.coins == monety + dotyk.monetyZaJablko, $"Jabłoń: potrząśnięcie i jabłko (+{g.state.coins - monety} monet)");
 
@@ -1707,6 +1719,41 @@ namespace Ember.Mapa
                 yield return new WaitForSeconds(0.3f);
             }
             else Sprawdz(false, "Basia z flaga otwieraStragan jest na mapie");
+
+            // Zakladka „Kup” (Pan Jan, wyglad R04): prawdziwy zakup nasion z katalogu gry, raz mimo podwojnego dotkniecia.
+            g.state.coins = Mathf.Max(g.state.coins, 500);
+            g.RefreshState();
+            gra.OtworzStragan(GardenStall.FirstCustomer, false);
+            yield return null;
+            Sprawdz(st.Otwarty && !st.Sprzedaz && st.LiczbaKart > 0 && st.WybranyGatunek != null,
+                $"Zakladka Kup pokazuje nasiona z katalogu ({st.LiczbaKart} kart), wybrane na start: {st.WybranyGatunek}");
+            // Pierwsze płatne nasiona (stokrotka jest gratis): dotyk karty wybiera towar.
+            for (int i = 0; i < st.LiczbaKart; i++)
+            {
+                st.Karta(i).onClick.Invoke();
+                var r = st.WybranyGatunek != null ? g.RuleForSpecies(st.WybranyGatunek) : null;
+                if (r != null && r.seedPrice > 0) break;
+            }
+            yield return null;
+            string gat = st.WybranyGatunek;
+            var regula = gat != null ? g.RuleForSpecies(gat) : null;
+            Sprawdz(regula != null && regula.seedPrice > 0, $"Dotyk karty wybiera płatne nasiona: {regula?.name} za {regula?.seedPrice}");
+            if (regula != null)
+            {
+                int monetyKup = g.state.coins, nasiona = g.SeedCount(gat), akcjeKup = gra.WykonaneAkcje;
+                st.PrzyciskGlowny.onClick.Invoke();
+                st.PrzyciskGlowny.onClick.Invoke();
+                yield return null;
+                Sprawdz(g.state.coins == monetyKup - regula.seedPrice && g.SeedCount(gat) == nasiona + 1 && gra.WykonaneAkcje == akcjeKup + 1,
+                    $"Kup u Pana Jana: {regula.name} za {regula.seedPrice} monet, jedna paczka mimo podwojnego dotkniecia");
+                var zapisKup = new GardenSaveRepository(g.SaveProfilePath).Load();
+                Sprawdz(zapisKup != null && zapisKup.coins == g.state.coins, "Zakup nasion na straganie zapisany na dysku");
+                yield return new WaitForSeconds(0.3f);
+                Kadr(cam, "06g-stragan-kup");
+            }
+            st.PrzyciskZamknij.onClick.Invoke();
+            yield return null;
+            Sprawdz(!st.Otwarty, "Koralowe X zamyka stragan");
             g.state.coins = Mathf.Max(g.state.coins, monetyZapas);
             gra.ZglosAktywnosc();
         }

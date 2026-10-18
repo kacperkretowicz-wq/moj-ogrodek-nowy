@@ -1,0 +1,588 @@
+{
+ "stragan": {
+  "rozmiar": [
+   1080,
+   584
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "R04 panel 4: stragan z Panem Janem, bez X",
+  "sha256": "9b482cf1332d7ccec974678bbc24bd868376820af31f783a6133c87688600d1d",
+  "rect": [
+   4,
+   436,
+   1080,
+   584
+  ]
+ },
+ "karta": {
+  "rozmiar": [
+   301,
+   332
+  ],
+  "obramowanie": [
+   52,
+   104,
+   52,
+   52
+  ],
+  "opis": "R04: karta oferty, pusty środek i pasek ceny",
+  "sha256": "36b803a5acce0a410d55162c966343ce40fd4c357658f59a252a6f600fbaeefc",
+  "rect": [
+   1710,
+   688,
+   301,
+   332
+  ]
+ },
+ "karta_wybrana": {
+  "rozmiar": [
+   301,
+   332
+  ],
+  "obramowanie": [
+   52,
+   104,
+   52,
+   52
+  ],
+  "opis": "karta ze złotą obwódką",
+  "sha256": "c1b598022d340a295c45afd8d3a860c1d0ffe1ff030c458401510b1fca04c2b9",
+  "rect": [
+   1092,
+   348,
+   301,
+   332
+  ]
+ },
+ "kafel": {
+  "rozmiar": [
+   301,
+   332
+  ],
+  "obramowanie": [
+   56,
+   56,
+   56,
+   56
+  ],
+  "opis": "R04: kafel (karta bez paska ceny) — małe przyciski, etykiety, odznaki",
+  "sha256": "abac9e41c0d6738c7e58a79ff5bc3ad4edd3de9520af135b4b3e1979800e414d",
+  "rect": [
+   1092,
+   688,
+   301,
+   332
+  ]
+ },
+ "kafel_wybrany": {
+  "rozmiar": [
+   301,
+   332
+  ],
+  "obramowanie": [
+   56,
+   56,
+   56,
+   56
+  ],
+  "opis": "kafel ze złotą obwódką (wybrany)",
+  "sha256": "b5b96081b72708006ed353e0dec432efdb809061a84b13b3d5577a54dd08fb2b",
+  "rect": [
+   1401,
+   688,
+   301,
+   332
+  ]
+ },
+ "arkusz": {
+  "rozmiar": [
+   141,
+   141
+  ],
+  "obramowanie": [
+   48,
+   48,
+   48,
+   48
+  ],
+  "opis": "R04: arkusz 9-slice",
+  "sha256": "75b1ea7272452be0fbe2502044c1cffeba52634020d74c432800a89c8ed89c86",
+  "rect": [
+   1401,
+   207,
+   141,
+   141
+  ]
+ },
+ "zamknij": {
+  "rozmiar": [
+   107,
+   107
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "R04: koralowe X",
+  "sha256": "40d8b7565e6eba041bf1bc4888fd03e0d8baee338fd973523c86913d73787ce9",
+  "rect": [
+   1208,
+   233,
+   107,
+   107
+  ]
+ },
+ "kapsula_gwiazda": {
+  "rozmiar": [
+   223,
+   157
+  ],
+  "obramowanie": [
+   118,
+   0,
+   78,
+   0
+  ],
+  "opis": "R04: kapsuła paska z ikoną, bez liczby i cienia",
+  "sha256": "c7c816e33aa73c01097ba13037841377b4613bf51d4a6ca2c1c4775edda21e19",
+  "rect": [
+   1401,
+   356,
+   223,
+   157
+  ]
+ },
+ "kapsula_moneta": {
+  "rozmiar": [
+   404,
+   159
+  ],
+  "obramowanie": [
+   131,
+   0,
+   79,
+   0
+  ],
+  "opis": "R04: kapsuła paska z ikoną, bez liczby i cienia",
+  "sha256": "77e02d8415307b974b70fd9cf2564e521b8d0134286e7cf1ac353bd4282b3ee7",
+  "rect": [
+   1401,
+   521,
+   404,
+   159
+  ]
+ },
+ "kapsula_kropla": {
+  "rozmiar": [
+   206,
+   157
+  ],
+  "obramowanie": [
+   94,
+   0,
+   78,
+   0
+  ],
+  "opis": "R04: kapsuła paska z ikoną, bez liczby i cienia",
+  "sha256": "e2d43dc6807b4654cdecb61f1a728dee3cf3672e4b474b765d8192aab983f0d8",
+  "rect": [
+   1632,
+   356,
+   206,
+   157
+  ]
+ },
+ "kapsula_okragla": {
+  "rozmiar": [
+   173,
+   159
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "R04: okrągła kapsuła bez zegara i cienia",
+  "sha256": "c630f0933f8a13f1cb7e380c675f41fe753014545ad4f1e4970741a97000b365",
+  "rect": [
+   1813,
+   521,
+   173,
+   159
+  ]
+ },
+ "ikona_sklep": {
+  "rozmiar": [
+   113,
+   98
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "R04: ikona doku",
+  "sha256": "f32cfdfadf154d3aa7fd706da8be798e8271a32f06a9318c0f554e225abc1b15",
+  "rect": [
+   111,
+   175,
+   113,
+   98
+  ]
+ },
+ "ikona_plecak": {
+  "rozmiar": [
+   111,
+   105
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "R04: ikona doku",
+  "sha256": "789131f1392979ee24cd40668d7f2acb90e553d85ef3e32766e8c623f43ba470",
+  "rect": [
+   934,
+   169,
+   111,
+   105
+  ]
+ },
+ "ikona_urzadz": {
+  "rozmiar": [
+   99,
+   103
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "R04: ikona doku",
+  "sha256": "4cadd69832984d4dd31de182d98cc9fdab9d202ef1b02872652cc18437003938",
+  "rect": [
+   4,
+   170,
+   99,
+   103
+  ]
+ },
+ "ikona_sasiedzi": {
+  "rozmiar": [
+   130,
+   119
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "R04: ikona doku",
+  "sha256": "8cd84e65d2932470a300390524d15334da95c72d79334998857dce2fba86d29b",
+  "rect": [
+   1070,
+   221,
+   130,
+   119
+  ]
+ },
+ "ikona_album": {
+  "rozmiar": [
+   105,
+   97
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "R04: ikona doku",
+  "sha256": "e087a79d776449c1b402cfe41a181a3c14c57aac463235934c3f0ed99fc0cd3e",
+  "rect": [
+   232,
+   176,
+   105,
+   97
+  ]
+ },
+ "ikona_kronika": {
+  "rozmiar": [
+   128,
+   146
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "Inbox (T06) ui-notepad_2x-98e6fc1bea20.png",
+  "sha256": "a9efa5edb89d5eec9650102631b6a5012d540023f86c464dd1acfd5e1e7c5699",
+  "rect": [
+   934,
+   282,
+   128,
+   146
+  ]
+ },
+ "przycisk_zielony": {
+  "rozmiar": [
+   178,
+   147
+  ],
+  "obramowanie": [
+   91,
+   0,
+   91,
+   0
+  ],
+  "opis": "R07 panel 1: przycisk „Odbierz wszystko” bez napisu (zielony)",
+  "sha256": "0adfff2aae18323cfbaaeb6767239dd0d295061aa8f225e97e0bb2781131e420",
+  "rect": [
+   376,
+   281,
+   178,
+   147
+  ]
+ },
+ "przycisk_zielony_wcisniety": {
+  "rozmiar": [
+   178,
+   147
+  ],
+  "obramowanie": [
+   91,
+   0,
+   91,
+   0
+  ],
+  "opis": "stan wciśnięty",
+  "sha256": "46ff02583f50d6475ccac7f10070fed902b8d32210d23819f1f4a2d7a5e90deb",
+  "rect": [
+   562,
+   281,
+   178,
+   147
+  ]
+ },
+ "przycisk_niebieski": {
+  "rozmiar": [
+   178,
+   147
+  ],
+  "obramowanie": [
+   91,
+   0,
+   91,
+   0
+  ],
+  "opis": "R07 panel 1: przycisk „Odbierz wszystko” bez napisu (niebieski)",
+  "sha256": "b4fe3750f9d11a6977c2667b2b7d5fe8e0c310e5cf911988fedba520cfa6467e",
+  "rect": [
+   4,
+   281,
+   178,
+   147
+  ]
+ },
+ "przycisk_niebieski_wcisniety": {
+  "rozmiar": [
+   178,
+   147
+  ],
+  "obramowanie": [
+   91,
+   0,
+   91,
+   0
+  ],
+  "opis": "stan wciśnięty",
+  "sha256": "76633e5d89881867329f82270313f9ce2d6cd3790f6f68d8f9face7a0d43f7b5",
+  "rect": [
+   190,
+   281,
+   178,
+   147
+  ]
+ },
+ "przycisk_zloty": {
+  "rozmiar": [
+   178,
+   147
+  ],
+  "obramowanie": [
+   91,
+   0,
+   91,
+   0
+  ],
+  "opis": "R07 panel 1: przycisk „Odbierz wszystko” bez napisu (zloty)",
+  "sha256": "1971c666f641712a58ed4522d25b953d2ef84de2453ad0a1428e6b8d7affd220",
+  "rect": [
+   748,
+   281,
+   178,
+   147
+  ]
+ },
+ "przycisk_zloty_wcisniety": {
+  "rozmiar": [
+   178,
+   147
+  ],
+  "obramowanie": [
+   91,
+   0,
+   91,
+   0
+  ],
+  "opis": "stan wciśnięty",
+  "sha256": "8bfd3d92710dc0a79c034956a8b998d9b2b55e58d88e854d9e01f189381c37af",
+  "rect": [
+   1846,
+   211,
+   178,
+   147
+  ]
+ },
+ "przycisk_nieaktywny": {
+  "rozmiar": [
+   178,
+   147
+  ],
+  "obramowanie": [
+   91,
+   0,
+   91,
+   0
+  ],
+  "opis": "stan nieaktywny (wyblakły)",
+  "sha256": "36bf840a4093c2400717c25c5965abe1251421a7c4301b8f6157ad0bdbf3507b",
+  "rect": [
+   1846,
+   366,
+   178,
+   147
+  ]
+ },
+ "zakladka_aktywna": {
+  "rozmiar": [
+   104,
+   126
+  ],
+  "obramowanie": [
+   40,
+   16,
+   40,
+   30
+  ],
+  "opis": "R07: zakładka aktywna („Rośliny”) bez napisu",
+  "sha256": "4ea6290b89fe3d11f84d56875bd7726f31c85376592d13eb0eb4ee3f026efd3d",
+  "rect": [
+   1550,
+   222,
+   104,
+   126
+  ]
+ },
+ "zakladka": {
+  "rozmiar": [
+   88,
+   120
+  ],
+  "obramowanie": [
+   32,
+   4,
+   32,
+   30
+  ],
+  "opis": "R07: zakładka („Zwierzęta”) bez napisu",
+  "sha256": "a6b180596e0459f04137f1565597d3ec03933625dae22b563d1b568f4b65f67a",
+  "rect": [
+   1662,
+   228,
+   88,
+   120
+  ]
+ },
+ "linia": {
+  "rozmiar": [
+   8,
+   7
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "R07: linia pod zakładkami",
+  "sha256": "21071b879756bb785719f58c81d2f1c279da05710c45f36fa44aae379404b4b2",
+  "rect": [
+   2032,
+   1013,
+   8,
+   7
+  ]
+ },
+ "_atlas": {
+  "plik": "Assets/Art/Mapa/UI/ui_atlas.png",
+  "rozmiar": [
+   2048,
+   1024
+  ],
+  "sha256": "9e98e19b922317e12bf8eb8ad212c9d0d23798eccbd8094d016f6eea7ee2cb33"
+ },
+ "_zrodla": {
+  "r04": "ArtDirection/References/Gemini_Generated_Image_ulo2bqulo2bqulo2.jfif",
+  "r04_sha256": "b8baafa7b461e31c449fa6463d44eb261845c3f575a526ac5965040c6862d252",
+  "r04_ai_x4": "ArtDirection/References/UI_2026-10-18/r04_panel4_ai_x4.png",
+  "r04_ai_x4_sha256": "953b8baa0b473d85393acda7f6881d10506eb076661ea64279ee1b86252e9520",
+  "r07": "ArtDirection/References/Gemini_Generated_Image_yz0swzyz0swzyz0s.jfif",
+  "r07_sha256": "45be4f789696201b5f2a5799177101b15c5a94d89c46f23c9210fcdb06edba2c",
+  "r07_ai_x4": {
+   "1": "ArtDirection/References/UI_2026-10-18/r07_panel1_ai_x4.png",
+   "4": "ArtDirection/References/UI_2026-10-18/r07_panel4_ai_x4.png"
+  },
+  "r07_ai_x4_sha256": {
+   "1": "50ed9c5b57ed34bda7ded6b93c66fbcfd7bbc45558fec2d25802216e3ea254cb",
+   "4": "2eb37d4035d4e048e2a947c19203678d59b2b7e33c5d32bad573bc1cac9b09c2"
+  },
+  "model": "realesrgan-x4plus-anime",
+  "panel4": [
+   768,
+   1403,
+   1536,
+   2806
+  ],
+  "panele_r07": {
+   "1": [
+    0,
+    0,
+    768,
+    1403
+   ],
+   "4": [
+    768,
+    1403,
+    1536,
+    2806
+   ]
+  },
+  "skala_kanwy": 1.40625
+ }
+}

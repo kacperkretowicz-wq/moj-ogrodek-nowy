@@ -174,36 +174,47 @@ public class MapaStraganTests
         Assert.That(Pole(ensure.Invoke(null, new[] { stary }), "firstSale"), Is.True);
     }
 
-    // LayoutValidator T14: karta partii ≥ 52 dp, przyciski ≥ 48 dp, tekst ≥ 11 dp, arkusz nie zasłania
-    // straganu ani Basi, wszystko w panelu. Kanwy jak CanvasScaler (1080x2340, match 0,5) dla trzech ekranów.
+    // LayoutValidator T14 (wygląd R04): karta oferty ≥ 52 dp, przyciski ≥ 48 dp, tekst ≥ 11 dp, arkusz nie
+    // zasłania obrazu straganu, nic nie wychodzi poza panel. Kanwy jak CanvasScaler (1080x2340, match 0,5)
+    // dla trzech ekranów, obie zakładki (Kup, Sprzedaj), 0/1/4 karty, sprite'y atlasu Assets/Art/Mapa/UI/ui_atlas.png.
     [Test]
     public void UkladStraganuSpelniaWalidator()
     {
         var font = AssetDatabase.LoadAssetAtPath<Font>("Assets/Fonts/Baloo2-Bold.ttf");
-        var stragan = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/ImportedEmber/Inbox/Buildings/w7-stall-l1_2x-bb7962b32ad1.png");
-        var basia = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/ImportedEmber/a5-basia-whole.png");
-        Assert.That(font && stragan && basia, Is.True, "czcionka gry i oryginalne sprite'y straganu/Basi z Inbox");
-        var dekoracje = new[] { "a2-04-deciduous_2x-0de1097e5e64", "a2-04-fence_2x-096d3c46cfdf", "a2-04-flowering_2x-5eea8df187be",
-            "a2-04-round_2x-3065275b0ba6", "bd-grass-tuft_2x-85b5138d5071", "bd-clover_2x-d0b22a47f464" }
-            .Select(n => AssetDatabase.LoadAssetAtPath<Sprite>("Assets/ImportedEmber/Inbox/Props/" + n + ".png")).ToArray();
-        Assert.That(dekoracje.All(d => d), Is.True, "oryginały A03 tła sceny straganu");
+        var typSprite = Typ("Ember.Mapa.MapaUiSprite");
+        var sprite = AssetDatabase.LoadAllAssetsAtPath("Assets/Art/Mapa/UI/ui_atlas.png").OfType<Sprite>().ToArray();
+        var zestaw = Array.CreateInstance(typSprite, sprite.Length);
+        for (int i = 0; i < sprite.Length; i++)
+        {
+            var w = Activator.CreateInstance(typSprite);
+            Pole(w, "nazwa", sprite[i].name);
+            Pole(w, "sprite", sprite[i]);
+            zestaw.SetValue(w, i);
+        }
+        var nazwy = sprite.Select(s => s.name).ToArray();
+        foreach (var n in new[] { "stragan", "arkusz", "karta", "karta_wybrana", "kafel", "zamknij", "zakladka", "zakladka_aktywna", "linia", "przycisk_zielony" })
+            Assert.That(nazwy, Does.Contain(n), "zestaw UI ma sprite " + n);
+        var arkusz = sprite.FirstOrDefault(s => s.name == "arkusz");
+        Assert.That(font && arkusz && arkusz.border.x > 0, Is.True, "czcionka gry i arkusz 9-slice z obramowaniem");
+        Assert.That(sprite.Select(s => s.texture).Distinct().Count(), Is.EqualTo(1), "cały zestaw UI w jednym atlasie (batching HUD)");
         var ekrany = new[] { (w: 1080f, h: 2340f, dp: 2.625f), (w: 1080f, h: 1920f, dp: 2.625f), (w: 720f, h: 1600f, dp: 2f) };
         var typ = Typ("Ember.Mapa.MapaStragan");
         var metoda = typ.GetMethod("UkladTestowy");
         var bledy = new List<string>();
         foreach (var e in ekrany)
-            foreach (int kart in new[] { 0, 1, 4 })
-            {
-                float skala = Mathf.Sqrt(e.w / 1080f * (e.h / 2340f));
-                var go = new GameObject("Test straganu");
-                try
+            foreach (bool sprzedaz in new[] { true, false })
+                foreach (int kart in new[] { 0, 1, 4 })
                 {
-                    var komponent = go.AddComponent(typ);
-                    var wynik = (string[])metoda.Invoke(komponent, new object[] { font, stragan, basia, dekoracje, new Vector2(e.w / skala, e.h / skala), kart, e.dp / skala });
-                    bledy.AddRange(wynik.Select(b => $"{e.w}x{e.h}, kart {kart}: {b}"));
+                    float skala = Mathf.Sqrt(e.w / 1080f * (e.h / 2340f));
+                    var go = new GameObject("Test straganu");
+                    try
+                    {
+                        var komponent = go.AddComponent(typ);
+                        var wynik = (string[])metoda.Invoke(komponent, new object[] { font, zestaw, new Vector2(e.w / skala, e.h / skala), kart, e.dp / skala, sprzedaz });
+                        bledy.AddRange(wynik.Select(b => $"{e.w}x{e.h}, {(sprzedaz ? "Sprzedaj" : "Kup")}, kart {kart}: {b}"));
+                    }
+                    finally { UnityEngine.Object.DestroyImmediate(go); }
                 }
-                finally { UnityEngine.Object.DestroyImmediate(go); }
-            }
         Assert.That(bledy, Is.Empty, string.Join("\n", bledy));
     }
 }

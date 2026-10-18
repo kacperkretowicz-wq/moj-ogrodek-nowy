@@ -15,6 +15,14 @@ namespace Ember.Mapa
         public Sprite sprite;
     }
 
+    // Sprite zestawu UI w stylu R04/R01 (Tools/Mapa/ui.py), wyszukiwany po nazwie.
+    [Serializable]
+    public sealed class MapaUiSprite
+    {
+        public string nazwa;
+        public Sprite sprite;
+    }
+
     // Jedna gra na jednym ekranie: mapa wg zdjęcia przejmuje rolę sceny ogrodu.
     //
     // Logika, ekonomia, zapis i HUD zostają w NativeGarden (scena MojOgrodekSprite, plik sceny
@@ -32,10 +40,13 @@ namespace Ember.Mapa
         public MapaRabata[] rabaty = new MapaRabata[0];
         public MapaSlaba[] slabe = new MapaSlaba[0];
         public Font czcionka;
-        // T14: rysunek straganu L1 (Inbox w7-stall-l1) i klientka Basia (a5-basia-whole), podpięte przez Tools/Mapa.
-        public Sprite stragan, klientka;
-        // Tło sceny straganu (oryginały A03 z Inbox): drzewo, płot, krzew kwitnący, krzew okrągły, kępa trawy, koniczyna.
-        public Sprite[] scenaStraganu = new Sprite[0];
+        // Zestaw UI wycięty z wzorców R04/R01 (Tools/Mapa/ui.py): stragan, karty, arkusz, kapsuły, ikony, przyciski.
+        public MapaUiSprite[] wyglad = new MapaUiSprite[0];
+        public Sprite Ui(string nazwa)
+        {
+            foreach (var w in wyglad) if (w != null && w.nazwa == nazwa) return w.sprite;
+            return null;
+        }
         // Wyłącznie do testów/podglądu: nie wczytuj silnika ogrodu.
         public bool bezOgrodu;
 
@@ -49,6 +60,7 @@ namespace Ember.Mapa
         public event Action ZmianaStanu;
         public int WykonaneAkcje { get; private set; }
         public MapaStragan Stragan { get; private set; }
+        public MapaWyglad Wyglad { get; private set; }
         public bool PierwszaSprzedaz => Ogrod && Ogrod.state?.stall != null && Ogrod.state.stall.firstSale;
         public bool StraganOtwarty => Stragan && Stragan.Otwarty;
 
@@ -190,6 +202,9 @@ namespace Ember.Mapa
             ZbudujWskazniki();
             ZbudujWskaznikUi();
             ZbudujStragan(ogrod);
+            // Wygląd HUD i paneli w stylu R04/R01 (sprite'y zestawu UI; scena T02 bez zmian).
+            Wyglad = gameObject.AddComponent<MapaWyglad>();
+            Wyglad.Zastosuj(this, ogrod);
 
             Gotowa = true;
             Podlaczono?.Invoke();
@@ -399,7 +414,7 @@ namespace Ember.Mapa
         void ZbudujStragan(NativeGarden ogrod)
         {
             Stragan = gameObject.AddComponent<MapaStragan>();
-            Stragan.Zbuduj(this, czcionka, stragan, klientka, scenaStraganu);
+            Stragan.Zbuduj(this, czcionka);
             // Pierwsza sprzedaż odbywa się w panelu straganu, nie bezimiennym „sprzedaj wszystko” (biblia r.6):
             // przycisk Koszyka prowadzi na stragan. Stara scena ogrodu zachowuje własne zachowanie.
             if (ogrod.sellButton)
@@ -411,11 +426,11 @@ namespace Ember.Mapa
             }
         }
 
-        public void OtworzStragan(string klient = GardenStall.FirstCustomer)
+        public void OtworzStragan(string klient = GardenStall.FirstCustomer, bool sprzedaz = true)
         {
             if (!Gotowa || !Ogrod || !Stragan) return;
             ZglosAktywnosc();
-            Stragan.Otworz(klient);
+            Stragan.Otworz(klient, sprzedaz);
             ZmianaStanu?.Invoke();
         }
 
@@ -431,6 +446,13 @@ namespace Ember.Mapa
                 Ogrod.Status("Pierwsza sprzedaż: +" + paragon.total + " " + GardenStall.Monety(paragon.total) + "! Następny krok: " + pierwszaPara.Nastepna.nazwa + " za " + cena + " " + GardenStall.Monety(cena)
                     + (brak > 0 ? " — brakuje jeszcze " + brak + "." : " — dotknij tabliczki ze strzałką."));
             }
+            ZmianaStanu?.Invoke();
+        }
+
+        // Zakup nasion na straganie (monety i zapis: NativeGarden.BuySeedsForSpecies).
+        public void ZaliczZakupNasion()
+        {
+            WykonaneAkcje++;
             ZmianaStanu?.Invoke();
         }
 
@@ -795,7 +817,7 @@ namespace Ember.Mapa
             if (!g.IsWorking && g.story && (!arkusz || stragan || g.sellButton && g.sellButton.gameObject.activeInHierarchy))
             {
                 if (sprzedajTeraz)
-                    WskazanyCel = stragan ? (Stragan.MaWybor ? "stragan-sprzedaj" : "stragan-wybierz") : arkusz ? "sprzedaj" : "koszyk";
+                    WskazanyCel = stragan ? (!Stragan.Sprzedaz ? "stragan-zakladka" : Stragan.MaWybor ? "stragan-sprzedaj" : "stragan-wybierz") : arkusz ? "sprzedaj" : "koszyk";
                 // Pierwszy zbior prowadzi do realnej oferty rozbudowy, z tej samej ekonomii.
                 else if (!arkusz && g.state.harvests > 0 && g.beds.Length == 6 && pierwszaPara && pierwszaPara.Stan == MapaStan.DoKupienia && g.state.coins >= CenaPierwszejPary)
                 {
@@ -829,12 +851,13 @@ namespace Ember.Mapa
                         }
                 }
             }
-            bool naStraganie = WskazanyCel == "stragan-sprzedaj" || WskazanyCel == "stragan-wybierz";
+            bool naStraganie = WskazanyCel == "stragan-sprzedaj" || WskazanyCel == "stragan-wybierz" || WskazanyCel == "stragan-zakladka";
             bool naUi = WskazanyCel == "koszyk" || WskazanyCel == "sprzedaj" || naStraganie;
             OdswiezWskaznikUi(naUi && !naStraganie ? (WskazanyCel == "koszyk" && g.journal ? g.journal.basketButton : g.sellButton) : null);
             if (Stragan)
             {
-                var celStraganu = WskazanyCel == "stragan-sprzedaj" ? Stragan.PrzyciskSprzedaj : WskazanyCel == "stragan-wybierz" ? Stragan.Karta(0) : null;
+                var celStraganu = WskazanyCel == "stragan-sprzedaj" ? Stragan.PrzyciskSprzedaj : WskazanyCel == "stragan-wybierz" ? Stragan.Karta(0)
+                    : WskazanyCel == "stragan-zakladka" ? Stragan.ZakladkaSprzedaj : null;
                 Stragan.Wskaz(celStraganu ? (RectTransform)celStraganu.transform : null, WskazanyCel == "stragan-sprzedaj" ? "Sprzedaj Basi" : "Wybierz plony");
                 if (celStraganu) CelWskaznikaUi = (RectTransform)celStraganu.transform;
             }

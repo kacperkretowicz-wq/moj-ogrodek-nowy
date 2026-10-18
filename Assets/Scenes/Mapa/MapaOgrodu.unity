@@ -433,15 +433,61 @@ MonoBehaviour:
   - gatunek: fire_crocus
     sprite: {fileID: 21300000, guid: fba44e2948e57fd4684c58040d22b6ee, type: 3}
   czcionka: {fileID: 12800000, guid: abe5dd6e88c71484b946fcd91fbb5429, type: 3}
-  stragan: {fileID: 21300000, guid: 6948082e870dc2f40b8388b4b212863e, type: 3}
-  klientka: {fileID: 21300000, guid: 7818db8bfcd4d6640af61f5f26a9f665, type: 3}
-  scenaStraganu:
-  - {fileID: 21300000, guid: 6dee73bcaeb4f3e48a26d005061db618, type: 3}
-  - {fileID: 21300000, guid: d257f8eea32a62a4c86c23fb835fffe8, type: 3}
-  - {fileID: 21300000, guid: d06acfb3e589c6845a6d19bc0a4e3247, type: 3}
-  - {fileID: 21300000, guid: 682ccabef0308b048b1ae52a802ee7fe, type: 3}
-  - {fileID: 21300000, guid: 5bea3eea3140e4544b3c332760cc6beb, type: 3}
-  - {fileID: 21300000, guid: 18bebd553b0630042a95a97db5e2090b, type: 3}
+  wyglad:
+  - nazwa: arkusz
+    sprite: {fileID: -774708560632931730, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: ikona_album
+    sprite: {fileID: -8911894266029636901, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: ikona_kronika
+    sprite: {fileID: 1462702885560341360, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: ikona_plecak
+    sprite: {fileID: 3212172453077300332, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: ikona_sasiedzi
+    sprite: {fileID: 664000722884091694, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: ikona_sklep
+    sprite: {fileID: 3692289819458038861, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: ikona_urzadz
+    sprite: {fileID: 6652351081673855505, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: kafel
+    sprite: {fileID: -1377357448726263104, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: kafel_wybrany
+    sprite: {fileID: -3825110563158691988, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: kapsula_gwiazda
+    sprite: {fileID: 890057848550326875, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: kapsula_kropla
+    sprite: {fileID: 6456276617232912434, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: kapsula_moneta
+    sprite: {fileID: -5315953324236239804, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: kapsula_okragla
+    sprite: {fileID: -7727143114096855102, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: karta
+    sprite: {fileID: -8581798769859449705, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: karta_wybrana
+    sprite: {fileID: -6047870038481183500, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: linia
+    sprite: {fileID: -7232535776596723514, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: przycisk_nieaktywny
+    sprite: {fileID: -8524091108439585645, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: przycisk_niebieski
+    sprite: {fileID: 8092408240017722606, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: przycisk_niebieski_wcisniety
+    sprite: {fileID: 250438230401215917, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: przycisk_zielony
+    sprite: {fileID: 7422894453303543228, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: przycisk_zielony_wcisniety
+    sprite: {fileID: 2194004186733818029, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: przycisk_zloty
+    sprite: {fileID: 182830848703074721, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: przycisk_zloty_wcisniety
+    sprite: {fileID: -3953421232367807706, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: stragan
+    sprite: {fileID: 6021637823807531095, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: zakladka
+    sprite: {fileID: 5769070438600275037, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: zakladka_aktywna
+    sprite: {fileID: -110737957896288858, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: zamknij
+    sprite: {fileID: 1795948239872951554, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
   bezOgrodu: 0
 --- !u!114 &6075
 MonoBehaviour:

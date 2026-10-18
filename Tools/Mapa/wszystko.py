@@ -11,6 +11,7 @@ KROKI = [
     ['las.py'],
     ['rabaty.py'],
     ['zycie.py'],
+    ['ui.py'],
     ['unity.py'],
     ['podglad.py'],
     ['podglad.py', 'telefon'],

@@ -48,6 +48,7 @@ namespace Ember.Mapa
         Kepa[] kepy;
         readonly Dictionary<Transform, Kepa> kepaObiektu = new Dictionary<Transform, Kepa>();
         public string OstatniaDotknietaKepa { get; private set; }
+        public int ZrzuconeJablka => jablekDzis;
         public int OstatniaLiczbaSegmentow { get; private set; }
 
         sealed class Jablko { public GameObject go; public SpriteRenderer sr; public Vector3 start, cel; public float wiek; public bool aktywne; }

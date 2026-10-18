@@ -1,5 +1,12 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 18.10.2026 (wieczór) — stragan „Kup/Sprzedaj” i HUD w wyglądzie R04/R07 (lokalny commit, bez pushu)
+
+- Decyzja właściciela: stragan v1 (scena A03 rysowana w kodzie, cienie) odrzucony. Teraz stragan jak R04 panel 4 (Pan Jan w okienku) z zakładkami **Kup** (nasiona z katalogu gry, `BuySeedsForSpecies`) i **Sprzedaj** (transakcja T14 z Basią bez zmian); tła, karty, przyciski, kapsuły paska i ikony doku wycięte z wzorców R04/R07 (lokalny Real-ESRGAN x4), bez napisów, cyfr i cieni wzorca, w jednym atlasie UI (`Tools/Mapa/ui.py`). HUD na mapie podmieniany w grze (`MapaWyglad`), scena T02 bez zmian.
+- Sprawdzone: offline 48/48, `sprawdz_unity.py` PASS; EditMode 23/23 (walidator straganu: 3 proporcje × Kup/Sprzedaj × 0/1/4 karty, jeden atlas); PlayMode 221 kontroli PASS, 0 FAIL (zakup płatnych nasion raz mimo podwójnego dotknięcia, zapis, X zamyka; budżet PC Ogród max 68, Mapa max 128 draw calls — osobne tekstury UI przekraczały limit, atlas go przywrócił). Naprawiono losowy FAIL jabłoni w scenariuszu (180 s odnowienia drzewa).
+- Dowody: `Docs/Evidence/UI-R04/` (README z checklistą, `compare-*.png` gra vs R04/R07/R01, kadry przed/po). Przekazanie: `Docs/Handoff/MAPA_NASTEPCA_2026-10-18_ui.md`.
+- Otwarte decyzje właściciela: dok 4 vs 5 wejść (Urządź/Album bez ekranów), nasiona w dwóch miejscach (Sklep i stragan), premia pierwszych zakupów Basi, Kronika od rozdz. 3 i płatne miejsca bez funkcji (przed T23), potem T15. Telefon i ocena Gemini — nie wykonane.
+
 ## 18.10.2026 — T14: stragan z Basią i sprzedaż partii na mapie (lokalny commit, bez pushu)
 
 - Pierwsza sprzedaż odbywa się w panelu straganu, nie przyciskiem „sprzedaj wszystko”: w Koszyku na mapie „Na stragan”, dotyk Basi na mapie też otwiera stragan. Scena „Stragan przy furtce” z oryginałów A03/Inbox (stragan L1, Basia, drzewo, płot, krzewy; bez nowych grafik), karty partii (gatunek, jakość, ×liczba, cena/szt.), −/+/Wszystkie, kwota przed potwierdzeniem, Anuluj i koralowe X.
@@ -34,7 +41,7 @@
 - Pełny, aktualny stan i kolejność: `Docs/Handoff/MAPA_NASTEPCA_2026-10-18_przerwana.md`. Chmury, błyski szkła, nowe drobne życie, panele/audio/haptyka nie zostały zapisane; pozostałe punkty2–4 do dokończenia po walidacji podstaw.
 
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
-> Ostatnia aktualizacja: 18.10.2026 — T14 stragan z Basią (23 EditMode, 215 kontroli PlayMode PASS), lokalny commit bez pushu. Wcześniej: walidacja mapy V8 (48 offline, 19 EditMode, 198 kontroli PlayMode PASS), lokalny commit bez pushu. Wcześniej: końcowa walidacja mapy V7: 38 offline,19 EditMode i171 kontroli PlayMode PASS; build Android poprawny, bez pushu. Ograniczenia wycięć opisano jawnie.
+> Ostatnia aktualizacja: 18.10.2026 (wieczór) — stragan Kup/Sprzedaj i HUD wg R04/R07 (48 offline, 23 EditMode, 221 kontroli PlayMode PASS), lokalny commit bez pushu. Wcześniej: T14 stragan z Basią (23 EditMode, 215 kontroli PlayMode PASS), lokalny commit bez pushu. Wcześniej: walidacja mapy V8 (48 offline, 19 EditMode, 198 kontroli PlayMode PASS), lokalny commit bez pushu. Wcześniej: końcowa walidacja mapy V7: 38 offline,19 EditMode i171 kontroli PlayMode PASS; build Android poprawny, bez pushu. Ograniczenia wycięć opisano jawnie.
 
 ## 17.10.2026 (noc, 3) — Grafika mapy „jak topowe gry”: ostrość, wycięcia, ton, postacie, dotyk (Claude, `claude/mapa-wg-zdjecia`)
 

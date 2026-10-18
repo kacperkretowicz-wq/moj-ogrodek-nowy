@@ -1,0 +1,860 @@
+fileFormatVersion: 2
+guid: 8e4a429cc94c082703426afe65246da1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -774708560632931730
+    second: arkusz
+  - first:
+      213: -8911894266029636901
+    second: ikona_album
+  - first:
+      213: 1462702885560341360
+    second: ikona_kronika
+  - first:
+      213: 3212172453077300332
+    second: ikona_plecak
+  - first:
+      213: 664000722884091694
+    second: ikona_sasiedzi
+  - first:
+      213: 3692289819458038861
+    second: ikona_sklep
+  - first:
+      213: 6652351081673855505
+    second: ikona_urzadz
+  - first:
+      213: -1377357448726263104
+    second: kafel
+  - first:
+      213: -3825110563158691988
+    second: kafel_wybrany
+  - first:
+      213: 890057848550326875
+    second: kapsula_gwiazda
+  - first:
+      213: 6456276617232912434
+    second: kapsula_kropla
+  - first:
+      213: -5315953324236239804
+    second: kapsula_moneta
+  - first:
+      213: -7727143114096855102
+    second: kapsula_okragla
+  - first:
+      213: -8581798769859449705
+    second: karta
+  - first:
+      213: -6047870038481183500
+    second: karta_wybrana
+  - first:
+      213: -7232535776596723514
+    second: linia
+  - first:
+      213: -8524091108439585645
+    second: przycisk_nieaktywny
+  - first:
+      213: 8092408240017722606
+    second: przycisk_niebieski
+  - first:
+      213: 250438230401215917
+    second: przycisk_niebieski_wcisniety
+  - first:
+      213: 7422894453303543228
+    second: przycisk_zielony
+  - first:
+      213: 2194004186733818029
+    second: przycisk_zielony_wcisniety
+  - first:
+      213: 182830848703074721
+    second: przycisk_zloty
+  - first:
+      213: -3953421232367807706
+    second: przycisk_zloty_wcisniety
+  - first:
+      213: 6021637823807531095
+    second: stragan
+  - first:
+      213: 5769070438600275037
+    second: zakladka
+  - first:
+      213: -110737957896288858
+    second: zakladka_aktywna
+  - first:
+      213: 1795948239872951554
+    second: zamknij
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 48
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 48
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: arkusz
+      rect:
+        serializedVersion: 2
+        x: 1401
+        y: 207
+        width: 141
+        height: 141
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 48, y: 48, z: 48, w: 48}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2cb620a65acd0b13a00e13d1e1c56fd
+      internalID: -774708560632931730
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ikona_album
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 176
+        width: 105
+        height: 97
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf75943276608a7729cd4ad70bde8ceb
+      internalID: -8911894266029636901
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ikona_kronika
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 282
+        width: 128
+        height: 146
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5653c5a1f75b79e534e61e0ddcaf7ba
+      internalID: 1462702885560341360
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ikona_plecak
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 169
+        width: 111
+        height: 105
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb2633086ff1049c0669168abb807071
+      internalID: 3212172453077300332
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ikona_sasiedzi
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 221
+        width: 130
+        height: 119
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1584cb5fa8f3792d47c867f025bb3de3
+      internalID: 664000722884091694
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ikona_sklep
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 175
+        width: 113
+        height: 98
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0443d55616167cd84982e6e14530e83e
+      internalID: 3692289819458038861
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ikona_urzadz
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 170
+        width: 99
+        height: 103
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29b476c8ac9e2bae295e32fe32e47a96
+      internalID: 6652351081673855505
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kafel
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 688
+        width: 301
+        height: 332
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 56, y: 56, z: 56, w: 56}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68bd086ec2b6fedb387ccf2cc0760415
+      internalID: -1377357448726263104
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kafel_wybrany
+      rect:
+        serializedVersion: 2
+        x: 1401
+        y: 688
+        width: 301
+        height: 332
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 56, y: 56, z: 56, w: 56}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92694e3050b1e5b334f16b028e9a7712
+      internalID: -3825110563158691988
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kapsula_gwiazda
+      rect:
+        serializedVersion: 2
+        x: 1401
+        y: 356
+        width: 223
+        height: 157
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 118, y: 0, z: 78, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40927699a5f8e43ed31c2f5ad8e180ec
+      internalID: 890057848550326875
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kapsula_kropla
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 356
+        width: 206
+        height: 157
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 94, y: 0, z: 78, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8a66b505532bbd55f83d93a3fc53c93
+      internalID: 6456276617232912434
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kapsula_moneta
+      rect:
+        serializedVersion: 2
+        x: 1401
+        y: 521
+        width: 404
+        height: 159
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 131, y: 0, z: 79, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2433d4b4d369b06d25d2701f817afe11
+      internalID: -5315953324236239804
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kapsula_okragla
+      rect:
+        serializedVersion: 2
+        x: 1813
+        y: 521
+        width: 173
+        height: 159
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2e8452a0cf61a1c206e8e79d2a7d297
+      internalID: -7727143114096855102
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: karta
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 688
+        width: 301
+        height: 332
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 52, y: 104, z: 52, w: 52}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d49f88e5a39a0aae46a99322e34f0542
+      internalID: -8581798769859449705
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: karta_wybrana
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 348
+        width: 301
+        height: 332
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 52, y: 104, z: 52, w: 52}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da32ada0769d9002f0bed19139bcd467
+      internalID: -6047870038481183500
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: linia
+      rect:
+        serializedVersion: 2
+        x: 2032
+        y: 1013
+        width: 8
+        height: 7
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02a8cb31498b08d56ea4418406036f54
+      internalID: -7232535776596723514
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: przycisk_nieaktywny
+      rect:
+        serializedVersion: 2
+        x: 1846
+        y: 366
+        width: 178
+        height: 147
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 91, y: 0, z: 91, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58b442746da77fdf029021460f569f60
+      internalID: -8524091108439585645
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: przycisk_niebieski
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 281
+        width: 178
+        height: 147
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 91, y: 0, z: 91, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 471b5a1a5f3562d3f5dc476f88423f39
+      internalID: 8092408240017722606
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: przycisk_niebieski_wcisniety
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 281
+        width: 178
+        height: 147
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 91, y: 0, z: 91, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5215f079986e7b8565332870a452e7d3
+      internalID: 250438230401215917
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: przycisk_zielony
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 281
+        width: 178
+        height: 147
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 91, y: 0, z: 91, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7145d11a0d5eb21bb684f67345a1e600
+      internalID: 7422894453303543228
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: przycisk_zielony_wcisniety
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 281
+        width: 178
+        height: 147
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 91, y: 0, z: 91, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42c3cd603ec91fbf030351f1b399b628
+      internalID: 2194004186733818029
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: przycisk_zloty
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 281
+        width: 178
+        height: 147
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 91, y: 0, z: 91, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4994ef2bb1fdadeee90d93de03ac1e5
+      internalID: 182830848703074721
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: przycisk_zloty_wcisniety
+      rect:
+        serializedVersion: 2
+        x: 1846
+        y: 211
+        width: 178
+        height: 147
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 91, y: 0, z: 91, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb4147c5b897d3db49614be509cac15e
+      internalID: -3953421232367807706
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stragan
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 436
+        width: 1080
+        height: 584
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ad1a0f36f8a73c3064f2b0e490f1b69
+      internalID: 6021637823807531095
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zakladka
+      rect:
+        serializedVersion: 2
+        x: 1662
+        y: 228
+        width: 88
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 32, y: 4, z: 32, w: 30}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d3724917d16ecf4f94c6407de4c1093
+      internalID: 5769070438600275037
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zakladka_aktywna
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 222
+        width: 104
+        height: 126
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 40, y: 16, z: 40, w: 30}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a54115e15b82dd02ad0401d8479c21eb
+      internalID: -110737957896288858
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zamknij
+      rect:
+        serializedVersion: 2
+        x: 1208
+        y: 233
+        width: 107
+        height: 107
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e368ae9cf75fb207ecefbcf5f8794296
+      internalID: 1795948239872951554
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 674e60471fc704f8c7eacddd82890485
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      arkusz: -774708560632931730
+      ikona_album: -8911894266029636901
+      ikona_kronika: 1462702885560341360
+      ikona_plecak: 3212172453077300332
+      ikona_sasiedzi: 664000722884091694
+      ikona_sklep: 3692289819458038861
+      ikona_urzadz: 6652351081673855505
+      kafel: -1377357448726263104
+      kafel_wybrany: -3825110563158691988
+      kapsula_gwiazda: 890057848550326875
+      kapsula_kropla: 6456276617232912434
+      kapsula_moneta: -5315953324236239804
+      kapsula_okragla: -7727143114096855102
+      karta: -8581798769859449705
+      karta_wybrana: -6047870038481183500
+      linia: -7232535776596723514
+      przycisk_nieaktywny: -8524091108439585645
+      przycisk_niebieski: 8092408240017722606
+      przycisk_niebieski_wcisniety: 250438230401215917
+      przycisk_zielony: 7422894453303543228
+      przycisk_zielony_wcisniety: 2194004186733818029
+      przycisk_zloty: 182830848703074721
+      przycisk_zloty_wcisniety: -3953421232367807706
+      stragan: 6021637823807531095
+      zakladka: 5769070438600275037
+      zakladka_aktywna: -110737957896288858
+      zamknij: 1795948239872951554
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData: '|EmberMapaV1'
+  assetBundleName:
+  assetBundleVariant:

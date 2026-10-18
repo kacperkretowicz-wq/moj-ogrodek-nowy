@@ -133,15 +133,16 @@ def platform(target, size, compression):
 """
 
 
-def texture_meta(g, sprite_mode, sprites=(), pivot=(0.5, 0.5), alignment=0, mip=1, size=4096, main_id=None, ppu=PPU):
-    """sprite_mode 1 = pojedynczy, 2 = arkusz. sprites: (name, rect(x,y,w,h), pivot(x,y), internalID)."""
+def texture_meta(g, sprite_mode, sprites=(), pivot=(0.5, 0.5), alignment=0, mip=1, size=4096, main_id=None, ppu=PPU, border=(0, 0, 0, 0)):
+    """sprite_mode 1 = pojedynczy, 2 = arkusz. sprites: (name, rect(x,y,w,h), pivot(x,y), internalID[, border(l,d,p,g)])."""
     id_table = ''
     sheet = ''
     names = ''
     if sprites:
         id_table = '  internalIDToNameTable:\n' + ''.join(
-            f"  - first:\n      213: {iid}\n    second: {name}\n" for name, _, _, iid in sprites)
-        for name, (x, y, w, h), (px, py), iid in sprites:
+            f"  - first:\n      213: {iid}\n    second: {name}\n" for name, _, _, iid, *_ in sprites)
+        for name, (x, y, w, h), (px, py), iid, *reszta in sprites:
+            bl, bd, bp, bg = reszta[0] if reszta else (0, 0, 0, 0)
             sid = hashlib.md5(('sprite:' + name).encode()).hexdigest()
             sheet += f"""    - serializedVersion: 2
       name: {name}
@@ -153,7 +154,7 @@ def texture_meta(g, sprite_mode, sprites=(), pivot=(0.5, 0.5), alignment=0, mip=
         height: {h}
       alignment: 9
       pivot: {{x: {f(px)}, y: {f(py)}}}
-      border: {{x: 0, y: 0, z: 0, w: 0}}
+      border: {{x: {bl}, y: {bd}, z: {bp}, w: {bg}}}
       customData:
       outline: []
       physicsShape: []
@@ -166,7 +167,7 @@ def texture_meta(g, sprite_mode, sprites=(), pivot=(0.5, 0.5), alignment=0, mip=
       edges: []
       weights: []
 """
-        names = '\n'.join(f'      {name}: {iid}' for name, _, _, iid in sorted(sprites)) + '\n'
+        names = '\n'.join(f'      {name}: {iid}' for name, _, _, iid, *_ in sorted(sprites)) + '\n'
     plats = ''.join(platform(t, size, 0 if t == 'DefaultTexturePlatform' else 2)
                     for t in ('DefaultTexturePlatform', 'Standalone', 'Android', 'iOS', 'WebGL'))
     return f"""fileFormatVersion: 2
@@ -219,7 +220,7 @@ TextureImporter:
   alignment: {alignment}
   spritePivot: {{x: {f(pivot[0])}, y: {f(pivot[1])}}}
   spritePixelsToUnits: {ppu}
-  spriteBorder: {{x: 0, y: 0, z: 0, w: 0}}
+  spriteBorder: {{x: {border[0]}, y: {border[1]}, z: {border[2]}, w: {border[3]}}}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
   alphaIsTransparency: 1
@@ -756,19 +757,6 @@ NPC = {
     'zdzislaw': {'powitanie': 'Pan Zdzisław kiwa głową: „Ryby dziś biorą przy moście”.', 'rozmowa': False, 'wysokosc': 0.28},
 }
 
-# T14: oryginały z Inbox (T06) — stragan L1 „deska na dwóch beczkach” i Basia; tylko referencje sprite'ów,
-# bez zmiany importu. Sprite single → fileID 21300000.
-STRAGAN_SPRITE = 'Assets/ImportedEmber/Inbox/Buildings/w7-stall-l1_2x-bb7962b32ad1.png'
-KLIENTKA_SPRITE = 'Assets/ImportedEmber/a5-basia-whole.png'
-# Tło sceny straganu (A03, Inbox/Props), kolejność jak MapaGra.scenaStraganu.
-SCENA_STRAGANU = [
-    'Assets/ImportedEmber/Inbox/Props/a2-04-deciduous_2x-0de1097e5e64.png',
-    'Assets/ImportedEmber/Inbox/Props/a2-04-fence_2x-096d3c46cfdf.png',
-    'Assets/ImportedEmber/Inbox/Props/a2-04-flowering_2x-5eea8df187be.png',
-    'Assets/ImportedEmber/Inbox/Props/a2-04-round_2x-3065275b0ba6.png',
-    'Assets/ImportedEmber/Inbox/Props/bd-grass-tuft_2x-85b5138d5071.png',
-    'Assets/ImportedEmber/Inbox/Props/bd-clover_2x-d0b22a47f464.png',
-]
 
 
 def oferta_yaml(w):
@@ -847,6 +835,23 @@ def gra_dodatki(sc, root, obj_go, mo_ids, sr_ids, sg, kam_id, cam_id, las_go):
     write(ART / 'Zycie/jablko.png.meta', texture_meta(g_jab, 1, pivot=(0.5, 0.5), alignment=0, size=256, mip=0))
     g_str = guid('Assets/Art/Mapa/Zycie/strumien.png')
     write(ART / 'Zycie/strumien.png.meta', texture_meta(g_str, 1, pivot=(0.5, 0.5), alignment=0, size=1024, mip=0, ppu=50))
+    # Zestaw UI w stylu R04/R07 (ui.py): jeden atlas (HUD batchuje się razem), sprite'y 9-slice z
+    # prostokątami i obramowaniem z ui.json, PPU 100 jak kanwa, bez mipmap.
+    ui_lista = ''
+    ui_json = ART / 'ui.json'
+    if ui_json.exists():
+        write(ROOT / 'Assets/Art/Mapa/UI.meta', FOLDER_META.format(g=guid('Assets/Art/Mapa/UI')))
+        zestaw = load_json(ui_json)
+        rel = zestaw['_atlas']['plik']
+        g_ui = guid(rel)
+        sprite_ui = []
+        for nazwa, opis in sorted(zestaw.items()):
+            if nazwa.startswith('_'):
+                continue
+            iid = stable('mapa/ui/' + nazwa)
+            sprite_ui.append((nazwa, tuple(opis['rect']), (0.5, 0.5), iid, tuple(opis['obramowanie'])))
+            ui_lista += f"  - nazwa: {ystr(nazwa)}" + chr(10) + f"    sprite: {{fileID: {iid}, guid: {g_ui}, type: 3}}" + chr(10)
+        write(ROOT / (rel + '.meta'), texture_meta(g_ui, 2, sprites=sprite_ui, size=2048, mip=0, ppu=100))
     rab_ids = []
     for r in rab['rabaty']:
         g = obj_go[r['id']]
@@ -884,9 +889,7 @@ def gra_dodatki(sc, root, obj_go, mo_ids, sr_ids, sg, kam_id, cam_id, las_go):
     sc.mono(root, sg['MapaGra'], f"  kamera: {{fileID: {kam_id}}}\n" + ref_list('rabaty', rab_ids) +
             f"  slabe:{(' []' + chr(10)) if not slabe else chr(10) + slabe}"
             f"  czcionka: {{fileID: 12800000, guid: {FONT_GUID}, type: 3}}\n"
-            f"  stragan: {{fileID: 21300000, guid: {meta_guid(STRAGAN_SPRITE)}, type: 3}}\n"
-            f"  klientka: {{fileID: 21300000, guid: {meta_guid(KLIENTKA_SPRITE)}, type: 3}}\n"
-            "  scenaStraganu:\n" + ''.join(f"  - {{fileID: 21300000, guid: {meta_guid(x)}, type: 3}}\n" for x in SCENA_STRAGANU)
+            + f"  wyglad:{(' []' + chr(10)) if not ui_lista else chr(10) + ui_lista}"
             + "  bezOgrodu: 0\n")
     sc.mono(root, sg['MapaWiatr'], f"  material: {mats['MapaWiatr']}\n  materialTon: {mats['MapaTon']}\n  odbarwienie: {f(ODBARWIENIE)}\n"
             f"  sila: 0.011\n  wysokosc: 0.9\n  las: {{fileID: {las_go['tr']}}}\n")

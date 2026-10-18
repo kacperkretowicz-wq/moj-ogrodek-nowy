@@ -98,7 +98,8 @@ def main():
     # Atlas: internalID i prostokąty.
     atlas_ids = {}
     for meta in list((ART / 'Obiekty').glob('*.png.meta')) + [ART / 'Las/mapa_las.png.meta',
-                                                                            ART / 'Polana/tabliczki_bez_liczb.png.meta']:
+                                                                            ART / 'Polana/tabliczki_bez_liczb.png.meta',
+                                                                            ART / 'UI/ui_atlas.png.meta']:
         d = yaml.load(meta.read_text(encoding='utf-8'), Loader=Loader)['TextureImporter']
         img = cv2.imread(str(meta.with_suffix('')), cv2.IMREAD_UNCHANGED)
         h, w = img.shape[:2]
@@ -125,9 +126,6 @@ def main():
     # Leśna polana pod zdjęciem (polana.py): tabliczka „13”.
     single |= {guid_of(m) for m in (ART / 'Polana').glob('*.png.meta')}
     single |= {guid_of(m) for m in (ROOT / 'Assets/ImportedEmber').glob('*.png.meta')}
-    # T14: stragan L1 z Inbox (T06, oryginał bez zmiany importu) na MapaGra.stragan.
-    single |= {guid_of(m) for m in (ROOT / 'Assets/ImportedEmber/Inbox/Buildings').glob('w7-stall-*.png.meta')}
-    single |= {guid_of(m) for m in (ROOT / 'Assets/ImportedEmber/Inbox/Props').glob('*.png.meta')}
     materialy = {guid_of(m) for m in ART.glob('*.mat.meta')}
     for m in ART.glob('*.mat'):
         sh = re.search(r'm_Shader: \{fileID: 4800000, guid: ([0-9a-f]{32})', m.read_text(encoding='utf-8'))

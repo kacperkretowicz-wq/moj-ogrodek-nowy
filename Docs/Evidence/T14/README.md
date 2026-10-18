@@ -6,7 +6,15 @@ bez telefonu, Edytora właściciela, pakietów, pobrań i kredytów. Karta: `Doc
 Przejrzane wzorce: R04 panel 4, `storybook-stall-house-2026-10-06/after-stragan*.png`,
 `storybook-estate-2026-10-06/after-stragan*.png`, plansza A03, sprite'y Inbox.
 
-## Co działa
+> **Wygląd v2 (18.10.2026, wieczór) zastępuje opisany niżej wygląd v1.** Właściciel odrzucił scenę
+> „Stragan przy furtce” z oryginałów A03 i cienie. Teraz stragan wygląda jak R04 panel 4 (Pan Jan w okienku),
+> ma zakładki **Kup** (nasiona z katalogu gry, `BuySeedsForSpecies`) i **Sprzedaj** (ta sama transakcja T14
+> z Basią), a wszystkie tła, karty, przyciski, kapsuły i ikony pochodzą z wzorców R04/R07 (jeden atlas UI,
+> bez cieni). Dowody, testy i checklista: `Docs/Evidence/UI-R04/README.md`. Logika ekonomii, zapisu
+> i samouczka z tej karty działa bez zmian; zakładka Sprzedaj jest wskazywana w samouczku, gdy stragan
+> otwarto na Kup. Kadry `play-final/` i `compare/` w tym katalogu pokazują wersję v1.
+
+## Co działa (v1, logika aktualna)
 
 - **Panel straganu na mapie** (`Assets/Scripts/Mapa/MapaStragan.cs`): u góry scena „Stragan przy furtce”
   z oryginałów A03/Inbox (stragan L1 „deska na dwóch beczkach” `w7-stall-l1`, Basia `a5-basia-whole`,
@@ -80,9 +88,9 @@ raporty i kadry straganu; pozostałe (powtarzalne) kadry tych przebiegów są w 
 
 ## Ograniczenia i decyzje właściciela
 
-- Wygląd vs R04: R04 pokazuje stragan z markizą i sprzedawcę w okienku. Wdrożono poziom L1 z JS
-  („deska na dwóch beczkach”) z Basią jako klientką przy ladzie; L2/L3 z markizą są w Inbox, ale nie ma ich
-  progresji. To nie jest odbiór grafiki.
+- Wygląd vs R04 (v1): R04 pokazuje stragan z markizą i sprzedawcę w okienku. Wdrożono poziom L1 z JS
+  („deska na dwóch beczkach”) z Basią jako klientką przy ladzie. **Zastąpione przez wygląd v2 wg R04/R07**
+  (`Docs/Evidence/UI-R04/`).
 - **Decyzja:** czy pierwsze zakupy Basi mają premię (JS: „premia +70%”) lub prezent — bez źródła
   `stall.js` nie wprowadzono żadnej liczby; „nagroda raz” to zaliczenie zadania i zwykła zapłata.
 - Jedna klientka (Basia); brak kolejki klientów, typów klientów, „Odpraw”, slotów straganu wg poziomu domu,

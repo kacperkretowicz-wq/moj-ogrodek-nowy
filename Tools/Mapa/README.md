@@ -32,6 +32,11 @@ tabliczka, płot, most…) jest osobnym obiektem Unity z własnym sprite'em.
    (jasna trawa, plac, droga do placu, bez drzew, płynne przejście runa ze zdjęcia), `rabaty.py` (kopie
    wnętrz rabat 15–16), `unity.py` (obiekty, tekstura `Assets/Art/Mapa/Polana/tabliczka_13.png` z tabliczki 4
    i czcionki gry Baloo 2) i `podglad.py`.
+5d. `ui.py` — zestaw UI w stylu wzorców R04/R07 (decyzja właściciela 18.10): wycinki z paneli wzorców
+   wyostrzonych lokalnie Real-ESRGAN x4 (`ArtDirection/References/UI_2026-10-18/*_ai_x4.png`), bez napisów,
+   cyfr i cieni wzorca, spakowane w **jeden atlas** `Assets/Art/Mapa/UI/ui_atlas.png` (2048×1024, PPU 100,
+   prostokąty i obramowania 9-slice w `Assets/Art/Mapa/ui.json`). `unity.py` zapisuje `.meta` atlasu i listę
+   `MapaGra.wyglad`; w grze `MapaWyglad` podmienia grafiki HUD, a `MapaStragan` buduje stragan.
 6. `podglad.py`, `ui_podglad.py` — złożenie jak w Unity i porównanie ze zdjęciem
    (`Docs/Evidence/Mapa/`), kadry telefonu 1080×2340 i 1080×1920.
 7. `sprawdz_unity.py` — kontrola offline: YAML, fileID, hierarchia, sprite'y w atlasie, pola skryptów.
@@ -241,8 +246,29 @@ To nie jest odbiór grafiki. Pełne wyniki: `Docs/Handoff/MAPA_NASTEPCA_2026-10-
 
 ## T14 (18.10.2026): stragan na mapie
 
-`unity.py` podpina do `MapaGra` oryginały z Inbox (T06, bez zmiany importu): `stragan` = `w7-stall-l1`,
-`klientka` = `a5-basia-whole`, `scenaStraganu` = drzewo, płot, krzew kwitnący, krzew okrągły, kępa trawy,
-koniczyna (A03, `Inbox/Props`), oraz `otwieraStragan` Basi (`NPC['basia']['stragan']`). `sprawdz_unity.py`
-dopuszcza te pojedyncze sprite'y. Panel buduje `Assets/Scripts/Mapa/MapaStragan.cs` w kodzie; ekonomia
-i zapis: `GardenStall` + `NativeGarden.SellAtStall`. Dowody: `Docs/Evidence/T14/`.
+`unity.py` podpina do `MapaGra` zestaw UI (`wyglad`, z `ui.py`) oraz `otwieraStragan` Basi
+(`NPC['basia']['stragan']`). Panel buduje `Assets/Scripts/Mapa/MapaStragan.cs`; ekonomia i zapis:
+`GardenStall` + `NativeGarden.SellAtStall` / `BuySeedsForSpecies`. Dowody: `Docs/Evidence/T14/`.
+
+## Wygląd UI wg R04/R07 (18.10.2026, wieczór)
+
+Właściciel odrzucił stragan v1 (scena z oryginałów A03 rysowana w kodzie, cienie). Kierunek: stragan jak
+R04 panel 4 (Pan Jan w okienku), zakładki „Kup” (nasiona z katalogu gry) i „Sprzedaj” (plony dla Basi),
+wszystkie ikony i tła z wzorców, bez cieni. `ui.py` wycina:
+
+| Element | Źródło | Uwagi |
+|---|---|---|
+| `stragan` | R04 p4 | bez koralowego X wzorca |
+| `karta`, `karta_wybrana`, `kafel`, `kafel_wybrany` | R04 p4 (karta „150”) | wnętrze i pasek z koloru pasów przy obrysie; kafel = karta bez paska; wybrane = obwódka `#eca63e` |
+| `arkusz` | R04 p4 | 9-slice z kolorów zmierzonych na arkuszu wzorca |
+| `zamknij` | R04 p4 | koralowe X |
+| `kapsula_gwiazda/moneta/kropla/okragla` | R04 p4 (pasek) | bez cyfr i zegara; maska odcina cień pod obręczą |
+| `ikona_sklep/plecak/urzadz/sasiedzi/album` | R04 p4 (dok) | |
+| `ikona_kronika` | Inbox (T06) notatnik | R04 nie ma tej ikony |
+| `przycisk_zielony` (+ `_wcisniety`) | R07 p1 „Odbierz wszystko” | napis wymazany (tło wiersza między literami), bez cienia |
+| `przycisk_niebieski`, `przycisk_zloty`, `przycisk_nieaktywny` | ten sam przycisk | odcień obręczy kropli / monety R04, wyblakły |
+| `zakladka_aktywna`, `zakladka`, `linia` | R07 p4 „Rośliny”/„Zwierzęta” | aktywna otwarta od dołu przerywa linię |
+
+Jeden atlas zamiast 25 tekstur: obrazy HUD batchują się razem (budżet draw calls scenariusza PlayMode).
+`MapaSkalaObramowania`: pigułki skalują obramowanie do wysokości (z limitem 180 px), kafle i arkusze mają
+stałe narożniki wzorca (zmniejszane tylko, gdy się nie mieszczą). Dowody: `Docs/Evidence/UI-R04/`.
