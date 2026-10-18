@@ -1,3 +1,7 @@
+> **Repozytorium „Mój Ogródek - nowy” (`moj-ogrodek-nowy`, od 18.10.2026).** Następny agent AI zaczyna od
+> [Docs/Handoff/INSTRUKCJA_DLA_NASTEPNEGO_AGENTA.md](Docs/Handoff/INSTRUKCJA_DLA_NASTEPNEGO_AGENTA.md) i
+> [Docs/Handoff/RAPORT_STANU_2026-10-18.md](Docs/Handoff/RAPORT_STANU_2026-10-18.md).
+>
 > **Stan projektu i przekazanie pracy: [Docs/STAN_PROJEKTU.md](Docs/STAN_PROJEKTU.md) — czytaj najpierw.**
 
 # ember-isles-unity — Mój Ogródek (Unity 6000.6.5f1)

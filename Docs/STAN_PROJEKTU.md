@@ -1,5 +1,12 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 18.10.2026 (noc) — nowe repozytorium `moj-ogrodek-nowy`, raport i instrukcja dla następcy
+
+- Na prośbę właściciela cała praca (gałąź `claude/mapa-wg-zdjecia`) wypchnięta jako `main` do nowego prywatnego repo
+  GitHub `kacperkretowicz-wq/moj-ogrodek-nowy` („Mój Ogródek - nowy”); stare `ember-isles-unity` bez zmian.
+- Podpisane dokumenty: `Docs/Handoff/RAPORT_STANU_2026-10-18.md` (co zrobione, stan, braki, decyzje) i
+  `Docs/Handoff/INSTRUKCJA_DLA_NASTEPNEGO_AGENTA.md` (zasady, komendy, pułapki, priorytety).
+
 ## 18.10.2026 (wieczór) — stragan „Kup/Sprzedaj” i HUD w wyglądzie R04/R07 (lokalny commit, bez pushu)
 
 - Decyzja właściciela: stragan v1 (scena A03 rysowana w kodzie, cienie) odrzucony. Teraz stragan jak R04 panel 4 (Pan Jan w okienku) z zakładkami **Kup** (nasiona z katalogu gry, `BuySeedsForSpecies`) i **Sprzedaj** (transakcja T14 z Basią bez zmian); tła, karty, przyciski, kapsuły paska i ikony doku wycięte z wzorców R04/R07 (lokalny Real-ESRGAN x4), bez napisów, cyfr i cieni wzorca, w jednym atlasie UI (`Tools/Mapa/ui.py`). HUD na mapie podmieniany w grze (`MapaWyglad`), scena T02 bez zmian.
