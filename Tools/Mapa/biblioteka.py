@@ -10,6 +10,7 @@ import sys
 import cv2
 import numpy as np
 import sylwetka074
+import sylwetki
 
 from common import ART, OBRAZ, SCALE, WORK, ensure, save_json
 
@@ -87,6 +88,13 @@ def main():
         cv2.imwrite(str(lib / f'{name}.png'), rgba, [cv2.IMWRITE_PNG_COMPRESSION, 9])
         out.append({'nazwa': name, 'pivot': pivot, 'w': rgba.shape[1], 'h': rgba.shape[0],
                     'rodzaj': 'iglaste' if name.startswith('swierk') else 'lisciaste'})
+        print(name, rgba.shape[1], rgba.shape[0], 'pivot %.2f %.2f' % pivot)
+    # Zatwierdzone fizyczne sylwetki (sylwetki.py) — kolejne kompletne iglaki lasu.
+    for tree in sylwetki.reguly():
+        name = 'swierk_' + tree[-3:]
+        rgba, pivot = sylwetki.biblioteka(img2, tree)
+        cv2.imwrite(str(lib / f'{name}.png'), rgba, [cv2.IMWRITE_PNG_COMPRESSION, 9])
+        out.append({'nazwa': name, 'pivot': pivot, 'w': rgba.shape[1], 'h': rgba.shape[0], 'rodzaj': 'iglaste'})
         print(name, rgba.shape[1], rgba.shape[0], 'pivot %.2f %.2f' % pivot)
     save_json(WORK / 'biblioteka_drzew.json', out)
 

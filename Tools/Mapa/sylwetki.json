@@ -1,0 +1,193 @@
+{
+ "drzewo-iglaste-086": {
+  "opis": "Iglak 086: korona 086/089/198 i pień z 207, bez liści drzewa z przodu (207), kamieni i brzegu rzeki.",
+  "skala": 3,
+  "roi3": [
+   2470,
+   1770,
+   2770,
+   2120
+  ],
+  "maska": "Sylwetki/drzewo-iglaste-086.png",
+  "texele": 25395,
+  "sha256_maska": "efb049d6967a78d1e0b01a4f881bce0678a6bfd8745d09b248d3f5d423b64090",
+  "sha256_bgr_roi": "a02caf5e679fd6bf6e2110385177921ba411de3621db0fded93ffb71bf8b56be",
+  "segmenty": [
+   "drzewo-iglaste-086",
+   "drzewo-iglaste-089",
+   "drzewo-lisciaste-198"
+  ],
+  "dawcy": [
+   "drzewo-lisciaste-207"
+  ],
+  "podstawa": [
+   887.52,
+   677
+  ],
+  "obiekty": {
+   "drzewo-iglaste-086": [
+    885,
+    596,
+    916,
+    683
+   ],
+   "drzewo-iglaste-089": [
+    849,
+    605,
+    903,
+    682
+   ],
+   "drzewo-lisciaste-198": [
+    864,
+    592,
+    892,
+    630
+   ],
+   "drzewo-lisciaste-207": [
+    820,
+    629,
+    897,
+    704
+   ]
+  }
+ },
+ "drzewo-iglaste-050": {
+  "opis": "Iglak 050/051: czubek z liściastego 082, brzegi z 090 i pień z krzewów 107/115.",
+  "skala": 3,
+  "roi3": [
+   1150,
+   650,
+   1440,
+   1080
+  ],
+  "maska": "Sylwetki/drzewo-iglaste-050.png",
+  "texele": 30191,
+  "sha256_maska": "f52d071d7d3e468cd5f03e94b4ef78b29568dd2153f5ca7866ed5fdb857d2f63",
+  "sha256_bgr_roi": "d7ab42977b93e2f5c7b2e0282ce78d4b73a5d3f5ae3b319a3d7a2591c6ced849",
+  "segmenty": [
+   "drzewo-iglaste-050",
+   "drzewo-iglaste-051"
+  ],
+  "dawcy": [
+   "drzewo-lisciaste-082",
+   "drzewo-lisciaste-090",
+   "drzewo-lisciaste-107",
+   "drzewo-lisciaste-115"
+  ],
+  "podstawa": [
+   434.06,
+   343
+  ],
+  "obiekty": {
+   "drzewo-iglaste-050": [
+    402,
+    266,
+    468,
+    342
+   ],
+   "drzewo-iglaste-051": [
+    402,
+    267,
+    439,
+    315
+   ],
+   "drzewo-lisciaste-082": [
+    408,
+    226,
+    459,
+    288
+   ],
+   "drzewo-lisciaste-090": [
+    364,
+    252,
+    419,
+    307
+   ],
+   "drzewo-lisciaste-107": [
+    362,
+    301,
+    435,
+    357
+   ],
+   "drzewo-lisciaste-115": [
+    392,
+    327,
+    472,
+    377
+   ]
+  }
+ },
+ "drzewo-iglaste-052": {
+  "opis": "Iglak 052/053: brzegi korony z 048/090/104 i pień z krzewów 104/107/114.",
+  "skala": 3,
+  "roi3": [
+   990,
+   770,
+   1230,
+   1040
+  ],
+  "maska": "Sylwetki/drzewo-iglaste-052.png",
+  "texele": 13902,
+  "sha256_maska": "e4967206379b9b81fde0b14f4ae961216fad1f4d9887bcce72c58de24c125d11",
+  "sha256_bgr_roi": "6886da7eab92e5430f8987cd85deafd8716175b750e927720475178b70a47aac",
+  "segmenty": [
+   "drzewo-iglaste-052",
+   "drzewo-iglaste-053"
+  ],
+  "dawcy": [
+   "drzewo-iglaste-048",
+   "drzewo-lisciaste-090",
+   "drzewo-lisciaste-104",
+   "drzewo-lisciaste-107",
+   "drzewo-lisciaste-114"
+  ],
+  "podstawa": [
+   372.63,
+   331
+  ],
+  "obiekty": {
+   "drzewo-iglaste-052": [
+    353,
+    269,
+    385,
+    313
+   ],
+   "drzewo-iglaste-053": [
+    348,
+    276,
+    395,
+    326
+   ],
+   "drzewo-iglaste-048": [
+    325,
+    256,
+    368,
+    295
+   ],
+   "drzewo-lisciaste-090": [
+    364,
+    252,
+    419,
+    307
+   ],
+   "drzewo-lisciaste-104": [
+    301,
+    287,
+    370,
+    337
+   ],
+   "drzewo-lisciaste-107": [
+    362,
+    301,
+    435,
+    357
+   ],
+   "drzewo-lisciaste-114": [
+    342,
+    326,
+    397,
+    357
+   ]
+  }
+ }
+}

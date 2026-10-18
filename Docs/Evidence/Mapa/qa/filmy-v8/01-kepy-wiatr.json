@@ -1,0 +1,708 @@
+{
+  "capture": {
+    "zadanie": "Mapa - grafika i reakcje",
+    "klip": "01-kepy-wiatr",
+    "editor": "6000.6.6f1",
+    "tryb": "Editor batchmode",
+    "czasUtc": "2026-10-18T14:10:57.0261422Z",
+    "blad": "",
+    "commit": "b5c0d8080e96930e26e789dcced60aecb6d09c47",
+    "scena": "Assets/Scenes/Mapa/MapaOgrodu.unity",
+    "scenaSha256": "10026f58c1b45d72220055916810db37ba3d73739a706c36f3affe0896c94d61",
+    "niecommitowaneZmiany": true,
+    "akcje": [
+      "0-11: spokojny wiatr",
+      "12: dotyk calej kepy drzewo-iglaste-074",
+      "13-89: reakcja i powrot"
+    ],
+    "szerokosc": 1080,
+    "wysokosc": 2340,
+    "fps": 30,
+    "klatki": 90,
+    "pierwszaKlatka": 2910,
+    "ostatniaKlatka": 2999,
+    "kolejneKlatki": true,
+    "czasRzeczywisty": 28.486160278320312,
+    "czasGry": 3.3333358764648438,
+    "unscaledDeltaMin": 0.008503606542944908,
+    "unscaledDeltaMax": 0.07736660540103912,
+    "unscaledDeltaSuma": 3.2307572942227125,
+    "unscaledDeltaMean": 0.03589730326914125,
+    "czasRejestracji": 3.2142410278320312,
+    "czasKodowaniaPng": 24.99530029296875,
+    "rozgrzewka": 5,
+    "liczbaProbekDelta": 90,
+    "spoznieniaPacera": 34,
+    "callbackiRenderu": 96,
+    "powtorzoneCallbacki": 0,
+    "zleconeReadbacki": 95,
+    "zakonczoneReadbacki": 95,
+    "gotoweKlatki": 90,
+    "pendingReadbacki": 0,
+    "peakPendingReadbacki": 3,
+    "bledyReadbacku": 0,
+    "formatReadbacku": "RGBA32",
+    "supportsAsyncGPUReadback": true,
+    "graphicsUVStartsAtTop": true,
+    "czasyZlecenRealtime": [
+      94.65146890294781,
+      94.67236020294783,
+      94.73171720294783,
+      94.74102010294783,
+      94.79493840294782,
+      94.80424990294782,
+      94.86731510294783,
+      94.87499870294783,
+      94.97240410294782,
+      94.97919690294782,
+      95.05932630294782,
+      95.06514230294783,
+      95.11300930294783,
+      95.13977010294784,
+      95.16644820294783,
+      95.19968900294782,
+      95.22291730294782,
+      95.25999470294784,
+      95.30330620294782,
+      95.31397260294781,
+      95.39094520294782,
+      95.39643590294781,
+      95.44363170294784,
+      95.51365030294784,
+      95.55607750294783,
+      95.59565560294783,
+      95.66922580294784,
+      95.70659770294782,
+      95.74537120294784,
+      95.81403750294783,
+      95.85368250294783,
+      95.89217010294783,
+      95.95898930294783,
+      95.97410260294782,
+      96.03634170294782,
+      96.04354980294784,
+      96.07527270294781,
+      96.10406710294782,
+      96.16395940294782,
+      96.17246320294782,
+      96.20920450294781,
+      96.23775870294781,
+      96.29685220294783,
+      96.30668710294782,
+      96.34385190294782,
+      96.37456000294782,
+      96.44656490294781,
+      96.45801620294782,
+      96.47498500294782,
+      96.51174260294783,
+      96.57361240294782,
+      96.58161800294783,
+      96.60575900294782,
+      96.64149820294782,
+      96.69891500294781,
+      96.70797230294784,
+      96.74216610294783,
+      96.77222840294783,
+      96.83220100294781,
+      96.83908310294782,
+      96.89376340294783,
+      96.90971080294781,
+      96.98372050294782,
+      96.99128530294783,
+      97.00696470294784,
+      97.04244720294781,
+      97.10352890294783,
+      97.10995050294784,
+      97.13986170294783,
+      97.17545050294783,
+      97.23336070294783,
+      97.24070860294782,
+      97.27529160294782,
+      97.30499340294782,
+      97.36450540294783,
+      97.37234140294782,
+      97.42300270294783,
+      97.43353780294782,
+      97.49271680294783,
+      97.49999800294782,
+      97.54258920294782,
+      97.57125340294783,
+      97.62139710294784,
+      97.63249700294782,
+      97.67708880294782,
+      97.70606020294784,
+      97.75467850294783,
+      97.76876870294782,
+      97.80792450294783,
+      97.83811290294781
+    ],
+    "indeksyKlatekUnity": [
+      2910,
+      2911,
+      2912,
+      2913,
+      2914,
+      2915,
+      2916,
+      2917,
+      2918,
+      2919,
+      2920,
+      2921,
+      2922,
+      2923,
+      2924,
+      2925,
+      2926,
+      2927,
+      2928,
+      2929,
+      2930,
+      2931,
+      2932,
+      2933,
+      2934,
+      2935,
+      2936,
+      2937,
+      2938,
+      2939,
+      2940,
+      2941,
+      2942,
+      2943,
+      2944,
+      2945,
+      2946,
+      2947,
+      2948,
+      2949,
+      2950,
+      2951,
+      2952,
+      2953,
+      2954,
+      2955,
+      2956,
+      2957,
+      2958,
+      2959,
+      2960,
+      2961,
+      2962,
+      2963,
+      2964,
+      2965,
+      2966,
+      2967,
+      2968,
+      2969,
+      2970,
+      2971,
+      2972,
+      2973,
+      2974,
+      2975,
+      2976,
+      2977,
+      2978,
+      2979,
+      2980,
+      2981,
+      2982,
+      2983,
+      2984,
+      2985,
+      2986,
+      2987,
+      2988,
+      2989,
+      2990,
+      2991,
+      2992,
+      2993,
+      2994,
+      2995,
+      2996,
+      2997,
+      2998,
+      2999
+    ],
+    "unscaledDeltaKlatek": [
+      0.033547498285770416,
+      0.03396720439195633,
+      0.0319472998380661,
+      0.0392134003341198,
+      0.027368495240807533,
+      0.034634701907634735,
+      0.03144350275397301,
+      0.040119294077157974,
+      0.027725601568818092,
+      0.07736660540103912,
+      0.03467559441924095,
+      0.0516946017742157,
+      0.01372230052947998,
+      0.03991429880261421,
+      0.027930399402976036,
+      0.03367030248045921,
+      0.031562697142362595,
+      0.03484320268034935,
+      0.031971897929906845,
+      0.034712597727775574,
+      0.033337004482746124,
+      0.04937899485230446,
+      0.015655498951673508,
+      0.03719380497932434,
+      0.07007459551095963,
+      0.04260440170764923,
+      0.039533503353595734,
+      0.07464399933815002,
+      0.03794270008802414,
+      0.03772979602217674,
+      0.0680479034781456,
+      0.03928840160369873,
+      0.03868049755692482,
+      0.06690839678049088,
+      0.033819302916526794,
+      0.04333259537816048,
+      0.023532504215836525,
+      0.03272600099444389,
+      0.03384209796786308,
+      0.03918939828872681,
+      0.028156703338027,
+      0.03208089619874954,
+      0.033320102840662,
+      0.037748001515865326,
+      0.030576495453715324,
+      0.032046202570199966,
+      0.03355909883975983,
+      0.05643939971923828,
+      0.010350098833441734,
+      0.03337550163269043,
+      0.033327698707580566,
+      0.04733859747648239,
+      0.020240802317857742,
+      0.0325234979391098,
+      0.0340300016105175,
+      0.040467001497745514,
+      0.025362500920891762,
+      0.03253460302948952,
+      0.034240201115608215,
+      0.040030598640441895,
+      0.028496896848082542,
+      0.03306320309638977,
+      0.03161969780921936,
+      0.059109997004270554,
+      0.008503606542944908,
+      0.03306719660758972,
+      0.033107198774814606,
+      0.04341140016913414,
+      0.023678196594119072,
+      0.03305760398507118,
+      0.032757002860307693,
+      0.041349299252033234,
+      0.025083694607019424,
+      0.03343530371785164,
+      0.03362370282411575,
+      0.03922179713845253,
+      0.02663389965891838,
+      0.034545302391052246,
+      0.03295399621129036,
+      0.03303749859333038,
+      0.03304790332913399,
+      0.033332496881484985,
+      0.03277859836816788,
+      0.03534230589866638,
+      0.032645195722579956,
+      0.03350000083446503,
+      0.032632503658533096,
+      0.033901397138834,
+      0.03218219801783562,
+      0.03439730033278465
+    ],
+    "tempoZgodne": false,
+    "ocenaTempa": "ODCHYLENIE tempa: rzeczywiste unscaledDelta poza tolerancja; film wymaga osobnej oceny i nie dowodzi idealnych 30 fps"
+  },
+  "revision_at_encode": {
+    "head": "b5c0d8080e96930e26e789dcced60aecb6d09c47",
+    "branch": "claude/mapa-wg-zdjecia",
+    "dirty": true,
+    "tracked_text_diff_sha256": "38f02c639e2f04e0fb6d2c0f8585cd87e6f4559a5bd5672355813cffbc156491",
+    "scene": "Assets/Scenes/Mapa/MapaOgrodu.unity",
+    "scene_sha256": "10026f58c1b45d72220055916810db37ba3d73739a706c36f3affe0896c94d61"
+  },
+  "source_directory": "C:\\Users\\Zdalny\\Desktop\\Nowy folder (4)\\wt-mapa\\Logs\\MapaFilm-20261018-v8-final\\01-kepy-wiatr",
+  "video": "01-kepy-wiatr.webm",
+  "video_sha256": "bcc37d178691b2730406d926dd529acbc7de78735ba0faa8c42d44a63f4b6a39",
+  "codec": "VP8 / WebM",
+  "decoded_frames": 90,
+  "duration_seconds": 3.0,
+  "source_timing_within_tolerance": false,
+  "source_timing_assessment": "ODCHYLENIE tempa: rzeczywiste unscaledDelta poza tolerancja; film wymaga osobnej oceny i nie dowodzi idealnych 30 fps",
+  "source_frame_difference_mean_min": 0.11766645562941859,
+  "source_frame_difference_mean_max": 0.70142028067954,
+  "source_frames": [
+    {
+      "file": "frame_0000.png",
+      "sha256": "b3e545fb94ffede21534db999e6dd0d19a2364d83eddf5a9b0b8532e00b907a3"
+    },
+    {
+      "file": "frame_0001.png",
+      "sha256": "e504b9e6765970b8ecba2759d55b5291b45a4656b79d1f2a11c9dee7a57500e3"
+    },
+    {
+      "file": "frame_0002.png",
+      "sha256": "0a807f9d90a58ae75e38189d07649b862d79c980b41fc02b79a44efd05e4a10c"
+    },
+    {
+      "file": "frame_0003.png",
+      "sha256": "f3a379844f73667ea28fe920f540ab7bd62968c15aded28f4b6df39edf072523"
+    },
+    {
+      "file": "frame_0004.png",
+      "sha256": "d7f86af46c4727b304fa6172a593e7394b944ebd79ccfae9000ee95cd6a37b05"
+    },
+    {
+      "file": "frame_0005.png",
+      "sha256": "9fce99fcfb4df74d235e3e95d9534cd12fd31e250ab35598aa2784bddb5d86c2"
+    },
+    {
+      "file": "frame_0006.png",
+      "sha256": "2314494b7475738ddf2f65a796e58b8e21c69d7379836dc01f1c20d89e375380"
+    },
+    {
+      "file": "frame_0007.png",
+      "sha256": "286e20796d51b11726536338efeb7557a07fb09cc202373ac5d111662be6b91c"
+    },
+    {
+      "file": "frame_0008.png",
+      "sha256": "20ddd604e5c14f911f3e6e3f69f18fc3acbcab62ef8c71b9185aa851a24fe36d"
+    },
+    {
+      "file": "frame_0009.png",
+      "sha256": "5a32d0ec4b267492873e153f9471d9f3375cd644a976dbe83e6d891763517b21"
+    },
+    {
+      "file": "frame_0010.png",
+      "sha256": "e156aa8013374e1405ffb71b5042953cf083b8325e5a1a099914d7e2cda33497"
+    },
+    {
+      "file": "frame_0011.png",
+      "sha256": "6dd11ca811ddef5c032bcc615f830dddaa9c53a8edbafc2c252258d023839bbf"
+    },
+    {
+      "file": "frame_0012.png",
+      "sha256": "973d90763e000f4e55ae2ee1d2f2ff62d6d99be758e9fa56b99d20b850ce3812"
+    },
+    {
+      "file": "frame_0013.png",
+      "sha256": "b64b93b15d51595deaf6c7b0857a65df8a9c4730e5dfc76da2ab38e59d409f3d"
+    },
+    {
+      "file": "frame_0014.png",
+      "sha256": "528ed89bb2f0b5bfb6f4e3f68d2cce21e7cd822711fcf3e29d930cd2e8e738dc"
+    },
+    {
+      "file": "frame_0015.png",
+      "sha256": "76abf051620b2f3b9efcc147675c89f8f4d57e40e01c5153683c05add3a75644"
+    },
+    {
+      "file": "frame_0016.png",
+      "sha256": "a335a9802cf69695dd1542444a2ebc8113b9c773b132e0dc67963202c39a2b2f"
+    },
+    {
+      "file": "frame_0017.png",
+      "sha256": "b6d03b532734b0c7988d77a1824fa44c7b9b7356b1f4a7b42df5d0f807c4b58f"
+    },
+    {
+      "file": "frame_0018.png",
+      "sha256": "391257d191c5032af57fc3394dd8cc7c8cfbca15bf8616e0a45f9917bde39245"
+    },
+    {
+      "file": "frame_0019.png",
+      "sha256": "915d892a354946fb4a7f0cfe1ef367b6dee90b58b7ebee4789cef7b4883a77ee"
+    },
+    {
+      "file": "frame_0020.png",
+      "sha256": "c65d2300e4d40bcb29a29664ee5f2c69c698c0f0275c6d37e5c2c1c01be10492"
+    },
+    {
+      "file": "frame_0021.png",
+      "sha256": "f4f23ab30bfe96da7f36780beadc68e3002771c741f2d74ff7acca5e3211ab45"
+    },
+    {
+      "file": "frame_0022.png",
+      "sha256": "532b67becaf9aaa4f453f66c18e4a484206afcad55ec9f8607b6d9a79822a3d7"
+    },
+    {
+      "file": "frame_0023.png",
+      "sha256": "430eb61c6687e1fff55db1c631185166b632e0be4e4963a455b72d574031aedd"
+    },
+    {
+      "file": "frame_0024.png",
+      "sha256": "6fcc44b963f02e9d31c25164a2db625f0ac7d29569885ac8aef3230dfd913a17"
+    },
+    {
+      "file": "frame_0025.png",
+      "sha256": "bce5ab3ca2a308423ec4dc82f0bc8ada2273ce902896082433717a8e7c4feffa"
+    },
+    {
+      "file": "frame_0026.png",
+      "sha256": "1ed846aa3979f203c0f254e7cb6bee458a574b72e0f168cb3229438522cd683d"
+    },
+    {
+      "file": "frame_0027.png",
+      "sha256": "e21db54cd5727546cca601e830144d7be100a4e2fdba409bb775facb75c4df07"
+    },
+    {
+      "file": "frame_0028.png",
+      "sha256": "5ca6b732544bb7581d91afcb641b0af2bc434a0929f16312fd3e5f923dcbe110"
+    },
+    {
+      "file": "frame_0029.png",
+      "sha256": "b24db93accb82462cbd9a95ac6e922ec485348767a2a4df63f799be7ed88018b"
+    },
+    {
+      "file": "frame_0030.png",
+      "sha256": "2c2a1734f2546ac938ca51dfe3d2575f9304b84589355878d1e31fd60e76d54c"
+    },
+    {
+      "file": "frame_0031.png",
+      "sha256": "89a694fbfc414123f6675d20f196c626dd7702dc55dbd17c761fe8578c8faed6"
+    },
+    {
+      "file": "frame_0032.png",
+      "sha256": "84e35792f64967be7b64ced5656225084914799b9da4fa3db790808dc9399d79"
+    },
+    {
+      "file": "frame_0033.png",
+      "sha256": "95bb4c8dc88c09532d98ea1b25f9dbb5d88f089c33d1d9d18cd8679325d353d5"
+    },
+    {
+      "file": "frame_0034.png",
+      "sha256": "293e48326ffadd1591551ed6f857ed791521404d0f02814f6937311af9a9583d"
+    },
+    {
+      "file": "frame_0035.png",
+      "sha256": "048fe375150fdc3145236e027ed6907bc0263dc4ce0924c6372a01decbb5d6bd"
+    },
+    {
+      "file": "frame_0036.png",
+      "sha256": "c21697cff018f6189fb66bc310bd0d4a730dad8e4304fbf531a19e808b51677d"
+    },
+    {
+      "file": "frame_0037.png",
+      "sha256": "6141e3906decb56e4beb1b4f3733a2aa8970cd161bae219eefcf2353b76da728"
+    },
+    {
+      "file": "frame_0038.png",
+      "sha256": "148c4fcd7946dbc1c19bc93dc8be28cf37ee9373b30fb22d623660359e724fd1"
+    },
+    {
+      "file": "frame_0039.png",
+      "sha256": "67329a5221e9bfa3afded1716150a3a8639c84f81dbf520cb4b4aa700ecbc546"
+    },
+    {
+      "file": "frame_0040.png",
+      "sha256": "c741aee0017252bc65c9bee30d88f65a6d428b3f29977b6a86730058997fc860"
+    },
+    {
+      "file": "frame_0041.png",
+      "sha256": "f9f43d57235263a84393654a31bb4e49bd06a296808382f7f591076790df54e0"
+    },
+    {
+      "file": "frame_0042.png",
+      "sha256": "53d15f5b1a5013b10e74c2135fd47b0273598de3e2087415bd062807d1fef616"
+    },
+    {
+      "file": "frame_0043.png",
+      "sha256": "827461f0272bcd0d7c8243cabf5969f387d334204edad39530f594d84516884d"
+    },
+    {
+      "file": "frame_0044.png",
+      "sha256": "0495faa529cb04ffabf67715f319f456369436b4bba7338a58a1f268c1ef0bf7"
+    },
+    {
+      "file": "frame_0045.png",
+      "sha256": "6c1143980ce801fdb4ddfc88f879be0917bd10ac11fcdf1a09286572f02210f6"
+    },
+    {
+      "file": "frame_0046.png",
+      "sha256": "ff45adf1ae65fabdd7effa5d4df572286c5db4ce7adbb91b5a55b84d073bec48"
+    },
+    {
+      "file": "frame_0047.png",
+      "sha256": "3407e60417fb3c83550a68b06d2b1af7ddb33beb1e7a28e6ca257a0238d86d7f"
+    },
+    {
+      "file": "frame_0048.png",
+      "sha256": "e3a5ba0780536a004948c8eaf9d5ea28323b539092ba975f50bb8db64fd40a83"
+    },
+    {
+      "file": "frame_0049.png",
+      "sha256": "66711242c910c1ae9f3486b5639c97637ad7153133ce1ebfea3b3f5b7d4ed63b"
+    },
+    {
+      "file": "frame_0050.png",
+      "sha256": "624b254fe220ca9a2aa36c4918226bb88f7afee204598633c2623484ecbdfb88"
+    },
+    {
+      "file": "frame_0051.png",
+      "sha256": "75d0f18a43fe6325e825fd3e8a1aa0c438ac0855d8b2b12bdfd23093675e81b2"
+    },
+    {
+      "file": "frame_0052.png",
+      "sha256": "9f31ca7addf4c4659f83ff073fbf50ec7d700333f1080b2ab6bcfb3bb370662e"
+    },
+    {
+      "file": "frame_0053.png",
+      "sha256": "0bab1112cc440291c1814170a34dbea1a06fc22220b88a9402db3825ee285b4b"
+    },
+    {
+      "file": "frame_0054.png",
+      "sha256": "cc72851ed156a8bb99627f75b123be710dbf5232aa5771fc192797347bc86790"
+    },
+    {
+      "file": "frame_0055.png",
+      "sha256": "2456b51a989abfc73ddab96f4cf34cd85d8ec86e9bbe7e3623ba19353a0174aa"
+    },
+    {
+      "file": "frame_0056.png",
+      "sha256": "5d49eef77a83bca1d2a2a7c4e885b3cab3ec2011ffbdcc59275e5fc2ffbf888b"
+    },
+    {
+      "file": "frame_0057.png",
+      "sha256": "be7063f8c2c351c8703ab5be0b1d80c8ff50676a5f1e55f4c664f56c937d22b9"
+    },
+    {
+      "file": "frame_0058.png",
+      "sha256": "1758248cb5f9970bb29c26d368372a2060f941403c6d9578df4f7751d946251e"
+    },
+    {
+      "file": "frame_0059.png",
+      "sha256": "8974aee18b2a9789432f5ed8e9f429e2744381459af7d9e2dc15abb1719ecb9c"
+    },
+    {
+      "file": "frame_0060.png",
+      "sha256": "fdb553812c23ebd185a89045eb1a5fa3ea99f3a177238fa9d0a74d81d017083f"
+    },
+    {
+      "file": "frame_0061.png",
+      "sha256": "cb343a49a2a2c3b477296c3a63980871c224c98d9996febeac531dc18e683c80"
+    },
+    {
+      "file": "frame_0062.png",
+      "sha256": "5feaa3569332e8ed7e7528e263d35779d8322b369a9cb1417fb52760d7dbebca"
+    },
+    {
+      "file": "frame_0063.png",
+      "sha256": "06c5908a13cf870a9910f9d9fb4a5807636a559468074437a7da61c247dc2790"
+    },
+    {
+      "file": "frame_0064.png",
+      "sha256": "4a2b4191a752786687024e8243a5fa6c86f4f0d0f224e772f0948401e445a50a"
+    },
+    {
+      "file": "frame_0065.png",
+      "sha256": "0dd9160e1f87148d095b26347d9a3da3792301e1f3a1e28c065743fea2cf40d0"
+    },
+    {
+      "file": "frame_0066.png",
+      "sha256": "2daa9db1da60ccbb67ffdce2a534f7a26d23f1e4df093ebf42daed4e3442b303"
+    },
+    {
+      "file": "frame_0067.png",
+      "sha256": "86a7f9e4c720fcb2afbcaa1034ebff1643f2255116d822a5096099f8d3edfc06"
+    },
+    {
+      "file": "frame_0068.png",
+      "sha256": "fc0b417457936ef47f299552f2a145b3180b1c6ef0a9c01308579982380df48c"
+    },
+    {
+      "file": "frame_0069.png",
+      "sha256": "e392ade0f353c739b81e15be826341aba9fe3566d15830e111c43cac38605ffc"
+    },
+    {
+      "file": "frame_0070.png",
+      "sha256": "d3017949aa05c00b9f2715da0944db1a156e6da172c6bb06eca5b3cad26c3ac3"
+    },
+    {
+      "file": "frame_0071.png",
+      "sha256": "ea8204fc8aa4bffac9b0afc9730055ee09917531604a262f115a0989f57e9bb2"
+    },
+    {
+      "file": "frame_0072.png",
+      "sha256": "88d9536118f6047372cf6c281b64265662605313ab385e65e68dbdd88e9de7fa"
+    },
+    {
+      "file": "frame_0073.png",
+      "sha256": "1931ba824a1cefa07868f2a38c8df862f3f769cd8c5582b945299cb9f1340024"
+    },
+    {
+      "file": "frame_0074.png",
+      "sha256": "2f986be885c21f56e88e0d4a07b3b8386e8af68437fb6f9833b9ef978c91d8e1"
+    },
+    {
+      "file": "frame_0075.png",
+      "sha256": "7f7ecd3e632ec9a52cfa6b7354ca497ee36dfa1381223a8f8165209c22cd720a"
+    },
+    {
+      "file": "frame_0076.png",
+      "sha256": "208283dd2d5457220fc6adbd394c07895916daf8ab14dada01b1134d61d3fbd9"
+    },
+    {
+      "file": "frame_0077.png",
+      "sha256": "25ddf3122b86c1c333799ede7b59762e81141f7939e77cc8e42bd184371e6da8"
+    },
+    {
+      "file": "frame_0078.png",
+      "sha256": "b354196e0f9e0434119e9c50cdb876f7184a0d5f88ace232804a7becce27f376"
+    },
+    {
+      "file": "frame_0079.png",
+      "sha256": "59b21dbccfcbd59f2d11deaae24a3185f2c6f704c47d4133b7752e330b90542d"
+    },
+    {
+      "file": "frame_0080.png",
+      "sha256": "4fa3ee0ada70ce754884a7c14015fe3e4ca99d3667cca35309c5cf4eda1c5283"
+    },
+    {
+      "file": "frame_0081.png",
+      "sha256": "51dfddfe9aa4a2615f6015702c72fa4b953764b4ff796d9696d175d3b5b9beb1"
+    },
+    {
+      "file": "frame_0082.png",
+      "sha256": "d10bb0bcf5ac509358625b813448c7d721955064a6e02b79a72c609cf73a448c"
+    },
+    {
+      "file": "frame_0083.png",
+      "sha256": "0cd7bfb731e217cf684e521f015f9d2b00b473a8831a179dd15fa1af425c790e"
+    },
+    {
+      "file": "frame_0084.png",
+      "sha256": "8c3343eb676f05591e46768b75748f351bb38a97e3c4562b07cba33369db1471"
+    },
+    {
+      "file": "frame_0085.png",
+      "sha256": "d475602a9658263f5a5e8319654f0f55bb1389241016cba83d42abeb93c357aa"
+    },
+    {
+      "file": "frame_0086.png",
+      "sha256": "55bbdf1e3dc2b3a589443ae15727b1dffc9dc810d169445cf7a66cb3d33637bc"
+    },
+    {
+      "file": "frame_0087.png",
+      "sha256": "c65f1fd4a6a817ba72dee9dff4165b42565126301956f9b4b9585f32cff55520"
+    },
+    {
+      "file": "frame_0088.png",
+      "sha256": "e5451722ed784d893cd84563b56c19233d5e4a1d32665284a3356918fcb6ebb6"
+    },
+    {
+      "file": "frame_0089.png",
+      "sha256": "6618eaa29b39de6bb1dacf10213d4d7dbeb6813db4945ec2643c3efdaffe4e0a"
+    }
+  ],
+  "method": "One encoded video frame per consecutive Unity PNG; no generated or interpolated frames. Capture is not an FPS benchmark.",
+  "audio": "No audio track; this video does not prove audio playback."
+}

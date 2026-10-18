@@ -16,6 +16,7 @@ import numpy as np
 from scipy import ndimage
 from skimage.graph import route_through_array
 import sylwetka074
+import sylwetki
 
 from common import OBRAZ, SCALE, ART, EVIDENCE, TOOLS, WORK, ensure, load_json, save_json
 
@@ -139,7 +140,7 @@ def main():
     # Środkiem drogi taniej niż przy krawędzi; poza drogą bardzo drogo.
     koszt = np.where(sciezka, 1.0 + 4.0 / (1.0 + dist), 400.0).astype(np.float64)
     # Zasłonięta sylwetka: od 15% coraz drożej (postać „znika pod teksturą”), pełna zasłona ≈ zejście ze ścieżki.
-    zas = zaslony(sylwetka074.metadane(load_json(WORK / 'obiekty_seg.json')))
+    zas = zaslony(sylwetki.metadane(sylwetka074.metadane(load_json(WORK / 'obiekty_seg.json'))))
     koszt += 450.0 * np.clip(zas - 0.15, 0, 1) ** 1.2
 
     kominy = []

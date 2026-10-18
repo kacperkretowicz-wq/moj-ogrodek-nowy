@@ -16,9 +16,10 @@ from common import ART, OBRAZ, PPU, SCALE, WORK, ensure, load_json, save_json
 
 GORA, DOL, BOK = 280, 280, 0            # pasy w pikselach zdjęcia (boki zbędne: telefon pokazuje pełną szerokość)
 W1, H1 = 941, 1672
-# Tylko kompletne sylwetki odebrane na magencie (18.10.2026).
+# Tylko kompletne sylwetki odebrane na magencie (18.10.2026) oraz trzy fizyczne iglaki
+# z przeglądu sylwetek (sylwetki.py: 086, 050/051, 052/053) — 6 wzorców zamiast 3.
 # Pozostale 12 PNG zostaje w bibliotece jako referencje; nie klonujemy ich w lesie.
-SKLAD = [('swierk_01', 3), ('swierk_04', 3), ('swierk_07', 2)]
+SKLAD = [('swierk_01', 3), ('swierk_04', 3), ('swierk_07', 2), ('swierk_086', 2), ('swierk_050', 2), ('swierk_052', 2)]
 PAD = 4
 # Kolejność rysowania rzędu przykrywającego górną krawędź zdjęcia (ponad drzewami z podstawą do ~wiersza 200).
 PRZYKRYCIE = 200

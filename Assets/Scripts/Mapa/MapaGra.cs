@@ -68,6 +68,17 @@ namespace Ember.Mapa
         MapaMiejsce pierwszaPara;
         readonly Dictionary<string, MapaMiejsce> miejscaPoId = new Dictionary<string, MapaMiejsce>();
         public string WskazanyCel { get; private set; }
+        // T13: wskazanie sprzedaży nad prawdziwym przyciskiem HUD (Koszyk → Sprzedaj plony) i pomoc po bezczynności.
+        public const float CzasBezczynnosci = 20f;
+        public const int CenaPierwszejPary = 40;
+        public bool PomocBezczynnosci => bezczynnosc >= CzasBezczynnosci;
+        public RectTransform CelWskaznikaUi { get; private set; }
+        public bool WskaznikUiWidoczny => wskaznikUi && wskaznikUi.gameObject.activeSelf;
+        RectTransform wskaznikUi;
+        Text wskaznikTekst;
+        readonly Vector3[] rogiCelu = new Vector3[4];
+        float bezczynnosc;
+        bool pomocPokazana;
         public int WidoczneIkonyStanu { get; private set; }
         public Sprite IkonaStanu(int indeks) => ikonyStanu != null && indeks >= 0 && indeks < ikonyStanu.Length && ikonyStanu[indeks] && ikonyStanu[indeks].enabled ? ikonyStanu[indeks].sprite : null;
 
@@ -157,6 +168,9 @@ namespace Ember.Mapa
 
             // Bez awatara: pielęgnacja to narzędzie dotyku (konewka), nie postać.
             ogrod.cozyPlayerWork = null;
+            // Na mapie nowe rabaty kupuje się wyłącznie przy tabliczkach (bramki stopnia, 16 rabat zdjęcia):
+            // przycisk „+2 rabatki” w Koszyku omijał bramki i sprzedawał rabaty 17–24 bez miejsca na mapie (B7).
+            if (ogrod.workshop && ogrod.workshop.expandButton) ogrod.workshop.expandButton.gameObject.SetActive(false);
             Dzwieki = FindAnyObjectByType<GardenAudioFeedback>();
 
             Skala = PoliczSkale(ogrod);
@@ -167,6 +181,7 @@ namespace Ember.Mapa
             Przypnij();
             ZbudujDymek();
             ZbudujWskazniki();
+            ZbudujWskaznikUi();
 
             Gotowa = true;
             Podlaczono?.Invoke();
@@ -438,7 +453,8 @@ namespace Ember.Mapa
             if (!p.planted) return Rodzaj.Posadz;
             if (rule != null && p.moisture > rule.moistureMax) return Rodzaj.Odsacz;
             if (p.growth >= 1f) return Rodzaj.Zbierz;
-            if (rule != null && p.moisture < Mathf.Max(rule.moistureMin + 10f, 55f)) return Rodzaj.Podlej;
+            // Ta sama reguła co punkty Mądrości: bez podpowiedzi, która przelewa (B1) ani pętli Podlej↔Odsącz (B2).
+            if (NativeGarden.NeedsWater(p.moisture, rule)) return Rodzaj.Podlej;
             return Rodzaj.Rosnie;
         }
 
@@ -450,6 +466,7 @@ namespace Ember.Mapa
             int i = g.SelectedBed;
             var rodzaj = Nastepna(i);
             if (rodzaj == Rodzaj.Brak) return;
+            ZglosAktywnosc();
             kolejnaAkcja = Time.unscaledTime + 0.18f;
             bool posadzona = g.state.plants[i].planted;
             float wilgotnosc = g.state.plants[i].moisture;
@@ -469,6 +486,97 @@ namespace Ember.Mapa
             ZmianaStanu?.Invoke();
         }
 
+        // Dotyk, gest albo akcja gracza zeruje licznik pomocy po bezczynności.
+        public void ZglosAktywnosc()
+        {
+            bezczynnosc = 0f;
+            pomocPokazana = false;
+        }
+
+        // Minuty od posadzenia do zbioru (prezent samouczka: 25 s); gatunek, na który nie stać = bardzo długo.
+        float CzasDoZbioru(int i)
+        {
+            var g = Ogrod;
+            var rule = g.beds[i].rule;
+            if (rule == null) return float.MaxValue;
+            var p = g.state.plants[i];
+            bool stac = g.CanGrowSpecies(p.species) && (g.SeedCount(p.species) > 0 || g.state.coins >= rule.seedPrice);
+            if (!stac) return float.MaxValue;
+            bool prezent = !g.state.tutorialGift && g.state.harvests == 0 && p.species == NativeGarden.TutorialGiftSpecies;
+            return (float)GardenCultivationRules.GrowMinutes(rule.growMinutes, prezent);
+        }
+
+        void PomocPoBezczynnosci()
+        {
+            if (!PomocBezczynnosci || pomocPokazana || WskazanyCel == null || Ogrod.IsWorking) return;
+            pomocPokazana = true;
+            string tekst = WskazanyCel == "koszyk" ? "Plony czekają w Koszyku — sprzedaj je, a kupisz Rabaty 7–8."
+                : WskazanyCel == "sprzedaj" ? "Dotknij „Sprzedaj plony”, aby zamienić koszyk na monety."
+                : WskazanyCel == "m01" ? "Masz już monety na Rabaty 7–8 — dotknij tabliczki ze strzałką."
+                : "Dotknij rabatki wskazanej strzałką.";
+            Ogrod.Status(tekst);
+        }
+
+        void ZbudujWskaznikUi()
+        {
+            var root = new GameObject("Wskaznik HUD", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
+            root.transform.SetParent(transform, false);
+            var canvas = root.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 11;   // nad przełączonym HUD ogrodu (10), pod UI mapy (40)
+            var scaler = root.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1080, 2340);
+            scaler.matchWidthOrHeight = 0.5f;
+            var go = new GameObject("Wskaznik", typeof(RectTransform), typeof(RoundedGardenPanel));
+            go.transform.SetParent(root.transform, false);
+            wskaznikUi = (RectTransform)go.transform;
+            wskaznikUi.anchorMin = wskaznikUi.anchorMax = Vector2.zero;
+            wskaznikUi.pivot = new Vector2(0.5f, 0f);
+            wskaznikUi.sizeDelta = new Vector2(300, 74);
+            var tlo = go.GetComponent<RoundedGardenPanel>();
+            tlo.color = new Color(1f, 0.9f, 0.55f, 0.97f);
+            tlo.radius = 26;
+            tlo.border = 4;
+            tlo.raycastTarget = false;
+            var tx = new GameObject("Tekst", typeof(RectTransform), typeof(Text));
+            tx.transform.SetParent(wskaznikUi, false);
+            var trt = (RectTransform)tx.transform;
+            trt.anchorMin = Vector2.zero;
+            trt.anchorMax = Vector2.one;
+            trt.offsetMin = new Vector2(10, 4);
+            trt.offsetMax = new Vector2(-10, -4);
+            wskaznikTekst = tx.GetComponent<Text>();
+            wskaznikTekst.font = czcionka ? czcionka : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            wskaznikTekst.fontSize = 34;
+            wskaznikTekst.alignment = TextAnchor.MiddleCenter;
+            wskaznikTekst.color = new Color(0.36f, 0.24f, 0.18f, 1f);
+            wskaznikTekst.raycastTarget = false;
+            wskaznikUi.gameObject.SetActive(false);
+        }
+
+        // Etykieta nad prawdziwym przyciskiem (Koszyk albo Sprzedaj plony) z delikatnym podskokiem; bez nowej grafiki.
+        void OdswiezWskaznikUi(Button przycisk)
+        {
+            CelWskaznikaUi = przycisk && przycisk.isActiveAndEnabled ? przycisk.transform as RectTransform : null;
+            bool widac = CelWskaznikaUi && wskaznikUi;
+            if (wskaznikUi && wskaznikUi.gameObject.activeSelf != widac) wskaznikUi.gameObject.SetActive(widac);
+            if (!widac) return;
+            var kanwaCelu = CelWskaznikaUi.GetComponentInParent<Canvas>();
+            var kamCelu = kanwaCelu && kanwaCelu.renderMode != RenderMode.ScreenSpaceOverlay ? kanwaCelu.worldCamera : null;
+            CelWskaznikaUi.GetWorldCorners(rogiCelu);
+            Vector2 gora = RectTransformUtility.WorldToScreenPoint(kamCelu, (rogiCelu[1] + rogiCelu[2]) * 0.5f);
+            var kanwa = (RectTransform)wskaznikUi.parent;
+            var kanwaWskaznika = kanwa.GetComponent<Canvas>();
+            var kamWskaznika = kanwaWskaznika.renderMode != RenderMode.ScreenSpaceOverlay ? kanwaWskaznika.worldCamera : null;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(kanwa, gora, kamWskaznika, out var lok);
+            var rect = kanwa.rect;
+            string napis = WskazanyCel == "koszyk" ? "Sprzedaj plony" : "Sprzedaj tutaj";
+            if (wskaznikTekst.text != napis) wskaznikTekst.text = napis;
+            float podskok = (PomocBezczynnosci ? 16f : 9f) * (0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * (PomocBezczynnosci ? 7f : 4f)));
+            wskaznikUi.anchoredPosition = new Vector2(Mathf.Clamp(lok.x - rect.xMin, 160, rect.width - 160), lok.y - rect.yMin + 8f + podskok);
+        }
+
         void ZbudujDymek()
         {
             var root = new GameObject("Dymek akcji", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
@@ -485,7 +593,7 @@ namespace Ember.Mapa
             dymek = (RectTransform)go.transform;
             dymek.anchorMin = dymek.anchorMax = Vector2.zero;
             dymek.pivot = new Vector2(0.5f, 0f);
-            dymek.sizeDelta = new Vector2(250, 96);
+            dymek.sizeDelta = new Vector2(260, 108);
             var tlo = go.GetComponent<RoundedGardenPanel>();
             tlo.color = new Color(0.98f, 0.95f, 0.87f, 0.97f);
             tlo.radius = 30;
@@ -499,7 +607,7 @@ namespace Ember.Mapa
             irt.anchorMin = irt.anchorMax = new Vector2(0, 0.5f);
             irt.pivot = new Vector2(0, 0.5f);
             irt.anchoredPosition = new Vector2(14, 0);
-            irt.sizeDelta = new Vector2(70, 70);
+            irt.sizeDelta = new Vector2(78, 78);
             dymekIkona = ik.GetComponent<Image>();
             dymekIkona.preserveAspect = true;
             dymekIkona.raycastTarget = false;
@@ -508,14 +616,16 @@ namespace Ember.Mapa
             var trt = (RectTransform)tx.transform;
             trt.anchorMin = Vector2.zero;
             trt.anchorMax = Vector2.one;
-            trt.offsetMin = new Vector2(88, 6);
+            trt.offsetMin = new Vector2(98, 6);
             trt.offsetMax = new Vector2(-14, -6);
             dymekTekst = tx.GetComponent<Text>();
             dymekTekst.font = czcionka ? czcionka : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            dymekTekst.fontSize = 38;
+            dymekTekst.fontSize = 40;
             dymekTekst.alignment = TextAnchor.MiddleLeft;
             dymekTekst.color = new Color(0.36f, 0.24f, 0.18f, 1f);
             dymekTekst.raycastTarget = false;
+            // Cel dotyku ≥ 48 dp także przy 16:9 (audyt proporcji 18.10: 96 px ≈ 37 dp), bez powiększania dymka.
+            MapaRoot.StrefaDotyku(dymek, new Vector2(10, 22));
             dymek.gameObject.SetActive(false);
         }
 
@@ -549,6 +659,8 @@ namespace Ember.Mapa
         {
             if (!Gotowa || !Ogrod) return;
             var g = Ogrod;
+            if (Input.touchCount > 0 || Input.GetMouseButton(0) || Input.anyKeyDown || Input.mouseScrollDelta.sqrMagnitude > 0f) ZglosAktywnosc();
+            else bezczynnosc += Time.unscaledDeltaTime;
             if (g.beds.Length != ostatniaLiczbaRabat)
             {
                 // Rabaty przybyły poza mapą (np. inny zapis) — ukryj stare i przepnij.
@@ -624,15 +736,20 @@ namespace Ember.Mapa
             }
             WskazanyCel = null;
             Vector2 cel = Vector2.zero;
-            if (!arkusz && !g.IsWorking && g.story)
+            // Przy otwartym arkuszu tylko etap sprzedaży (przycisk „Sprzedaj plony” w zakładce Koszyka).
+            if (!g.IsWorking && g.story && (!arkusz || g.sellButton && g.sellButton.gameObject.activeInHierarchy))
             {
+                // Brakuje monet na pierwszą parę rabat, a w koszyku są plony: prowadzimy do sprzedaży (etap 4 T13).
+                if (g.state.harvests > 0 && g.beds.Length == 6 && pierwszaPara && pierwszaPara.Stan == MapaStan.DoKupienia
+                    && g.state.coins < CenaPierwszejPary && g.InventoryValue() > 0)
+                    WskazanyCel = arkusz ? "sprzedaj" : "koszyk";
                 // Pierwszy zbior prowadzi do realnej oferty rozbudowy, z tej samej ekonomii.
-                if (g.state.harvests > 0 && g.beds.Length == 6 && pierwszaPara && pierwszaPara.Stan == MapaStan.DoKupienia && g.state.coins >= 40)
+                else if (!arkusz && g.state.harvests > 0 && g.beds.Length == 6 && pierwszaPara && pierwszaPara.Stan == MapaStan.DoKupienia && g.state.coins >= CenaPierwszejPary)
                 {
                     WskazanyCel = "m01";
                     cel = pierwszaPara.tabliczka ? (Vector2)pierwszaPara.tabliczka.bounds.max + Vector2.left * pierwszaPara.tabliczka.bounds.extents.x : pierwszaPara.obszar.center;
                 }
-                else
+                else if (!arkusz)
                 {
                     var rozdzial = g.story.Current;
                     if (rozdzial?.tasks != null)
@@ -640,6 +757,7 @@ namespace Ember.Mapa
                         {
                             if (g.story.TaskProgress(t) >= rozdzial.tasks[t].count) continue;
                             string rodzaj = rozdzial.tasks[t].kind;
+                            float najkrotszy = float.MaxValue;
                             for (int i = 0; i < g.beds.Length; i++)
                             {
                                 var r = Rabata(i);
@@ -647,17 +765,25 @@ namespace Ember.Mapa
                                 if (!r || !r.Aktywna) continue;
                                 bool pasuje = rodzaj == "plant" ? akcja == Rodzaj.Posadz : rodzaj == "water" ? akcja == Rodzaj.Podlej : rodzaj == "harvest" && akcja == Rodzaj.Zbierz;
                                 if (!pasuje) continue;
+                                // Sadzenie: najpierw najszybsza roślina, na którą stać (prezentowa stokrotka), nie róża 5 h (B4).
+                                float czas = rodzaj == "plant" ? CzasDoZbioru(i) : 0f;
+                                if (czas >= najkrotszy) continue;
+                                najkrotszy = czas;
                                 WskazanyCel = celeRabat[i];
                                 cel = new Vector2(r.Srodek.x, r.Gora);
-                                break;
+                                if (rodzaj != "plant") break;
                             }
                         }
                 }
             }
-            wskazowka.enabled = WskazanyCel != null;
+            bool naUi = WskazanyCel == "koszyk" || WskazanyCel == "sprzedaj";
+            OdswiezWskaznikUi(naUi ? (WskazanyCel == "koszyk" && g.journal ? g.journal.basketButton : g.sellButton) : null);
+            PomocPoBezczynnosci();
+            wskazowka.enabled = WskazanyCel != null && !naUi;
             if (!wskazowka.enabled) return;
-            float skala = Mathf.Clamp(cam.orthographicSize / 4.3f, 0.7f, 2f);
-            cel.y += (0.12f + Mathf.Sin(Time.unscaledTime * 4f) * 0.035f) * skala;
+            // Po bezczynności strzałka jest większa i szybciej pulsuje (pomoc bez blokowania gry).
+            float skala = Mathf.Clamp(cam.orthographicSize / 4.3f, 0.7f, 2f) * (PomocBezczynnosci ? 1.35f : 1f);
+            cel.y += (0.12f + Mathf.Sin(Time.unscaledTime * (PomocBezczynnosci ? 7f : 4f)) * 0.035f) * skala;
             wskazowka.widthMultiplier = 0.035f * skala;
             wskazowka.SetPosition(0, cel + Vector2.up * 0.32f * skala);
             wskazowka.SetPosition(1, cel);

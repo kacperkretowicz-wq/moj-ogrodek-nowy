@@ -207,3 +207,34 @@ qa_filmy.py (kadrowanie NPC), README (wyniki) i usunieto pusta linie
 na koncu tabliczki.py (bez zmiany logiki).
 Zmieniono tylko sposob prezentacji dowodu; kod i assety runtime pozostaly te same.
 Pelne wyniki i ograniczenia: Docs/Handoff/MAPA_KONTYNUACJA_2026-10-18.md.
+
+## V8 (18.10.2026): podłoże odsłaniane, sylwetki, las 6 wzorców
+
+**Podłoże odsłaniane ruchem** — `buduj.odsloniecie()`: pas pod brzegiem każdej kępy wiatru
+kontynuuje widoczny kontekst wokół całej kępy (podłoże i inne obiekty, bez własnych segmentów,
+2-tekselowego pierścienia AA i granicznych tekseli obcych obiektów), σ 1,5, 6 tekseli kontekstu
++ 10 tekseli przejścia do wypełnienia klas. Osłona 36 tekseli przy górnej/dolnej krawędzi zdjęcia
+(szew `las.py`; `las_dol.png` bajtowo = HEAD). Zmieniane są tylko piksele pod obiektami — złożenie
+statyczne dalej = zdjęcie (max 0). Testy `test_podloze.py` (4), fixture `Fixtures/podloze074.npz`.
+
+**Sylwetki iglaków 086, 050/051, 052/053** — `sylwetki.py` + `sylwetki.json` + `Sylwetki/*.png`
+(zamrożone maski 3x z przeglądu `Docs/Evidence/Mapa/qa/sylwetki/przeglad.py`), wywoływane w
+`wyciecia.dopracuj` po regule 074. Guardy: id/box segmentów i dawców, skala 3, SHA256 źródła ROI
+i maski, liczba tekseli, dozwoleni właściciele. W masce najbliższy segment drzewa, segmenty poza
+maską → podłoże, przycięta alfa sąsiadów, wspólna stopa i zamknięta kępa wiatru
+(`kepy.grupuj(..., zamkniete=...)`; 407 kęp). Testy `test_sylwetki.py` (6),
+fixture `Fixtures/sylwetki086_050.npz`.
+
+**Las 6 wzorców** — `swierk_086/050/052` (z zatwierdzonych masek, `sylwetki.biblioteka`) obok
+`swierk_01/04/07`, wagi 3/3/2/2/2/2; pozycje i skale 447 drzew bez zmian, biblioteka 114 assetów.
+
+Testy offline: `python -m unittest discover -s Tools/Mapa -p "test_*.py"` (41) +
+`python Docs/Evidence/Mapa/qa/ai/test_maska.py` (7) = 48/48 PASS; `zaslony_tras.py` Halina 4 /
+Basia 5 / Zdzisław 0; QA wycięć `qa/wyciecia-po-v8`: 756 obiektów, 8 flag, 0 niezgodności atlasu.
+
+Walidacja Unity V8 (finalna, 18.10.2026): EditMode 19/19, PlayMode 1/1 (198 kontroli PASS, 0 FAIL),
+`Wszystko` 27 PNG i `DiagnostykaKep` bez MissingReference/NullReference/error CS. Rendery dotyku
+(`Docs/Evidence/Mapa/qa/sylwetki/unity-v8/`, `qa/podloze-odsloniecie/unity-v8/`): 0 obcego ruchu
+w 086/050/052, czubek i pień 050/052 jadą z koroną; pas 074 ciemniejszy (ΔL 38,5 → 15,1 w pozie
+lewo), ale wciąż widoczny przy płocie; krótkie nieruchome kreski obrysu zostały (mniej niż w V5).
+To nie jest odbiór grafiki. Pełne wyniki: `Docs/Handoff/MAPA_NASTEPCA_2026-10-18_v8.md`.

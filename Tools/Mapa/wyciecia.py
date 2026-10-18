@@ -16,6 +16,7 @@ import numpy as np
 from scipy import ndimage
 from common import TOOLS, load_json
 import sylwetka074
+import sylwetki
 
 # Konstrukcje, które łapią trawę między elementami (sztachety, deski, nogi, okolice kamieni).
 TYPY = {'plot', 'tabliczka', 'drogowskaz', 'ul', 'lawka', 'kamien', 'doniczka', 'beczki', 'skrzynie', 'wiadro'}
@@ -230,4 +231,17 @@ def dopracuj(img, Lz, meta, skala, gmask, reguly=None, z_raportem=False):
             d['przyjeto_px'] = int(((Lz != k) & (out == k)).sum())
             d['sylwetka074_qa'] = True
             d['pominiety'] = False
+    # Kolejne fizyczne sylwetki (086, 050/051, 052/053) — zamrożone maski po przeglądzie.
+    przed_sylwetkami = out
+    out, drzewa = sylwetki.popraw(img, Lz, out, meta, skala)
+    if drzewa:
+        stat['sylwetki'] = drzewa
+        dotkniete = sorted({k for r in drzewa.values() for k in r['dotkniete_etykiety'] if k})
+        for k in dotkniete:
+            d = raport[meta[k - 1]['id']]
+            d['oddano_px'] = int(((Lz == k) & (out != k)).sum())
+            d['przyjeto_px'] = int(((Lz != k) & (out == k)).sum())
+            d['sylwetki_qa'] = True
+            d['pominiety'] = False
+        stat['oddane_podlozu'] += int(((przed_sylwetkami > 0) & (out == 0)).sum()) - int(((przed_sylwetkami == 0) & (out > 0)).sum())
     return (out, stat, raport) if z_raportem else (out, stat)

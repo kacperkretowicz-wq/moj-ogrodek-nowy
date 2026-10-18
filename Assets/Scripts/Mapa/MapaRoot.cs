@@ -34,7 +34,7 @@ namespace Ember.Mapa
 
         MapaMiejsce[] miejsca;
         readonly Dictionary<string, MapaMiejsce> poId = new Dictionary<string, MapaMiejsce>();
-        RectTransform panel, naglowek;
+        RectTransform panel, naglowek, bezpieczny;
         Text tytulPanelu, stanPanelu, opisPanelu, kupTekst, naglowekTekst;
         Button wejdz, przelacz, kup, zamknij;
         Text przelaczTekst;
@@ -60,6 +60,17 @@ namespace Ember.Mapa
         public float AlfaPanelu => panelGrupa ? panelGrupa.alpha : 0f;
         public bool PanelAnimuje => panel && panel.gameObject.activeSelf && (panelOtwarty ? panelPostep < 1f : panelPostep > 0f);
         public UnityEngine.UI.Button PrzyciskKupna => kup;
+        // Test proporcji: znormalizowana symulowana safe area (null = Screen.safeArea urządzenia).
+        public void UstawBezpiecznyObszar(Rect? znormalizowany)
+        {
+            if (!bezpieczny) return;
+            var sa = Screen.safeArea;
+            var n = znormalizowany ?? new Rect(sa.xMin / Mathf.Max(1, Screen.width), sa.yMin / Mathf.Max(1, Screen.height),
+                sa.width / Mathf.Max(1, Screen.width), sa.height / Mathf.Max(1, Screen.height));
+            bezpieczny.anchorMin = n.min;
+            bezpieczny.anchorMax = n.max;
+            bezpieczny.offsetMin = bezpieczny.offsetMax = Vector2.zero;
+        }
         public UnityEngine.UI.Button PrzyciskHaptyki => przyciskHaptyki;
         public int AktywneMonetyZakupu { get; private set; }
         public int OstatniaPrezentowanaCena { get; private set; }
@@ -273,7 +284,7 @@ namespace Ember.Mapa
             scaler.matchWidthOrHeight = 0.5f;
             if (!EventSystem.current && !FindAnyObjectByType<EventSystem>()) new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
 
-            var safe = Prostokat("Bezpieczny obszar", root.transform);
+            var safe = bezpieczny = Prostokat("Bezpieczny obszar", root.transform);
             var sa = Screen.safeArea;
             safe.anchorMin = new Vector2(sa.xMin / Mathf.Max(1, Screen.width), sa.yMin / Mathf.Max(1, Screen.height));
             safe.anchorMax = new Vector2(sa.xMax / Mathf.Max(1, Screen.width), sa.yMax / Mathf.Max(1, Screen.height));
@@ -285,6 +296,8 @@ namespace Ember.Mapa
 
             // Przełącznik kadru: prawa krawędź, nad dolnym paskiem HUD ogrodu.
             przelacz = Przycisk("Przełącz kadr", safe, new Vector2(1, 0.5f), new Vector2(-24, 120), new Vector2(190, 110), "Mapa", out przelaczTekst);
+            // Cel dotyku ≥ 48 dp także przy 16:9 (audyt proporcji 18.10: 110 px ≈ 42 dp), bez zmiany wyglądu.
+            StrefaDotyku((RectTransform)przelacz.transform, new Vector2(12, 22));
             przelacz.onClick.AddListener(Przelacz);
 
             // Panel miejsca: pod górnymi kapsułami i dymkiem statusu HUD.
@@ -464,6 +477,23 @@ namespace Ember.Mapa
             rt.pivot = new Vector2(0.5f, 1);
             rt.offsetMin = new Vector2(lewyGorny.x, prawyDolnyOdGory.y);
             rt.offsetMax = new Vector2(prawyDolnyOdGory.x, lewyGorny.y);
+        }
+
+        // Przezroczysty, większy obszar trafienia pod przyciskiem (raycast trafia dziecko → klik przycisku).
+        public static RectTransform StrefaDotyku(RectTransform przycisk, Vector2 zapas)
+        {
+            var go = new GameObject("Strefa dotyku", typeof(RectTransform), typeof(Image));
+            go.transform.SetParent(przycisk, false);
+            go.transform.SetAsFirstSibling();
+            var rt = (RectTransform)go.transform;
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.one;
+            rt.offsetMin = -zapas;
+            rt.offsetMax = zapas;
+            var img = go.GetComponent<Image>();
+            img.color = new Color(1f, 1f, 1f, 0f);
+            img.raycastTarget = true;
+            return rt;
         }
 
         Button Przycisk(string nazwa, Transform rodzic, Vector2 kotwica, Vector2 pozycja, Vector2 rozmiar, string tekst, out Text napis)

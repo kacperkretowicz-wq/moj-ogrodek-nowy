@@ -1102,7 +1102,7 @@
    "typ": "plot",
    "kategoria": "plot",
    "miejsce": "m01",
-   "strona": 0,
+   "strona": 1,
    "x": -2.9636,
    "y": -3.54,
    "kolejnosc": 1190,
@@ -3410,7 +3410,7 @@
    "przod": false,
    "kepa_wiatru": "drzewo-iglaste-039",
    "podstawa_wiatru": 5.41,
-   "faza_kepy": 0.094053,
+   "faza_kepy": 0.093824,
    "amplituda_kepy": 1.0,
    "wysokosc_kepy": 1.04
   },
@@ -3529,7 +3529,7 @@
    "przod": false,
    "kepa_wiatru": "drzewo-iglaste-039",
    "podstawa_wiatru": 5.41,
-   "faza_kepy": 0.094053,
+   "faza_kepy": 0.093824,
    "amplituda_kepy": 1.0,
    "wysokosc_kepy": 1.04
   },
@@ -3614,7 +3614,7 @@
    "przod": false,
    "kepa_wiatru": "drzewo-iglaste-039",
    "podstawa_wiatru": 5.41,
-   "faza_kepy": 0.094053,
+   "faza_kepy": 0.093824,
    "amplituda_kepy": 1.0,
    "wysokosc_kepy": 1.04
   },
@@ -3766,10 +3766,10 @@
    "chroniony": false,
    "przod": false,
    "kepa_wiatru": "drzewo-lisciaste-082",
-   "podstawa_wiatru": 5.6,
-   "faza_kepy": 0.188726,
+   "podstawa_wiatru": 5.76,
+   "faza_kepy": 0.189458,
    "amplituda_kepy": 1.0,
-   "wysokosc_kepy": 0.5
+   "wysokosc_kepy": 0.34
   },
   {
    "id": "drzewo-iglaste-046",
@@ -3784,7 +3784,7 @@
    "przod": false,
    "kepa_wiatru": "drzewo-iglaste-039",
    "podstawa_wiatru": 5.41,
-   "faza_kepy": 0.094053,
+   "faza_kepy": 0.093824,
    "amplituda_kepy": 1.0,
    "wysokosc_kepy": 1.04
   },
@@ -3920,7 +3920,7 @@
    "przod": false,
    "kepa_wiatru": "drzewo-lisciaste-090",
    "podstawa_wiatru": 5.29,
-   "faza_kepy": 0.140111,
+   "faza_kepy": 0.140238,
    "amplituda_kepy": 1.0,
    "wysokosc_kepy": 0.31
   },
@@ -4022,7 +4022,7 @@
    "przod": false,
    "kepa_wiatru": "drzewo-iglaste-039",
    "podstawa_wiatru": 5.41,
-   "faza_kepy": 0.094053,
+   "faza_kepy": 0.093824,
    "amplituda_kepy": 1.0,
    "wysokosc_kepy": 1.04
   },
@@ -4100,16 +4100,16 @@
    "kategoria": "drzewo_iglaste",
    "miejsce": "las",
    "strona": 0,
-   "x": -0.3693,
-   "y": 4.94,
-   "kolejnosc": 342,
+   "x": -0.3594,
+   "y": 4.93,
+   "kolejnosc": 343,
    "chroniony": false,
    "przod": false,
    "kepa_wiatru": "drzewo-iglaste-050",
-   "podstawa_wiatru": 4.94,
-   "faza_kepy": 0.160704,
+   "podstawa_wiatru": 4.93,
+   "faza_kepy": 0.160454,
    "amplituda_kepy": 1.0,
-   "wysokosc_kepy": 0.76
+   "wysokosc_kepy": 0.94
   },
   {
    "id": "drzewo-iglaste-051",
@@ -4117,16 +4117,16 @@
    "kategoria": "drzewo_iglaste",
    "miejsce": "las",
    "strona": 0,
-   "x": -0.6033,
-   "y": 5.21,
-   "kolejnosc": 315,
+   "x": -0.3594,
+   "y": 4.93,
+   "kolejnosc": 343,
    "chroniony": false,
    "przod": false,
    "kepa_wiatru": "drzewo-iglaste-050",
-   "podstawa_wiatru": 4.94,
-   "faza_kepy": 0.160704,
+   "podstawa_wiatru": 4.93,
+   "faza_kepy": 0.160454,
    "amplituda_kepy": 1.0,
-   "wysokosc_kepy": 0.76
+   "wysokosc_kepy": 0.94
   },
   {
    "id": "drzewo-iglaste-052",
@@ -4134,16 +4134,16 @@
    "kategoria": "drzewo_iglaste",
    "miejsce": "las",
    "strona": 0,
-   "x": -1.0873,
-   "y": 5.23,
-   "kolejnosc": 313,
+   "x": -0.9737,
+   "y": 5.05,
+   "kolejnosc": 331,
    "chroniony": false,
    "przod": false,
    "kepa_wiatru": "drzewo-iglaste-052",
-   "podstawa_wiatru": 5.1,
-   "faza_kepy": 0.104128,
+   "podstawa_wiatru": 5.05,
+   "faza_kepy": 0.107689,
    "amplituda_kepy": 1.0,
-   "wysokosc_kepy": 0.57
+   "wysokosc_kepy": 0.63
   },
   {
    "id": "drzewo-lisciaste-097",
@@ -4202,16 +4202,16 @@
    "kategoria": "drzewo_iglaste",
    "miejsce": "las",
    "strona": 0,
-   "x": -1.0465,
-   "y": 5.1,
-   "kolejnosc": 326,
+   "x": -0.9737,
+   "y": 5.05,
+   "kolejnosc": 331,
    "chroniony": false,
    "przod": false,
    "kepa_wiatru": "drzewo-iglaste-052",
-   "podstawa_wiatru": 5.1,
-   "faza_kepy": 0.104128,
+   "podstawa_wiatru": 5.05,
+   "faza_kepy": 0.107689,
    "amplituda_kepy": 1.0,
-   "wysokosc_kepy": 0.57
+   "wysokosc_kepy": 0.63
   },
   {
    "id": "drzewo-lisciaste-101",
@@ -6480,16 +6480,16 @@
    "kategoria": "drzewo_lisciaste",
    "miejsce": "las",
    "strona": 0,
-   "x": 3.9621,
-   "y": 2.06,
-   "kolejnosc": 630,
+   "x": 4.1752,
+   "y": 1.59,
+   "kolejnosc": 677,
    "chroniony": false,
    "przod": false,
    "kepa_wiatru": "drzewo-iglaste-086",
-   "podstawa_wiatru": 1.32,
-   "faza_kepy": 0.425303,
+   "podstawa_wiatru": 1.59,
+   "faza_kepy": 0.460667,
    "amplituda_kepy": 1.0,
-   "wysokosc_kepy": 1.12
+   "wysokosc_kepy": 0.86
   },
   {
    "id": "drzewo-lisciaste-199",
@@ -6514,16 +6514,16 @@
    "kategoria": "drzewo_iglaste",
    "miejsce": "las",
    "strona": 0,
-   "x": 4.3092,
-   "y": 1.53,
-   "kolejnosc": 683,
+   "x": 4.1752,
+   "y": 1.59,
+   "kolejnosc": 677,
    "chroniony": false,
    "przod": false,
    "kepa_wiatru": "drzewo-iglaste-086",
-   "podstawa_wiatru": 1.32,
-   "faza_kepy": 0.425303,
+   "podstawa_wiatru": 1.59,
+   "faza_kepy": 0.460667,
    "amplituda_kepy": 1.0,
-   "wysokosc_kepy": 1.12
+   "wysokosc_kepy": 0.86
   },
   {
    "id": "drzewo-lisciaste-200",
@@ -6599,16 +6599,16 @@
    "kategoria": "drzewo_iglaste",
    "miejsce": "las",
    "strona": 0,
-   "x": 4.2401,
-   "y": 1.54,
-   "kolejnosc": 682,
+   "x": 4.1752,
+   "y": 1.59,
+   "kolejnosc": 677,
    "chroniony": false,
    "przod": false,
    "kepa_wiatru": "drzewo-iglaste-086",
-   "podstawa_wiatru": 1.32,
-   "faza_kepy": 0.425303,
+   "podstawa_wiatru": 1.59,
+   "faza_kepy": 0.460667,
    "amplituda_kepy": 1.0,
-   "wysokosc_kepy": 1.12
+   "wysokosc_kepy": 0.86
   },
   {
    "id": "drzewo-lisciaste-202",
@@ -6718,11 +6718,11 @@
    "kolejnosc": 704,
    "chroniony": false,
    "przod": false,
-   "kepa_wiatru": "drzewo-iglaste-086",
+   "kepa_wiatru": "drzewo-lisciaste-207",
    "podstawa_wiatru": 1.32,
-   "faza_kepy": 0.425303,
+   "faza_kepy": 0.425665,
    "amplituda_kepy": 1.0,
-   "wysokosc_kepy": 1.12
+   "wysokosc_kepy": 0.73
   },
   {
    "id": "drzewo-iglaste-090",
@@ -13743,7 +13743,7 @@
   ],
   "drzewa": [
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": -4.882,
     "y": 8.043,
     "skala": 1.124,
@@ -13761,7 +13761,7 @@
     "kolejnosc": 235
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -3.813,
     "y": 8.01,
     "skala": 1.201,
@@ -13770,7 +13770,7 @@
     "kolejnosc": 235
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -3.407,
     "y": 8.066,
     "skala": 1.106,
@@ -13779,7 +13779,7 @@
     "kolejnosc": 229
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -3.039,
     "y": 8.068,
     "skala": 1.053,
@@ -13788,7 +13788,7 @@
     "kolejnosc": 229
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -2.637,
     "y": 8.097,
     "skala": 1.137,
@@ -13797,7 +13797,7 @@
     "kolejnosc": 226
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": -2.235,
     "y": 8.015,
     "skala": 1.171,
@@ -13806,7 +13806,7 @@
     "kolejnosc": 234
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": -1.618,
     "y": 8.052,
     "skala": 1.23,
@@ -13815,7 +13815,7 @@
     "kolejnosc": 231
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -1.238,
     "y": 8.082,
     "skala": 1.19,
@@ -13851,7 +13851,7 @@
     "kolejnosc": 231
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": 0.48,
     "y": 8.081,
     "skala": 1.069,
@@ -13860,7 +13860,7 @@
     "kolejnosc": 228
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": 1.033,
     "y": 8.113,
     "skala": 1.196,
@@ -13878,7 +13878,7 @@
     "kolejnosc": 232
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": 2.626,
     "y": 8.086,
     "skala": 1.147,
@@ -13887,7 +13887,7 @@
     "kolejnosc": 227
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": 2.998,
     "y": 8.047,
     "skala": 1.17,
@@ -13905,7 +13905,7 @@
     "kolejnosc": 235
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": 4.028,
     "y": 8.041,
     "skala": 1.233,
@@ -13923,7 +13923,7 @@
     "kolejnosc": 234
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -4.521,
     "y": 8.412,
     "skala": 1.107,
@@ -13932,7 +13932,7 @@
     "kolejnosc": -5
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -4.188,
     "y": 8.341,
     "skala": 1.051,
@@ -13950,7 +13950,7 @@
     "kolejnosc": -6
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": -3.261,
     "y": 8.341,
     "skala": 0.957,
@@ -13959,7 +13959,7 @@
     "kolejnosc": 2
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -2.87,
     "y": 8.406,
     "skala": 1.096,
@@ -13968,7 +13968,7 @@
     "kolejnosc": -5
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -2.371,
     "y": 8.305,
     "skala": 1.074,
@@ -13977,7 +13977,7 @@
     "kolejnosc": 6
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_050",
     "x": -2.013,
     "y": 8.342,
     "skala": 1.103,
@@ -14004,7 +14004,7 @@
     "kolejnosc": -3
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -0.681,
     "y": 8.31,
     "skala": 1.026,
@@ -14013,7 +14013,7 @@
     "kolejnosc": 5
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": -0.145,
     "y": 8.405,
     "skala": 0.977,
@@ -14022,7 +14022,7 @@
     "kolejnosc": -4
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": 0.317,
     "y": 8.353,
     "skala": 0.922,
@@ -14049,7 +14049,7 @@
     "kolejnosc": 5
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_050",
     "x": 2.53,
     "y": 8.384,
     "skala": 1.066,
@@ -14058,7 +14058,7 @@
     "kolejnosc": -2
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": 3.01,
     "y": 8.387,
     "skala": 1.072,
@@ -14076,7 +14076,7 @@
     "kolejnosc": -2
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": 3.793,
     "y": 8.343,
     "skala": 1.122,
@@ -14085,7 +14085,7 @@
     "kolejnosc": 2
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": 4.164,
     "y": 8.377,
     "skala": 1.046,
@@ -14094,7 +14094,7 @@
     "kolejnosc": -2
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": 4.714,
     "y": 8.327,
     "skala": 0.874,
@@ -14112,7 +14112,7 @@
     "kolejnosc": -25
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -4.385,
     "y": 8.717,
     "skala": 0.931,
@@ -14130,7 +14130,7 @@
     "kolejnosc": -34
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -3.477,
     "y": 8.669,
     "skala": 1.022,
@@ -14148,7 +14148,7 @@
     "kolejnosc": -25
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -2.588,
     "y": 8.661,
     "skala": 0.939,
@@ -14157,7 +14157,7 @@
     "kolejnosc": -30
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": -2.197,
     "y": 8.668,
     "skala": 1.134,
@@ -14175,7 +14175,7 @@
     "kolejnosc": -34
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": -1.377,
     "y": 8.692,
     "skala": 0.899,
@@ -14184,7 +14184,7 @@
     "kolejnosc": -33
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_050",
     "x": -0.745,
     "y": 8.645,
     "skala": 0.956,
@@ -14193,7 +14193,7 @@
     "kolejnosc": -28
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": -0.291,
     "y": 8.653,
     "skala": 1.002,
@@ -14238,7 +14238,7 @@
     "kolejnosc": -34
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": 2.326,
     "y": 8.631,
     "skala": 1.007,
@@ -14247,7 +14247,7 @@
     "kolejnosc": -27
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": 2.655,
     "y": 8.678,
     "skala": 0.979,
@@ -14283,7 +14283,7 @@
     "kolejnosc": -29
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": 4.359,
     "y": 8.619,
     "skala": 1.116,
@@ -14292,7 +14292,7 @@
     "kolejnosc": -26
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": -4.659,
     "y": 8.972,
     "skala": 0.879,
@@ -14310,7 +14310,7 @@
     "kolejnosc": -56
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": -3.646,
     "y": 8.982,
     "skala": 1.118,
@@ -14328,7 +14328,7 @@
     "kolejnosc": -55
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": -2.849,
     "y": 8.921,
     "skala": 1.138,
@@ -14364,7 +14364,7 @@
     "kolejnosc": -57
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": -1.027,
     "y": 8.985,
     "skala": 0.936,
@@ -14373,7 +14373,7 @@
     "kolejnosc": -62
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": -0.587,
     "y": 9.0,
     "skala": 1.085,
@@ -14391,7 +14391,7 @@
     "kolejnosc": -56
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": 0.225,
     "y": 9.009,
     "skala": 0.996,
@@ -14400,7 +14400,7 @@
     "kolejnosc": -65
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": 0.61,
     "y": 8.913,
     "skala": 0.921,
@@ -14409,7 +14409,7 @@
     "kolejnosc": -55
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": 1.569,
     "y": 9.014,
     "skala": 0.941,
@@ -14427,7 +14427,7 @@
     "kolejnosc": -59
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": 2.479,
     "y": 8.974,
     "skala": 1.055,
@@ -14436,7 +14436,7 @@
     "kolejnosc": -61
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": 2.974,
     "y": 8.946,
     "skala": 0.915,
@@ -14454,7 +14454,7 @@
     "kolejnosc": -66
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_050",
     "x": 3.828,
     "y": 9.011,
     "skala": 0.914,
@@ -14472,7 +14472,7 @@
     "kolejnosc": -58
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": 4.67,
     "y": 9.01,
     "skala": 0.852,
@@ -14481,7 +14481,7 @@
     "kolejnosc": -65
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -4.778,
     "y": 9.224,
     "skala": 0.92,
@@ -14490,7 +14490,7 @@
     "kolejnosc": -86
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": -4.471,
     "y": 9.208,
     "skala": 1.031,
@@ -14517,7 +14517,7 @@
     "kolejnosc": -91
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -2.97,
     "y": 9.26,
     "skala": 0.908,
@@ -14526,7 +14526,7 @@
     "kolejnosc": -90
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -2.672,
     "y": 9.247,
     "skala": 1.139,
@@ -14535,7 +14535,7 @@
     "kolejnosc": -89
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -2.235,
     "y": 9.241,
     "skala": 0.889,
@@ -14553,7 +14553,7 @@
     "kolejnosc": -93
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -1.182,
     "y": 9.258,
     "skala": 0.89,
@@ -14571,7 +14571,7 @@
     "kolejnosc": -96
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -0.478,
     "y": 9.215,
     "skala": 1.098,
@@ -14580,7 +14580,7 @@
     "kolejnosc": -86
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": 0.127,
     "y": 9.289,
     "skala": 0.919,
@@ -14598,7 +14598,7 @@
     "kolejnosc": -90
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": 1.267,
     "y": 9.248,
     "skala": 1.077,
@@ -14607,7 +14607,7 @@
     "kolejnosc": -89
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": 1.873,
     "y": 9.225,
     "skala": 0.955,
@@ -14616,7 +14616,7 @@
     "kolejnosc": -86
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": 2.154,
     "y": 9.215,
     "skala": 1.118,
@@ -14634,7 +14634,7 @@
     "kolejnosc": -92
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": 3.187,
     "y": 9.27,
     "skala": 1.15,
@@ -14643,7 +14643,7 @@
     "kolejnosc": -91
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": 3.566,
     "y": 9.201,
     "skala": 1.027,
@@ -14652,7 +14652,7 @@
     "kolejnosc": -84
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": 3.903,
     "y": 9.234,
     "skala": 1.128,
@@ -14661,7 +14661,7 @@
     "kolejnosc": -87
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": 4.4,
     "y": 9.239,
     "skala": 1.143,
@@ -14670,7 +14670,7 @@
     "kolejnosc": -88
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": -4.48,
     "y": 9.532,
     "skala": 0.9,
@@ -14679,7 +14679,7 @@
     "kolejnosc": -117
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": -4.084,
     "y": 9.6,
     "skala": 0.883,
@@ -14688,7 +14688,7 @@
     "kolejnosc": -124
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": -3.682,
     "y": 9.551,
     "skala": 1.081,
@@ -14715,7 +14715,7 @@
     "kolejnosc": -115
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -2.36,
     "y": 9.517,
     "skala": 0.917,
@@ -14724,7 +14724,7 @@
     "kolejnosc": -116
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -1.941,
     "y": 9.513,
     "skala": 0.92,
@@ -14733,7 +14733,7 @@
     "kolejnosc": -115
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": -1.524,
     "y": 9.562,
     "skala": 1.052,
@@ -14742,7 +14742,7 @@
     "kolejnosc": -120
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": -0.961,
     "y": 9.534,
     "skala": 1.04,
@@ -14751,7 +14751,7 @@
     "kolejnosc": -117
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": -0.677,
     "y": 9.592,
     "skala": 0.868,
@@ -14778,7 +14778,7 @@
     "kolejnosc": -119
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": 0.665,
     "y": 9.566,
     "skala": 1.144,
@@ -14787,7 +14787,7 @@
     "kolejnosc": -121
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": 1.641,
     "y": 9.574,
     "skala": 0.87,
@@ -14805,7 +14805,7 @@
     "kolejnosc": -120
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": 2.553,
     "y": 9.591,
     "skala": 1.04,
@@ -14814,7 +14814,7 @@
     "kolejnosc": -123
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": 2.797,
     "y": 9.523,
     "skala": 1.108,
@@ -14823,7 +14823,7 @@
     "kolejnosc": -116
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": 3.324,
     "y": 9.524,
     "skala": 0.867,
@@ -14832,7 +14832,7 @@
     "kolejnosc": -116
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": 3.85,
     "y": 9.521,
     "skala": 1.07,
@@ -14841,7 +14841,7 @@
     "kolejnosc": -116
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": 4.164,
     "y": 9.528,
     "skala": 0.956,
@@ -14850,7 +14850,7 @@
     "kolejnosc": -117
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": 4.675,
     "y": 9.515,
     "skala": 1.141,
@@ -14877,7 +14877,7 @@
     "kolejnosc": -153
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": -3.823,
     "y": 9.873,
     "skala": 0.889,
@@ -14886,7 +14886,7 @@
     "kolejnosc": -151
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": -3.382,
     "y": 9.86,
     "skala": 1.122,
@@ -14895,7 +14895,7 @@
     "kolejnosc": -150
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": -2.944,
     "y": 9.81,
     "skala": 1.117,
@@ -14904,7 +14904,7 @@
     "kolejnosc": -145
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -2.561,
     "y": 9.856,
     "skala": 1.147,
@@ -14913,7 +14913,7 @@
     "kolejnosc": -150
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": -2.225,
     "y": 9.809,
     "skala": 0.934,
@@ -14922,7 +14922,7 @@
     "kolejnosc": -145
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -1.65,
     "y": 9.827,
     "skala": 0.968,
@@ -14940,7 +14940,7 @@
     "kolejnosc": -152
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -0.846,
     "y": 9.827,
     "skala": 1.012,
@@ -14949,7 +14949,7 @@
     "kolejnosc": -147
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -0.321,
     "y": 9.867,
     "skala": 1.126,
@@ -14967,7 +14967,7 @@
     "kolejnosc": -147
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_050",
     "x": 0.538,
     "y": 9.856,
     "skala": 1.063,
@@ -14976,7 +14976,7 @@
     "kolejnosc": -150
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": 1.347,
     "y": 9.884,
     "skala": 0.97,
@@ -14994,7 +14994,7 @@
     "kolejnosc": -151
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": 2.336,
     "y": 9.916,
     "skala": 1.086,
@@ -15003,7 +15003,7 @@
     "kolejnosc": -156
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": 2.724,
     "y": 9.908,
     "skala": 1.045,
@@ -15012,7 +15012,7 @@
     "kolejnosc": -155
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": 3.234,
     "y": 9.829,
     "skala": 1.138,
@@ -15021,7 +15021,7 @@
     "kolejnosc": -147
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": 3.582,
     "y": 9.857,
     "skala": 1.042,
@@ -15039,7 +15039,7 @@
     "kolejnosc": -154
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": 4.553,
     "y": 9.888,
     "skala": 0.961,
@@ -15048,7 +15048,7 @@
     "kolejnosc": -153
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": -4.684,
     "y": 10.145,
     "skala": 1.099,
@@ -15057,7 +15057,7 @@
     "kolejnosc": -178
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -4.14,
     "y": 10.116,
     "skala": 0.898,
@@ -15075,7 +15075,7 @@
     "kolejnosc": -185
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": -3.174,
     "y": 10.129,
     "skala": 1.128,
@@ -15084,7 +15084,7 @@
     "kolejnosc": -177
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": -2.793,
     "y": 10.106,
     "skala": 0.922,
@@ -15093,7 +15093,7 @@
     "kolejnosc": -175
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": -2.493,
     "y": 10.15,
     "skala": 1.073,
@@ -15102,7 +15102,7 @@
     "kolejnosc": -179
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": -1.948,
     "y": 10.187,
     "skala": 1.072,
@@ -15111,7 +15111,7 @@
     "kolejnosc": -183
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -1.441,
     "y": 10.104,
     "skala": 1.062,
@@ -15120,7 +15120,7 @@
     "kolejnosc": -174
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": -1.052,
     "y": 10.185,
     "skala": 1.097,
@@ -15138,7 +15138,7 @@
     "kolejnosc": -180
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_050",
     "x": -0.252,
     "y": 10.1,
     "skala": 0.966,
@@ -15147,7 +15147,7 @@
     "kolejnosc": -174
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": 0.194,
     "y": 10.186,
     "skala": 1.059,
@@ -15156,7 +15156,7 @@
     "kolejnosc": -183
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": 0.668,
     "y": 10.198,
     "skala": 1.072,
@@ -15165,7 +15165,7 @@
     "kolejnosc": -184
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": 1.232,
     "y": 10.101,
     "skala": 1.101,
@@ -15183,7 +15183,7 @@
     "kolejnosc": -186
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": 1.957,
     "y": 10.107,
     "skala": 1.069,
@@ -15192,7 +15192,7 @@
     "kolejnosc": -175
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": 2.517,
     "y": 10.214,
     "skala": 0.955,
@@ -15201,7 +15201,7 @@
     "kolejnosc": -185
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": 2.988,
     "y": 10.181,
     "skala": 0.986,
@@ -15219,7 +15219,7 @@
     "kolejnosc": -185
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": 3.811,
     "y": 10.147,
     "skala": 0.988,
@@ -15228,7 +15228,7 @@
     "kolejnosc": -179
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": 4.141,
     "y": 10.137,
     "skala": 0.995,
@@ -15237,7 +15237,7 @@
     "kolejnosc": -178
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": 4.735,
     "y": 10.215,
     "skala": 1.141,
@@ -15246,7 +15246,7 @@
     "kolejnosc": -186
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -4.853,
     "y": 10.475,
     "skala": 1.115,
@@ -15255,7 +15255,7 @@
     "kolejnosc": -212
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -4.403,
     "y": 10.474,
     "skala": 1.038,
@@ -15273,7 +15273,7 @@
     "kolejnosc": -207
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": -3.584,
     "y": 10.453,
     "skala": 1.035,
@@ -15282,7 +15282,7 @@
     "kolejnosc": -209
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": -3.143,
     "y": 10.451,
     "skala": 0.854,
@@ -15291,7 +15291,7 @@
     "kolejnosc": -209
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": -2.672,
     "y": 10.464,
     "skala": 1.054,
@@ -15300,7 +15300,7 @@
     "kolejnosc": -210
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -2.098,
     "y": 10.495,
     "skala": 0.979,
@@ -15309,7 +15309,7 @@
     "kolejnosc": -214
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": -1.672,
     "y": 10.454,
     "skala": 1.031,
@@ -15318,7 +15318,7 @@
     "kolejnosc": -209
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": -1.199,
     "y": 10.43,
     "skala": 1.147,
@@ -15327,7 +15327,7 @@
     "kolejnosc": -207
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -0.809,
     "y": 10.428,
     "skala": 1.137,
@@ -15336,7 +15336,7 @@
     "kolejnosc": -207
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": -0.436,
     "y": 10.51,
     "skala": 0.875,
@@ -15363,7 +15363,7 @@
     "kolejnosc": -211
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": 0.937,
     "y": 10.426,
     "skala": 0.996,
@@ -15372,7 +15372,7 @@
     "kolejnosc": -207
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": 1.452,
     "y": 10.449,
     "skala": 0.872,
@@ -15381,7 +15381,7 @@
     "kolejnosc": -209
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": 1.811,
     "y": 10.467,
     "skala": 1.061,
@@ -15390,7 +15390,7 @@
     "kolejnosc": -211
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_050",
     "x": 2.333,
     "y": 10.495,
     "skala": 0.998,
@@ -15399,7 +15399,7 @@
     "kolejnosc": -214
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": 2.652,
     "y": 10.478,
     "skala": 1.139,
@@ -15417,7 +15417,7 @@
     "kolejnosc": -216
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": 3.664,
     "y": 10.488,
     "skala": 0.892,
@@ -15435,7 +15435,7 @@
     "kolejnosc": -211
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": 4.372,
     "y": 10.493,
     "skala": 0.986,
@@ -15444,7 +15444,7 @@
     "kolejnosc": -213
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_050",
     "x": -4.693,
     "y": 10.702,
     "skala": 1.005,
@@ -15453,7 +15453,7 @@
     "kolejnosc": -234
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -4.047,
     "y": 10.775,
     "skala": 1.087,
@@ -15462,7 +15462,7 @@
     "kolejnosc": -242
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -3.82,
     "y": 10.754,
     "skala": 1.141,
@@ -15471,7 +15471,7 @@
     "kolejnosc": -239
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": -3.313,
     "y": 10.741,
     "skala": 1.043,
@@ -15480,7 +15480,7 @@
     "kolejnosc": -238
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": -2.916,
     "y": 10.789,
     "skala": 0.891,
@@ -15489,7 +15489,7 @@
     "kolejnosc": -243
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -2.278,
     "y": 10.743,
     "skala": 1.127,
@@ -15498,7 +15498,7 @@
     "kolejnosc": -238
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -1.888,
     "y": 10.803,
     "skala": 1.095,
@@ -15507,7 +15507,7 @@
     "kolejnosc": -244
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": -1.563,
     "y": 10.766,
     "skala": 0.879,
@@ -15525,7 +15525,7 @@
     "kolejnosc": -238
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_050",
     "x": -0.547,
     "y": 10.819,
     "skala": 0.941,
@@ -15534,7 +15534,7 @@
     "kolejnosc": -246
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": -0.094,
     "y": 10.773,
     "skala": 1.035,
@@ -15561,7 +15561,7 @@
     "kolejnosc": -243
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": 1.253,
     "y": 10.736,
     "skala": 1.031,
@@ -15570,7 +15570,7 @@
     "kolejnosc": -238
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": 1.615,
     "y": 10.719,
     "skala": 0.889,
@@ -15579,7 +15579,7 @@
     "kolejnosc": -236
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": 2.053,
     "y": 10.786,
     "skala": 1.021,
@@ -15588,7 +15588,7 @@
     "kolejnosc": -243
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": 2.517,
     "y": 10.714,
     "skala": 1.019,
@@ -15606,7 +15606,7 @@
     "kolejnosc": -235
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": 3.356,
     "y": 10.782,
     "skala": 1.049,
@@ -15615,7 +15615,7 @@
     "kolejnosc": -242
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": 3.691,
     "y": 10.766,
     "skala": 1.1,
@@ -15624,7 +15624,7 @@
     "kolejnosc": -241
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": 4.289,
     "y": 10.738,
     "skala": 0.957,
@@ -15651,7 +15651,7 @@
     "kolejnosc": -272
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": -4.437,
     "y": 11.102,
     "skala": 0.98,
@@ -15660,7 +15660,7 @@
     "kolejnosc": -274
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -4.032,
     "y": 11.113,
     "skala": 0.951,
@@ -15669,7 +15669,7 @@
     "kolejnosc": -275
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": -3.566,
     "y": 11.029,
     "skala": 0.961,
@@ -15678,7 +15678,7 @@
     "kolejnosc": -267
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -3.095,
     "y": 11.099,
     "skala": 1.097,
@@ -15687,7 +15687,7 @@
     "kolejnosc": -274
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": -2.528,
     "y": 11.113,
     "skala": 1.08,
@@ -15696,7 +15696,7 @@
     "kolejnosc": -275
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -2.075,
     "y": 11.029,
     "skala": 0.958,
@@ -15705,7 +15705,7 @@
     "kolejnosc": -267
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": -1.702,
     "y": 11.096,
     "skala": 1.114,
@@ -15714,7 +15714,7 @@
     "kolejnosc": -274
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -1.239,
     "y": 11.033,
     "skala": 0.896,
@@ -15723,7 +15723,7 @@
     "kolejnosc": -267
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -0.844,
     "y": 11.037,
     "skala": 0.867,
@@ -15741,7 +15741,7 @@
     "kolejnosc": -273
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": 0.074,
     "y": 11.061,
     "skala": 1.135,
@@ -15759,7 +15759,7 @@
     "kolejnosc": -264
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": 0.926,
     "y": 11.084,
     "skala": 1.116,
@@ -15768,7 +15768,7 @@
     "kolejnosc": -272
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": 1.268,
     "y": 11.031,
     "skala": 0.989,
@@ -15777,7 +15777,7 @@
     "kolejnosc": -267
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": 1.753,
     "y": 11.034,
     "skala": 1.053,
@@ -15795,7 +15795,7 @@
     "kolejnosc": -268
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": 2.561,
     "y": 11.066,
     "skala": 0.904,
@@ -15804,7 +15804,7 @@
     "kolejnosc": -271
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": 2.999,
     "y": 11.1,
     "skala": 0.948,
@@ -15813,7 +15813,7 @@
     "kolejnosc": -274
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": 3.459,
     "y": 11.048,
     "skala": 1.04,
@@ -15840,7 +15840,7 @@
     "kolejnosc": -272
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -4.799,
     "y": -8.638,
     "skala": 1.146,
@@ -15849,7 +15849,7 @@
     "kolejnosc": 1700
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -4.329,
     "y": -8.564,
     "skala": 0.964,
@@ -15858,7 +15858,7 @@
     "kolejnosc": 1692
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": -4.025,
     "y": -8.562,
     "skala": 0.965,
@@ -15876,7 +15876,7 @@
     "kolejnosc": 1691
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -3.006,
     "y": -8.576,
     "skala": 0.854,
@@ -15885,7 +15885,7 @@
     "kolejnosc": 1694
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": -2.65,
     "y": -8.649,
     "skala": 1.147,
@@ -15894,7 +15894,7 @@
     "kolejnosc": 1701
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -2.268,
     "y": -8.55,
     "skala": 0.878,
@@ -15903,7 +15903,7 @@
     "kolejnosc": 1691
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -1.632,
     "y": -8.589,
     "skala": 1.099,
@@ -15912,7 +15912,7 @@
     "kolejnosc": 1695
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": -1.328,
     "y": -8.62,
     "skala": 1.067,
@@ -15921,7 +15921,7 @@
     "kolejnosc": 1698
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -0.784,
     "y": -8.556,
     "skala": 1.134,
@@ -15930,7 +15930,7 @@
     "kolejnosc": 1692
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -0.339,
     "y": -8.603,
     "skala": 1.004,
@@ -15939,7 +15939,7 @@
     "kolejnosc": 1696
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": 0.022,
     "y": -8.634,
     "skala": 1.094,
@@ -15948,7 +15948,7 @@
     "kolejnosc": 1699
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": 0.472,
     "y": -8.686,
     "skala": 0.997,
@@ -15957,7 +15957,7 @@
     "kolejnosc": 1705
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": 2.146,
     "y": -8.671,
     "skala": 0.957,
@@ -15966,7 +15966,7 @@
     "kolejnosc": 1703
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": 2.685,
     "y": -8.696,
     "skala": 0.932,
@@ -15975,7 +15975,7 @@
     "kolejnosc": 1706
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": 3.022,
     "y": -8.597,
     "skala": 0.971,
@@ -15993,7 +15993,7 @@
     "kolejnosc": 1700
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": 4.095,
     "y": -8.654,
     "skala": 0.939,
@@ -16002,7 +16002,7 @@
     "kolejnosc": 1701
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": 4.469,
     "y": -8.692,
     "skala": 1.077,
@@ -16011,7 +16011,7 @@
     "kolejnosc": 1705
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -4.518,
     "y": -8.918,
     "skala": 0.928,
@@ -16020,7 +16020,7 @@
     "kolejnosc": 1728
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -4.209,
     "y": -8.894,
     "skala": 0.981,
@@ -16029,7 +16029,7 @@
     "kolejnosc": 1725
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -3.68,
     "y": -8.943,
     "skala": 1.082,
@@ -16038,7 +16038,7 @@
     "kolejnosc": 1730
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": -3.155,
     "y": -8.978,
     "skala": 1.127,
@@ -16047,7 +16047,7 @@
     "kolejnosc": 1734
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -2.709,
     "y": -8.993,
     "skala": 0.89,
@@ -16056,7 +16056,7 @@
     "kolejnosc": 1735
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": -2.43,
     "y": -8.978,
     "skala": 1.036,
@@ -16074,7 +16074,7 @@
     "kolejnosc": 1734
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": -1.403,
     "y": -8.895,
     "skala": 0.905,
@@ -16092,7 +16092,7 @@
     "kolejnosc": 1729
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": -0.679,
     "y": -8.987,
     "skala": 1.132,
@@ -16101,7 +16101,7 @@
     "kolejnosc": 1735
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": -0.252,
     "y": -8.936,
     "skala": 1.002,
@@ -16119,7 +16119,7 @@
     "kolejnosc": 1724
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": 0.74,
     "y": -8.923,
     "skala": 0.894,
@@ -16155,7 +16155,7 @@
     "kolejnosc": 1723
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": 3.885,
     "y": -8.961,
     "skala": 1.038,
@@ -16164,7 +16164,7 @@
     "kolejnosc": 1732
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_050",
     "x": 4.292,
     "y": -8.943,
     "skala": 0.936,
@@ -16173,7 +16173,7 @@
     "kolejnosc": 1730
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": 4.634,
     "y": -8.955,
     "skala": 0.942,
@@ -16182,7 +16182,7 @@
     "kolejnosc": 1732
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -4.713,
     "y": -9.18,
     "skala": 1.115,
@@ -16200,7 +16200,7 @@
     "kolejnosc": 1760
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -3.874,
     "y": -9.174,
     "skala": 1.022,
@@ -16209,7 +16209,7 @@
     "kolejnosc": 1753
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_050",
     "x": -3.444,
     "y": -9.272,
     "skala": 0.875,
@@ -16218,7 +16218,7 @@
     "kolejnosc": 1763
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -3.15,
     "y": -9.186,
     "skala": 0.99,
@@ -16236,7 +16236,7 @@
     "kolejnosc": 1764
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -2.239,
     "y": -9.213,
     "skala": 1.109,
@@ -16245,7 +16245,7 @@
     "kolejnosc": 1757
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -1.83,
     "y": -9.215,
     "skala": 1.112,
@@ -16254,7 +16254,7 @@
     "kolejnosc": 1758
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": -1.173,
     "y": -9.247,
     "skala": 1.107,
@@ -16263,7 +16263,7 @@
     "kolejnosc": 1761
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -0.958,
     "y": -9.281,
     "skala": 0.893,
@@ -16317,7 +16317,7 @@
     "kolejnosc": 1759
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": -4.562,
     "y": -9.514,
     "skala": 1.099,
@@ -16344,7 +16344,7 @@
     "kolejnosc": 1784
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": -3.275,
     "y": -9.564,
     "skala": 1.104,
@@ -16362,7 +16362,7 @@
     "kolejnosc": 1788
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -2.313,
     "y": -9.477,
     "skala": 0.99,
@@ -16371,7 +16371,7 @@
     "kolejnosc": 1784
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": -1.87,
     "y": -9.451,
     "skala": 0.895,
@@ -16380,7 +16380,7 @@
     "kolejnosc": 1781
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": -1.609,
     "y": -9.453,
     "skala": 1.108,
@@ -16389,7 +16389,7 @@
     "kolejnosc": 1781
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -1.135,
     "y": -9.476,
     "skala": 0.955,
@@ -16407,7 +16407,7 @@
     "kolejnosc": 1781
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -0.122,
     "y": -9.549,
     "skala": 1.05,
@@ -16416,7 +16416,7 @@
     "kolejnosc": 1791
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": 3.797,
     "y": -9.572,
     "skala": 0.903,
@@ -16425,7 +16425,7 @@
     "kolejnosc": 1793
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": 4.16,
     "y": -9.495,
     "skala": 1.061,
@@ -16434,7 +16434,7 @@
     "kolejnosc": 1786
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": 4.547,
     "y": -9.472,
     "skala": 1.082,
@@ -16479,7 +16479,7 @@
     "kolejnosc": 1820
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -3.004,
     "y": -9.84,
     "skala": 1.113,
@@ -16488,7 +16488,7 @@
     "kolejnosc": 1820
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -2.7,
     "y": -9.842,
     "skala": 0.945,
@@ -16524,7 +16524,7 @@
     "kolejnosc": 1812
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": -0.789,
     "y": -9.806,
     "skala": 0.871,
@@ -16533,7 +16533,7 @@
     "kolejnosc": 1817
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -0.297,
     "y": -9.852,
     "skala": 1.14,
@@ -16542,7 +16542,7 @@
     "kolejnosc": 1821
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": 3.927,
     "y": -9.771,
     "skala": 1.086,
@@ -16551,7 +16551,7 @@
     "kolejnosc": 1813
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": 4.369,
     "y": -9.874,
     "skala": 0.896,
@@ -16560,7 +16560,7 @@
     "kolejnosc": 1823
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": -4.692,
     "y": -10.044,
     "skala": 0.942,
@@ -16578,7 +16578,7 @@
     "kolejnosc": 1856
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -3.586,
     "y": -10.07,
     "skala": 0.885,
@@ -16587,7 +16587,7 @@
     "kolejnosc": 1843
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": -3.315,
     "y": -10.08,
     "skala": 1.115,
@@ -16596,7 +16596,7 @@
     "kolejnosc": 1844
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -2.941,
     "y": -10.092,
     "skala": 0.993,
@@ -16623,7 +16623,7 @@
     "kolejnosc": 1853
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": -1.582,
     "y": -10.089,
     "skala": 0.981,
@@ -16632,7 +16632,7 @@
     "kolejnosc": 1845
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": -1.119,
     "y": -10.078,
     "skala": 1.093,
@@ -16641,7 +16641,7 @@
     "kolejnosc": 1844
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -0.688,
     "y": -10.071,
     "skala": 0.971,
@@ -16650,7 +16650,7 @@
     "kolejnosc": 1843
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -0.263,
     "y": -10.159,
     "skala": 1.128,
@@ -16686,7 +16686,7 @@
     "kolejnosc": 1848
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": 4.546,
     "y": -10.102,
     "skala": 0.89,
@@ -16704,7 +16704,7 @@
     "kolejnosc": 1882
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": -4.382,
     "y": -10.36,
     "skala": 1.15,
@@ -16731,7 +16731,7 @@
     "kolejnosc": 1885
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": -3.066,
     "y": -10.491,
     "skala": 0.98,
@@ -16740,7 +16740,7 @@
     "kolejnosc": 1885
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": -2.613,
     "y": -10.369,
     "skala": 0.912,
@@ -16749,7 +16749,7 @@
     "kolejnosc": 1873
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -2.08,
     "y": -10.36,
     "skala": 1.094,
@@ -16758,7 +16758,7 @@
     "kolejnosc": 1872
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": -1.844,
     "y": -10.37,
     "skala": 0.994,
@@ -16767,7 +16767,7 @@
     "kolejnosc": 1873
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -1.354,
     "y": -10.362,
     "skala": 0.91,
@@ -16776,7 +16776,7 @@
     "kolejnosc": 1872
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -0.73,
     "y": -10.439,
     "skala": 0.899,
@@ -16794,7 +16794,7 @@
     "kolejnosc": 1873
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": 0.089,
     "y": -10.403,
     "skala": 1.032,
@@ -16803,7 +16803,7 @@
     "kolejnosc": 1876
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": 0.422,
     "y": -10.476,
     "skala": 1.085,
@@ -16812,7 +16812,7 @@
     "kolejnosc": 1884
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": 4.036,
     "y": -10.498,
     "skala": 0.947,
@@ -16830,7 +16830,7 @@
     "kolejnosc": 1886
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -4.632,
     "y": -10.711,
     "skala": 0.857,
@@ -16839,7 +16839,7 @@
     "kolejnosc": 1907
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -4.127,
     "y": -10.696,
     "skala": 0.861,
@@ -16857,7 +16857,7 @@
     "kolejnosc": 1908
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -3.272,
     "y": -10.714,
     "skala": 0.955,
@@ -16875,7 +16875,7 @@
     "kolejnosc": 1910
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -2.417,
     "y": -10.645,
     "skala": 1.04,
@@ -16893,7 +16893,7 @@
     "kolejnosc": 1909
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -1.504,
     "y": -10.769,
     "skala": 0.973,
@@ -16920,7 +16920,7 @@
     "kolejnosc": 1908
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": -0.124,
     "y": -10.655,
     "skala": 0.986,
@@ -16929,7 +16929,7 @@
     "kolejnosc": 1902
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": 0.196,
     "y": -10.785,
     "skala": 1.074,
@@ -16938,7 +16938,7 @@
     "kolejnosc": 1914
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": 0.577,
     "y": -10.737,
     "skala": 0.892,
@@ -16947,7 +16947,7 @@
     "kolejnosc": 1910
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": 3.839,
     "y": -10.793,
     "skala": 1.046,
@@ -16956,7 +16956,7 @@
     "kolejnosc": 1915
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": 4.125,
     "y": -10.738,
     "skala": 0.966,
@@ -16974,7 +16974,7 @@
     "kolejnosc": 1901
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": -4.711,
     "y": -10.969,
     "skala": 0.924,
@@ -16983,7 +16983,7 @@
     "kolejnosc": 1933
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": -4.408,
     "y": -11.011,
     "skala": 1.023,
@@ -16992,7 +16992,7 @@
     "kolejnosc": 1937
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": -3.994,
     "y": -11.056,
     "skala": 1.032,
@@ -17010,7 +17010,7 @@
     "kolejnosc": 1935
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": -3.026,
     "y": -10.989,
     "skala": 0.948,
@@ -17019,7 +17019,7 @@
     "kolejnosc": 1935
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": -2.536,
     "y": -11.042,
     "skala": 0.904,
@@ -17028,7 +17028,7 @@
     "kolejnosc": 1940
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -2.104,
     "y": -10.986,
     "skala": 0.894,
@@ -17046,7 +17046,7 @@
     "kolejnosc": 1940
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -1.272,
     "y": -10.999,
     "skala": 0.952,
@@ -17055,7 +17055,7 @@
     "kolejnosc": 1936
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": -0.916,
     "y": -11.061,
     "skala": 1.069,
@@ -17064,7 +17064,7 @@
     "kolejnosc": 1942
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -0.464,
     "y": -10.959,
     "skala": 0.925,
@@ -17073,7 +17073,7 @@
     "kolejnosc": 1932
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -0.078,
     "y": -11.042,
     "skala": 1.018,
@@ -17082,7 +17082,7 @@
     "kolejnosc": 1940
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": 0.523,
     "y": -11.089,
     "skala": 1.14,
@@ -17091,7 +17091,7 @@
     "kolejnosc": 1945
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": 0.965,
     "y": -10.968,
     "skala": 0.916,
@@ -17100,7 +17100,7 @@
     "kolejnosc": 1933
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": 1.461,
     "y": -11.099,
     "skala": 1.132,
@@ -17109,7 +17109,7 @@
     "kolejnosc": 1946
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": 1.731,
     "y": -10.95,
     "skala": 0.872,
@@ -17118,7 +17118,7 @@
     "kolejnosc": 1931
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_050",
     "x": 2.22,
     "y": -10.989,
     "skala": 1.042,
@@ -17127,7 +17127,7 @@
     "kolejnosc": 1935
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": 2.606,
     "y": -11.073,
     "skala": 1.145,
@@ -17136,7 +17136,7 @@
     "kolejnosc": 1943
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": 3.227,
     "y": -11.092,
     "skala": 0.977,
@@ -17145,7 +17145,7 @@
     "kolejnosc": 1945
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": 3.552,
     "y": -11.071,
     "skala": 1.078,
@@ -17163,7 +17163,7 @@
     "kolejnosc": 1937
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": 4.486,
     "y": -11.074,
     "skala": 0.927,
@@ -17181,7 +17181,7 @@
     "kolejnosc": 1971
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_050",
     "x": -4.092,
     "y": -11.288,
     "skala": 0.944,
@@ -17190,7 +17190,7 @@
     "kolejnosc": 1965
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -3.639,
     "y": -11.271,
     "skala": 0.956,
@@ -17199,7 +17199,7 @@
     "kolejnosc": 1963
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": -3.333,
     "y": -11.339,
     "skala": 0.919,
@@ -17208,7 +17208,7 @@
     "kolejnosc": 1970
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": -2.934,
     "y": -11.326,
     "skala": 1.056,
@@ -17235,7 +17235,7 @@
     "kolejnosc": 1964
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_050",
     "x": -1.499,
     "y": -11.399,
     "skala": 0.9,
@@ -17244,7 +17244,7 @@
     "kolejnosc": 1976
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -1.027,
     "y": -11.365,
     "skala": 1.133,
@@ -17262,7 +17262,7 @@
     "kolejnosc": 1966
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -0.268,
     "y": -11.379,
     "skala": 0.983,
@@ -17280,7 +17280,7 @@
     "kolejnosc": 1966
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": 0.581,
     "y": -11.329,
     "skala": 1.008,
@@ -17289,7 +17289,7 @@
     "kolejnosc": 1969
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": 1.05,
     "y": -11.332,
     "skala": 1.032,
@@ -17298,7 +17298,7 @@
     "kolejnosc": 1969
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": 1.577,
     "y": -11.258,
     "skala": 0.955,
@@ -17307,7 +17307,7 @@
     "kolejnosc": 1962
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": 2.032,
     "y": -11.259,
     "skala": 1.014,
@@ -17316,7 +17316,7 @@
     "kolejnosc": 1962
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": 2.548,
     "y": -11.279,
     "skala": 1.052,
@@ -17325,7 +17325,7 @@
     "kolejnosc": 1964
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": 2.993,
     "y": -11.365,
     "skala": 1.027,
@@ -17334,7 +17334,7 @@
     "kolejnosc": 1972
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": 3.237,
     "y": -11.381,
     "skala": 0.865,
@@ -17343,7 +17343,7 @@
     "kolejnosc": 1974
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": 3.736,
     "y": -11.4,
     "skala": 0.953,
@@ -17352,7 +17352,7 @@
     "kolejnosc": 1976
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": 4.29,
     "y": -11.314,
     "skala": 0.854,
@@ -17361,7 +17361,7 @@
     "kolejnosc": 1967
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": 4.554,
     "y": -11.267,
     "skala": 1.146,
@@ -17379,7 +17379,7 @@
     "kolejnosc": 2004
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -4.361,
     "y": -11.562,
     "skala": 0.924,
@@ -17388,7 +17388,7 @@
     "kolejnosc": 1992
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": -3.889,
     "y": -11.674,
     "skala": 0.883,
@@ -17397,7 +17397,7 @@
     "kolejnosc": 2003
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": -3.401,
     "y": -11.596,
     "skala": 0.872,
@@ -17415,7 +17415,7 @@
     "kolejnosc": 1998
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": -2.632,
     "y": -11.672,
     "skala": 0.923,
@@ -17424,7 +17424,7 @@
     "kolejnosc": 2003
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": -2.253,
     "y": -11.642,
     "skala": 0.863,
@@ -17442,7 +17442,7 @@
     "kolejnosc": 1993
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": -1.225,
     "y": -11.587,
     "skala": 1.071,
@@ -17451,7 +17451,7 @@
     "kolejnosc": 1995
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -0.855,
     "y": -11.596,
     "skala": 0.924,
@@ -17460,7 +17460,7 @@
     "kolejnosc": 1996
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": -0.489,
     "y": -11.586,
     "skala": 1.04,
@@ -17469,7 +17469,7 @@
     "kolejnosc": 1995
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -0.016,
     "y": -11.66,
     "skala": 1.134,
@@ -17478,7 +17478,7 @@
     "kolejnosc": 2002
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": 0.468,
     "y": -11.605,
     "skala": 0.857,
@@ -17505,7 +17505,7 @@
     "kolejnosc": 2003
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": 1.747,
     "y": -11.669,
     "skala": 0.894,
@@ -17532,7 +17532,7 @@
     "kolejnosc": 1993
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": 3.073,
     "y": -11.559,
     "skala": 1.128,
@@ -17541,7 +17541,7 @@
     "kolejnosc": 1992
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": 3.514,
     "y": -11.577,
     "skala": 0.92,
@@ -17559,7 +17559,7 @@
     "kolejnosc": 1991
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": 4.339,
     "y": -11.687,
     "skala": 1.144,
@@ -17568,7 +17568,7 @@
     "kolejnosc": 2005
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -4.471,
     "y": -11.988,
     "skala": 1.026,
@@ -17577,7 +17577,7 @@
     "kolejnosc": 2035
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -4.223,
     "y": -11.963,
     "skala": 0.946,
@@ -17613,7 +17613,7 @@
     "kolejnosc": 2024
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": -2.355,
     "y": -11.955,
     "skala": 1.147,
@@ -17622,7 +17622,7 @@
     "kolejnosc": 2032
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": -2.039,
     "y": -11.998,
     "skala": 0.962,
@@ -17640,7 +17640,7 @@
     "kolejnosc": 2034
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": -1.084,
     "y": -11.951,
     "skala": 1.053,
@@ -17658,7 +17658,7 @@
     "kolejnosc": 2035
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": -0.247,
     "y": -11.894,
     "skala": 1.101,
@@ -17685,7 +17685,7 @@
     "kolejnosc": 2026
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": 1.083,
     "y": -11.906,
     "skala": 1.013,
@@ -17694,7 +17694,7 @@
     "kolejnosc": 2027
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_052",
     "x": 1.572,
     "y": -11.992,
     "skala": 1.0,
@@ -17703,7 +17703,7 @@
     "kolejnosc": 2035
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": 1.897,
     "y": -11.962,
     "skala": 0.873,
@@ -17712,7 +17712,7 @@
     "kolejnosc": 2032
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_07",
     "x": 2.349,
     "y": -11.909,
     "skala": 0.874,
@@ -17721,7 +17721,7 @@
     "kolejnosc": 2027
    },
    {
-    "sprite": "swierk_07",
+    "sprite": "swierk_050",
     "x": 2.788,
     "y": -11.865,
     "skala": 1.046,
@@ -17730,7 +17730,7 @@
     "kolejnosc": 2022
    },
    {
-    "sprite": "swierk_04",
+    "sprite": "swierk_086",
     "x": 3.433,
     "y": -11.997,
     "skala": 1.022,
@@ -17757,7 +17757,7 @@
     "kolejnosc": 2035
    },
    {
-    "sprite": "swierk_01",
+    "sprite": "swierk_04",
     "x": 4.62,
     "y": -11.858,
     "skala": 0.857,
@@ -17878,6 +17878,9 @@
   "jablon_02",
   "drzewo_lisciaste_01",
   "drzewo_lisciaste_02",
-  "drzewo_lisciaste_03"
+  "drzewo_lisciaste_03",
+  "swierk_086",
+  "swierk_050",
+  "swierk_052"
  ]
 }

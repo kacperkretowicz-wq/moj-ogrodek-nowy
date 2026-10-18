@@ -1,0 +1,73 @@
+{
+ "drzewo-iglaste-086": {
+  "grabcut_texele": 24794,
+  "aa_texele": 601,
+  "texele": 25395,
+  "wlasciciele_w_masce_przed": {
+   "podloze": 302,
+   "drzewo-lisciaste-198": 2338,
+   "drzewo-iglaste-086": 8535,
+   "drzewo-iglaste-089": 13001,
+   "drzewo-lisciaste-207": 1219
+  },
+  "segmenty_poza_maska_do_podloza": 4817,
+  "podstawa": [
+   887.52,
+   677
+  ],
+  "dawcy": [
+   "drzewo-lisciaste-207"
+  ]
+ },
+ "drzewo-iglaste-050": {
+  "grabcut_texele": 29312,
+  "aa_texele": 879,
+  "texele": 30191,
+  "wlasciciele_w_masce_przed": {
+   "podloze": 350,
+   "drzewo-lisciaste-082": 3071,
+   "drzewo-lisciaste-090": 229,
+   "drzewo-iglaste-050": 19374,
+   "drzewo-iglaste-051": 6795,
+   "drzewo-lisciaste-107": 356,
+   "drzewo-lisciaste-115": 16
+  },
+  "segmenty_poza_maska_do_podloza": 1004,
+  "podstawa": [
+   434.06,
+   343
+  ],
+  "dawcy": [
+   "drzewo-lisciaste-082",
+   "drzewo-lisciaste-090",
+   "drzewo-lisciaste-107",
+   "drzewo-lisciaste-115"
+  ]
+ },
+ "drzewo-iglaste-052": {
+  "grabcut_texele": 13465,
+  "aa_texele": 437,
+  "texele": 13902,
+  "wlasciciele_w_masce_przed": {
+   "podloze": 148,
+   "drzewo-lisciaste-090": 94,
+   "drzewo-iglaste-048": 62,
+   "drzewo-iglaste-052": 4698,
+   "drzewo-iglaste-053": 7781,
+   "drzewo-lisciaste-104": 276,
+   "drzewo-lisciaste-107": 843
+  },
+  "segmenty_poza_maska_do_podloza": 1240,
+  "podstawa": [
+   372.63,
+   331
+  ],
+  "dawcy": [
+   "drzewo-iglaste-048",
+   "drzewo-lisciaste-090",
+   "drzewo-lisciaste-104",
+   "drzewo-lisciaste-107",
+   "drzewo-lisciaste-114"
+  ]
+ }
+}

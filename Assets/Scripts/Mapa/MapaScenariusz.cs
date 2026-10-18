@@ -89,6 +89,9 @@ namespace Ember.Mapa
         IEnumerator Start()
         {
             czasStartu = Time.realtimeSinceStartup;
+            // -mapaPlayDir: nowy katalog kadrów, bez nadpisywania wcześniejszych dowodów.
+            var argumentyKatalogu = System.Environment.GetCommandLineArgs();
+            for (int i = 0; i + 1 < argumentyKatalogu.Length; i++) if (argumentyKatalogu[i] == "-mapaPlayDir") katalog = argumentyKatalogu[i + 1];
             Directory.CreateDirectory(katalog);
             float limit = Time.realtimeSinceStartup + 40f;
             while ((!MapaGra.Instancja || !MapaGra.Instancja.Gotowa) && Time.realtimeSinceStartup < limit) yield return null;
@@ -129,7 +132,9 @@ namespace Ember.Mapa
             for (int i = 0; i < 6; i++)
                 Sprawdz(gra.Rabata(i).LiczbaPopowRoslin == 0 && !gra.Rabata(i).PopRoslinTrwa,
                     "Pusta rabata " + i + " nie odtwarza pozornego sadzenia przy starcie");
-            Sprawdz(gra.WskazanyCel == "rabata-0", "Kronika wskazuje pierwsza pusta rabate bez dodatkowej instrukcji");
+            Sprawdz(g.state.plants[1].species == NativeGarden.TutorialGiftSpecies && gra.WskazanyCel == "rabata-1",
+                "Kronika wskazuje najpierw stokrotke (prezent 25 s), nie roze 5 h: " + gra.WskazanyCel);
+            SprawdzRegulePodlewania(g);
 
             // Sprawdzamy dane faktycznie wyslane do GPU, takze po przygaszeniu miejsc.
             var koloryKep = new Dictionary<string, Color32>();
@@ -191,6 +196,10 @@ namespace Ember.Mapa
                 && gra.WykonaneAkcje == akcjePrzedSadzeniem + 1 && !g.IsWorking
                 && g.state.coins == monetyPoSadzeniu && g.state.plants[1].moisture == wilgotnoscPoSadzeniu,
                 "Dwa tapy kamery sadza, a 10 szybkich tapow przyjmuje tylko jedna akcje");
+            var zapisPrezentu = new GardenSaveRepository(g.SaveProfilePath).Load();
+            Sprawdz(g.state.plants[1].gift && g.state.tutorialGift && zapisPrezentu != null && zapisPrezentu.tutorialGift && zapisPrezentu.plants[1].gift,
+                "Pierwsza stokrotka nowego profilu jest jednorazowym prezentem zapisanym od razu na dysku");
+            czasPrezentu = Time.time;
             yield return new WaitForSeconds(0.1f);
             Sprawdz(r1.LiczbaPopowRoslin == 1 && r1.SkalaPopuRosliny(0) > 1.02f,
                 "Pierwsze rzeczywiste sadzenie uruchamia jeden widoczny pop roslin");
@@ -267,6 +276,7 @@ namespace Ember.Mapa
                 && Mathf.Abs(r0.SkalaPopuRosliny(0) - 1f) < 0.001f, "Zbior jest jedna akcja i resetuje skale ukrytych roslin");
             Sprawdz(gra.WskazanyCel == "m01", "Po pierwszym zbiorze wskazanie prowadzi do Rabat 7-8");
             yield return new WaitForSeconds(1.2f);
+            yield return SprawdzSprzedaz(gra, g, cam);
 
             // Pusta rabata → „Posadź” (nasiona/monety jak w NativeGarden).
             if (!g.state.plants[0].planted)
@@ -498,6 +508,7 @@ namespace Ember.Mapa
             }
             Application.targetFrameRate = limitFps;
             QualitySettings.vSyncCount = vsync;
+            yield return AudytProporcji(gra, g, root, kam, cam);
 
             // Leśna polana pod zdjęciem (tabliczka 13, Rabaty 13–14). Pary kupowane po kolei tą samą ścieżką
             // co dotyk „Kup” (MapaGra.Kup); stopień 13 i monety ustawione w profilu walidacyjnym.
@@ -534,6 +545,8 @@ namespace Ember.Mapa
                 gra.ObsluzDotyk(r12.Srodek);
                 yield return null;
                 Sprawdz(g.SelectedBed == 12 && g.state.plants[12].planted, "Sadzenie na rabacie 13 (polana)");
+                Sprawdz(!g.state.plants[12].gift && g.state.tutorialGift,
+                    "Kolejne sadzenie po pierwszym zbiorze nie daje drugiego prezentu (" + g.state.plants[12].species + ")");
                 kam.PokazPunkt(m13.obszar.center, 2.6f);
                 yield return new WaitForSeconds(1.2f);
                 Kadr(cam, "13-polana-kupiona");
@@ -549,6 +562,9 @@ namespace Ember.Mapa
             var oferta05 = m05 ? m05.Nastepna : null;
             Sprawdz(m05 && gra.Kup(m05, out _), "Zakup budynku trafia do mapUnlocks");
             g.RefreshState();
+            float wiekPrezentu = czasPrezentu >= 0f ? Time.time - czasPrezentu : -1f;
+            Sprawdz(wiekPrezentu > 0f && wiekPrezentu < 120f && (g.state.plants[1].growth >= 1f || g.state.plants[1].cycles > 0),
+                $"Prezentowa stokrotka dojrzala zywym zegarem w {wiekPrezentu:F0} s od posadzenia (wzrost {g.state.plants[1].growth:F2}; zwykla: 15 min)");
             string sciezkaZapisu = g.SaveProfilePath;
             int zachowaneMonety = g.state.coins, zachowaneZbiory = g.state.harvests;
             g.enabled = false;
@@ -1372,6 +1388,226 @@ namespace Ember.Mapa
                 n.enabled = true;
             }
             Kadr(cam, "07b-npc-po-powitaniu");
+            yield return SprawdzObrotNpc(npc);
+        }
+
+        // Zwrot postaci: znak zmienia się w połowie, szerokość granic nie spada do „kreski”,
+        // stopy zostają na ziemi, a po obrocie postać patrzy w nową stronę (w obie strony).
+        IEnumerator SprawdzObrotNpc(MapaNpc[] npc)
+        {
+            foreach (var kierunek in new[] { 1, -1 })
+            {
+                // Zapis kadru PNG daje jedną długą klatkę: bez odstępu cały zwrot mieści się w jej deltaTime.
+                yield return null;
+                yield return null;
+                int n0 = npc.Length;
+                var szer0 = new float[n0]; var stopa0 = new float[n0];
+                var minSzer = new float[n0]; var maxStopa = new float[n0]; var minParam = new float[n0];
+                var obracal = new bool[n0];
+                for (int i = 0; i < n0; i++)
+                {
+                    var b = GraniceSprite(npc[i].Postac);
+                    szer0[i] = b.size.x; stopa0[i] = b.min.y; minSzer[i] = float.MaxValue; minParam[i] = 1f;
+                    npc[i].Przywitaj(npc[i].PozycjaPodstawy + Vector2.right * kierunek);
+                }
+                float koniec = Time.time + 0.45f;
+                while (Time.time < koniec)
+                {
+                    yield return null;
+                    for (int i = 0; i < n0; i++)
+                    {
+                        var b = GraniceSprite(npc[i].Postac);
+                        obracal[i] |= npc[i].Obraca;
+                        minSzer[i] = Mathf.Min(minSzer[i], b.size.x / Mathf.Max(0.0001f, szer0[i]));
+                        maxStopa[i] = Mathf.Max(maxStopa[i], Mathf.Abs(b.min.y - stopa0[i]));
+                        minParam[i] = Mathf.Min(minParam[i], npc[i].SzerokoscObrotu);
+                    }
+                }
+                for (int i = 0; i < n0; i++)
+                {
+                    var n = npc[i];
+                    Sprawdz(obracal[i] && n.KierunekPatrzenia == kierunek && !n.Obraca && minParam[i] >= MapaNpc.SzerokoscMinObrotu - 0.001f
+                            && minSzer[i] > 0.5f && maxStopa[i] < 0.004f,
+                        $"{n.wzor}: zwrot {(kierunek > 0 ? "w prawo" : "w lewo")} bez wąskiej pozy (min szerokość {minSzer[i]:F2}, parametr {minParam[i]:F2}, stopy ±{maxStopa[i] * 300f:F2} tekseli)");
+                }
+            }
+        }
+
+        static Bounds GraniceSprite(Transform t)
+        {
+            var r = t.GetComponentsInChildren<SpriteRenderer>();
+            var b = new Bounds(t.position, Vector3.zero);
+            bool pierwszy = true;
+            foreach (var x in r)
+            {
+                if (!x.sprite || !x.enabled) continue;
+                if (pierwszy) { b = x.bounds; pierwszy = false; } else b.Encapsulate(x.bounds);
+            }
+            return b;
+        }
+
+        float czasPrezentu = -1f;
+
+        // Audyt responsywności (PC, nie telefon): kadry Ogród / Mapa / maks. zbliżenie w kilku proporcjach
+        // i z symulowaną safe area; przyciski w ekranie i w safe area, rozmiary celów dotyku i tekstu w dp.
+        IEnumerator AudytProporcji(MapaGra gra, NativeGarden g, MapaRoot root, MapaKamera kam, Camera cam)
+        {
+            var konfig = new[] {
+                (w: 1080, h: 2340, nazwa: "1080x2340", bezp: (Rect?)null, dp: 2.625f),
+                (w: 1080, h: 1920, nazwa: "1080x1920", bezp: (Rect?)null, dp: 2.625f),
+                (w: 720, h: 1600, nazwa: "720x1600", bezp: (Rect?)null, dp: 2f),
+                (w: 1080, h: 2340, nazwa: "1080x2340-safe", bezp: (Rect?)new Rect(0f, 66f / 2340f, 1f, 1f - (66f + 132f) / 2340f), dp: 2.625f),
+            };
+            var stareEkran = ekran; int stareW = szerokosc, stareH = wysokosc;
+            var opis = new StringBuilder();
+            var rogi = new Vector3[4];
+            try
+            {
+                foreach (var k in konfig)
+                {
+                    var rt = new RenderTexture(k.w, k.h, 24, RenderTextureFormat.ARGB32);
+                    ekran = rt; szerokosc = k.w; wysokosc = k.h;
+                    cam.targetTexture = rt;
+                    NativeGarden.SafeAreaOverride = k.bezp;
+                    root.UstawBezpiecznyObszar(k.bezp);
+                    var safePx = k.bezp is Rect b ? new Rect(b.x * k.w, b.y * k.h, b.width * k.w, b.height * k.h) : new Rect(0, 0, k.w, k.h);
+                    kam.UstawOgrod(true);
+                    yield return new WaitForSeconds(0.5f);
+                    Canvas.ForceUpdateCanvases();
+                    int przyciski = 0, poza = 0; float minDp = float.MaxValue, minMapaDp = float.MaxValue; string najmniejszy = "";
+                    var male = new List<string>();
+                    foreach (var s in UnityEngine.UI.Selectable.allSelectablesArray)
+                    {
+                        if (!s || !s.isActiveAndEnabled || !s.interactable) continue;
+                        var grupa = s.GetComponentInParent<CanvasGroup>();
+                        if (grupa && grupa.alpha < 0.05f) continue;
+                        var kanwa = s.GetComponentInParent<Canvas>();
+                        if (!kanwa) continue;
+                        // Obszar trafienia: przycisk albo jego przezroczysta „Strefa dotyku”, jeśli większa.
+                        var strefa = s.transform.Find("Strefa dotyku") as RectTransform;
+                        (strefa ? strefa : (RectTransform)s.transform).GetWorldCorners(rogi);
+                        var kamK = kanwa.renderMode == RenderMode.ScreenSpaceOverlay ? null : kanwa.worldCamera;
+                        Vector2 a = RectTransformUtility.WorldToScreenPoint(kamK, rogi[0]), c = RectTransformUtility.WorldToScreenPoint(kamK, rogi[2]);
+                        var r = Rect.MinMaxRect(Mathf.Min(a.x, c.x), Mathf.Min(a.y, c.y), Mathf.Max(a.x, c.x), Mathf.Max(a.y, c.y));
+                        if (r.width < 1f || r.height < 1f) continue;
+                        przyciski++;
+                        bool wSafe = r.xMin >= safePx.xMin - 1f && r.yMin >= safePx.yMin - 1f && r.xMax <= safePx.xMax + 1f && r.yMax <= safePx.yMax + 1f;
+                        if (!wSafe) { poza++; male.Add(s.name + " poza safe area " + r); }
+                        float dpBok = Mathf.Min(r.width, r.height) / k.dp;
+                        if (dpBok < minDp) { minDp = dpBok; najmniejszy = s.name; }
+                        if (s.name == "Dymek" || s.name == "Przełącz kadr") minMapaDp = Mathf.Min(minMapaDp, dpBok);
+                        if (dpBok < 44f) male.Add($"{s.name} {dpBok:F0} dp");
+                    }
+                    float minTekst = float.MaxValue; string tekstMin = ""; int teksty = 0;
+                    foreach (var t in FindObjectsByType<UnityEngine.UI.Text>(FindObjectsSortMode.None))
+                    {
+                        if (!t.isActiveAndEnabled || string.IsNullOrWhiteSpace(t.text) || !t.canvas || t.color.a < 0.1f) continue;
+                        var grupa = t.GetComponentInParent<CanvasGroup>();
+                        if (grupa && grupa.alpha < 0.05f) continue;
+                        int rozmiar = t.resizeTextForBestFit ? t.cachedTextGenerator.fontSizeUsedForBestFit : t.fontSize;
+                        float dpT = rozmiar * t.canvas.scaleFactor / k.dp;
+                        if (dpT <= 0f) continue;
+                        teksty++;
+                        if (dpT < minTekst) { minTekst = dpT; tekstMin = t.name + ": " + t.text.Split('\n')[0]; }
+                    }
+                    Kadr(cam, "proporcje-" + k.nazwa + "-ogrod");
+                    kam.UstawMape(true);
+                    yield return new WaitForSeconds(0.4f);
+                    float hh = cam.orthographicSize, ww = hh * cam.aspect;
+                    var widok = new Rect(cam.transform.position.x - ww, cam.transform.position.y - hh, 2f * ww, 2f * hh);
+                    bool wGranicach = widok.xMin >= kam.granice.xMin - 0.01f && widok.xMax <= kam.granice.xMax + 0.01f
+                        && widok.yMin >= kam.granice.yMin - 0.01f && widok.yMax <= kam.granice.yMax + 0.01f;
+                    Kadr(cam, "proporcje-" + k.nazwa + "-mapa");
+                    kam.PokazPunkt(new Vector2(kam.ogrod.center.x, kam.ogrod.center.y), kam.najblizej);
+                    yield return new WaitForSeconds(0.6f);
+                    Kadr(cam, "proporcje-" + k.nazwa + "-zblizenie");
+                    string linia = $"{k.nazwa}: przyciski {przyciski}, poza ekranem/safe {poza}, najmniejszy cel {minDp:F0} dp ({najmniejszy}), "
+                        + $"tekstow {teksty}, najmniejszy tekst {minTekst:F1} dp ({tekstMin}), mapa {widok.width:F2}x{widok.height:F2} w granicach: {wGranicach}";
+                    opis.AppendLine(linia);
+                    foreach (var m in male) opis.AppendLine("   " + m);
+                    raport.AppendLine("proporcje " + linia);
+                    Sprawdz(przyciski > 0 && poza == 0, $"Proporcje {k.nazwa}: {przyciski} aktywnych przyciskow w ekranie i w safe area");
+                    Sprawdz(wGranicach, $"Proporcje {k.nazwa}: maksymalne oddalenie nie wychodzi poza pokryte tlo mapy");
+                    if (k.w == 1080)
+                        Sprawdz(minMapaDp >= 47.5f && minMapaDp < float.MaxValue, $"Proporcje {k.nazwa}: cele dotyku UI mapy (dymek, Mapa/Ogrod) maja >= 48 dp ({minMapaDp:F0} dp)");
+                    cam.targetTexture = stareEkran;
+                    rt.Release(); Destroy(rt);
+                }
+            }
+            finally
+            {
+                ekran = stareEkran; szerokosc = stareW; wysokosc = stareH;
+                cam.targetTexture = stareEkran;
+                NativeGarden.SafeAreaOverride = null;
+                root.UstawBezpiecznyObszar(null);
+                File.WriteAllText(Path.Combine(katalog, "proporcje.txt"), opis.ToString());
+            }
+            kam.UstawOgrod(true);
+            yield return new WaitForSeconds(0.4f);
+        }
+
+        // B1/B2: dla każdego gatunku podpowiedź „Podlej” od świeżego sadzenia nie przelewa ponad maksimum
+        // (chyba że ziemia jest sucha), a po odsączeniu nie wraca w pętli Podlej↔Odsącz.
+        void SprawdzRegulePodlewania(NativeGarden g)
+        {
+            int gatunki = 0;
+            var zle = new List<string>();
+            foreach (var wpis in g.speciesCatalog ? g.speciesCatalog.entries : new GardenSpeciesVisual[0])
+            {
+                var rule = wpis?.rule;
+                if (rule == null || rule.moistureMax <= 0f) continue;
+                gatunki++;
+                float m = (float)GardenCultivationRules.DefaultPlantMoisture;
+                for (int k = 0; k < 6; k++)
+                {
+                    if (!NativeGarden.NeedsWater(m, rule)) break;
+                    bool sucha = m < rule.moistureMin;
+                    m = Mathf.Min(100f, m + (float)GardenCultivationRules.WaterDose);
+                    if (m > rule.moistureMax && !sucha) zle.Add(rule.id + " przelanie z podpowiedzi");
+                }
+                if (NativeGarden.NeedsWater((float)GardenCultivationRules.DrainTarget(rule.moistureMax), rule)
+                    && GardenCultivationRules.DrainTarget(rule.moistureMax) + GardenCultivationRules.WaterDose > rule.moistureMax)
+                    zle.Add(rule.id + " petla Podlej-Odsacz");
+            }
+            Sprawdz(gatunki >= 20 && zle.Count == 0, $"Regula podlewania: {gatunki} gatunkow bez przelania z podpowiedzi i bez petli ({string.Join(", ", zle)})");
+        }
+
+        // Etap 4 T13: przy braku monet na Rabaty 7-8 wskazanie prowadzi przez prawdziwy Koszyk do „Sprzedaj plony”;
+        // sprzedaz idzie przez NativeGarden.SellInventory (jedna oplata, zapis), potem wskazanie wraca do m01.
+        IEnumerator SprawdzSprzedaz(MapaGra gra, NativeGarden g, Camera cam)
+        {
+            int monetyZapas = g.state.coins;
+            long wartosc = g.InventoryValue();
+            Sprawdz(wartosc > 0, "Po pierwszym zbiorze koszyk ma plony do sprzedazy (" + wartosc + " monet)");
+            if (wartosc <= 0) yield break;
+            g.state.coins = 10;
+            yield return null;
+            yield return null;
+            Sprawdz(gra.WskazanyCel == "koszyk" && gra.WskaznikUiWidoczny && gra.CelWskaznikaUi == (RectTransform)g.journal.basketButton.transform,
+                "Bez monet na Rabaty 7-8 wskazanie prowadzi do prawdziwego przycisku Koszyka: " + gra.WskazanyCel);
+            Kadr(cam, "06b-wskazanie-koszyka");
+            g.journal.basketButton.onClick.Invoke();
+            yield return null;
+            yield return null;
+            Sprawdz(g.sheet.activeSelf && g.sellButton.gameObject.activeInHierarchy && gra.WskazanyCel == "sprzedaj"
+                && gra.CelWskaznikaUi == (RectTransform)g.sellButton.transform, "W Koszyku wskazanie stoi nad „Sprzedaj plony”: " + gra.WskazanyCel);
+            Kadr(cam, "06c-wskazanie-sprzedazy");
+            int akcje = g.CompletedActions;
+            g.sellButton.onClick.Invoke();
+            g.sellButton.onClick.Invoke();
+            yield return null;
+            var zapis = new GardenSaveRepository(g.SaveProfilePath).Load();
+            Sprawdz(g.state.coins == 10 + wartosc && g.InventoryValue() == 0 && g.CompletedActions == akcje + 1
+                && zapis != null && zapis.coins == g.state.coins,
+                $"Prawdziwa sprzedaz w Koszyku: 10 → {g.state.coins} monet raz, zapis na dysku, drugi klik nic nie dodaje");
+            g.CloseSheet();
+            yield return null;
+            yield return null;
+            Sprawdz(g.state.coins < MapaGra.CenaPierwszejPary ? gra.WskazanyCel != "koszyk" : gra.WskazanyCel == "m01",
+                "Po sprzedazy wskazanie nie wraca do pustego Koszyka: " + gra.WskazanyCel);
+            Sprawdz(!gra.WskaznikUiWidoczny, "Etykieta sprzedazy znika po oproznieniu koszyka");
+            g.state.coins = Mathf.Max(g.state.coins, monetyZapas);
+            gra.ZglosAktywnosc();
         }
 
         void Koniec()

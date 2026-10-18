@@ -1,5 +1,12 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 18.10.2026 — mapa V8: walidacja zakończona, lokalny commit (bez pushu)
+
+- Gałąź `claude/mapa-wg-zdjecia` od `b5c0d80`. V8: podłoże odsłaniane ruchem (`buduj.odsloniecie()`), fizyczne sylwetki iglaków 086/050/052 (`sylwetki.py`, zamknięte kępy wiatru), las z 6 wzorców, obrót NPC bez wąskiej pozy, rdzeń T13 na mapie (jedna reguła podlewania, strzałka na stokrotkę-prezent 25 s, wskazanie sprzedaży, pomoc po bezczynności, Mądrość tylko za potrzebne podlanie, ukryte „+2 rabatki” na mapie), audyt proporcji i strefy dotyku ≥ 48 dp. NativeGarden nadal jedynym właścicielem ekonomii i zapisu.
+- Sprawdzone: offline 48/48 PASS, zasłony 4/5/0; Unity batchmode: EditMode 19/19, PlayMode 1/1 z 198 kontrolami PASS (0 FAIL), `Wszystko` 27 PNG i `DiagnostykaKep` — 0 MissingReference/NullReference/error CS. Budżet PC: Ogród 10,26 ms / max 76 draw, Mapa 14,69 ms / 128 draw — 4 bramki +15% PASS bez zmiany limitów.
+- Oględziny 1:1 póz dotyku vs V5: 086/050/052 bez obcego ruchu (0 px), czubek i pień 050/052 jadą z koroną. Ograniczenia: pas odsłonięcia 074 ciemniejszy, ale nadal widoczny przy płocie; krótkie nieruchome duchy obrysu 050/052/086 zostały. Grafika nie jest odebrana. Filmy 4×90 klatek; zwrot NPC przy powitaniu bez wąskiej pozy.
+- Nie testowano: telefon, haptyka, odsłuch, ASTC, build Android (nie powtarzany). Zastane 191 `.meta` W2, `ProjectVersion.txt` i 8 `shadow*.meta` poza commitem. Pełne wyniki: `Docs/Handoff/MAPA_NASTEPCA_2026-10-18_v8.md` (sekcja 5). Następne: T14 (stragan z Basią), po decyzjach właściciela T23 i T15.
+
 ## 18.10.2026 — stabilizacja mapy i efekty: walidacja zakończona, lokalny commit
 
 - Gałąź `claude/mapa-wg-zdjecia`, wejście `108c8de`; zabezpieczono 472 pliki wejściowych zmian. Unity6000.6.6f1 wyłącznie batchmode na worktree. Bez telefonu, sterowania Edytorem właściciela, nowych pakietów/pobrań i pushu.
@@ -20,7 +27,7 @@
 - Pełny, aktualny stan i kolejność: `Docs/Handoff/MAPA_NASTEPCA_2026-10-18_przerwana.md`. Chmury, błyski szkła, nowe drobne życie, panele/audio/haptyka nie zostały zapisane; pozostałe punkty2–4 do dokończenia po walidacji podstaw.
 
 > **Czytaj najpierw ten plik.** Aktualizuj go przy każdej zmianie statusu karty lub nowej decyzji właściciela.
-> Ostatnia aktualizacja: 18.10.2026 — końcowa walidacja mapy V7: 38 offline,19 EditMode i171 kontroli PlayMode PASS; build Android poprawny, bez pushu. Ograniczenia wycięć opisano jawnie.
+> Ostatnia aktualizacja: 18.10.2026 — walidacja mapy V8 (48 offline, 19 EditMode, 198 kontroli PlayMode PASS), lokalny commit bez pushu. Wcześniej: końcowa walidacja mapy V7: 38 offline,19 EditMode i171 kontroli PlayMode PASS; build Android poprawny, bez pushu. Ograniczenia wycięć opisano jawnie.
 
 ## 17.10.2026 (noc, 3) — Grafika mapy „jak topowe gry”: ostrość, wycięcia, ton, postacie, dotyk (Claude, `claude/mapa-wg-zdjecia`)
 

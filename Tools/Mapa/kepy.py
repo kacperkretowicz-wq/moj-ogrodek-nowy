@@ -18,11 +18,13 @@ MAX_SWIATLO = 32.0
 MAX_ROZMIAR = (180, 220)  # px zdjęcia, niezależnie od skali atlasu
 
 
-def grupuj(etykiety, obraz, meta, czyste=None):
+def grupuj(etykiety, obraz, meta, czyste=None, zamkniete=()):
     """Zwróć parametry po id obiektu. Wejścia 1x pozostają nietknięte.
 
     Etykieta k wskazuje meta[k-1]; obiekty z adnotacji i kamienie nie należą
     do grafu. Przerwy podłoża i styki samym narożnikiem nie łączą kęp.
+    `zamkniete`: listy etykiet zatwierdzonych fizycznych drzew (sylwetki.py) —
+    każda to jedna kępa, do której nie dołącza żaden inny segment.
     """
     if czyste is None:
         czyste = etykiety
@@ -47,6 +49,18 @@ def grupuj(etykiety, obraz, meta, czyste=None):
             i = parent[i]
         return i
 
+    zbior = {}
+    for zi, grupa in enumerate(zamkniete):
+        czlonkowie = sorted(k for k in grupa if k in aktywne)
+        for k in czlonkowie:
+            zbior[k] = zi
+        for k in czlonkowie[1:]:
+            ra, rb = root(czlonkowie[0]), root(k)
+            if ra != rb:
+                ba, bb = box[ra], box[rb]
+                parent[rb] = ra
+                box[ra] = (min(ba[0], bb[0]), min(ba[1], bb[1]), max(ba[2], bb[2]), max(ba[3], bb[3]))
+
     # Każda różna para pikseli 4-sąsiedztwa to jeden odcinek obwodu.
     pary = []
     for a, b in ((etykiety[:, :-1], etykiety[:, 1:]), (etykiety[:-1], etykiety[1:])):
@@ -65,6 +79,9 @@ def grupuj(etykiety, obraz, meta, czyste=None):
             continue
         # Trzciny na brzegu nie przyłączają się do korony drzewa nad wodą.
         if (meta[a - 1]['kategoria'] == 'trzcina') != (meta[b - 1]['kategoria'] == 'trzcina'):
+            continue
+        # Zatwierdzone drzewo jest zamknięte: ani nie przyjmuje, ani nie oddaje segmentów.
+        if zbior.get(a) != zbior.get(b):
             continue
         udzial = dlugosc / min(obwod[a], obwod[b])
         delta = barwa[a] - barwa[b]

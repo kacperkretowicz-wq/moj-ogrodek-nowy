@@ -1,0 +1,9 @@
+﻿id,miejsce,typ,powody,pominiety,status,proponowane_oddanie,udzial_podloza_brzeg,udzial_trawy_brzeg,udzial_drogi_brzeg,udzial_podloza,tekstura,sprite_atlasu
+most,wies,most,kolor_podloza,False,nieczyszczony_typ,0.0,0.286076,0.034811,0.251265,0.32197,Assets/Art/Mapa/Obiekty/mapa_obiekty_0.png,most
+drzewo-lisciaste-001,las,drzewo_lisciaste,kolor_podloza,False,oczyszczony,0.0,0.27414,0.27414,0.0,0.480597,Assets/Art/Mapa/Obiekty/mapa_obiekty_0.png,drzewo-lisciaste-001
+lawka-4,m04,lawka,kolor_podloza,False,oczyszczony,0.093134,0.179163,0.0,0.179163,0.280886,Assets/Art/Mapa/Obiekty/mapa_obiekty_0.png,lawka-4
+drzewo-lisciaste-147,las,drzewo_lisciaste,kolor_podloza,False,oczyszczony,0.187106,0.117023,0.116789,0.000233,0.303843,Assets/Art/Mapa/Obiekty/mapa_obiekty_0.png,drzewo-lisciaste-147
+drzewo-lisciaste-444,las,drzewo_lisciaste,kolor_podloza,False,oczyszczony,0.073471,0.108358,0.106969,0.001389,0.289323,Assets/Art/Mapa/Obiekty/mapa_obiekty_1.png,drzewo-lisciaste-444
+tab-13,m13,tabliczka,kolor_podloza,False,kopia_polany,,0.092515,0.0045,0.088235,0.370289,Assets/Art/Mapa/Polana/tabliczka_13.png,
+tab-4,m04,tabliczka,kolor_podloza,False,oczyszczony,0.120418,0.092515,0.0045,0.088235,0.387254,Assets/Art/Mapa/Obiekty/mapa_obiekty_1.png,tab-4
+drzewo-lisciaste-240,rdzen,drzewo_lisciaste,kolor_podloza,False,oczyszczony,0.0,0.043076,0.043076,0.0,0.266803,Assets/Art/Mapa/Obiekty/mapa_obiekty_0.png,drzewo-lisciaste-240

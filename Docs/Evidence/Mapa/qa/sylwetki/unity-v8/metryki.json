@@ -1,0 +1,441 @@
+{
+ "zrodla": {
+  "v5": "Logs/MapaKepy-v5",
+  "v8": "Logs/MapaKepy-v8-final"
+ },
+ "drzewa": {
+  "074": {
+   "wyrownanie_v5": {
+    "dx": 0,
+    "dy": 1,
+    "mediana_roznicy_base": 0.0
+   },
+   "pozy": {
+    "prawo": {
+     "V5": {
+      "odsloniete_px": 516,
+      "wiersze_pasow": 93,
+      "L_pasa": 159.6,
+      "L_kontekstu": 133.4,
+      "srednie_dL": 26.2,
+      "srednie_abs_dL": 35.1,
+      "wiersze_jasniejsze_o_25": 54
+     },
+     "V8": {
+      "odsloniete_px": 324,
+      "wiersze_pasow": 75,
+      "L_pasa": 142.7,
+      "L_kontekstu": 138.5,
+      "srednie_dL": 4.2,
+      "srednie_abs_dL": 21.8,
+      "wiersze_jasniejsze_o_25": 15
+     }
+    },
+    "lewo": {
+     "V5": {
+      "odsloniete_px": 1041,
+      "wiersze_pasow": 209,
+      "L_pasa": 157.6,
+      "L_kontekstu": 119.2,
+      "srednie_dL": 38.5,
+      "srednie_abs_dL": 46.8,
+      "wiersze_jasniejsze_o_25": 144
+     },
+     "V8": {
+      "odsloniete_px": 762,
+      "wiersze_pasow": 167,
+      "L_pasa": 135.5,
+      "L_kontekstu": 120.4,
+      "srednie_dL": 15.1,
+      "srednie_abs_dL": 27.8,
+      "wiersze_jasniejsze_o_25": 66
+     }
+    }
+   }
+  },
+  "086": {
+   "wyrownanie_v5": {
+    "dx": -100,
+    "dy": 0,
+    "mediana_roznicy_base": 2.0
+   },
+   "pozy": {
+    "prawo": {
+     "V5": {
+      "odsloniete_px": 658,
+      "wiersze_pasow": 173,
+      "L_pasa": 151.3,
+      "L_kontekstu": 160.1,
+      "srednie_dL": -8.7,
+      "srednie_abs_dL": 25.7,
+      "wiersze_jasniejsze_o_25": 25
+     },
+     "V8": {
+      "odsloniete_px": 255,
+      "wiersze_pasow": 64,
+      "L_pasa": 149.4,
+      "L_kontekstu": 129.5,
+      "srednie_dL": 19.9,
+      "srednie_abs_dL": 28.7,
+      "wiersze_jasniejsze_o_25": 21
+     },
+     "V8_obcy_ruch": {
+      "piksele": 0,
+      "skladowe": 0,
+      "najwieksza": 0
+     },
+     "V8_ruch_pasmami": {
+      "czubek (górne 15%)": {
+       "piksele": 1197,
+       "blad_przesunietej": 0.52,
+       "blad_nieruchomej": 66.95,
+       "jedzie_z_korona": true
+      },
+      "korona": {
+       "piksele": 21760,
+       "blad_przesunietej": 0.25,
+       "blad_nieruchomej": 31.13,
+       "jedzie_z_korona": true
+      },
+      "pień (dolne 15%)": {
+       "piksele": 1063,
+       "blad_przesunietej": 3.08,
+       "blad_nieruchomej": 33.89,
+       "jedzie_z_korona": true
+      }
+     },
+     "V8_duchy_obrysu": {
+      "piksele": 82,
+      "skladowe_od_3px": 12,
+      "najdluzsza": 16
+     },
+     "V5_duchy_obrysu": {
+      "piksele": 160,
+      "skladowe_od_3px": 15,
+      "najdluzsza": 53
+     }
+    },
+    "lewo": {
+     "V5": {
+      "odsloniete_px": 724,
+      "wiersze_pasow": 210,
+      "L_pasa": 132.4,
+      "L_kontekstu": 131.2,
+      "srednie_dL": 1.2,
+      "srednie_abs_dL": 21.0,
+      "wiersze_jasniejsze_o_25": 6
+     },
+     "V8": {
+      "odsloniete_px": 310,
+      "wiersze_pasow": 76,
+      "L_pasa": 142.4,
+      "L_kontekstu": 130.5,
+      "srednie_dL": 11.9,
+      "srednie_abs_dL": 26.2,
+      "wiersze_jasniejsze_o_25": 20
+     },
+     "V8_obcy_ruch": {
+      "piksele": 0,
+      "skladowe": 0,
+      "najwieksza": 0
+     },
+     "V8_ruch_pasmami": {
+      "czubek (górne 15%)": {
+       "piksele": 1197,
+       "blad_przesunietej": 1.35,
+       "blad_nieruchomej": 67.38,
+       "jedzie_z_korona": true
+      },
+      "korona": {
+       "piksele": 21760,
+       "blad_przesunietej": 0.83,
+       "blad_nieruchomej": 27.62,
+       "jedzie_z_korona": true
+      },
+      "pień (dolne 15%)": {
+       "piksele": 1063,
+       "blad_przesunietej": 12.34,
+       "blad_nieruchomej": 27.15,
+       "jedzie_z_korona": true
+      }
+     },
+     "V8_duchy_obrysu": {
+      "piksele": 85,
+      "skladowe_od_3px": 6,
+      "najdluzsza": 34
+     },
+     "V5_duchy_obrysu": {
+      "piksele": 79,
+      "skladowe_od_3px": 9,
+      "najdluzsza": 35
+     }
+    }
+   },
+   "maska": {
+    "plik": "Tools/Mapa/Sylwetki/drzewo-iglaste-086.png",
+    "texele": 25395,
+    "w_kadrze": 25395,
+    "ulamek_rzutu_px": [
+     -0.0,
+     0.0
+    ]
+   }
+  },
+  "051": {
+   "wyrownanie_v5": {
+    "dx": 3,
+    "dy": 49,
+    "mediana_roznicy_base": 1.0
+   },
+   "pozy": {
+    "prawo": {
+     "V5": {
+      "odsloniete_px": 503,
+      "wiersze_pasow": 117,
+      "L_pasa": 155.2,
+      "L_kontekstu": 119.4,
+      "srednie_dL": 35.8,
+      "srednie_abs_dL": 47.9,
+      "wiersze_jasniejsze_o_25": 86
+     },
+     "V8": {
+      "odsloniete_px": 456,
+      "wiersze_pasow": 96,
+      "L_pasa": 147.0,
+      "L_kontekstu": 135.1,
+      "srednie_dL": 11.9,
+      "srednie_abs_dL": 25.2,
+      "wiersze_jasniejsze_o_25": 27
+     },
+     "V8_obcy_ruch": {
+      "piksele": 0,
+      "skladowe": 0,
+      "najwieksza": 0
+     },
+     "V8_ruch_pasmami": {
+      "czubek (górne 15%)": {
+       "piksele": 1308,
+       "blad_przesunietej": 0.35,
+       "blad_nieruchomej": 41.13,
+       "jedzie_z_korona": true
+      },
+      "korona": {
+       "piksele": 25693,
+       "blad_przesunietej": 0.26,
+       "blad_nieruchomej": 31.34,
+       "jedzie_z_korona": true
+      },
+      "pień (dolne 15%)": {
+       "piksele": 1654,
+       "blad_przesunietej": 0.2,
+       "blad_nieruchomej": 26.24,
+       "jedzie_z_korona": true
+      }
+     },
+     "V8_duchy_obrysu": {
+      "piksele": 114,
+      "skladowe_od_3px": 9,
+      "najdluzsza": 25
+     },
+     "V5_duchy_obrysu": {
+      "piksele": 482,
+      "skladowe_od_3px": 17,
+      "najdluzsza": 82
+     }
+    },
+    "lewo": {
+     "V5": {
+      "odsloniete_px": 567,
+      "wiersze_pasow": 131,
+      "L_pasa": 140.7,
+      "L_kontekstu": 139.7,
+      "srednie_dL": 1.0,
+      "srednie_abs_dL": 38.3,
+      "wiersze_jasniejsze_o_25": 45
+     },
+     "V8": {
+      "odsloniete_px": 371,
+      "wiersze_pasow": 83,
+      "L_pasa": 169.2,
+      "L_kontekstu": 156.1,
+      "srednie_dL": 13.1,
+      "srednie_abs_dL": 26.7,
+      "wiersze_jasniejsze_o_25": 27
+     },
+     "V8_obcy_ruch": {
+      "piksele": 0,
+      "skladowe": 0,
+      "najwieksza": 0
+     },
+     "V8_ruch_pasmami": {
+      "czubek (górne 15%)": {
+       "piksele": 1308,
+       "blad_przesunietej": 0.91,
+       "blad_nieruchomej": 48.78,
+       "jedzie_z_korona": true
+      },
+      "korona": {
+       "piksele": 25693,
+       "blad_przesunietej": 1.31,
+       "blad_nieruchomej": 29.85,
+       "jedzie_z_korona": true
+      },
+      "pień (dolne 15%)": {
+       "piksele": 1654,
+       "blad_przesunietej": 3.35,
+       "blad_nieruchomej": 29.47,
+       "jedzie_z_korona": true
+      }
+     },
+     "V8_duchy_obrysu": {
+      "piksele": 24,
+      "skladowe_od_3px": 4,
+      "najdluzsza": 10
+     },
+     "V5_duchy_obrysu": {
+      "piksele": 148,
+      "skladowe_od_3px": 6,
+      "najdluzsza": 56
+     }
+    }
+   },
+   "maska": {
+    "plik": "Tools/Mapa/Sylwetki/drzewo-iglaste-050.png",
+    "texele": 30191,
+    "w_kadrze": 30191,
+    "ulamek_rzutu_px": [
+     -0.0,
+     -0.0
+    ]
+   }
+  },
+  "053": {
+   "wyrownanie_v5": {
+    "dx": -13,
+    "dy": 2,
+    "mediana_roznicy_base": 1.0
+   },
+   "pozy": {
+    "prawo": {
+     "V5": {
+      "odsloniete_px": 400,
+      "wiersze_pasow": 100,
+      "L_pasa": 157.2,
+      "L_kontekstu": 97.6,
+      "srednie_dL": 59.6,
+      "srednie_abs_dL": 60.0,
+      "wiersze_jasniejsze_o_25": 87
+     },
+     "V8": {
+      "odsloniete_px": 307,
+      "wiersze_pasow": 68,
+      "L_pasa": 109.3,
+      "L_kontekstu": 102.7,
+      "srednie_dL": 6.6,
+      "srednie_abs_dL": 24.4,
+      "wiersze_jasniejsze_o_25": 14
+     },
+     "V8_obcy_ruch": {
+      "piksele": 0,
+      "skladowe": 0,
+      "najwieksza": 0
+     },
+     "V8_ruch_pasmami": {
+      "czubek (górne 15%)": {
+       "piksele": 613,
+       "blad_przesunietej": 0.98,
+       "blad_nieruchomej": 58.29,
+       "jedzie_z_korona": true
+      },
+      "korona": {
+       "piksele": 11425,
+       "blad_przesunietej": 2.61,
+       "blad_nieruchomej": 32.68,
+       "jedzie_z_korona": true
+      },
+      "pień (dolne 15%)": {
+       "piksele": 819,
+       "blad_przesunietej": 8.82,
+       "blad_nieruchomej": 29.71,
+       "jedzie_z_korona": true
+      }
+     },
+     "V8_duchy_obrysu": {
+      "piksele": 36,
+      "skladowe_od_3px": 6,
+      "najdluzsza": 10
+     },
+     "V5_duchy_obrysu": {
+      "piksele": 192,
+      "skladowe_od_3px": 15,
+      "najdluzsza": 50
+     }
+    },
+    "lewo": {
+     "V5": {
+      "odsloniete_px": 279,
+      "wiersze_pasow": 74,
+      "L_pasa": 150.8,
+      "L_kontekstu": 147.6,
+      "srednie_dL": 3.2,
+      "srednie_abs_dL": 40.1,
+      "wiersze_jasniejsze_o_25": 27
+     },
+     "V8": {
+      "odsloniete_px": 243,
+      "wiersze_pasow": 56,
+      "L_pasa": 143.7,
+      "L_kontekstu": 125.8,
+      "srednie_dL": 18.0,
+      "srednie_abs_dL": 25.9,
+      "wiersze_jasniejsze_o_25": 22
+     },
+     "V8_obcy_ruch": {
+      "piksele": 0,
+      "skladowe": 0,
+      "najwieksza": 0
+     },
+     "V8_ruch_pasmami": {
+      "czubek (górne 15%)": {
+       "piksele": 613,
+       "blad_przesunietej": 1.75,
+       "blad_nieruchomej": 63.71,
+       "jedzie_z_korona": true
+      },
+      "korona": {
+       "piksele": 11425,
+       "blad_przesunietej": 1.95,
+       "blad_nieruchomej": 31.91,
+       "jedzie_z_korona": true
+      },
+      "pień (dolne 15%)": {
+       "piksele": 819,
+       "blad_przesunietej": 3.53,
+       "blad_nieruchomej": 30.61,
+       "jedzie_z_korona": true
+      }
+     },
+     "V8_duchy_obrysu": {
+      "piksele": 19,
+      "skladowe_od_3px": 2,
+      "najdluzsza": 12
+     },
+     "V5_duchy_obrysu": {
+      "piksele": 152,
+      "skladowe_od_3px": 11,
+      "najdluzsza": 64
+     }
+    }
+   },
+   "maska": {
+    "plik": "Tools/Mapa/Sylwetki/drzewo-iglaste-052.png",
+    "texele": 13902,
+    "w_kadrze": 13902,
+    "ulamek_rzutu_px": [
+     -0.0,
+     0.0
+    ]
+   }
+  }
+ }
+}

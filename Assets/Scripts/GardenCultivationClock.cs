@@ -121,7 +121,8 @@ public static class GardenCultivationClock
                 }
                 double rate = GardenCultivationRules.GrowthRate(plant.moisture, rule.moistureMin, rule.moistureMax, rule.sun, sample);
                 float before = plant.growth;
-                plant.growth = (float)GardenCultivationRules.GrowthAfterStep(before, rule.growMinutes, hours, rate);
+                // Jednorazowy prezent samouczka (T13) rośnie 25 s; zwykła roślina — czas gatunku.
+                plant.growth = (float)GardenCultivationRules.GrowthAfterStep(before, GardenCultivationRules.GrowMinutes(rule.growMinutes, plant.gift), hours, rate);
                 if (before < 1 && plant.growth >= 1) ready++;
             }
             time += GardenCultivationRules.StepMs;

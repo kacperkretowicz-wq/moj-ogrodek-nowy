@@ -16,6 +16,7 @@ from scipy import ndimage
 import wyciecia
 import kepy
 import sylwetka074
+import sylwetki
 from common import ART, OBRAZ, PPU, SCALE, WORK, ensure, load_json, load_ref, save_json, upscale
 
 PAGE = 4096
@@ -64,9 +65,60 @@ def push_pull(img, known):
     return filled
 
 
-def ground_layer(img, Lz, gmask):
+# Pas odsłaniany ruchem kępy (wiatr + dotyk ≤ ~7 tekseli 3x): pod brzegiem obiektu podłoże
+# kontynuuje to, co widać tuż obok niego (trawę, ścieżkę, płot za drzewem), a nie globalny ton klasy.
+ODSL_PIERSCIEN = 2    # teksele AA obrysu własnej kępy pomijane jako źródło (ciemny kontur nie wycieka)
+ODSL_MARGINES = 24    # zasięg kontekstu wokół kępy
+ODSL_PELNY = 6.0      # do tej odległości od kontekstu — sam kontekst
+ODSL_PRZEJSCIE = 10.0  # dalej łagodne przejście do wypełnienia klas
+ODSL_ROZMYCIE = 1.5   # bez pojedynczych ciemnych tekseli obrysów sąsiadów
+ODSL_OBRYS = 0        # graniczne teksele innych obiektów (± tyle dodatkowo) nie są kontekstem: bez wciągania ich AA
+ODSL_KRAWEDZ = 36     # górny/dolny pas zdjęcia zostaje przy wypełnieniu klas — las.py przedłuża z niego szew w las
+
+
+def grupy_etykiet(meta, wiatr):
+    """Etykieta k → numer grupy: segmenty jednej kępy wiatru ruszają się razem, więc tworzą jedną grupę."""
+    nazwy, grupy = {}, np.zeros(len(meta) + 1, np.int32)
+    for k, o in enumerate(meta, start=1):
+        klucz = wiatr.get(o['id'], {}).get('kepa_wiatru') or o['id']
+        grupy[k] = nazwy.setdefault(klucz, len(nazwy) + 1)
+    return grupy
+
+
+def odsloniecie(out, img, Lz, grupy):
+    """Pod każdą grupą: wypełnienie z widocznych pikseli wokół niej (podłoże i inne obiekty,
+    bez własnych segmentów i pierścienia AA), wygładzone; głębiej dotychczasowe `out`.
+    Zmienia wyłącznie piksele pod obiektami — statyczne złożenie zostaje równe zdjęciu."""
+    H, W = Lz.shape
+    G = grupy[Lz]
+    G[Lz == 0] = 0
+    imgf = img.astype(np.float32)
+    granica = cv2.morphologyEx(Lz.astype(np.float32), cv2.MORPH_GRADIENT, np.ones((3, 3), np.uint8)) > 0
+    obrysy = cv2.dilate(granica.astype(np.uint8), np.ones((2 * ODSL_OBRYS + 1,) * 2, np.uint8)).astype(bool) & (Lz > 0)
+    wiersze = np.arange(H, dtype=np.float32)
+    krawedz = np.clip((ODSL_KRAWEDZ - np.minimum(wiersze, H - 1 - wiersze)) / 12.0, 0, 1)
+    for g, sl in enumerate(ndimage.find_objects(G), start=1):
+        if sl is None:
+            continue
+        ys, xs = sl
+        y0, y1 = max(0, ys.start - ODSL_MARGINES), min(H, ys.stop + ODSL_MARGINES)
+        x0, x1 = max(0, xs.start - ODSL_MARGINES), min(W, xs.stop + ODSL_MARGINES)
+        m = G[y0:y1, x0:x1] == g
+        kontekst = ~m & (ndimage.distance_transform_edt(~m) > ODSL_PIERSCIEN) & ~obrysy[y0:y1, x0:x1]
+        if kontekst.sum() < 16:
+            continue
+        ciag = cv2.GaussianBlur(push_pull(imgf[y0:y1, x0:x1], kontekst), (0, 0), ODSL_ROZMYCIE)
+        d = ndimage.distance_transform_edt(~kontekst)
+        w = np.maximum(np.clip((d - ODSL_PELNY) / ODSL_PRZEJSCIE, 0, 1), krawedz[y0:y1, None])[..., None]
+        lok = out[y0:y1, x0:x1]
+        lok[m] = ((1 - w) * ciag + w * lok)[m]
+    return out
+
+
+def ground_layer(img, Lz, gmask, grupy=None):
     """Piksele podłoża ze zdjęcia; pod obiektami — gładka mieszanka klas
-    (trawa / ścieżka / woda) z tonem klasy i łagodną fakturą."""
+    (trawa / ścieżka / woda) z tonem klasy i łagodną fakturą, a przy brzegu
+    każdej kępy kontynuacja jej lokalnego otoczenia (`odsloniecie`)."""
     known = Lz == 0
     H, W = Lz.shape
     base = push_pull(img, known)
@@ -93,6 +145,9 @@ def ground_layer(img, Lz, gmask):
     d = ndimage.distance_transform_edt(~known).astype(np.float32)
     w = np.clip(d / 10.0, 0, 1)[..., None]
     out = (1 - w) * base + w * fill
+    if grupy is not None:
+        # Kolejność jak w dotychczasowym wyniku: najpierw zaokrąglenie wypełnienia klas.
+        out = odsloniecie(np.clip(out, 0, 255).astype(np.uint8).astype(np.float32), img, Lz, grupy)
     out[known] = img[known]
     return np.clip(out, 0, 255).astype(np.uint8)
 
@@ -133,7 +188,7 @@ def main():
     ensure(WORK)
     img = upscaled_image()
     L = np.load(WORK / 'etykiety.npy')
-    meta = sylwetka074.metadane(load_json(WORK / 'obiekty_seg.json'))
+    meta = sylwetki.metadane(sylwetka074.metadane(load_json(WORK / 'obiekty_seg.json')))
     gmask = np.load(WORK / 'podloze.npz')
     Lz = labels_2x(L)
     # Czyste wycięcia: trawa i droga doklejone do drzew, krzewów i płotów wracają do podłoża.
@@ -142,13 +197,13 @@ def main():
     # Etykiety po wycięciach w 1x (środek każdego bloku) — dla tras postaci (zycie.py: zasłonięcia).
     czyste = Lz[SCALE // 2::SCALE, SCALE // 2::SCALE][:L.shape[0], :L.shape[1]].astype(np.int32)
     np.save(WORK / 'etykiety_czyste.npy', czyste)
-    wiatr = kepy.grupuj(L, load_ref(), meta, czyste)
+    wiatr = kepy.grupuj(L, load_ref(), meta, czyste, sylwetki.zamkniete(meta))
     print('wiatr:', len(set(o['kepa_wiatru'] for o in wiatr.values())), 'kęp,', len(wiatr), 'segmentów')
     H, W = Lz.shape
 
     # Podłoże.
     gdir = ensure(ART / 'Podloze')
-    ground = ground_layer(img, Lz, gmask)
+    ground = ground_layer(img, Lz, gmask, grupy_etykiet(meta, wiatr))
     cv2.imwrite(str(gdir / 'mapa_podloze.png'), ground, [cv2.IMWRITE_PNG_COMPRESSION, 9])
 
     # Obiekty: wycinki z alfą. Otoczka 1 px podłoża z alfą 0.5 wygładza brzeg
@@ -175,6 +230,7 @@ def main():
         alpha[m | over] = 255
         alpha[halo] = 128
         sylwetka074.przytnij_alfe(alpha, o['id'], x0, y0)
+        sylwetki.przytnij_alfe(alpha, o['id'], x0, y0)
         rgba = np.dstack([img[y0:y1, x0:x1], alpha])
         rgba[alpha == 0, :3] = 0
         yy, xx = np.nonzero(alpha)

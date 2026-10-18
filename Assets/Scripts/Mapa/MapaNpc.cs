@@ -11,6 +11,8 @@ namespace Ember.Mapa
     // Chód (17.10.2026): trasa A* (schodki po pikselach) wygładzona metodą Chaikina, ruch po długości
     // łuku z płynnym ruszaniem i hamowaniem, obrót tylko przy wyraźnym ruchu w bok (bez migotania
     // lewo-prawo), spokojny krok zależny od prędkości i miękki cień pod stopami.
+    // Zwrot (18.10.2026): znak skali X zmienia się w połowie obrotu, a szerokość nie spada poniżej
+    // SzerokoscMinObrotu (bez 1–2 klatek „kreski”); lekkie uniesienie w obrocie, stopy na ziemi.
     public sealed class MapaNpc : MonoBehaviour
     {
         public string wzor;
@@ -19,6 +21,9 @@ namespace Ember.Mapa
         // Wysokość postaci w świecie (drzwi domu na zdjęciu mają ~0,2 j.).
         public float wysokosc = 0.26f;
         public float predkosc = 0.22f;
+        // Czas pełnego zwrotu (s) i najmniejsza szerokość postaci w jego połowie.
+        public float czasObrotu = 0.18f;
+        public const float SzerokoscMinObrotu = 0.58f;
         [TextArea] public string powitanie = "";
         public bool otwieraRozmowe;
 
@@ -43,12 +48,15 @@ namespace Ember.Mapa
         Transform lewaGrafika, prawaGrafika;
         Vector3 lewaPoz, prawaPoz;
         Quaternion lewaRot, prawaRot;
-        float ruchNog;
+        float ruchNog, stopaLokalna, szerokoscObrotu = 1f;
         public bool MaRuchNog => lewaGrafika && prawaGrafika;
         public float KatLewejNogi => lewaGrafika ? Mathf.DeltaAngle(0f, (Quaternion.Inverse(lewaRot) * lewaGrafika.localRotation).eulerAngles.z) : 0f;
         public float KatPrawejNogi => prawaGrafika ? Mathf.DeltaAngle(0f, (Quaternion.Inverse(prawaRot) * prawaGrafika.localRotation).eulerAngles.z) : 0f;
         public Vector2 PozycjaPodstawy => poz;
         public int KierunekPatrzenia => Postac ? (Postac.localScale.x < 0f ? -1 : 1) : 0;
+        // Szerokość względem bazowej (1 = bez obrotu) i czy postać jest w trakcie zwrotu.
+        public float SzerokoscObrotu => szerokoscObrotu;
+        public bool Obraca => Mathf.Abs(zwrot) < 0.999f;
         SpriteRenderer cien;
         static Sprite cienSprite;
 
@@ -112,6 +120,8 @@ namespace Ember.Mapa
             float h = Mathf.Max(0.01f, b.size.y);
             Postac.localScale = Vector3.one * (wysokosc / h);
             skala = Postac.localScale;
+            // Stopy względem pivota (świat przy skali lokalnej 1): skalowanie Y nie odrywa ich od ziemi.
+            stopaLokalna = b.min.y - Postac.position.y;
             // Animator nadal posiada kosci left/right-leg (Halina ma tam stale krzywe).
             // Ruch dodajemy na ich grafice, zachowujac sciezki i kanal Animatora.
             foreach (var t in Postac.GetComponentsInChildren<Transform>(true))
@@ -367,15 +377,23 @@ namespace Ember.Mapa
             // Obrót tylko przy wyraźnym ruchu w bok (6 cm przed siebie) — bez migotania na zakrętach.
             float dx = kierunekTrasy.x * 0.06f;
             if (Idzie && Mathf.Abs(dx) > 0.012f) zwrotCel = Mathf.Sign(dx);
-            zwrot = Mathf.MoveTowards(zwrot, zwrotCel, dt / 0.09f);
+            zwrot = Mathf.MoveTowards(zwrot, zwrotCel, dt * 2f / Mathf.Max(0.02f, czasObrotu));
+            // |zwrot| 1→0→1: szerokość 1 → min → 1, znak zmienia się w połowie (bez zerowej szerokości).
+            float u = Mathf.Abs(zwrot);
+            float gladko = u * u * (3f - 2f * u);
+            szerokoscObrotu = Mathf.Lerp(SzerokoscMinObrotu, 1f, gladko);
+            float znak = zwrot < 0f || (zwrot == 0f && zwrotCel < 0f) ? -1f : 1f;
+            float uniesienie = 1f + 0.035f * (1f - gladko);
             float k = predkosc > 0f ? v / predkosc : 0f;
             ruchNog = Mathf.MoveTowards(ruchNog, maChod ? 0f : k, dt * 6f);
             fazaKroku += dt * k * Mathf.PI * 2f * 1.7f;   // ~1,7 kroku na sekundę przy pełnej prędkości
             float krokS = Mathf.Abs(Mathf.Sin(fazaKroku));
             float podskok = krokS * wysokosc * 0.028f * k;
             float sp = 1f + (krokS - 0.5f) * 0.03f * k;  // lekkie rozciągnięcie w kroku
-            Postac.position = poz + Vector3.up * podskok;
-            Postac.localScale = new Vector3(Mathf.Abs(skala.x) * zwrot * (2f - sp), skala.y * sp, skala.z);
+            float skalaY = skala.y * sp * uniesienie;
+            // Stopy zostają w poz (+ krok): kompensujemy przesunięcie od skalowania wokół pivota.
+            Postac.position = poz + Vector3.up * (podskok + stopaLokalna * (skala.y - skalaY));
+            Postac.localScale = new Vector3(Mathf.Abs(skala.x) * znak * szerokoscObrotu * (2f - sp), skalaY, skala.z);
             Postac.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(fazaKroku) * 1.4f * k);
             int kol = MapaObiekt.Kolejnosc(poz.y, GoraMapy);
             if (grupa) grupa.sortingOrder = kol;

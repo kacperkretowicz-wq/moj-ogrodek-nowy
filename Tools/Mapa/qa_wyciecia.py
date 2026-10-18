@@ -32,6 +32,7 @@ import yaml
 import buduj
 import wyciecia
 import sylwetka074
+import sylwetki
 from common import ART, EVIDENCE, OBRAZ, ROOT, SCALE, TOOLS, WORK, load_json
 
 MAGENTA = (255, 0, 255)
@@ -197,7 +198,9 @@ def cleaning_decisions(labels, clean, metadata, decisions):
     czyszczenia. Kontroluje oddanie/przyjęcie pikseli; migrację między obiektami
     dopuszcza tylko w zatwierdzonej fizycznej sylwetce 074/075.
     """
-    if not sylwetka074.przyjecia_poprawne(labels, clean, metadata, SCALE):
+    # Migracje zatwierdzonych sylwetek 086/050/052 cofamy przed kontrolą reguły 074.
+    reszta = np.where(sylwetki.dozwolone(labels, clean, metadata, SCALE), labels, clean)
+    if not sylwetka074.przyjecia_poprawne(labels, reszta, metadata, SCALE):
         raise RuntimeError('Czyszczenie przeniosło piksele do innego obiektu zamiast do podłoża.')
     before = np.bincount(labels.ravel(), minlength=len(metadata) + 1)
     after = np.bincount(clean.ravel(), minlength=len(metadata) + 1)
@@ -251,6 +254,7 @@ def alpha_consistency(asset, clean, label, image):
     alpha[mask | over] = 255
     alpha[halo] = 128
     sylwetka074.przytnij_alfe(alpha, asset['id'], xa, ya)
+    sylwetki.przytnij_alfe(alpha, asset['id'], xa, ya)
     expected = alpha[y0 - ya:y0 - ya + h, x0 - xa:x0 - xa + w]
     actual = asset['rgba'][..., 3]
     source = image[y0:y0 + h, x0:x0 + w]
@@ -363,7 +367,7 @@ def main():
     spec = load_json(inputs.track(TOOLS / 'obiekty.json'))
     meta = load_json(inputs.track(WORK / 'obiekty_seg.json'))
     for script in ('wyciecia.py', 'buduj.py', 'common.py', 'qa_wyciecia.py',
-                   'sylwetka074.py', 'sylwetka074.json'):
+                   'sylwetka074.py', 'sylwetka074.json', 'sylwetki.py', 'sylwetki.json'):
         inputs.track(TOOLS / script)
     image = read_image(inputs.track(OBRAZ), channels=3)
     labels = np.load(inputs.track(WORK / 'etykiety.npy'), allow_pickle=False)

@@ -11,6 +11,15 @@ TextureImporter:
   - first:
       213: -490056801499555832
     second: swierk_07
+  - first:
+      213: 3188194999168823414
+    second: swierk_086
+  - first:
+      213: -2079998744842215569
+    second: swierk_050
+  - first:
+      213: 2015997413339188360
+    second: swierk_052
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -212,6 +221,72 @@ TextureImporter:
       indices:
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: swierk_086
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 247
+        width: 191
+        height: 261
+      alignment: 9
+      pivot: {x: 0.565759, y: 0.007663}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c094df1c818d6d8f055a1f0d398e0da
+      internalID: 3188194999168823414
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: swierk_050
+      rect:
+        serializedVersion: 2
+        x: 727
+        y: 222
+        width: 203
+        height: 286
+      alignment: 9
+      pivot: {x: 0.515665, y: 0.006993}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e641df24139460cb0c0dd9d7cfd33850
+      internalID: -2079998744842215569
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: swierk_052
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 22
+        width: 139
+        height: 192
+      alignment: 9
+      pivot: {x: 0.48482, y: 0.010417}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04846d299c84259f0a7d8e914c5d96ce
+      internalID: 2015997413339188360
+      vertices: []
+      indices:
+      edges: []
+      weights: []
     outline: []
     customData:
     physicsShape: []
@@ -228,7 +303,10 @@ TextureImporter:
     nameFileIdTable:
       swierk_01: -4385794178080198020
       swierk_04: 5633612666783308353
+      swierk_050: -2079998744842215569
+      swierk_052: 2015997413339188360
       swierk_07: -490056801499555832
+      swierk_086: 3188194999168823414
   mipmapLimitGroupName:
   pSDRemoveMatte: 0
   userData: '|EmberMapaV1'
