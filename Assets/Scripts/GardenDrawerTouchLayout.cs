@@ -72,16 +72,16 @@ public sealed class GardenDrawerTouchLayout : MonoBehaviour
             if(slot){var quality=slot.Find("Wybierz jakość") as RectTransform;if(quality)Place(quality,0,0,card-16,64);}}
         for(int i=0;i<workshop.composeCards.Length;i++){
             float card=(inner-12)/2;Place(workshop.composeNames[i].rectTransform,22,0,card-70,88);
-            foreach(var image in workshop.composeCards[i].GetComponentsInChildren<Image>(true))if(image.sprite)Place(image.rectTransform,-card*.5f+29,0,44,52);
+            foreach(var image in workshop.composeCards[i].GetComponentsInChildren<Image>(true))if(image.sprite&&image.gameObject!=workshop.composeCards[i].gameObject)Place(image.rectTransform,-card*.5f+29,0,44,52);
         }
         for(int i=0;i<workshop.plantCards.Length;i++){
             var card=workshop.plantCards[i].transform as RectTransform;float w=(inner-12)/2;
-            foreach(var image in card.GetComponentsInChildren<Image>(true))if(image.sprite)Place(image.rectTransform,0,45,90,84);
+            foreach(var image in card.GetComponentsInChildren<Image>(true))if(image.sprite&&image.transform!=card)Place(image.rectTransform,0,45,90,84);
             Place(workshop.plantNames[i].rectTransform,0,-54,w-16,96);
         }
         for(int i=0;i<shop.cards.Length;i++){
             float w=(inner-12)/2;Place(shop.nameLabels[i].rectTransform,0,82,w-12,48);
-            foreach(var image in shop.cards[i].GetComponentsInChildren<Image>(true))if(image.sprite)Place(image.rectTransform,0,19,90,84);
+            foreach(var image in shop.cards[i].GetComponentsInChildren<Image>(true))if(image.sprite&&image.gameObject!=shop.cards[i].gameObject)Place(image.rectTransform,0,19,90,84);
             Place(shop.priceBadges[i].rectTransform,0,-46,w-18,38);Place(shop.stockLabels[i].rectTransform,0,-84,w-14,48);
         }
         for(int i=0;i<workshop.ownedCards.Length;i++){
@@ -111,7 +111,7 @@ public sealed class GardenDrawerTouchLayout : MonoBehaviour
             foreach(var text in row.GetComponentsInChildren<Text>(true)){if(text.name==workshop.stockNames[0].name)title=text;if(text.name==workshop.stockTexts[0].name)count=text;}
             if(!title||!count)throw new InvalidOperationException("Source stock card labels are missing.");
             var visual=garden.speciesCatalog.Find(id);
-            foreach(var image in row.GetComponentsInChildren<Image>(true))if(image.sprite){image.sprite=visual!=null&&visual.phases!=null&&visual.phases.Length>3?visual.phases[3]:null;image.enabled=image.sprite;}
+            foreach(var image in row.GetComponentsInChildren<Image>(true))if(image.sprite&&image.gameObject!=row){image.sprite=visual!=null&&visual.phases!=null&&visual.phases.Length>3?visual.phases[3]:null;image.enabled=image.sprite;}
             ids.Add(id);names.Add(title);counts.Add(count);
         }
         workshop.stockSpeciesIds=ids.ToArray();workshop.stockNames=names.ToArray();workshop.stockTexts=counts.ToArray();
@@ -124,7 +124,7 @@ public sealed class GardenDrawerTouchLayout : MonoBehaviour
             var row=workshop.stockNames[i].transform.parent as RectTransform;var title=workshop.stockNames[i].rectTransform;var caption=workshop.stockTexts[i].rectTransform;
             Top(title,36,-8,width-108,28);Top(caption,36,-46,width-108,Mathf.Max(62,workshop.stockTexts[i].preferredHeight));
             var element=row.GetComponent<LayoutElement>();if(!element)element=row.gameObject.AddComponent<LayoutElement>();element.preferredHeight=Mathf.Max(132,caption.sizeDelta.y+58);
-            foreach(var image in row.GetComponentsInChildren<Image>(true))if(image.sprite)Place(image.rectTransform,-width*.5f+42,-8,64,66);
+            foreach(var image in row.GetComponentsInChildren<Image>(true))if(image.sprite&&image.transform!=row)Place(image.rectTransform,-width*.5f+42,-8,64,66);
         }
     }
     static void Grid(ScrollRect scroll,float width,float height,int columns){if(!scroll)return;var grid=scroll.content.GetComponent<GridLayoutGroup>();if(!grid)return;grid.cellSize=new Vector2((width-(columns-1)*12)/columns,height);grid.constraintCount=columns;}

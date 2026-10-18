@@ -15,6 +15,8 @@ cyfry są wymazywane, karty mają pusty środek i pusty pasek ceny.
   tak samo (r07_panel1_ai_x4.png, r07_panel4_ai_x4.png): zielony przycisk „Odbierz wszystko” bez napisu
   (warianty niebieski i złoty = odcień obręczy kapsuł R04), zakładki „Rośliny”/„Zwierzęta” bez napisu
   i linia pod zakładkami.
+- R04 panel 3 (r04_panel3_ai_x4.png): ikony narzędzi z paska (konewka, łopatka, torebka nasion, worek);
+  R07 panel 2 (r07_panel2_ai_x4.png): domek z dymka „Mój Ogród” (ikona doku „Ogród”).
 - Inbox (T06): notatnik Kroniki (R04 nie ma tej ikony).
 Wycięcia bez cieni wzorca: maska kształtu bierze tylko obrys i wnętrze (półprzezroczysta poświata
 i chłodny cień pod kapsułami odpadają), brzeg wygładzony w 4x.
@@ -40,8 +42,10 @@ R04 = ROOT / 'ArtDirection/References/Gemini_Generated_Image_ulo2bqulo2bqulo2.jf
 ZRODLA = ROOT / 'ArtDirection/References/UI_2026-10-18'
 R04_AI = ZRODLA / 'r04_panel4_ai_x4.png'
 R07 = ROOT / 'ArtDirection/References/Gemini_Generated_Image_yz0swzyz0swzyz0s.jfif'
-R07_AI = {1: ZRODLA / 'r07_panel1_ai_x4.png', 4: ZRODLA / 'r07_panel4_ai_x4.png'}
-PANELE = {1: (0, 0, 768, 1403), 4: (768, 1403, 1536, 2806)}   # panele wzorca 1536x2806 (x0, y0, x1, y1)
+R07_AI = {1: ZRODLA / 'r07_panel1_ai_x4.png', 2: ZRODLA / 'r07_panel2_ai_x4.png', 4: ZRODLA / 'r07_panel4_ai_x4.png'}
+R04_P3_AI = ZRODLA / 'r04_panel3_ai_x4.png'
+PANELE = {1: (0, 0, 768, 1403), 2: (768, 0, 1536, 1403), 3: (0, 1403, 768, 2806),
+          4: (768, 1403, 1536, 2806)}   # panele wzorca 1536x2806 (x0, y0, x1, y1)
 INBOX = ROOT / 'Assets/ImportedEmber/Inbox'
 OUT = ROOT / 'Assets/Art/Mapa/UI'
 PANEL4 = (768, 1403, 1536, 2806)          # prawy dolny panel R04 (x0, y0, x1, y1)
@@ -452,6 +456,49 @@ DOK = {
 }
 
 
+# Ikony z zamkniętym ciemnym obrysem (1x, układ panelu): narzędzia z R04 panel 3 i domek „Mój Ogród” z R07 panel 2.
+NARZEDZIA = {
+    'ikona_konewka': (88.5, 1112.5, 204.2, 1191.5),
+    'ikona_lopatka': (259.0, 1100.0, 352.8, 1202.0),
+    'ikona_nasiona': (420.5, 1103.2, 503.5, 1199.8),
+    'ikona_worek': (579.8, 1100.5, 660.8, 1201.5),
+}
+DOMEK = (144.0, 205.2, 220.2, 276.0)
+# Prześwity w obrysie (punkt 1x w tle prześwitu): uchwyt konewki, otwór rączki łopatki. Jasna etykieta
+# torebki nasion ma kolor tła, ale prześwitem nie jest — dlatego punkty są jawne.
+DZIURY = {'ikona_konewka': [(188.0, 1135.5)], 'ikona_lopatka': [(331.2, 1121.6)]}
+
+
+def ikona_z_obrysem(ai, x0, y0, x1, y1, margines=3, dziury=()):
+    """Ikona wzorca na jasnym kafelku/dymku: kształt = wnętrze zamkniętego ciemnego obrysu (zalanie od
+    rogów nie wchodzi do środka), więc tło i ramka kafelka odpadają. Brzeg: wygładzenie obrysu wg
+    ciemności piksela względem tła i odmieszanie tła z półprzezroczystych pikseli."""
+    img = wytnij(ai, x0 - margines, y0 - margines, x1 + margines, y1 + margines)
+    h, w = img.shape[:2]
+    v = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)[..., 2].astype(np.float32)
+    ciemny = cv2.morphologyEx((v < 110).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+    zalew = ciemny.copy()
+    znacznik = np.zeros((h + 2, w + 2), np.uint8)
+    for y, x in ((0, 0), (0, w - 1), (h - 1, 0), (h - 1, w - 1)):
+        if zalew[y, x] == 0:
+            cv2.floodFill(zalew, znacznik, (x, y), 2)
+    wnetrze = zalew != 2
+    poza = cv2.erode((~wnetrze).astype(np.uint8), np.ones((9, 9), np.uint8)).astype(bool)
+    tlo = np.median(img[poza], 0)
+    if dziury:
+        d = np.sqrt(((img.astype(np.float32) - tlo) ** 2).sum(2))
+        kandydat = (wnetrze & (d < 14) & (ciemny == 0)).astype(np.uint8)
+        for px, py in dziury:
+            sx, sy = int((px - x0 + margines) * K), int((py - y0 + margines) * K)
+            cv2.floodFill(kandydat, np.zeros((h + 2, w + 2), np.uint8), (sx, sy), 2)
+        wnetrze &= kandydat != 2
+    v_tlo = float(np.median(v[poza]))
+    pas = cv2.dilate(wnetrze.astype(np.uint8), np.ones((7, 7), np.uint8)).astype(bool) & ~wnetrze
+    miekka = np.clip((v_tlo - v) / max(1.0, v_tlo - 95.0), 0, 1)
+    alfa = (np.where(wnetrze, 1.0, np.where(pas, miekka, 0.0)) * 255).astype(np.uint8)
+    return kadr_alfy(do_kanwy(rgba(odmieszaj(img, alfa, tlo), alfa)))
+
+
 def ikona_doku(ai, x0, y0, x1, y1):
     img = wytnij(ai, x0, y0, x1, y1)
     tlo = np.median(np.concatenate([img[:2 * K].reshape(-1, 3), img[:, :2 * K].reshape(-1, 3), img[:, -2 * K:].reshape(-1, 3)]), 0)
@@ -540,6 +587,12 @@ def main():
         dodaj(nazwa, ikona_doku(ai, *box), (0, 0, 0, 0), 'R04: ikona doku')
     dodaj('ikona_kronika', cv2.imread(str(INBOX / KRONIKA), cv2.IMREAD_UNCHANGED), (0, 0, 0, 0),
           'Inbox (T06) ' + Path(KRONIKA).name)
+    # R04 panel 3: narzędzia (Podlej, Zbierz, Posadź); R07 panel 2: domek „Mój Ogród” (dok: Ogród)
+    ai3 = zrodlo_ai(R04, PANELE[3], R04_P3_AI)
+    for nazwa, box in NARZEDZIA.items():
+        dodaj(nazwa, ikona_z_obrysem(ai3, *box, dziury=DZIURY.get(nazwa, ())), (0, 0, 0, 0), 'R04 panel 3: narzędzie z paska')
+    dodaj('ikona_ogrod', ikona_z_obrysem(zrodlo_ai(R07, PANELE[2], R07_AI[2]), *DOMEK), (0, 0, 0, 0),
+          'R07 panel 2: domek „Mój Ogród”')
     # R07: przyciski (zielony wzorca, niebieski i złoty w odcieniu obręczy kropli i monety R04)
     zielony, koniec = przycisk_r07(ai1)
     obr = (koniec, 0, koniec, 0)
@@ -569,6 +622,7 @@ def main():
                       'sha256': sha(ATLAS)}
     info['_zrodla'] = {'r04': R04.relative_to(ROOT).as_posix(), 'r04_sha256': sha(R04),
                        'r04_ai_x4': R04_AI.relative_to(ROOT).as_posix(), 'r04_ai_x4_sha256': sha(R04_AI),
+                       'r04_p3_ai_x4': R04_P3_AI.relative_to(ROOT).as_posix(), 'r04_p3_ai_x4_sha256': sha(R04_P3_AI),
                        'r07': R07.relative_to(ROOT).as_posix(), 'r07_sha256': sha(R07),
                        'r07_ai_x4': {str(k): v.relative_to(ROOT).as_posix() for k, v in R07_AI.items()},
                        'r07_ai_x4_sha256': {str(k): sha(v) for k, v in R07_AI.items()},

@@ -9,8 +9,20 @@ TextureImporter:
       213: -8911894266029636901
     second: ikona_album
   - first:
+      213: -6290728815637366571
+    second: ikona_konewka
+  - first:
       213: 1462702885560341360
     second: ikona_kronika
+  - first:
+      213: 244201598433920652
+    second: ikona_lopatka
+  - first:
+      213: 8922164744922429700
+    second: ikona_nasiona
+  - first:
+      213: 2418071583947327484
+    second: ikona_ogrod
   - first:
       213: 3212172453077300332
     second: ikona_plecak
@@ -23,6 +35,9 @@ TextureImporter:
   - first:
       213: 6652351081673855505
     second: ikona_urzadz
+  - first:
+      213: 1464809661425507821
+    second: ikona_worek
   - first:
       213: -1377357448726263104
     second: kafel
@@ -222,8 +237,8 @@ TextureImporter:
       name: arkusz
       rect:
         serializedVersion: 2
-        x: 1401
-        y: 207
+        x: 1062
+        y: 199
         width: 141
         height: 141
       alignment: 9
@@ -244,8 +259,8 @@ TextureImporter:
       name: ikona_album
       rect:
         serializedVersion: 2
-        x: 232
-        y: 176
+        x: 1723
+        y: 117
         width: 105
         height: 97
       alignment: 9
@@ -263,11 +278,33 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
+      name: ikona_konewka
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 156
+        width: 169
+        height: 117
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f0c0c3553b2e9dcfef6fd604fa371bd
+      internalID: -6290728815637366571
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
       name: ikona_kronika
       rect:
         serializedVersion: 2
-        x: 934
-        y: 282
+        x: 1587
+        y: 202
         width: 128
         height: 146
       alignment: 9
@@ -285,11 +322,77 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
+      name: ikona_lopatka
+      rect:
+        serializedVersion: 2
+        x: 1846
+        y: 364
+        width: 138
+        height: 149
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77550b3fa9474ddb8ba9e444c0f06a01
+      internalID: 244201598433920652
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ikona_nasiona
+      rect:
+        serializedVersion: 2
+        x: 1211
+        y: 199
+        width: 123
+        height: 141
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a83e20f320e494b1dd6407efb8747e4
+      internalID: 8922164744922429700
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ikona_ogrod
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 168
+        width: 113
+        height: 105
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11aa16faed1e5ce23a53ae0aacd35cc0
+      internalID: 2418071583947327484
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
       name: ikona_plecak
       rect:
         serializedVersion: 2
-        x: 934
-        y: 169
+        x: 779
+        y: 168
         width: 111
         height: 105
       alignment: 9
@@ -310,8 +413,8 @@ TextureImporter:
       name: ikona_sasiedzi
       rect:
         serializedVersion: 2
-        x: 1070
-        y: 221
+        x: 228
+        y: 154
         width: 130
         height: 119
       alignment: 9
@@ -332,8 +435,8 @@ TextureImporter:
       name: ikona_sklep
       rect:
         serializedVersion: 2
-        x: 111
-        y: 175
+        x: 4
+        y: 174
         width: 113
         height: 98
       alignment: 9
@@ -354,7 +457,7 @@ TextureImporter:
       name: ikona_urzadz
       rect:
         serializedVersion: 2
-        x: 4
+        x: 898
         y: 170
         width: 99
         height: 103
@@ -368,6 +471,28 @@ TextureImporter:
       bones: []
       spriteID: 29b476c8ac9e2bae295e32fe32e47a96
       internalID: 6652351081673855505
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ikona_worek
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 280
+        width: 120
+        height: 148
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 677bacb6a1f3da6f4e19aecf53c75f67
+      internalID: 1464809661425507821
       vertices: []
       indices:
       edges: []
@@ -574,8 +699,8 @@ TextureImporter:
       name: przycisk_nieaktywny
       rect:
         serializedVersion: 2
-        x: 1846
-        y: 366
+        x: 132
+        y: 281
         width: 178
         height: 147
       alignment: 9
@@ -596,7 +721,7 @@ TextureImporter:
       name: przycisk_niebieski
       rect:
         serializedVersion: 2
-        x: 4
+        x: 318
         y: 281
         width: 178
         height: 147
@@ -618,7 +743,7 @@ TextureImporter:
       name: przycisk_niebieski_wcisniety
       rect:
         serializedVersion: 2
-        x: 190
+        x: 504
         y: 281
         width: 178
         height: 147
@@ -640,7 +765,7 @@ TextureImporter:
       name: przycisk_zielony
       rect:
         serializedVersion: 2
-        x: 376
+        x: 690
         y: 281
         width: 178
         height: 147
@@ -662,7 +787,7 @@ TextureImporter:
       name: przycisk_zielony_wcisniety
       rect:
         serializedVersion: 2
-        x: 562
+        x: 876
         y: 281
         width: 178
         height: 147
@@ -684,8 +809,8 @@ TextureImporter:
       name: przycisk_zloty
       rect:
         serializedVersion: 2
-        x: 748
-        y: 281
+        x: 1846
+        y: 209
         width: 178
         height: 147
       alignment: 9
@@ -706,8 +831,8 @@ TextureImporter:
       name: przycisk_zloty_wcisniety
       rect:
         serializedVersion: 2
-        x: 1846
-        y: 211
+        x: 1401
+        y: 201
         width: 178
         height: 147
       alignment: 9
@@ -750,8 +875,8 @@ TextureImporter:
       name: zakladka
       rect:
         serializedVersion: 2
-        x: 1662
-        y: 228
+        x: 132
+        y: 153
         width: 88
         height: 120
       alignment: 9
@@ -772,7 +897,7 @@ TextureImporter:
       name: zakladka_aktywna
       rect:
         serializedVersion: 2
-        x: 1550
+        x: 1723
         y: 222
         width: 104
         height: 126
@@ -794,8 +919,8 @@ TextureImporter:
       name: zamknij
       rect:
         serializedVersion: 2
-        x: 1208
-        y: 233
+        x: 543
+        y: 166
         width: 107
         height: 107
       alignment: 9
@@ -828,11 +953,16 @@ TextureImporter:
     nameFileIdTable:
       arkusz: -774708560632931730
       ikona_album: -8911894266029636901
+      ikona_konewka: -6290728815637366571
       ikona_kronika: 1462702885560341360
+      ikona_lopatka: 244201598433920652
+      ikona_nasiona: 8922164744922429700
+      ikona_ogrod: 2418071583947327484
       ikona_plecak: 3212172453077300332
       ikona_sasiedzi: 664000722884091694
       ikona_sklep: 3692289819458038861
       ikona_urzadz: 6652351081673855505
+      ikona_worek: 1464809661425507821
       kafel: -1377357448726263104
       kafel_wybrany: -3825110563158691988
       kapsula_gwiazda: 890057848550326875

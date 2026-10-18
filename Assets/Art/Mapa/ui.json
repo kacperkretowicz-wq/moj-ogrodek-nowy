@@ -113,8 +113,8 @@
   "opis": "R04: arkusz 9-slice",
   "sha256": "75b1ea7272452be0fbe2502044c1cffeba52634020d74c432800a89c8ed89c86",
   "rect": [
-   1401,
-   207,
+   1062,
+   199,
    141,
    141
   ]
@@ -133,8 +133,8 @@
   "opis": "R04: koralowe X",
   "sha256": "40d8b7565e6eba041bf1bc4888fd03e0d8baee338fd973523c86913d73787ce9",
   "rect": [
-   1208,
-   233,
+   543,
+   166,
    107,
    107
   ]
@@ -233,8 +233,8 @@
   "opis": "R04: ikona doku",
   "sha256": "f32cfdfadf154d3aa7fd706da8be798e8271a32f06a9318c0f554e225abc1b15",
   "rect": [
-   111,
-   175,
+   4,
+   174,
    113,
    98
   ]
@@ -253,8 +253,8 @@
   "opis": "R04: ikona doku",
   "sha256": "789131f1392979ee24cd40668d7f2acb90e553d85ef3e32766e8c623f43ba470",
   "rect": [
-   934,
-   169,
+   779,
+   168,
    111,
    105
   ]
@@ -273,7 +273,7 @@
   "opis": "R04: ikona doku",
   "sha256": "4cadd69832984d4dd31de182d98cc9fdab9d202ef1b02872652cc18437003938",
   "rect": [
-   4,
+   898,
    170,
    99,
    103
@@ -293,8 +293,8 @@
   "opis": "R04: ikona doku",
   "sha256": "8cd84e65d2932470a300390524d15334da95c72d79334998857dce2fba86d29b",
   "rect": [
-   1070,
-   221,
+   228,
+   154,
    130,
    119
   ]
@@ -313,8 +313,8 @@
   "opis": "R04: ikona doku",
   "sha256": "e087a79d776449c1b402cfe41a181a3c14c57aac463235934c3f0ed99fc0cd3e",
   "rect": [
-   232,
-   176,
+   1723,
+   117,
    105,
    97
   ]
@@ -333,10 +333,110 @@
   "opis": "Inbox (T06) ui-notepad_2x-98e6fc1bea20.png",
   "sha256": "a9efa5edb89d5eec9650102631b6a5012d540023f86c464dd1acfd5e1e7c5699",
   "rect": [
-   934,
-   282,
+   1587,
+   202,
    128,
    146
+  ]
+ },
+ "ikona_konewka": {
+  "rozmiar": [
+   169,
+   117
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "R04 panel 3: narzędzie z paska",
+  "sha256": "2785215100b2afcd9b9b8dfaf84bcfc7d47790eb0e6ca0d7b311053e844a9f92",
+  "rect": [
+   366,
+   156,
+   169,
+   117
+  ]
+ },
+ "ikona_lopatka": {
+  "rozmiar": [
+   138,
+   149
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "R04 panel 3: narzędzie z paska",
+  "sha256": "99df86319997f53222e5ee7f805a3e8a7298ca4136c603592f52e85e135c7928",
+  "rect": [
+   1846,
+   364,
+   138,
+   149
+  ]
+ },
+ "ikona_nasiona": {
+  "rozmiar": [
+   123,
+   141
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "R04 panel 3: narzędzie z paska",
+  "sha256": "7c6afbd65fa525f442a764b7cd33a982a108ce5ec9baa440ee94dc04e0ffce72",
+  "rect": [
+   1211,
+   199,
+   123,
+   141
+  ]
+ },
+ "ikona_worek": {
+  "rozmiar": [
+   120,
+   148
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "R04 panel 3: narzędzie z paska",
+  "sha256": "ff2039f1952cf413a543871ab7ce31e0f0ccf2f456df6c1d842ba748e3131a20",
+  "rect": [
+   4,
+   280,
+   120,
+   148
+  ]
+ },
+ "ikona_ogrod": {
+  "rozmiar": [
+   113,
+   105
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "R07 panel 2: domek „Mój Ogród”",
+  "sha256": "cf6550191f177ac0a43e8f829a64b3d396e5e7976d4e1428f587d37713c63f7e",
+  "rect": [
+   658,
+   168,
+   113,
+   105
   ]
  },
  "przycisk_zielony": {
@@ -353,7 +453,7 @@
   "opis": "R07 panel 1: przycisk „Odbierz wszystko” bez napisu (zielony)",
   "sha256": "0adfff2aae18323cfbaaeb6767239dd0d295061aa8f225e97e0bb2781131e420",
   "rect": [
-   376,
+   690,
    281,
    178,
    147
@@ -373,7 +473,7 @@
   "opis": "stan wciśnięty",
   "sha256": "46ff02583f50d6475ccac7f10070fed902b8d32210d23819f1f4a2d7a5e90deb",
   "rect": [
-   562,
+   876,
    281,
    178,
    147
@@ -393,7 +493,7 @@
   "opis": "R07 panel 1: przycisk „Odbierz wszystko” bez napisu (niebieski)",
   "sha256": "b4fe3750f9d11a6977c2667b2b7d5fe8e0c310e5cf911988fedba520cfa6467e",
   "rect": [
-   4,
+   318,
    281,
    178,
    147
@@ -413,7 +513,7 @@
   "opis": "stan wciśnięty",
   "sha256": "76633e5d89881867329f82270313f9ce2d6cd3790f6f68d8f9face7a0d43f7b5",
   "rect": [
-   190,
+   504,
    281,
    178,
    147
@@ -433,8 +533,8 @@
   "opis": "R07 panel 1: przycisk „Odbierz wszystko” bez napisu (zloty)",
   "sha256": "1971c666f641712a58ed4522d25b953d2ef84de2453ad0a1428e6b8d7affd220",
   "rect": [
-   748,
-   281,
+   1846,
+   209,
    178,
    147
   ]
@@ -453,8 +553,8 @@
   "opis": "stan wciśnięty",
   "sha256": "8bfd3d92710dc0a79c034956a8b998d9b2b55e58d88e854d9e01f189381c37af",
   "rect": [
-   1846,
-   211,
+   1401,
+   201,
    178,
    147
   ]
@@ -473,8 +573,8 @@
   "opis": "stan nieaktywny (wyblakły)",
   "sha256": "36bf840a4093c2400717c25c5965abe1251421a7c4301b8f6157ad0bdbf3507b",
   "rect": [
-   1846,
-   366,
+   132,
+   281,
    178,
    147
   ]
@@ -493,7 +593,7 @@
   "opis": "R07: zakładka aktywna („Rośliny”) bez napisu",
   "sha256": "4ea6290b89fe3d11f84d56875bd7726f31c85376592d13eb0eb4ee3f026efd3d",
   "rect": [
-   1550,
+   1723,
    222,
    104,
    126
@@ -513,8 +613,8 @@
   "opis": "R07: zakładka („Zwierzęta”) bez napisu",
   "sha256": "a6b180596e0459f04137f1565597d3ec03933625dae22b563d1b568f4b65f67a",
   "rect": [
-   1662,
-   228,
+   132,
+   153,
    88,
    120
   ]
@@ -545,21 +645,25 @@
    2048,
    1024
   ],
-  "sha256": "9e98e19b922317e12bf8eb8ad212c9d0d23798eccbd8094d016f6eea7ee2cb33"
+  "sha256": "6e206d439849b99d7ff0bd108b6ad9a2798e0f710f4d0ccffa250c2988792f86"
  },
  "_zrodla": {
   "r04": "ArtDirection/References/Gemini_Generated_Image_ulo2bqulo2bqulo2.jfif",
   "r04_sha256": "b8baafa7b461e31c449fa6463d44eb261845c3f575a526ac5965040c6862d252",
   "r04_ai_x4": "ArtDirection/References/UI_2026-10-18/r04_panel4_ai_x4.png",
   "r04_ai_x4_sha256": "953b8baa0b473d85393acda7f6881d10506eb076661ea64279ee1b86252e9520",
+  "r04_p3_ai_x4": "ArtDirection/References/UI_2026-10-18/r04_panel3_ai_x4.png",
+  "r04_p3_ai_x4_sha256": "71d060e246c8928d197d36ccf89aef45fa7dda9b30cf25fa29e929a7821b7366",
   "r07": "ArtDirection/References/Gemini_Generated_Image_yz0swzyz0swzyz0s.jfif",
   "r07_sha256": "45be4f789696201b5f2a5799177101b15c5a94d89c46f23c9210fcdb06edba2c",
   "r07_ai_x4": {
    "1": "ArtDirection/References/UI_2026-10-18/r07_panel1_ai_x4.png",
+   "2": "ArtDirection/References/UI_2026-10-18/r07_panel2_ai_x4.png",
    "4": "ArtDirection/References/UI_2026-10-18/r07_panel4_ai_x4.png"
   },
   "r07_ai_x4_sha256": {
    "1": "50ed9c5b57ed34bda7ded6b93c66fbcfd7bbc45558fec2d25802216e3ea254cb",
+   "2": "ccb0f56b6a5676d30049e90ff91551b5c288b40899cf32b57a4858a6d520c30a",
    "4": "2eb37d4035d4e048e2a947c19203678d59b2b7e33c5d32bad573bc1cac9b09c2"
   },
   "model": "realesrgan-x4plus-anime",
@@ -575,6 +679,18 @@
     0,
     768,
     1403
+   ],
+   "2": [
+    768,
+    0,
+    1536,
+    1403
+   ],
+   "3": [
+    0,
+    1403,
+    768,
+    2806
    ],
    "4": [
     768,

@@ -216,8 +216,7 @@ namespace Ember.Mapa
             glowny = Przycisk("Glowny", arkusz, ui("przycisk_zielony"), "", 54, Biel, true);
             Dol((RectTransform)glowny.transform, new Vector2(0.5f, 0), new Vector2(0, 56), new Vector2(760, 150));
             glownyTekst = glowny.GetComponentInChildren<Text>();
-            var obwodka = glownyTekst.gameObject.AddComponent<Outline>();
-            obwodka.effectColor = ObwodkaZielona; obwodka.effectDistance = new Vector2(2.5f, -2.5f);
+            glowny.gameObject.AddComponent<MapaStanPrzycisku>().Ustaw(ObwodkaZielona);   // stonowany napis, gdy wyłączony
             var stany = glowny.spriteState;
             stany.pressedSprite = ui("przycisk_zielony_wcisniety"); stany.disabledSprite = ui("przycisk_nieaktywny");
             glowny.spriteState = stany;

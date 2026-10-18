@@ -438,8 +438,16 @@ MonoBehaviour:
     sprite: {fileID: -774708560632931730, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
   - nazwa: ikona_album
     sprite: {fileID: -8911894266029636901, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: ikona_konewka
+    sprite: {fileID: -6290728815637366571, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
   - nazwa: ikona_kronika
     sprite: {fileID: 1462702885560341360, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: ikona_lopatka
+    sprite: {fileID: 244201598433920652, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: ikona_nasiona
+    sprite: {fileID: 8922164744922429700, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: ikona_ogrod
+    sprite: {fileID: 2418071583947327484, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
   - nazwa: ikona_plecak
     sprite: {fileID: 3212172453077300332, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
   - nazwa: ikona_sasiedzi
@@ -448,6 +456,8 @@ MonoBehaviour:
     sprite: {fileID: 3692289819458038861, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
   - nazwa: ikona_urzadz
     sprite: {fileID: 6652351081673855505, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: ikona_worek
+    sprite: {fileID: 1464809661425507821, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
   - nazwa: kafel
     sprite: {fileID: -1377357448726263104, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
   - nazwa: kafel_wybrany

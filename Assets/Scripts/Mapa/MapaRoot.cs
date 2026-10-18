@@ -317,7 +317,8 @@ namespace Ember.Mapa
             kup = Przycisk("Kup", panel, new Vector2(1, 0), new Vector2(-24, 20), new Vector2(330, 80), "Kup", out kupTekst);
             kup.GetComponent<RoundedGardenPanel>().color = new Color(1f, 0.87f, 0.45f, 1f);
             kup.onClick.AddListener(Kup);
-            zamknij = Przycisk("Zamknij", panel, new Vector2(1, 1), new Vector2(-18, -18), new Vector2(76, 76), "×", out _);
+            // Koralowe X na rogu panelu (jak R04): 104 px, częściowo poza panelem.
+            zamknij = Przycisk("Zamknij", panel, new Vector2(1, 1), new Vector2(28, 28), new Vector2(104, 104), "×", out _);
             zamknij.onClick.AddListener(() => Pokaz(null));
             panel.gameObject.SetActive(false);
         }

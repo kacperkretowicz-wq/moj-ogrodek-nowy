@@ -14,7 +14,8 @@ oraz `ProjectSettings/ProjectVersion.txt`. Po każdym Unity: `git checkout HEAD 
   wyostrzone w `ArtDirection/References/UI_2026-10-18/` (LFS). Kolejność: `ui.py` → `unity.py` →
   `sprawdz_unity.py` (jest też w `wszystko.py`). Opis elementów: `Tools/Mapa/README.md` („Wygląd UI wg R04/R07”).
 - Kod: `MapaStragan.cs` (stragan), `MapaWyglad.cs` (podmiana HUD w grze), `MapaSkalaObramowania.cs`
-  (obramowania 9-slice), `MapaGra.cs` (`wyglad`, `Ui()`, `OtworzStragan(klient, sprzedaz)`).
+  (obramowania 9-slice), `MapaStanPrzycisku.cs` (napis wyłączonej pigułki, ikona wg napisu),
+  `MapaOdznakaCeny.cs` (ceny w Sklepie), `GardenDrawerTouchLayout.cs` (tło karty nie jest ikoną), `MapaGra.cs` (`wyglad`, `Ui()`, `OtworzStragan(klient, sprzedaz)`).
   Scenariusz: `MapaScenariusz.SprawdzStragan` (Kup) i kontrola wyglądu na starcie; jabłoń wybierana
   deterministycznie (wcześniej losowy FAIL przez 180 s odnowienia drzewa).
 
@@ -29,6 +30,9 @@ oraz `ProjectSettings/ProjectVersion.txt`. Po każdym Unity: `git checkout HEAD 
   w scratchpadzie i uruchamiaj `python plik.py`.
 - `GardenDrawerTouchLayout` rozpoznaje ikonę karty po tym, że `Image` ma sprite — tło karty ze sprite'em
   zostaje przestawione jak ikona. Dlatego `MapaWyglad` nie rusza przycisków w `ScrollRect`.
+- `GetComponent<T>() ?? AddComponent<T>()` w Edytorze może zwrócić „fałszywy null” — używaj `TryGetComponent`.
+- Pola tekstu niższe niż ~1,8 × rozmiar czcionki z `Truncate` w ogóle nie rysują napisu (Baloo 2) —
+  `MapaWyglad` przełącza je na `Overflow`; nowe etykiety buduj z `VerticalWrapMode.Overflow`.
 - Osobne tekstury UI rozbijają batching: budżet scenariusza (Ogród ≤ 79,35, Mapa ≤ 139,15 draw calls) pilnuje
   tego — nowe elementy UI dodawaj do atlasu w `ui.py`.
 

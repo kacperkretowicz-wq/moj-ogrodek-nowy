@@ -265,6 +265,8 @@ wszystkie ikony i tła z wzorców, bez cieni. `ui.py` wycina:
 | `kapsula_gwiazda/moneta/kropla/okragla` | R04 p4 (pasek) | bez cyfr i zegara; maska odcina cień pod obręczą |
 | `ikona_sklep/plecak/urzadz/sasiedzi/album` | R04 p4 (dok) | |
 | `ikona_kronika` | Inbox (T06) notatnik | R04 nie ma tej ikony |
+| `ikona_konewka`, `ikona_lopatka`, `ikona_nasiona`, `ikona_worek` | R04 p3 (pasek narzędzi) | wnętrze ciemnego obrysu; prześwity z `DZIURY` |
+| `ikona_ogrod` | R07 p2 (dymek „Mój Ogród”) | dok: Ogród |
 | `przycisk_zielony` (+ `_wcisniety`) | R07 p1 „Odbierz wszystko” | napis wymazany (tło wiersza między literami), bez cienia |
 | `przycisk_niebieski`, `przycisk_zloty`, `przycisk_nieaktywny` | ten sam przycisk | odcień obręczy kropli / monety R04, wyblakły |
 | `zakladka_aktywna`, `zakladka`, `linia` | R07 p4 „Rośliny”/„Zwierzęta” | aktywna otwarta od dołu przerywa linię |
