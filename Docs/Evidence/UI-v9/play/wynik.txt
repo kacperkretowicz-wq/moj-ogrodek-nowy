@@ -1,6 +1,6 @@
 PASS MapaGra podłączyła NativeGarden ze sceny ogrodu
 skala 0,961, rabaty 6, monety 120, stopień 1
-PASS Wyglad R04/R01: zestaw UI podpiety, podmienione grafiki HUD i paneli: 353 (paczki bez ramki: 7 gatunków, 14 obrazów HUD; pasek R04: gwiazda, monety, kropla, ustawienia, plecak (odstęp 9); dok: Sklep -> stragan (Kup); niskie pola tekstu bez przycinania: 121; strefy dotyku HUD: 249; podmienione grafiki: 353)
+PASS Wyglad R04/R01: zestaw UI podpiety, podmienione grafiki HUD i paneli: 353 (paczki bez ramki: 7 gatunków, 14 obrazów HUD; pasek R04: gwiazda, monety, kropla, ustawienia, plecak (odstęp 9); dok: Sklep -> stragan (Kup); dok 5: Ogród, Sklep, Spiżarnia, Urządź, Okolica; niskie pola tekstu bez przycinania: 121; strefy dotyku HUD: 254; podmienione grafiki: 353)
 PASS 6 rabat NativeGarden podpiętych pod rabaty mapy
 PASS Kamera mapy jest kamerą gry
 PASS Bez awatara (konewka jako narzędzie dotyku)
@@ -64,8 +64,8 @@ PASS Dotyk konstrukcji rozpoczyna cieply puls materialu
 PASS Kolejny dotyk przywraca pierwszy material i wykorzystuje ten sam material pulsu
 PASS OnDisable przywraca material konstrukcji i zeruje podswietlenie
 PASS Puls konstrukcji konczy sie powrotem do wspolnego materialu
-PASS Mapa żyje bez dotyku: 1,9% pikseli kadru zmienia się w 0,45 s (wiatr, woda, motyle, NPC)
-PASS Strumień płynie: 81,6% pikseli zmienia się nad wodą w 0,45 s
+PASS Mapa żyje bez dotyku: 2,4% pikseli kadru zmienia się w 0,45 s (wiatr, woda, motyle, NPC)
+PASS Strumień płynie: 81,0% pikseli zmienia się nad wodą w 0,45 s
 PASS Dwa tapy kamery sadza, a 10 szybkich tapow przyjmuje tylko jedna akcje
 PASS Pierwsza stokrotka nowego profilu jest jednorazowym prezentem zapisanym od razu na dysku
 PASS Pierwsze rzeczywiste sadzenie uruchamia jeden widoczny pop roslin
@@ -77,7 +77,7 @@ PASS Sucha roślina pokazuje sprite -weak gatunku (rose-weak)
 PASS Podlewanie: wilgotność 8 → 38
 PASS Szybkie tapy podczas podlewania nie powielaja akcji ani przyrostu wody
 PASS Po podlaniu roślina wraca do fazy wzrostu
-PASS Rosliny kolysza sie: kat 0,56 -> 1,46 stopni
+PASS Rosliny kolysza sie: kat -0,78 -> 0,21 stopni
 PASS Odsączanie po przelaniu: wilgotność 65 ≤ 70
 PASS Zmiana fazy wzrostu daje widoczny pop rosliny
 PASS Pop wraca do skali bazowej
@@ -120,9 +120,9 @@ PASS Postać na mapie: Pani Halina
 PASS Postać na mapie: Basia
 PASS Postać na mapie: Pan Zdzisław
 PASS Mapa ma trzy autonomiczne postacie
-PASS Pani Halina: obie nogi pracuja podczas chodu (10 klatek, zakresy 5,97/5,97 stopni)
-PASS Basia: obie nogi pracuja podczas chodu (10 klatek, zakresy 4,50/4,50 stopni)
-PASS Pan Zdzisław: obie nogi pracuja podczas chodu (10 klatek, zakresy 4,50/4,50 stopni)
+PASS Pani Halina: obie nogi pracuja podczas chodu (193 klatek, zakresy 9,00/9,00 stopni)
+PASS Basia: obie nogi pracuja podczas chodu (245 klatek, zakresy 9,00/9,00 stopni)
+PASS Pan Zdzisław: obie nogi pracuja podczas chodu (10 klatek, zakresy 1,91/1,91 stopni)
 PASS Nogi NPC poruszaja sie w przeciwfazie
 PASS Pani Halina: powitanie zatrzymuje nogi i obraca postac do gracza
 PASS Pani Halina: OnDisable resetuje grafike nog
@@ -130,12 +130,12 @@ PASS Basia: powitanie zatrzymuje nogi i obraca postac do gracza
 PASS Basia: OnDisable resetuje grafike nog
 PASS Pan Zdzisław: powitanie zatrzymuje nogi i obraca postac do gracza
 PASS Pan Zdzisław: OnDisable resetuje grafike nog
-PASS Pani Halina: zwrot w prawo bez wąskiej pozy (min szerokość 0,59, parametr 0,59, stopy ±0,01 tekseli)
-PASS Basia: zwrot w prawo bez wąskiej pozy (min szerokość 0,59, parametr 0,59, stopy ±0,01 tekseli)
-PASS Pan Zdzisław: zwrot w prawo bez wąskiej pozy (min szerokość 0,59, parametr 0,59, stopy ±0,01 tekseli)
-PASS Pani Halina: zwrot w lewo bez wąskiej pozy (min szerokość 0,59, parametr 0,59, stopy ±0,01 tekseli)
-PASS Basia: zwrot w lewo bez wąskiej pozy (min szerokość 0,59, parametr 0,59, stopy ±0,01 tekseli)
-PASS Pan Zdzisław: zwrot w lewo bez wąskiej pozy (min szerokość 0,59, parametr 0,59, stopy ±0,01 tekseli)
+PASS Pani Halina: zwrot w prawo bez wąskiej pozy (min szerokość 0,59, parametr 0,59, stopy ±0,00 tekseli)
+PASS Basia: zwrot w prawo bez wąskiej pozy (min szerokość 0,59, parametr 0,59, stopy ±0,11 tekseli)
+PASS Pan Zdzisław: zwrot w prawo bez wąskiej pozy (min szerokość 0,59, parametr 0,59, stopy ±0,04 tekseli)
+PASS Pani Halina: zwrot w lewo bez wąskiej pozy (min szerokość 0,65, parametr 0,65, stopy ±0,00 tekseli)
+PASS Basia: zwrot w lewo bez wąskiej pozy (min szerokość 0,65, parametr 0,65, stopy ±0,09 tekseli)
+PASS Pan Zdzisław: zwrot w lewo bez wąskiej pozy (min szerokość 0,65, parametr 0,65, stopy ±0,03 tekseli)
 PASS Miejsce 4 zamknięte do stopnia 4: Od stopnia 4 · Rabaty 9–10 · 80 monet
 PASS Panel zaczyna wejscie od skali 0.9 i zerowej alfy
 PASS Odswiezenie tego samego panelu nie restartuje animacji
@@ -151,8 +151,14 @@ PASS Wylaczenie haptyki nie blokuje dzwieku materialu
 PASS Przelacznik Wibracje jest widoczny w otwartym sklepie
 PASS Rzeczywisty raycast sklepu trafia widoczny przycisk Wibracje
 PASS Prawdziwy klik Wibracje zmienia tylko preferencje haptyki
-PASS Dok ma wejscie Sklep
+PASS Dok ma 5 aktywnych wejsc w kolejnosci Ogrod, Sklep, Spizarnia, Urzadz, Okolica: Ogród, Okolica, Sklep, Spiżarnia, Urządź
 PASS Dok „Sklep” otwiera stragan na zakladce Kup (stary arkusz nasion wygaszony)
+PASS Dok „Spizarnia” otwiera Koszyk (plony, nasiona, bukiety)
+PASS Dok „Urzadz” otwiera okienko R04 (dekoracje wkrotce, przejscie do rozbudowy)
+PASS „Rozbuduj ogrod” zamyka okienko i pokazuje mape z tabliczkami
+PASS Dok „Okolica” otwiera sasiadke: Dzień dobry, sąsiadzie!
+PASS Kronika ma okragly skrot przy gornym pasku
+PASS Skrot Kroniki otwiera Kronike ogrodu
 PASS Pasek R04 ma kapsule Ustawien (kolo zebate)
 PASS Kapsula Ustawien otwiera okienko Dzwiek/Wibracje
 PASS Przelacznik Dzwiek zmienia i zapisuje tylko dzwiek
@@ -183,38 +189,38 @@ pomiar rabata 2: sunflower, wzrost 1,00, wilgotnosc 24
 pomiar rabata 3: lavender, wzrost 0,68, wilgotnosc 42
 pomiar rabata 4: pansy, wzrost 0,68, wilgotnosc 24
 pomiar rabata 5: tulip, wzrost 0,68, wilgotnosc 42
-kadr Ogród: 6,16 ms/klatkę bez limitu (Edytor), batche 0, setPass 68, draw calls 74, SpriteRenderer 1571
-draw calls z tych samych 180 klatek: mean 71,63, min 71, max 74
-PASS Budzet Ogrod: max draw calls 74 <= 79,35 (+15%); wszystkie 180 prob ma poprawny licznik
-PASS Budzet Ogrod: 6,160 ms/klatke <= 17,296 ms (+15%)
-kadr Mapa: 8,60 ms/klatkę bez limitu (Edytor), batche 0, setPass 124, draw calls 128, SpriteRenderer 1571
-draw calls z tych samych 180 klatek: mean 127,68, min 127, max 129
-PASS Budzet Mapa: max draw calls 129 <= 139,15 (+15%); wszystkie 180 prob ma poprawny licznik
-PASS Budzet Mapa: 8,596 ms/klatke <= 24,139 ms (+15%)
+kadr Ogród: 6,53 ms/klatkę bez limitu (Edytor), batche 0, setPass 63, draw calls 68, SpriteRenderer 1577
+draw calls z tych samych 180 klatek: mean 69,26, min 68, max 72
+PASS Budzet Ogrod: max draw calls 72 <= 79,35 (+15%); wszystkie 180 prob ma poprawny licznik
+PASS Budzet Ogrod: 6,529 ms/klatke <= 17,296 ms (+15%)
+kadr Mapa: 9,83 ms/klatkę bez limitu (Edytor), batche 0, setPass 124, draw calls 127, SpriteRenderer 1577
+draw calls z tych samych 180 klatek: mean 126,82, min 125, max 128
+PASS Budzet Mapa: max draw calls 128 <= 139,15 (+15%); wszystkie 180 prob ma poprawny licznik
+PASS Budzet Mapa: 9,827 ms/klatke <= 24,139 ms (+15%)
 PASS Proporcje 1080x2340: stragan (1 kart) - karty >= 52 dp, przyciski >= 48 dp, tekst >= 11 dp, arkusz nie zaslania straganu
-proporcje 1080x2340: przyciski 11, poza ekranem/safe 0, najmniejszy cel 57 dp (Dymek), tekstow 16, najmniejszy tekst 13,7 dp (Wilgotność: Wilgotność 24%  ·  Sucha ziemia · podlej), mapa 9,41x20,39 w granicach: True
-PASS Proporcje 1080x2340: 11 aktywnych przyciskow w ekranie i w safe area
+proporcje 1080x2340: przyciski 13, poza ekranem/safe 0, najmniejszy cel 57 dp (Dymek), tekstow 17, najmniejszy tekst 13,7 dp (Wilgotność: Wilgotność 24%  ·  Sucha ziemia · podlej), mapa 9,41x20,39 w granicach: True
+PASS Proporcje 1080x2340: 13 aktywnych przyciskow w ekranie i w safe area
 PASS Proporcje 1080x2340: maksymalne oddalenie nie wychodzi poza pokryte tlo mapy
 PASS Proporcje 1080x2340: cele dotyku UI mapy (dymek, Mapa/Ogrod) maja >= 48 dp (57 dp)
 PASS Proporcje 1080x2340: kazdy aktywny cel dotyku ma >= 48 dp (najmniejszy 57 dp: Dymek)
 PASS Proporcje 1080x1920: stragan (1 kart) - karty >= 52 dp, przyciski >= 48 dp, tekst >= 11 dp, arkusz nie zaslania straganu
-proporcje 1080x1920: przyciski 11, poza ekranem/safe 0, najmniejszy cel 57 dp (Dymek), tekstow 16, najmniejszy tekst 13,7 dp (Wilgotność: Wilgotność 24%  ·  Sucha ziemia · podlej), mapa 9,41x16,73 w granicach: True
-PASS Proporcje 1080x1920: 11 aktywnych przyciskow w ekranie i w safe area
+proporcje 1080x1920: przyciski 13, poza ekranem/safe 0, najmniejszy cel 57 dp (Dymek), tekstow 17, najmniejszy tekst 13,7 dp (Wilgotność: Wilgotność 24%  ·  Sucha ziemia · podlej), mapa 9,41x16,73 w granicach: True
+PASS Proporcje 1080x1920: 13 aktywnych przyciskow w ekranie i w safe area
 PASS Proporcje 1080x1920: maksymalne oddalenie nie wychodzi poza pokryte tlo mapy
 PASS Proporcje 1080x1920: cele dotyku UI mapy (dymek, Mapa/Ogrod) maja >= 48 dp (57 dp)
 PASS Proporcje 1080x1920: kazdy aktywny cel dotyku ma >= 48 dp (najmniejszy 57 dp: Dymek)
 PASS Proporcje 720x1600: stragan (1 kart) - karty >= 52 dp, przyciski >= 48 dp, tekst >= 11 dp, arkusz nie zaslania straganu
-proporcje 720x1600: przyciski 11, poza ekranem/safe 0, najmniejszy cel 51 dp (Dymek), tekstow 16, najmniejszy tekst 12,0 dp (Wilgotność: Wilgotność 24%  ·  Sucha ziemia · podlej), mapa 9,41x20,91 w granicach: True
-PASS Proporcje 720x1600: 11 aktywnych przyciskow w ekranie i w safe area
+proporcje 720x1600: przyciski 13, poza ekranem/safe 0, najmniejszy cel 50 dp (Dymek), tekstow 17, najmniejszy tekst 12,0 dp (Wilgotność: Wilgotność 24%  ·  Sucha ziemia · podlej), mapa 9,41x20,91 w granicach: True
+PASS Proporcje 720x1600: 13 aktywnych przyciskow w ekranie i w safe area
 PASS Proporcje 720x1600: maksymalne oddalenie nie wychodzi poza pokryte tlo mapy
-PASS Proporcje 720x1600: cele dotyku UI mapy (dymek, Mapa/Ogrod) maja >= 48 dp (51 dp)
-PASS Proporcje 720x1600: kazdy aktywny cel dotyku ma >= 48 dp (najmniejszy 51 dp: Dymek)
+PASS Proporcje 720x1600: cele dotyku UI mapy (dymek, Mapa/Ogrod) maja >= 48 dp (50 dp)
+PASS Proporcje 720x1600: kazdy aktywny cel dotyku ma >= 48 dp (najmniejszy 50 dp: Dymek)
 PASS Proporcje 1080x2340-safe: stragan (1 kart) - karty >= 52 dp, przyciski >= 48 dp, tekst >= 11 dp, arkusz nie zaslania straganu
-proporcje 1080x2340-safe: przyciski 11, poza ekranem/safe 0, najmniejszy cel 58 dp (), tekstow 16, najmniejszy tekst 13,7 dp (Wilgotność: Wilgotność 24%  ·  Sucha ziemia · podlej), mapa 9,41x20,39 w granicach: True
-PASS Proporcje 1080x2340-safe: 11 aktywnych przyciskow w ekranie i w safe area
+proporcje 1080x2340-safe: przyciski 13, poza ekranem/safe 0, najmniejszy cel 58 dp (Kronika · skrót), tekstow 17, najmniejszy tekst 13,7 dp (Wilgotność: Wilgotność 24%  ·  Sucha ziemia · podlej), mapa 9,41x20,39 w granicach: True
+PASS Proporcje 1080x2340-safe: 13 aktywnych przyciskow w ekranie i w safe area
 PASS Proporcje 1080x2340-safe: maksymalne oddalenie nie wychodzi poza pokryte tlo mapy
 PASS Proporcje 1080x2340-safe: cele dotyku UI mapy (dymek, Mapa/Ogrod) maja >= 48 dp (58 dp)
-PASS Proporcje 1080x2340-safe: kazdy aktywny cel dotyku ma >= 48 dp (najmniejszy 58 dp: )
+PASS Proporcje 1080x2340-safe: kazdy aktywny cel dotyku ma >= 48 dp (najmniejszy 58 dp: Kronika · skrót)
 PASS Leśna polana: tabliczka 13 i Rabaty 13–14 na mapie (Od stopnia 13 · Rabaty 13–14 · 160 monet)
 PASS Polana na stopniu 13: Do kupienia: Rabaty 13–14 · 160 monet
 zakup m04: Dodano dwie puste rabatki za 80 monet. Ogród ma teraz 10 rabatek.
@@ -226,7 +232,7 @@ PASS Sadzenie na rabacie 13 (polana)
 PASS Kolejne sadzenie po pierwszym zbiorze nie daje drugiego prezentu (daisy)
 PASS Bezposredni zakup m09 bez calego m05 odrzuca wymagania bez zmiany ekonomii
 PASS Zakup budynku trafia do mapUnlocks
-PASS Prezentowa stokrotka dojrzala zywym zegarem w 40 s od posadzenia (wzrost 1,00; zwykla: 15 min)
+PASS Prezentowa stokrotka dojrzala zywym zegarem w 49 s od posadzenia (wzrost 1,00; zwykla: 15 min)
 PASS Zapis na dysku przed reloadem zawiera 14 rabat i posadzona polane
 PASS Mapa ponownie uruchamia silnik z zapisu
 PASS Reload tworzy nowy NativeGarden z tego samego profilu, zamiast uzyc starej instancji
@@ -236,5 +242,5 @@ PASS Reload zachowuje stragan: pierwsza sprzedaz zaliczona, 1 obsluzonych, 64 mo
 PASS Dwie minuty offline zwiekszaja wzrost bez automatycznego zbioru
 PASS Reload zachowuje wszystkie 14 rabat, cykle i mapUnlocks oraz stosuje ten sam zegar offline
 offline: 120000 ms, wzrost polany 0,200000 -> 0,266667, wilgotnosc 79,8121
-Czas scenariusza: 66,82 s
+Czas scenariusza: 84,97 s
 WYNIK: PASS

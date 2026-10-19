@@ -10,7 +10,8 @@ Scena T02 `MojOgrodekSprite.unity` nietknięta; HUD zmieniany w czasie gry (`Map
   już wejścia (obiekt zostaje w chronionej scenie T02, nieosiągalny z mapy).
 - **Dźwięk i Wibracje** — okrągła kapsuła z kołem zębatym w górnym pasku (miejsce zegara z R04), okienko z dwoma
   przełącznikami. Decyzja ostateczna. Moduł `MapaUstawienia` (łatwo przenieść: inny rodzic/pozycja w `Zbuduj`).
-- **Album wycofany**, układ doku czeka na potwierdzenie — doku (poza przekierowaniem „Sklep”) nie przebudowano.
+- **Album wycofany. Dok = 5 wejść** (potwierdzone 19.10): Ogród, Sklep, Spiżarnia, Urządź, Okolica; Kronika —
+  okrągły skrót przy górnym pasku.
 - Bez premii pierwszych zakupów Basi.
 
 ## Co zmieniłem
@@ -53,17 +54,35 @@ Scena T02 `MojOgrodekSprite.unity` nietknięta; HUD zmieniany w czasie gry (`Map
   (`GardenButtonPress`: tłumiona sprężyna, lekkie odbicie), okienko Ustawień wchodzi z odbiciem i przyciemnieniem.
 - **Ikona koła zębatego** — wzorce jej nie mają; narysowana w `ui.py` w stylu ikon wzorca (kontur #5c3d2e, bez cienia).
 
+
+### Dok 5 wejść i skrót Kroniki (druga część dnia)
+
+| Wejście | Co otwiera |
+|---|---|
+| Ogród | bez zmian — widok ogrodu |
+| Sklep | stragan na zakładce Kup (nasiona z katalogu) |
+| Spiżarnia (ikona plecaka R04) | Koszyk: plony, nasiona, bukiety (`ShowTab(1)`), jak „Spiżarnia” w planie JS |
+| Urządź (ikona R04) | okienko R04 „Urządź ogród”: dekoracje wkrótce (T26), przycisk „Rozbuduj ogród” → widok mapy z tabliczkami |
+| Okolica | bez zmian — sąsiedzi (Halina) |
+| Kronika (skrót ○ z notatnikiem obok etykiety zadania) | Kronika ogrodu (`ShowTab(3)`); etykieta zadania też ją otwiera |
+
+- Nowe wejścia to kopie przycisku doku (`MapaWyglad.DokPiecWejsc`), dawny przycisk „Kronika” w doku ukryty.
+  `MapaUkladStaly` pilnuje układu, bo `GardenHudFocus.LayoutNow` przy zmianie safe area układał stare 4 wejścia.
+- `MapaOknoInfo` — wspólne okienko R04 (arkusz, kafel, opis, pigułka, X) nad wszystkimi kanwami.
+- Scenariusz PlayMode `SprawdzDok`: 5 aktywnych wejść w kolejności od lewej, każde otwiera właściwy ekran,
+  „Rozbuduj ogród” przełącza na mapę, skrót otwiera Kronikę; kadry `16-*.png`.
+
 ## Wyniki (19.10)
 
 - Offline: `Tools/Mapa` 42/42 (nowy test pierścienia AA) + `test_maska.py` 7/7; pipeline PASS, rekonstrukcja max 0.
-- EditMode 23/23 (`Docs/Evidence/UI-v9/testy/em-final.xml`), 0 błędów w logu.
-- PlayMode `MapaGraTests` 1/1 PASS: **219 kontroli PASS, 0 FAIL**, 0 NullReference/MissingReference/error CS w logu
+- EditMode 23/23 (`Docs/Evidence/UI-v9/testy/em-final.xml`, także po doku), 0 błędów w logu.
+- PlayMode `MapaGraTests` 1/1 PASS: **225 kontroli PASS, 0 FAIL** (po doku 5 wejść), 0 NullReference/MissingReference/error CS w logu
   (`Docs/Evidence/UI-v9/play/wynik.txt`, `testy/pm-final.xml`).
-- Budżet PC (180 klatek): Ogród max 74 draw calls / 6,16 ms (limit 79,35 / 17,3), Mapa max 129 / 8,60 ms
+- Budżet PC (180 klatek): Ogród max 72 draw calls / 6,53 ms (limit 79,35 / 17,3), Mapa max 128 / 9,83 ms
   (limit 139,15 / 24,1) — 4 bramki PASS bez zmiany limitów.
-- Po pełnym przebiegu: okienko Ustawień w trybie kanwy kamery rysowało się pod mapą (kadr `10c`), choć kontrole
-  przechodziły — teraz sortuje się nad najwyższą kanwą w chwili otwarcia. Sprawdzone szybkim przebiegiem UI
-  (`-mapaSzybkiUi`: PASS, `Docs/Evidence/UI-v9/szybki-ui/`); kadry `10c`/`10d` w `play/` pochodzą z niego.
+- Okienka (Ustawienia, Urządź) sortują się nad najwyższą kanwą w chwili otwarcia (wcześniej w trybie kanwy kamery
+  rysowały się pod mapą, choć kontrole przechodziły). Jeden przebieg PlayMode przerwał „Win32 IO 112” (brak miejsca
+  na C:), powtórzony po zwolnieniu miejsca.
 - Dowody: `Docs/Evidence/UI-v9/compare/` (przed 18.10 | po 19.10 | wzorzec), `Docs/Evidence/UI-v9/play/`,
   `Docs/Evidence/Mapa/qa/unity-v9/` (porównania i zbliżenia kęp, `metryki.json`, `porownaj_v9.py`).
 
@@ -71,7 +90,7 @@ Scena T02 `MojOgrodekSprite.unity` nietknięta; HUD zmieniany w czasie gry (`Map
 
 1. Kreska konturu w pikselach sąsiednich obiektów (051/053 „prawo”): przenieść ciemny AA z sąsiada do drzewa
    rysowanego wyżej i domalować sąsiada (tylko gdzie drzewo przykrywa go w statyce).
-2. Dok: układ po potwierdzeniu właściciela (bez Albumu).
+2. Urządź: właściwy tryb dekoracji (T26) zamiast okienka „wkrótce”.
 3. Telefon (T17) — nie testowany w tej sesji (zgodnie ze zleceniem).
 
 Podpisano: Claude (agent AI), 19.10.2026, na zlecenie właściciela gry.

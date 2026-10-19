@@ -1803,18 +1803,24 @@ namespace Ember.Mapa
             File.WriteAllText(Path.Combine(katalog, "hud.txt"), sb.ToString());
         }
 
-        // Kapsuła Ustawień w pasku (19.10): otwiera okienko, przełączniki zmieniają i zapisują preferencje, X zamyka.
-        IEnumerator SprawdzUstawienia(MapaGra gra, Camera cam, GardenAudioFeedback audio)
+        // Dok 5 wejść (19.10): Ogród, Sklep (stragan Kup), Spiżarnia (Koszyk), Urządź (okienko + rozbudowa), Okolica;
+        // Kronika ze skrótu przy pasku. Każde wejście otwiera właściwy ekran, a kolejność od lewej jest zgodna z decyzją.
+        IEnumerator SprawdzDok(MapaGra gra, Camera cam)
         {
-            // Dok „Sklep” (19.10): stragan na zakładce Kup, bez starego arkusza nasion.
             var ogrod = gra.Ogrod;
-            UnityEngine.UI.Button dok = null;
+            var wejscia = new Dictionary<string, UnityEngine.UI.Button>();
             foreach (var b in ogrod.hud.GetComponentsInChildren<UnityEngine.UI.Button>(true))
-                if (b.name == "Sklep" && b.transform.parent.name.StartsWith("Nawigacja")) dok = b;
-            Sprawdz(dok, "Dok ma wejscie Sklep");
-            if (dok)
+                if (b.transform.parent && b.transform.parent.name.StartsWith("Nawigacja") && b.gameObject.activeInHierarchy) wejscia[b.name] = b;
+            var oczekiwane = new[] { "Ogród", "Sklep", "Spiżarnia", "Urządź", "Okolica" };
+            var x = new List<float>();
+            foreach (var n in oczekiwane) if (wejscia.TryGetValue(n, out var b)) x.Add(((RectTransform)b.transform).anchoredPosition.x);
+            bool rosnie = x.Count == 5;
+            for (int i = 1; i < x.Count; i++) rosnie &= x[i] > x[i - 1];
+            Sprawdz(wejscia.Count == 5 && rosnie, "Dok ma 5 aktywnych wejsc w kolejnosci Ogrod, Sklep, Spizarnia, Urzadz, Okolica: " + string.Join(", ", wejscia.Keys));
+            Kadr(cam, "16-dok-5-wejsc");
+            if (wejscia.TryGetValue("Sklep", out var sklep))
             {
-                dok.onClick.Invoke();
+                sklep.onClick.Invoke();
                 yield return new WaitForSeconds(0.4f);
                 var st = gra.Stragan;
                 Sprawdz(st && st.Otwarty && !st.Sprzedaz && !(ogrod.sheet && ogrod.sheet.activeSelf),
@@ -1822,6 +1828,54 @@ namespace Ember.Mapa
                 if (st) st.Zamknij();
                 yield return new WaitForSeconds(0.35f);
             }
+            if (wejscia.TryGetValue("Spiżarnia", out var spiz))
+            {
+                spiz.onClick.Invoke();
+                yield return new WaitForSeconds(0.4f);
+                Sprawdz(ogrod.sheet.activeSelf && ogrod.dialogue.text.StartsWith("Koszyk"), "Dok „Spizarnia” otwiera Koszyk (plony, nasiona, bukiety)");
+                Kadr(cam, "16b-spizarnia");
+                ogrod.CloseSheet();
+                yield return new WaitForSeconds(0.3f);
+            }
+            if (wejscia.TryGetValue("Urządź", out var urz))
+            {
+                urz.onClick.Invoke();
+                yield return new WaitForSeconds(0.4f);
+                var okno = gra.Wyglad.OknoUrzadz;
+                Sprawdz(okno && okno.Otwarte, "Dok „Urzadz” otwiera okienko R04 (dekoracje wkrotce, przejscie do rozbudowy)");
+                Kadr(cam, "16c-urzadz");
+                if (okno && okno.PrzyciskAkcji) okno.PrzyciskAkcji.onClick.Invoke();
+                yield return new WaitForSeconds(0.9f);
+                var kam = FindAnyObjectByType<MapaKamera>();
+                Sprawdz(okno && !okno.Otwarte && kam && !kam.WOgrodzie, "„Rozbuduj ogrod” zamyka okienko i pokazuje mape z tabliczkami");
+                if (kam) kam.UstawOgrod(true);
+                yield return new WaitForSeconds(0.4f);
+            }
+            if (wejscia.TryGetValue("Okolica", out var okol))
+            {
+                okol.onClick.Invoke();
+                yield return new WaitForSeconds(0.4f);
+                Sprawdz(ogrod.sheet.activeSelf && ogrod.dialogue.text.Contains("sąsiad"), "Dok „Okolica” otwiera sasiadke: " + ogrod.dialogue.text.Split((char)10)[0]);
+                ogrod.CloseSheet();
+                yield return new WaitForSeconds(0.3f);
+            }
+            var skrot = gra.Wyglad.SkrotKronikiPrzycisk;
+            Sprawdz(skrot && skrot.isActiveAndEnabled, "Kronika ma okragly skrot przy gornym pasku");
+            if (skrot)
+            {
+                skrot.onClick.Invoke();
+                yield return new WaitForSeconds(0.4f);
+                Sprawdz(ogrod.sheet.activeSelf && ogrod.dialogue.text.StartsWith("Kronika"), "Skrot Kroniki otwiera Kronike ogrodu");
+                Kadr(cam, "16d-kronika-ze-skrotu");
+                ogrod.CloseSheet();
+                yield return new WaitForSeconds(0.3f);
+            }
+        }
+
+        // Kapsuła Ustawień w pasku (19.10): otwiera okienko, przełączniki zmieniają i zapisują preferencje, X zamyka.
+        IEnumerator SprawdzUstawienia(MapaGra gra, Camera cam, GardenAudioFeedback audio)
+        {
+            yield return SprawdzDok(gra, cam);
             var u = gra.Wyglad ? gra.Wyglad.Ustawienia : null;
             Sprawdz(u && u.Przycisk && u.Przycisk.isActiveAndEnabled, "Pasek R04 ma kapsule Ustawien (kolo zebate)");
             if (!u || !u.Przycisk) yield break;

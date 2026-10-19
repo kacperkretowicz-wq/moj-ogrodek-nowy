@@ -64,6 +64,7 @@ namespace Ember.Mapa
                     sklep.onClick.AddListener(() => gra.OtworzStragan(GardenStall.FirstCustomer, false));
                     Dziennik.Add("dok: Sklep -> stragan (Kup)");
                 }
+                DokPiecWejsc(g, dok);
             }
 
             // Przyciski akcji: pigułki R07 i narzędzia R04 (konewka; łopatka przy „Zbierz”, torebka nasion przy „Posadź”).
@@ -79,7 +80,7 @@ namespace Ember.Mapa
             Przycisk(Znajdz(hud, "Deszcz"), "kafel", null);
             var etykieta = Znajdz(hud, "Śledzone zadanie · etykieta");
             Tlo(etykieta?.GetComponent<Graphic>(), "kafel", false);
-            IkonaKroniki(etykieta);
+            SkrotKroniki(g, etykieta);
             Tlo(Znajdz(hud, "Wiadomość")?.GetComponent<Graphic>(), "arkusz", true);
             Tlo(Znajdz(hud, "Wybrana rabatka")?.GetComponent<Graphic>(), "arkusz", true);
 
@@ -153,6 +154,102 @@ namespace Ember.Mapa
         // --- reguły ---
 
         public MapaUstawienia Ustawienia { get; private set; }
+        public MapaOknoInfo OknoUrzadz { get; private set; }
+        MapaUkladStaly Uklad => uklad ? uklad : (uklad = Komponent<MapaUkladStaly>(gameObject));
+        MapaUkladStaly uklad;
+        public Button SkrotKronikiPrzycisk { get; private set; }
+
+        // Dok 5 wejść (decyzja właściciela 19.10): Ogród, Sklep (stragan Kup), Spiżarnia (Koszyk: plony, nasiona,
+        // bukiety), Urządź (do T26 okienko „wkrótce” z przejściem do rozbudowy na mapie), Okolica. Kronika — okrągły
+        // skrót przy górnym pasku (SkrotKroniki). Nowe wejścia to kopie przycisku doku (ten sam wygląd i układ).
+        void DokPiecWejsc(NativeGarden g, Transform dok)
+        {
+            var ogrod = Znajdz(dok, "Ogród") as RectTransform;
+            var sklep = Znajdz(dok, "Sklep") as RectTransform;
+            var okolica = Znajdz(dok, "Okolica") as RectTransform;
+            var kronika = Znajdz(dok, "Kronika") as RectTransform;
+            if (!ogrod || !sklep || !okolica) { Dziennik.Add("dok 5: brak przycisków"); return; }
+            var spizarnia = KopiaWejscia(okolica, "Spiżarnia", "ikona_plecak");
+            spizarnia.GetComponent<Button>().onClick.AddListener(() => { gra.ZglosAktywnosc(); g.ShowTab(1); });
+            var urzadz = KopiaWejscia(okolica, "Urządź", "ikona_urzadz");
+            OknoUrzadz = Komponent<MapaOknoInfo>(gameObject);
+            OknoUrzadz.Zbuduj(gra, (RectTransform)dok.parent, "Urządź ogród",
+                "Ustawianie dekoracji będzie wkrótce.\nTeraz rozbuduj ogród: na mapie dotknij tabliczki ze strzałką.",
+                "Rozbuduj ogród", () => { var kam = FindAnyObjectByType<MapaKamera>(); if (kam) kam.UstawMape(); });
+            zrobione.Add(OknoUrzadz.Oslona);
+            urzadz.GetComponent<Button>().onClick.AddListener(() => { gra.ZglosAktywnosc(); if (g.sheet && g.sheet.activeSelf) g.CloseSheet(); OknoUrzadz.Otworz(); });
+            if (kronika) kronika.gameObject.SetActive(false);
+            var kolejnosc = new[] { ogrod, sklep, spizarnia, urzadz, okolica };
+            float szer = ((RectTransform)dok).rect.width, slot = szer / kolejnosc.Length;
+            for (int i = 0; i < kolejnosc.Length; i++)
+            {
+                var rt = kolejnosc[i];
+                rt.anchoredPosition = new Vector2(-szer * 0.5f + slot * (i + 0.5f), rt.anchoredPosition.y);
+                rt.sizeDelta = new Vector2(slot - 2f, rt.sizeDelta.y);
+                foreach (var t in rt.GetComponentsInChildren<Text>(true))
+                    if (t.transform.parent == rt) { t.rectTransform.sizeDelta = new Vector2(slot - 4f, t.rectTransform.sizeDelta.y); Uklad.Zapamietaj(t.rectTransform); }
+                Uklad.Zapamietaj(rt);   // GardenHudFocus.LayoutNow układa dawne 4 wejścia od nowa przy zmianie safe area
+            }
+            Dziennik.Add("dok 5: Ogród, Sklep, Spiżarnia, Urządź, Okolica");
+        }
+
+        RectTransform KopiaWejscia(RectTransform wzor, string nazwa, string ikona)
+        {
+            var kopia = (RectTransform)Instantiate(wzor.gameObject, wzor.parent, false).transform;
+            kopia.name = nazwa;
+            if (kopia.TryGetComponent(out Graphic tloKopii)) zrobione.Add(tloKopii);   // przezroczyste jak oryginał, bez kafla z Wszystkie()
+            var b = kopia.GetComponent<Button>();
+            b.onClick = new Button.ButtonClickedEvent();
+            foreach (var t in kopia.GetComponentsInChildren<Text>(true)) if (t.transform.parent == kopia) { t.text = nazwa; t.name = nazwa; }
+            var obraz = Znajdz(kopia, "Ikona źródłowa")?.GetComponent<Image>();
+            if (obraz && gra.Ui(ikona)) { obraz.sprite = gra.Ui(ikona); obraz.preserveAspect = true; }
+            var strefa = kopia.Find("Strefa dotyku");
+            if (strefa) DestroyImmediate(strefa.gameObject);   // kopia dostaje własną strefę (MapaStrefaDotyku niżej)
+            return kopia;
+        }
+
+        // Kronika: okrągła kapsuła z notatnikiem na lewo od etykiety śledzonego zadania (jak koło zębate w pasku);
+        // etykieta zwęża się o jej szerokość. Otwiera tę samą Kronikę co dawny przycisk doku.
+        void SkrotKroniki(NativeGarden g, Transform etykieta)
+        {
+            var et = etykieta as RectTransform;
+            if (!et || !gra.Ui("ikona_kronika")) return;
+            float bok = Mathf.Max(52f, et.sizeDelta.y + 12f), odstep = 8f;
+            var go = new GameObject("Kronika · skrót", typeof(RectTransform), typeof(Image), typeof(Button), typeof(GardenButtonPress));
+            go.transform.SetParent(et.parent, false);
+            var rt = (RectTransform)go.transform;
+            rt.anchorMin = et.anchorMin; rt.anchorMax = et.anchorMax; rt.pivot = new Vector2(0.5f, 0.5f);
+            float lewy = et.anchoredPosition.x - et.sizeDelta.x * et.pivot.x;
+            rt.anchoredPosition = new Vector2(lewy + bok * 0.5f, et.anchoredPosition.y + et.sizeDelta.y * (0.5f - et.pivot.y));
+            rt.sizeDelta = new Vector2(bok, bok);
+            var tlo = go.GetComponent<Image>();
+            tlo.sprite = gra.Ui("kapsula_okragla");
+            zrobione.Add(tlo);
+            var b = go.GetComponent<Button>();
+            b.targetGraphic = tlo;
+            b.onClick.AddListener(() => { gra.ZglosAktywnosc(); g.ShowTab(3); });
+            var ik = new GameObject("Ikona", typeof(RectTransform), typeof(Image));
+            ik.transform.SetParent(rt, false);
+            var irt = (RectTransform)ik.transform;
+            irt.anchorMin = irt.anchorMax = irt.pivot = new Vector2(0.5f, 0.5f);
+            irt.sizeDelta = new Vector2(bok * 0.68f, bok * 0.68f);
+            var img = ik.GetComponent<Image>();
+            img.sprite = gra.Ui("ikona_kronika"); img.preserveAspect = true; img.raycastTarget = false;
+            // Etykieta zadania przesunięta w prawo o kapsułę i odstęp (prawa krawędź bez zmian).
+            et.sizeDelta = new Vector2(et.sizeDelta.x - bok - odstep, et.sizeDelta.y);
+            et.anchoredPosition = new Vector2(et.anchoredPosition.x + (bok + odstep) * (1f - et.pivot.x), et.anchoredPosition.y);
+            foreach (Transform c in et)
+            {
+                var crt = (RectTransform)c;
+                if (c.TryGetComponent(out Text tekst)) crt.sizeDelta = new Vector2(Mathf.Min(crt.sizeDelta.x, et.sizeDelta.x - 16f), crt.sizeDelta.y);
+                else if (c.name.StartsWith("Dotyk")) crt.sizeDelta = new Vector2(et.sizeDelta.x, crt.sizeDelta.y);   // obszar dotyku etykiety
+                Uklad.Zapamietaj(crt);
+            }
+            Uklad.Zapamietaj(et);
+            SkrotKronikiPrzycisk = b;
+            Podmienione++;
+        }
+
 
         // Kolejność paska jak R04: gwiazda (Mądrość), monety, kropla, a w miejscu zegara wzorca — Ustawienia
         // (Dźwięk/Wibracje), na końcu plecak Koszyka. Każda kapsuła jedzie razem ze swoją liczbą i starą ikoną

@@ -1398,28 +1398,35 @@
 - HUD · płótno mobilne/Safe Area/Kronika · treść/Zamknij | a (0.50, 0.50)-(0.50, 0.50) pos (210.00, 210.00) size (64.00, 64.00) rect (64.00, 64.00) | RoundedGardenPanel,Button,GardenButtonPress
 - HUD · płótno mobilne/Safe Area/Kronika · treść/Zamknij/Strefa dotyku | a (0.00, 0.00)-(1.00, 1.00) pos (0.00, -69.50) size (0.00, 0.00) rect (64.00, 64.00) | Image,LayoutElement,MapaStrefaDotyku
 - HUD · płótno mobilne/Safe Area/Kronika · treść/Zamknij/Zamknij | a (0.50, 0.50)-(0.50, 0.50) pos (0.00, 0.00) size (56.00, 56.00) rect (56.00, 56.00) | Text | "×" 32
-+ HUD · płótno mobilne/Safe Area/Śledzone zadanie · etykieta | a (0.50, 1.00)-(0.50, 1.00) pos (-56.00, -112.00) size (402.00, 44.00) rect (402.00, 44.00) | RoundedGardenPanel,CanvasGroup,Button,GardenButtonPress,MapaSkalaObramowania
-+ HUD · płótno mobilne/Safe Area/Śledzone zadanie · etykieta/Strefa dotyku | a (0.00, 0.00)-(1.00, 1.00) pos (0.00, 0.00) size (0.00, 32.32) rect (402.00, 76.32) | Image,LayoutElement,MapaStrefaDotyku
-+ HUD · płótno mobilne/Safe Area/Śledzone zadanie · etykieta/Dotyk Kroniki · 64 | a (0.50, 0.50)-(0.50, 0.50) pos (0.00, 0.00) size (402.00, 64.00) rect (402.00, 64.00) | Image
-+ HUD · płótno mobilne/Safe Area/Śledzone zadanie · etykieta/Kronika | a (0.50, 0.50)-(0.50, 0.50) pos (21.78, 0.00) size (386.00, 40.00) rect (386.00, 40.00) | Text | "Kronika: Posadź 3 rośliny · 0/3" 17
-+ HUD · płótno mobilne/Safe Area/Śledzone zadanie · etykieta/Ikona Kroniki | a (0.00, 0.50)-(0.00, 0.50) pos (7.92, 0.00) size (39.60, 39.60) rect (39.60, 39.60) | Image
++ HUD · płótno mobilne/Safe Area/Śledzone zadanie · etykieta | a (0.50, 1.00)-(0.50, 1.00) pos (-24.00, -112.00) size (338.00, 44.00) rect (338.00, 44.00) | RoundedGardenPanel,CanvasGroup,Button,GardenButtonPress,MapaSkalaObramowania
++ HUD · płótno mobilne/Safe Area/Śledzone zadanie · etykieta/Strefa dotyku | a (0.00, 0.00)-(1.00, 1.00) pos (0.00, 0.00) size (0.00, 32.32) rect (338.00, 76.32) | Image,LayoutElement,MapaStrefaDotyku
++ HUD · płótno mobilne/Safe Area/Śledzone zadanie · etykieta/Dotyk Kroniki · 64 | a (0.50, 0.50)-(0.50, 0.50) pos (0.00, 0.00) size (338.00, 64.00) rect (338.00, 64.00) | Image
++ HUD · płótno mobilne/Safe Area/Śledzone zadanie · etykieta/Kronika | a (0.50, 0.50)-(0.50, 0.50) pos (0.00, 0.00) size (322.00, 40.00) rect (322.00, 40.00) | Text | "Kronika: Posadź 3 rośliny · 0/3" 17
 + HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami | a (0.50, 0.00)-(0.50, 0.00) pos (0.00, 4.00) size (514.00, 64.00) rect (514.00, 64.00) | RoundedGardenPanel,MapaSkalaObramowania
-+ HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Ogród | a (0.50, 0.50)-(0.50, 0.50) pos (-192.75, 0.00) size (122.50, 64.00) rect (122.50, 64.00) | RoundedGardenPanel,Button,GardenButtonPress
-+ HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Ogród/Strefa dotyku | a (0.00, 0.00)-(1.00, 1.00) pos (0.00, 2.16) size (0.00, 12.32) rect (122.50, 76.32) | Image,LayoutElement,MapaStrefaDotyku
++ HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Ogród | a (0.50, 0.50)-(0.50, 0.50) pos (-205.60, 0.00) size (100.80, 64.00) rect (100.80, 64.00) | RoundedGardenPanel,Button,GardenButtonPress
++ HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Ogród/Strefa dotyku | a (0.00, 0.00)-(1.00, 1.00) pos (0.00, 2.16) size (0.00, 12.32) rect (100.80, 76.32) | Image,LayoutElement,MapaStrefaDotyku
 + HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Ogród/Ikona źródłowa | a (0.50, 0.50)-(0.50, 0.50) pos (0.00, 10.00) size (42.00, 36.00) rect (42.00, 36.00) | Image
-+ HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Ogród/Ogród | a (0.50, 0.50)-(0.50, 0.50) pos (0.00, -20.00) size (116.50, 24.00) rect (116.50, 24.00) | Text | "Ogród" 18
-+ HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Kronika | a (0.50, 0.50)-(0.50, 0.50) pos (-64.25, 0.00) size (122.50, 64.00) rect (122.50, 64.00) | RoundedGardenPanel,Button,GardenButtonPress
-+ HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Kronika/Strefa dotyku | a (0.00, 0.00)-(1.00, 1.00) pos (0.00, 2.16) size (0.00, 12.32) rect (122.50, 76.32) | Image,LayoutElement,MapaStrefaDotyku
-+ HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Kronika/Ikona źródłowa | a (0.50, 0.50)-(0.50, 0.50) pos (0.00, 10.00) size (42.00, 36.00) rect (42.00, 36.00) | Image
-+ HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Kronika/Kronika | a (0.50, 0.50)-(0.50, 0.50) pos (0.00, -20.00) size (116.50, 24.00) rect (116.50, 24.00) | Text | "Kronika" 18
-+ HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Okolica | a (0.50, 0.50)-(0.50, 0.50) pos (64.25, 0.00) size (122.50, 64.00) rect (122.50, 64.00) | RoundedGardenPanel,Button,GardenButtonPress
-+ HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Okolica/Strefa dotyku | a (0.00, 0.00)-(1.00, 1.00) pos (0.00, 2.16) size (0.00, 12.32) rect (122.50, 76.32) | Image,LayoutElement,MapaStrefaDotyku
++ HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Ogród/Ogród | a (0.50, 0.50)-(0.50, 0.50) pos (0.00, -20.00) size (98.80, 24.00) rect (98.80, 24.00) | Text | "Ogród" 18
+- HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Kronika | a (0.50, 0.50)-(0.50, 0.50) pos (-64.25, 0.00) size (122.50, 64.00) rect (122.50, 64.00) | RoundedGardenPanel,Button,GardenButtonPress
+- HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Kronika/Strefa dotyku | a (0.00, 0.00)-(1.00, 1.00) pos (0.00, 0.00) size (0.00, 0.00) rect (122.50, 64.00) | Image,LayoutElement,MapaStrefaDotyku
+- HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Kronika/Ikona źródłowa | a (0.50, 0.50)-(0.50, 0.50) pos (0.00, 10.00) size (42.00, 36.00) rect (42.00, 36.00) | Image
+- HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Kronika/Kronika | a (0.50, 0.50)-(0.50, 0.50) pos (0.00, -20.00) size (116.50, 24.00) rect (116.50, 24.00) | Text | "Kronika" 18
++ HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Okolica | a (0.50, 0.50)-(0.50, 0.50) pos (205.60, 0.00) size (100.80, 64.00) rect (100.80, 64.00) | RoundedGardenPanel,Button,GardenButtonPress
++ HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Okolica/Strefa dotyku | a (0.00, 0.00)-(1.00, 1.00) pos (0.00, 2.16) size (0.00, 12.32) rect (100.80, 76.32) | Image,LayoutElement,MapaStrefaDotyku
 + HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Okolica/Ikona źródłowa | a (0.50, 0.50)-(0.50, 0.50) pos (0.00, 10.00) size (42.00, 36.00) rect (42.00, 36.00) | Image
-+ HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Okolica/Okolica | a (0.50, 0.50)-(0.50, 0.50) pos (0.00, -20.00) size (116.50, 24.00) rect (116.50, 24.00) | Text | "Okolica" 18
-+ HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Sklep | a (0.50, 0.50)-(0.50, 0.50) pos (192.75, 0.00) size (122.50, 64.00) rect (122.50, 64.00) | RoundedGardenPanel,Button,GardenButtonPress
-+ HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Sklep/Strefa dotyku | a (0.00, 0.00)-(1.00, 1.00) pos (0.00, 2.16) size (0.00, 12.32) rect (122.50, 76.32) | Image,LayoutElement,MapaStrefaDotyku
++ HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Okolica/Okolica | a (0.50, 0.50)-(0.50, 0.50) pos (0.00, -20.00) size (98.80, 24.00) rect (98.80, 24.00) | Text | "Okolica" 18
++ HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Sklep | a (0.50, 0.50)-(0.50, 0.50) pos (-102.80, 0.00) size (100.80, 64.00) rect (100.80, 64.00) | RoundedGardenPanel,Button,GardenButtonPress
++ HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Sklep/Strefa dotyku | a (0.00, 0.00)-(1.00, 1.00) pos (0.00, 2.16) size (0.00, 12.32) rect (100.80, 76.32) | Image,LayoutElement,MapaStrefaDotyku
 + HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Sklep/Ikona źródłowa | a (0.50, 0.50)-(0.50, 0.50) pos (0.00, 10.00) size (42.00, 36.00) rect (42.00, 36.00) | Image
-+ HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Sklep/Sklep | a (0.50, 0.50)-(0.50, 0.50) pos (0.00, -20.00) size (116.50, 24.00) rect (116.50, 24.00) | Text | "Sklep" 18
++ HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Sklep/Sklep | a (0.50, 0.50)-(0.50, 0.50) pos (0.00, -20.00) size (98.80, 24.00) rect (98.80, 24.00) | Text | "Sklep" 18
++ HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Spiżarnia | a (0.50, 0.50)-(0.50, 0.50) pos (0.00, 0.00) size (100.80, 64.00) rect (100.80, 64.00) | RoundedGardenPanel,Button,GardenButtonPress
++ HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Spiżarnia/Strefa dotyku | a (0.00, 0.00)-(1.00, 1.00) pos (0.00, 2.16) size (0.00, 12.32) rect (100.80, 76.32) | Image,LayoutElement,MapaStrefaDotyku
++ HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Spiżarnia/Ikona źródłowa | a (0.50, 0.50)-(0.50, 0.50) pos (0.00, 10.00) size (42.00, 36.00) rect (42.00, 36.00) | Image
++ HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Spiżarnia/Spiżarnia | a (0.50, 0.50)-(0.50, 0.50) pos (0.00, -20.00) size (98.80, 24.00) rect (98.80, 24.00) | Text | "Spiżarnia" 18
++ HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Urządź | a (0.50, 0.50)-(0.50, 0.50) pos (102.80, 0.00) size (100.80, 64.00) rect (100.80, 64.00) | RoundedGardenPanel,Button,GardenButtonPress
++ HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Urządź/Strefa dotyku | a (0.00, 0.00)-(1.00, 1.00) pos (0.00, 2.16) size (0.00, 12.32) rect (100.80, 76.32) | Image,LayoutElement,MapaStrefaDotyku
++ HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Urządź/Ikona źródłowa | a (0.50, 0.50)-(0.50, 0.50) pos (0.00, 10.00) size (42.00, 36.00) rect (42.00, 36.00) | Image
++ HUD · płótno mobilne/Safe Area/Nawigacja z oryginalnymi ikonami/Urządź/Urządź | a (0.50, 0.50)-(0.50, 0.50) pos (0.00, -20.00) size (98.80, 24.00) rect (98.80, 24.00) | Text | "Urządź" 18
 + HUD · płótno mobilne/Safe Area/Waluty | a (0.50, 1.00)-(0.50, 1.00) pos (0.00, -10.00) size (514.00, 64.00) rect (514.00, 64.00) | RoundedGardenPanel
 + HUD · płótno mobilne/Safe Area/Waluty/Krople Rosy · kapsuła | a (0.50, 0.50)-(0.50, 0.50) pos (76.00, 0.00) size (86.00, 62.00) rect (86.00, 62.00) | RoundedGardenPanel,MapaSkalaObramowania
 + HUD · płótno mobilne/Safe Area/Waluty/Krople Rosy · kapsuła/Rosa · oryginalna kropla | a (0.50, 0.50)-(0.50, 0.50) pos (-19.00, 0.00) size (34.00, 36.00) rect (34.00, 36.00) | Image
@@ -1450,6 +1457,21 @@
 - HUD · płótno mobilne/Safe Area/Ustawienia · osłona/Ustawienia · okno/Wibracje/Napis | a (0.00, 0.00)-(1.00, 1.00) pos (0.00, 0.00) size (-16.00, -4.00) rect (304.00, 66.00) | Text,Outline | "Wibracje" 26
 - HUD · płótno mobilne/Safe Area/Ustawienia · osłona/Ustawienia · okno/Zamknij | a (0.50, 0.50)-(0.50, 0.50) pos (196.00, 136.00) size (72.00, 72.00) rect (72.00, 72.00) | Image,Button,GardenButtonPress
 - HUD · płótno mobilne/Safe Area/Ustawienia · osłona/Ustawienia · okno/Zamknij/Strefa dotyku | a (0.00, 0.00)-(1.00, 1.00) pos (0.00, -9.50) size (0.00, 0.00) rect (72.00, 72.00) | Image,LayoutElement,MapaStrefaDotyku
+- HUD · płótno mobilne/Safe Area/Okno · Urządź ogród | a (0.00, 0.00)-(1.00, 1.00) pos (0.00, 0.00) size (0.00, 0.00) rect (540.00, 1170.00) | Image,Button,Canvas,GraphicRaycaster
+- HUD · płótno mobilne/Safe Area/Okno · Urządź ogród/Strefa dotyku | a (0.00, 0.00)-(1.00, 1.00) pos (0.00, 0.00) size (0.00, 0.00) rect (540.00, 1170.00) | Image,LayoutElement,MapaStrefaDotyku
+- HUD · płótno mobilne/Safe Area/Okno · Urządź ogród/Okno | a (0.50, 0.50)-(0.50, 0.50) pos (0.00, 40.00) size (440.00, 340.00) rect (440.00, 340.00) | Image,MapaSkalaObramowania,CanvasGroup
+- HUD · płótno mobilne/Safe Area/Okno · Urządź ogród/Okno/Nagłówek | a (0.50, 0.50)-(0.50, 0.50) pos (0.00, 118.00) size (280.00, 64.00) rect (280.00, 64.00) | Image,MapaSkalaObramowania
+- HUD · płótno mobilne/Safe Area/Okno · Urządź ogród/Okno/Nagłówek/Napis | a (0.00, 0.00)-(1.00, 1.00) pos (0.00, 0.00) size (-16.00, -4.00) rect (264.00, 60.00) | Text | "Urządź ogród" 30
+- HUD · płótno mobilne/Safe Area/Okno · Urządź ogród/Okno/Opis | a (0.50, 0.50)-(0.50, 0.50) pos (0.00, 24.00) size (380.00, 110.00) rect (380.00, 110.00) | 
+- HUD · płótno mobilne/Safe Area/Okno · Urządź ogród/Okno/Opis/Napis | a (0.00, 0.00)-(1.00, 1.00) pos (0.00, 0.00) size (-16.00, -4.00) rect (364.00, 106.00) | Text | "Ustawianie dekoracji będzie wkrótce.\nTeraz rozbuduj ogród: na mapie dotknij tabliczki ze strzałką." 21
+- HUD · płótno mobilne/Safe Area/Okno · Urządź ogród/Okno/Akcja | a (0.50, 0.50)-(0.50, 0.50) pos (0.00, -98.00) size (320.00, 70.00) rect (320.00, 70.00) | Image,MapaSkalaObramowania,Button,GardenButtonPress
+- HUD · płótno mobilne/Safe Area/Okno · Urządź ogród/Okno/Akcja/Strefa dotyku | a (0.00, 0.00)-(1.00, 1.00) pos (0.00, 0.00) size (0.00, 0.00) rect (320.00, 70.00) | Image,LayoutElement,MapaStrefaDotyku
+- HUD · płótno mobilne/Safe Area/Okno · Urządź ogród/Okno/Akcja/Napis | a (0.00, 0.00)-(1.00, 1.00) pos (0.00, 0.00) size (-16.00, -4.00) rect (304.00, 66.00) | Text,Outline | "Rozbuduj ogród" 26
+- HUD · płótno mobilne/Safe Area/Okno · Urządź ogród/Okno/Zamknij | a (0.50, 0.50)-(0.50, 0.50) pos (206.00, 156.00) size (72.00, 72.00) rect (72.00, 72.00) | Image,Button,GardenButtonPress
+- HUD · płótno mobilne/Safe Area/Okno · Urządź ogród/Okno/Zamknij/Strefa dotyku | a (0.00, 0.00)-(1.00, 1.00) pos (0.00, -29.50) size (0.00, 0.00) rect (72.00, 72.00) | Image,LayoutElement,MapaStrefaDotyku
++ HUD · płótno mobilne/Safe Area/Kronika · skrót | a (0.50, 1.00)-(0.50, 1.00) pos (-229.00, -112.00) size (56.00, 56.00) rect (56.00, 56.00) | Image,Button,GardenButtonPress
++ HUD · płótno mobilne/Safe Area/Kronika · skrót/Strefa dotyku | a (0.00, 0.00)-(1.00, 1.00) pos (0.00, 0.00) size (20.32, 20.32) rect (76.32, 76.32) | Image,LayoutElement,MapaStrefaDotyku
++ HUD · płótno mobilne/Safe Area/Kronika · skrót/Ikona | a (0.50, 0.50)-(0.50, 0.50) pos (0.00, 0.00) size (38.08, 38.08) rect (38.08, 38.08) | Image
 + HUD · płótno mobilne/Plon · komunikat 0 | a (0.50, 0.50)-(0.50, 0.50) pos (0.00, 0.00) size (190.00, 46.00) rect (190.00, 46.00) | CanvasGroup
 + HUD · płótno mobilne/Plon · komunikat 0/Oryginalny plon | a (0.50, 0.50)-(0.50, 0.50) pos (-63.00, 0.00) size (38.00, 38.00) rect (38.00, 38.00) | Image
 + HUD · płótno mobilne/Plon · komunikat 0/Ilość | a (0.50, 0.50)-(0.50, 0.50) pos (20.00, 0.00) size (123.00, 42.00) rect (123.00, 42.00) | Text,Outline | "" 24
