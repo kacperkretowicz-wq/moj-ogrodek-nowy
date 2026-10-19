@@ -1,5 +1,10 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 19.10.2026 (popołudnie) — makiety banerów i rekomendacje
+
+- Propozycje nowych banerów HUD (pasek zadania, karta rabatki, nagłówki okien, dymek) jako makiety na kadrach gry: `Docs/Evidence/Banery-2026-10-19/makiety/` (+ `banery.py`); zrzuty przed/po: `przed-po/`. W grze bez zmian — czeka na wybór wariantów.
+- Rekomendacje i kolejność dalszych prac: `Docs/Handoff/REKOMENDACJE_2026-10-19.md`.
+
 ## 19.10.2026 — grafika mapy (074, kontury), pasek R04, Ustawienia, paczki bez ramki, strefy dotyku (gałąź `claude/project-thread-27v3cy`)
 
 - Decyzje właściciela: główny sklep = stragan (dok „Sklep” → stragan Kup, stary arkusz nasion bez wejścia); Dźwięk/Wibracje w kapsule z kołem zębatym w pasku (ostateczne); Album wycofany; dok 5 wejść: Ogród, Sklep (stragan Kup), Spiżarnia (Koszyk), Urządź (okienko „wkrótce” → rozbudowa na mapie), Okolica; Kronika jako okrągły skrót przy pasku.
