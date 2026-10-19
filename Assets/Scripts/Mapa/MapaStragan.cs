@@ -634,7 +634,7 @@ namespace Ember.Mapa
             int przed = g.SeedCount(wybranyGatunek);
             if (!g.BuySeedsForSpecies(wybranyGatunek)) { opis.text = rule != null && g.state.coins < rule.seedPrice ? "Brakuje monet na te nasiona." : "Tych nasion nie można teraz kupić."; return; }
             OstatnioKupione = g.SeedCount(wybranyGatunek) - przed;
-            gra.ZaliczZakupNasion();
+            gra.ZaliczZakupNasion(wybranyGatunek);
             gra.Dzwieki?.PurchaseConfirmed();
             LotMonet((RectTransform)glowny.transform, false);
             Odswiez();

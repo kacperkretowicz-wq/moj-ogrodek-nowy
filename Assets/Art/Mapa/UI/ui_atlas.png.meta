@@ -81,6 +81,9 @@ TextureImporter:
       213: 4006338166108218562
     second: kolo
   - first:
+      213: 161552863615612011
+    second: kropka
+  - first:
       213: -7232535776596723514
     second: linia
   - first:
@@ -173,6 +176,9 @@ TextureImporter:
   - first:
       213: 1795948239872951554
     second: zamknij
+  - first:
+      213: -3713504994183031601
+    second: znak_odblokowane
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -312,8 +318,8 @@ TextureImporter:
       name: arkusz
       rect:
         serializedVersion: 2
-        x: 1291
-        y: 1015
+        x: 714
+        y: 991
         width: 141
         height: 141
       alignment: 9
@@ -334,8 +340,8 @@ TextureImporter:
       name: chip
       rect:
         serializedVersion: 2
-        x: 991
-        y: 861
+        x: 1881
+        y: 827
         width: 64
         height: 40
       alignment: 9
@@ -378,8 +384,8 @@ TextureImporter:
       name: ikona_album
       rect:
         serializedVersion: 2
-        x: 815
-        y: 804
+        x: 700
+        y: 773
         width: 105
         height: 97
       alignment: 9
@@ -400,8 +406,8 @@ TextureImporter:
       name: ikona_konewka
       rect:
         serializedVersion: 2
-        x: 1823
-        y: 890
+        x: 523
+        y: 863
         width: 169
         height: 117
       alignment: 9
@@ -444,8 +450,8 @@ TextureImporter:
       name: ikona_kropla
       rect:
         serializedVersion: 2
-        x: 928
-        y: 829
+        x: 395
+        y: 796
         width: 55
         height: 72
       alignment: 9
@@ -488,8 +494,8 @@ TextureImporter:
       name: ikona_moneta
       rect:
         serializedVersion: 2
-        x: 344
-        y: 912
+        x: 1054
+        y: 829
         width: 74
         height: 72
       alignment: 9
@@ -510,8 +516,8 @@ TextureImporter:
       name: ikona_nasiona
       rect:
         serializedVersion: 2
-        x: 562
-        y: 991
+        x: 4
+        y: 989
         width: 123
         height: 141
       alignment: 9
@@ -532,8 +538,8 @@ TextureImporter:
       name: ikona_ogrod
       rect:
         serializedVersion: 2
-        x: 4
-        y: 879
+        x: 714
+        y: 878
         width: 113
         height: 105
       alignment: 9
@@ -554,8 +560,8 @@ TextureImporter:
       name: ikona_plecak
       rect:
         serializedVersion: 2
-        x: 442
-        y: 891
+        x: 4
+        y: 876
         width: 111
         height: 105
       alignment: 9
@@ -576,8 +582,8 @@ TextureImporter:
       name: ikona_sasiedzi
       rect:
         serializedVersion: 2
-        x: 1685
-        y: 888
+        x: 135
+        y: 865
         width: 130
         height: 119
       alignment: 9
@@ -598,8 +604,8 @@ TextureImporter:
       name: ikona_sklep
       rect:
         serializedVersion: 2
-        x: 561
-        y: 885
+        x: 1295
+        y: 778
         width: 113
         height: 98
       alignment: 9
@@ -620,8 +626,8 @@ TextureImporter:
       name: ikona_urzadz
       rect:
         serializedVersion: 2
-        x: 237
-        y: 881
+        x: 947
+        y: 798
         width: 99
         height: 103
       alignment: 9
@@ -642,8 +648,8 @@ TextureImporter:
       name: ikona_ustawienia
       rect:
         serializedVersion: 2
-        x: 693
-        y: 872
+        x: 273
+        y: 870
         width: 114
         height: 114
       alignment: 9
@@ -862,8 +868,8 @@ TextureImporter:
       name: kolo
       rect:
         serializedVersion: 2
-        x: 344
-        y: 832
+        x: 4
+        y: 796
         width: 72
         height: 72
       alignment: 9
@@ -881,11 +887,33 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
+      name: kropka
+      rect:
+        serializedVersion: 2
+        x: 1291
+        y: 1012
+        width: 144
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e128ed4dfdfe823546ca70363fec0a7d
+      internalID: 161552863615612011
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
       name: linia
       rect:
         serializedVersion: 2
-        x: 2000
-        y: 988
+        x: 2030
+        y: 2037
         width: 8
         height: 7
       alignment: 9
@@ -906,8 +934,8 @@ TextureImporter:
       name: paczka_daisy
       rect:
         serializedVersion: 2
-        x: 693
-        y: 994
+        x: 135
+        y: 992
         width: 138
         height: 138
       alignment: 9
@@ -928,7 +956,7 @@ TextureImporter:
       name: paczka_lavender
       rect:
         serializedVersion: 2
-        x: 4
+        x: 281
         y: 992
         width: 138
         height: 138
@@ -950,8 +978,8 @@ TextureImporter:
       name: paczka_pansy
       rect:
         serializedVersion: 2
-        x: 150
-        y: 992
+        x: 863
+        y: 909
         width: 138
         height: 138
       alignment: 9
@@ -972,8 +1000,8 @@ TextureImporter:
       name: paczka_radish
       rect:
         serializedVersion: 2
-        x: 296
-        y: 992
+        x: 1009
+        y: 909
         width: 138
         height: 138
       alignment: 9
@@ -994,8 +1022,8 @@ TextureImporter:
       name: paczka_rose
       rect:
         serializedVersion: 2
-        x: 839
-        y: 909
+        x: 1443
+        y: 869
         width: 138
         height: 138
       alignment: 9
@@ -1016,8 +1044,8 @@ TextureImporter:
       name: paczka_sunflower
       rect:
         serializedVersion: 2
-        x: 985
-        y: 909
+        x: 1589
+        y: 869
         width: 138
         height: 138
       alignment: 9
@@ -1038,8 +1066,8 @@ TextureImporter:
       name: paczka_tulip
       rect:
         serializedVersion: 2
-        x: 1131
-        y: 909
+        x: 1735
+        y: 869
         width: 138
         height: 138
       alignment: 9
@@ -1060,8 +1088,8 @@ TextureImporter:
       name: pasek
       rect:
         serializedVersion: 2
-        x: 1063
-        y: 877
+        x: 1953
+        y: 843
         width: 64
         height: 24
       alignment: 9
@@ -1082,8 +1110,8 @@ TextureImporter:
       name: pasek_tor
       rect:
         serializedVersion: 2
-        x: 1135
-        y: 877
+        x: 1136
+        y: 840
         width: 64
         height: 24
       alignment: 9
@@ -1104,7 +1132,7 @@ TextureImporter:
       name: pierscien
       rect:
         serializedVersion: 2
-        x: 1277
+        x: 1881
         y: 875
         width: 132
         height: 132
@@ -1126,8 +1154,8 @@ TextureImporter:
       name: pierscien_tor
       rect:
         serializedVersion: 2
-        x: 1417
-        y: 875
+        x: 1155
+        y: 872
         width: 132
         height: 132
       alignment: 9
@@ -1148,8 +1176,8 @@ TextureImporter:
       name: portret_halina
       rect:
         serializedVersion: 2
-        x: 1557
-        y: 887
+        x: 1295
+        y: 884
         width: 120
         height: 120
       alignment: 9
@@ -1434,8 +1462,8 @@ TextureImporter:
       name: strzalka
       rect:
         serializedVersion: 2
-        x: 2000
-        y: 1003
+        x: 458
+        y: 838
         width: 44
         height: 30
       alignment: 9
@@ -1500,8 +1528,8 @@ TextureImporter:
       name: zakladka
       rect:
         serializedVersion: 2
-        x: 1954
-        y: 1041
+        x: 427
+        y: 876
         width: 88
         height: 120
       alignment: 9
@@ -1522,7 +1550,7 @@ TextureImporter:
       name: zakladka_aktywna
       rect:
         serializedVersion: 2
-        x: 442
+        x: 427
         y: 1004
         width: 104
         height: 126
@@ -1544,8 +1572,8 @@ TextureImporter:
       name: zamknij
       rect:
         serializedVersion: 2
-        x: 125
-        y: 880
+        x: 835
+        y: 797
         width: 104
         height: 104
       alignment: 9
@@ -1558,6 +1586,28 @@ TextureImporter:
       bones: []
       spriteID: e368ae9cf75fb207ecefbcf5f8794296
       internalID: 1795948239872951554
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: znak_odblokowane
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 988
+        width: 144
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64410e49605d61b2b2d178e53c239242
+      internalID: -3713504994183031601
       vertices: []
       indices:
       edges: []
@@ -1602,6 +1652,7 @@ TextureImporter:
       karta: -8581798769859449705
       karta_wybrana: -6047870038481183500
       kolo: 4006338166108218562
+      kropka: 161552863615612011
       linia: -7232535776596723514
       paczka_daisy: 8288846726938953711
       paczka_lavender: -8322074718395472810
@@ -1633,6 +1684,7 @@ TextureImporter:
       zakladka: 5769070438600275037
       zakladka_aktywna: -110737957896288858
       zamknij: 1795948239872951554
+      znak_odblokowane: -3713504994183031601
   mipmapLimitGroupName:
   pSDRemoveMatte: 0
   userData: '|EmberMapaV1'

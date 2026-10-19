@@ -489,6 +489,8 @@ MonoBehaviour:
     sprite: {fileID: -6047870038481183500, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
   - nazwa: kolo
     sprite: {fileID: 4006338166108218562, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: kropka
+    sprite: {fileID: 161552863615612011, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
   - nazwa: linia
     sprite: {fileID: -7232535776596723514, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
   - nazwa: paczka_daisy
@@ -551,6 +553,8 @@ MonoBehaviour:
     sprite: {fileID: -110737957896288858, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
   - nazwa: zamknij
     sprite: {fileID: 1795948239872951554, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: znak_odblokowane
+    sprite: {fileID: -3713504994183031601, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
   bezOgrodu: 0
 --- !u!114 &6075
 MonoBehaviour:

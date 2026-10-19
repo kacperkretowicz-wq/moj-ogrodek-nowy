@@ -731,6 +731,48 @@ def strzalka(w=44, h=30, obrys=3, k=4, zaokraglenie=5):
     return rgba(np.clip(kolor, 0, 255).astype(np.uint8), (np.clip(alfa, 0, 1) * 255).astype(np.uint8))
 
 
+# Znaki tabliczek mapy (audyt 19.10, poz. 7): złota kropka nad tabliczką dostępnego miejsca i znak „Odblokowane”
+# na pustej tabliczce kupionego. Dotąd rysował je MapaRoot w teksturze 48 px, pikselowej po przybliżeniu mapy.
+# Ten sam rysunek (wymiary w pikselach tamtej tekstury, y w dół), tu w 3x z gładkim brzegiem i bez cienia; MapaRoot
+# liczy PPU z szerokości wycinka, więc w świecie zostaje 0,4 j. (kropka) i 0,3 j. (znak).
+KREM_ZNAKU = np.array([222, 242, 250], np.float32)    # BGR #faf2de — wnętrze znaku
+ZIELEN_ZNAKU = np.array([51, 158, 92], np.float32)    # BGR #5c9e33 — ptaszek
+ZLOTO = np.array([89, 219, 255], np.float32)          # BGR #ffdb59 — brzeg kropki
+ZLOTO_JASNE = np.array([178, 247, 255], np.float32)   # BGR #fff7b2 — środek kropki
+
+
+def od_odcinka(x, y, a, b):
+    """Odległość punktów (x, y) od odcinka a–b."""
+    abx, aby = b[0] - a[0], b[1] - a[1]
+    t = np.clip(((x - a[0]) * abx + (y - a[1]) * aby) / (abx * abx + aby * aby), 0, 1)
+    return np.hypot(x - a[0] - abx * t, y - a[1] - aby * t)
+
+
+def znak_odblokowane(bok=144, k=4):
+    """Zielony ptaszek w kremowym kółku z konturem wzorca: brzeg koła 22,5 z 24, kontur od 19,5, ptaszek
+    (13,5; 23,5)–(21,5; 32,5)–(36,5; 14,5) o połowie grubości 3,7 (jednostki dawnej tekstury 48 px)."""
+    def fn(yy, xx):
+        s = bok * k / 48
+        x, y = (xx + 0.5) / s, (yy + 0.5) / s
+        d = np.hypot(x - 24, y - 24)
+        kolor = np.where((d > 19.5)[..., None], KONTUR, KREM_ZNAKU)
+        ptaszek = np.minimum(od_odcinka(x, y, (13.5, 23.5), (21.5, 32.5)), od_odcinka(x, y, (21.5, 32.5), (36.5, 14.5)))
+        kolor = np.where((ptaszek <= 3.7)[..., None], ZIELEN_ZNAKU, kolor)
+        return kolor, (d <= 22.5).astype(np.float32)
+    return rysuj(bok, k, fn)
+
+
+def kropka(bok=144, k=4):
+    """Złota kropka z konturem wzorca (od 19 do brzegu 22,5 z 24) i jaśniejszym środkiem (gradient do promienia 23)."""
+    def fn(yy, xx):
+        s = bok * k / 48
+        d = np.hypot((xx + 0.5) / s - 24, (yy + 0.5) / s - 24)
+        t = np.clip(1 - d / 23, 0, 1)[..., None]
+        kolor = np.where((d > 19)[..., None], KONTUR, ZLOTO * (1 - t) + ZLOTO_JASNE * t)
+        return kolor, (d <= 22.5).astype(np.float32)
+    return rysuj(bok, k, fn)
+
+
 def portret(sciezka, kadr, srodek_r, bok=120, obrys=4):
     """Okrągły portret postaci (D2) z ilustracji R01: koło wycięte z kadru, kontur wzorca, bez ramki zdjęcia."""
     src = cv2.imread(str(ROOT / sciezka), cv2.IMREAD_COLOR)
@@ -922,6 +964,9 @@ def main():
     dodaj('ikona_moneta', ikona_inbox('Assets/ImportedEmber/coin.png', 72), (0, 0, 0, 0), 'moneta gry (nagroda, cena)')
     dodaj('ikona_kropla', ikona_inbox('Assets/ImportedEmber/drop.png', 72), (0, 0, 0, 0), 'kropla gry (wilgotność)')
     dodaj('strzalka', strzalka(), (0, 0, 0, 0), 'strzałka wskazówki samouczka (czubek w dół), biała do barwienia')
+    dodaj('kropka', kropka(), (0, 0, 0, 0), 'złota kropka nad tabliczką dostępnego miejsca (mapa, MapaRoot: 0,4 j. w świecie)')
+    dodaj('znak_odblokowane', znak_odblokowane(), (0, 0, 0, 0),
+          'znak „Odblokowane” na pustej tabliczce kupionego miejsca (mapa, MapaRoot: 0,3 j. w świecie)')
     # Ciepła paleta: lekka korekta elementów z wzorców (patrz OCIEPLENIE).
     for nazwa, (odcien, nas, jas, krem) in OCIEPLENIE.items():
         if nazwa in el:

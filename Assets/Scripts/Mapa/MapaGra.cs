@@ -76,11 +76,18 @@ namespace Ember.Mapa
 
         // Dymek akcji nad wybraną rabatą.
         RectTransform dymek;
-        Image dymekIkona;
+        Image dymekIkona, dymekMoneta;
         Text dymekTekst;
         Button dymekPrzycisk;
         float dymekWiek;
         int dymekRabata = -1;
+        // Ostatni napis dymka (B10.3): akcja, cena paczki przy sadzeniu, brak monet albo zamknięty gatunek.
+        Rodzaj dymekRodzaj = Rodzaj.Brak;
+        int dymekCena;
+        bool dymekBrak;
+        ColorBlock dymekKolory, dymekKoloryBrak;
+        // B7: gatunek nasion kupionych na straganie — podpowiedź po zamknięciu straganu (Update).
+        string kupioneNasiona;
         float kolejnaAkcja;
         SpriteRenderer[] ikonyStanu;
         string[] celeRabat;
@@ -470,14 +477,17 @@ namespace Ember.Mapa
                 int cena = pierwszaPara.Nastepna.monety, brak = cena - Ogrod.state.coins;
                 Ogrod.Status("Pierwsza sprzedaż: +" + paragon.total + " " + GardenStall.Monety(paragon.total) + "! Następny krok: " + pierwszaPara.Nastepna.nazwa + " za " + cena + " " + GardenStall.Monety(cena)
                     + (brak > 0 ? " — brakuje jeszcze " + brak + "." : " — dotknij tabliczki ze strzałką."));
+                kupioneNasiona = null;   // krok samouczka ważniejszy niż podpowiedź o nasionach (B7) — nie nadpisze go po zamknięciu
             }
             ZmianaStanu?.Invoke();
         }
 
-        // Zakup nasion na straganie (monety i zapis: NativeGarden.BuySeedsForSpecies).
-        public void ZaliczZakupNasion()
+        // Zakup nasion na straganie (monety i zapis: NativeGarden.BuySeedsForSpecies). Nasiona trafiają do Spiżarni,
+        // a dymek sadzi gatunek rabaty — po zamknięciu straganu Update podpowie, jak ich użyć (B7).
+        public void ZaliczZakupNasion(string gatunek)
         {
             WykonaneAkcje++;
+            kupioneNasiona = gatunek;
             ZmianaStanu?.Invoke();
         }
 
@@ -595,10 +605,21 @@ namespace Ember.Mapa
             var rule = g.beds[i].rule;
             if (rule == null) return float.MaxValue;
             var p = g.state.plants[i];
-            bool stac = g.CanGrowSpecies(p.species) && (g.SeedCount(p.species) > 0 || g.state.coins >= rule.seedPrice);
-            if (!stac) return float.MaxValue;
+            int cena = CenaSadzenia(i);
+            if (cena < 0 || g.state.coins < cena) return float.MaxValue;
             bool prezent = !g.state.tutorialGift && g.state.harvests == 0 && p.species == NativeGarden.TutorialGiftSpecies;
             return (float)GardenCultivationRules.GrowMinutes(rule.growMinutes, prezent);
+        }
+
+        // Sadzenie na rabacie i (te same warunki co NativeGarden.HarvestSelected): -1 — gatunek zamknięty,
+        // 0 — nasiona ze Spiżarni albo gratis, > 0 — „Posadź” kupi paczkę za tyle monet.
+        int CenaSadzenia(int i)
+        {
+            var g = Ogrod;
+            var p = g.state.plants[i];
+            var rule = g.beds[i].rule;
+            if (rule == null || !g.CanGrowSpecies(p.species)) return -1;
+            return g.SeedCount(p.species) > 0 ? 0 : rule.seedPrice;
         }
 
         void PomocPoBezczynnosci()
@@ -766,6 +787,11 @@ namespace Ember.Mapa
             dymekPrzycisk = go.GetComponent<Button>();
             dymekPrzycisk.targetGraphic = tlo;
             dymekPrzycisk.onClick.AddListener(Akcja);
+            // Bez monet na nasiona albo przy zamkniętym gatunku tło jak wyłączonego przycisku („Rośnie”), ale dotyk
+            // zostaje: Akcja → NativeGarden.HarvestSelected wyjaśnia powód w komunikacie.
+            dymekKolory = dymekPrzycisk.colors;
+            dymekKoloryBrak = dymekKolory;
+            dymekKoloryBrak.normalColor = dymekKoloryBrak.highlightedColor = dymekKoloryBrak.selectedColor = dymekKolory.disabledColor;
             var ik = new GameObject("Ikona", typeof(RectTransform), typeof(Image));
             ik.transform.SetParent(dymek, false);
             var irt = (RectTransform)ik.transform;
@@ -789,6 +815,11 @@ namespace Ember.Mapa
             dymekTekst.alignment = TextAnchor.MiddleLeft;
             dymekTekst.color = new Color(0.36f, 0.24f, 0.18f, 1f);
             dymekTekst.raycastTarget = false;
+            dymekTekst.horizontalOverflow = HorizontalWrapMode.Overflow;   // szerokość dymka pod napis liczy OdswiezDymek
+            // Cena paczki przy „Posadź”: moneta z atlasu UI za liczbą (jak pigułka ceny na karcie rabatki).
+            dymekMoneta = MapaUi.Obraz("Moneta", dymek, Ui("ikona_moneta"), Color.white);
+            MapaUi.Miejsce(dymekMoneta.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(98f, 0f), new Vector2(44f, 44f));
+            dymekMoneta.enabled = false;
             // Cel dotyku ≥ 48 dp także przy 16:9 (audyt proporcji 18.10: 96 px ≈ 37 dp), bez powiększania dymka.
             MapaStrefaDotyku.Dodaj(dymek);
             dymek.gameObject.SetActive(false);
@@ -820,12 +851,34 @@ namespace Ember.Mapa
             }
         }
 
+        // Napis dymka (B10.3): sadzenie z zakupem nasion pokazuje cenę paczki („Posadź · 35”), a gdy się nie da —
+        // powód („Brak monet · 35”, „Niedostępne”), zamiast „Posadź”, które odmówi dopiero po dotknięciu.
+        static string NapisDymka(Rodzaj r, int cena, bool brak) =>
+            cena < 0 ? "Niedostępne" : (brak ? "Brak monet" : NapisAkcji(r)) + (cena > 0 ? " · " + cena : "");
+
+        // Napis dymka nad rabatą i, także gdy dymek jest ukryty (scenariusz).
+        public string NapisNadRabata(int i)
+        {
+            var rodzaj = Nastepna(i);
+            int cena = rodzaj == Rodzaj.Posadz ? CenaSadzenia(i) : 0;
+            return NapisDymka(rodzaj, cena, cena < 0 || (cena > 0 && Ogrod.state.coins < cena));
+        }
+
         void Update()
         {
             if (!Gotowa || !Ogrod) return;
             var g = Ogrod;
             if (Input.touchCount > 0 || Input.GetMouseButton(0) || Input.anyKeyDown || Input.mouseScrollDelta.sqrMagnitude > 0f) ZglosAktywnosc();
             else bezczynnosc += Time.unscaledDeltaTime;
+            // B7: nasiona innego gatunku niż wybrana rabata czekają w Spiżarni (dymek sadzi gatunek rabaty) — po powrocie
+            // ze straganu jedna podpowiedź, jak ich użyć. Gatunek rabaty wybiera „Zmień”; sadzenie bez zmian.
+            if (kupioneNasiona != null && !StraganOtwarty)
+            {
+                string gatunek = kupioneNasiona;
+                kupioneNasiona = null;
+                if (g.state?.plants != null && g.SelectedBed < g.state.plants.Length && g.state.plants[g.SelectedBed].species != gatunek)
+                    g.Status("Nasiona w Spiżarni: " + (g.RuleForSpecies(gatunek)?.name ?? gatunek) + ". Aby je posadzić, dotknij „Zmień” na pustej rabatce.");
+            }
             if (g.beds.Length != ostatniaLiczbaRabat)
             {
                 // Rabaty przybyły poza mapą (np. inny zapis) — ukryj stare i przepnij.
@@ -1014,7 +1067,9 @@ namespace Ember.Mapa
                     var kamUi = kanwa.renderMode == RenderMode.ScreenSpaceOverlay ? null : kanwa.worldCamera;
                     RectTransformUtility.ScreenPointToLocalPointInRectangle(canvas, s, kamUi, out var lok);
                     var rect = canvas.rect;
-                    dymek.anchoredPosition = new Vector2(Mathf.Clamp(lok.x - rect.xMin, 140, rect.width - 140), lok.y - rect.yMin);
+                    // Margines 10 od brzegu także dla szerszego dymka z ceną (dawne 140 przy szerokości 260).
+                    float pol = dymek.sizeDelta.x * 0.5f + 10f;
+                    dymek.anchoredPosition = new Vector2(Mathf.Clamp(lok.x - rect.xMin, pol, rect.width - pol), lok.y - rect.yMin);
                 }
             }
             if (dymek.gameObject.activeSelf != widac) { dymek.gameObject.SetActive(widac); dymekWiek = 0f; }
@@ -1023,8 +1078,21 @@ namespace Ember.Mapa
             float t = Mathf.Clamp01(dymekWiek / 0.35f);
             float pop = 1f - Mathf.Pow(1f - t, 3f) * Mathf.Cos(t * Mathf.PI * 2f);
             dymek.localScale = Vector3.one * Mathf.Lerp(0.6f, 1f, pop) * (1f + 0.025f * Mathf.Sin(Time.unscaledTime * 3f));
-            string napis = NapisAkcji(rodzaj);
-            if (dymekTekst.text != napis) dymekTekst.text = napis;
+            // B10.3: przy sadzeniu cena paczki, którą kupi „Posadź”; bez monet albo przy zamkniętym gatunku powód
+            // i tło wyłączonego przycisku. Napis i szerokość tylko przy zmianie (bez nowego tekstu co klatkę).
+            int cena = rodzaj == Rodzaj.Posadz ? CenaSadzenia(i) : 0;
+            bool brak = cena < 0 || (cena > 0 && g.state.coins < cena);
+            if (rodzaj != dymekRodzaj || cena != dymekCena || brak != dymekBrak)
+            {
+                dymekRodzaj = rodzaj; dymekCena = cena; dymekBrak = brak;
+                dymekTekst.text = NapisDymka(rodzaj, cena, brak);
+                float szer = dymekTekst.preferredWidth;
+                dymekMoneta.enabled = cena > 0 && dymekMoneta.sprite;
+                dymekMoneta.rectTransform.anchoredPosition = new Vector2(98f + szer + 6f, 0f);
+                dymek.sizeDelta = new Vector2(Mathf.Max(260f, 98f + szer + (dymekMoneta.enabled ? 64f : 14f)), dymek.sizeDelta.y);
+                dymekIkona.color = dymekMoneta.color = brak ? new Color(1f, 1f, 1f, 0.55f) : Color.white;
+                dymekPrzycisk.colors = brak ? dymekKoloryBrak : dymekKolory;
+            }
             var ikona = IkonaAkcji(rodzaj, i);
             if (dymekIkona.sprite != ikona) { dymekIkona.sprite = ikona; dymekIkona.enabled = ikona; }
             dymekPrzycisk.interactable = rodzaj != Rodzaj.Rosnie && Time.unscaledTime >= kolejnaAkcja;

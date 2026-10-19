@@ -292,7 +292,16 @@ namespace Ember.Mapa
             // Pusta rabata → „Posadź” (nasiona/monety jak w NativeGarden).
             if (!g.state.plants[0].planted)
             {
-                g.state.coins = Mathf.Max(g.state.coins, 200);
+                // B10.3: dymek pokazuje cenę paczki, którą kupi sadzenie, a bez monet powód zamiast „Posadź”.
+                string gat0 = g.state.plants[0].species;
+                int cena0 = g.SeedCount(gat0) > 0 ? 0 : g.beds[0].rule.seedPrice, zapasMonet = g.state.coins;
+                g.state.coins = Mathf.Max(0, cena0 - 1);
+                string bezMonet = gra.NapisNadRabata(0);
+                g.state.coins = Mathf.Max(zapasMonet, 200);
+                string zMonetami = gra.NapisNadRabata(0);
+                Sprawdz(!g.CanGrowSpecies(gat0) || (cena0 > 0 ? bezMonet == "Brak monet · " + cena0 && zMonetami == "Posadź · " + cena0
+                        : bezMonet == "Posadź" && zMonetami == "Posadź"),
+                    $"Dymek nad pustą rabatą: cena paczki albo powód ({bezMonet} / {zMonetami})");
                 gra.ObsluzDotyk(r0.Srodek);
                 Sprawdz(g.state.plants[0].planted && g.state.plants[0].growth == 0f, "Sadzenie na pustej rabacie");
                 yield return null;
@@ -308,6 +317,11 @@ namespace Ember.Mapa
             int akcjePrzedZakupem = gra.WykonaneAkcje;
             root.Pokaz(m01);
             yield return new WaitForSeconds(0.3f);
+            var kupStany = root.PrzyciskKupna.spriteState;
+            Sprawdz(root.PrzyciskKupna.transition == UnityEngine.UI.Selectable.Transition.SpriteSwap
+                && kupStany.pressedSprite && kupStany.pressedSprite == gra.Ui("przycisk_zloty_wcisniety")
+                && kupStany.disabledSprite == gra.Ui("przycisk_nieaktywny"),
+                "Zloty przycisk Kup ma sprite wcisniety i nieaktywny z zestawu UI");
             root.PrzyciskKupna.onClick.Invoke();
             bool kupiono = g.beds.Length == 8;
             for (int i = 0; i < 10; i++) root.PrzyciskKupna.onClick.Invoke();
@@ -548,11 +562,22 @@ namespace Ember.Mapa
                 g.state.wisdom = Mathf.Max(g.state.wisdom, 1500);
                 g.state.coins = Mathf.Max(g.state.coins, 1000);
                 root.OdswiezMiejsca();
-                Sprawdz(m13.Stan == MapaStan.DoKupienia, "Polana na stopniu 13: " + m13.Etykieta());
+                // B10.5: pary rabat idą po kolei. Przy 8 rabatach m10 i polana są zamknięte (bez kropki i „Kup”)
+                // i wskazują Rabaty 9–10, choć stopień już wystarcza.
+                miejsca.TryGetValue("m10", out var m10);
+                bool bezKupna = false;
+                if (m10) { root.Pokaz(m10); bezKupna = root.PrzyciskKupna && !root.PrzyciskKupna.gameObject.activeSelf; root.Pokaz(null); }
+                Sprawdz(m10 && m10.Stan == MapaStan.Zablokowane && m10.Powod == "Najpierw: Rabaty 9–10"
+                    && m13.Stan == MapaStan.Zablokowane && m13.Powod == m10.Powod && bezKupna,
+                    "Pary po kolei przy 8 rabatach (panel bez „Kup”): " + (m10 ? m10.Etykieta() : "brak m10") + " / " + m13.Etykieta());
                 foreach (var id in new[] { "m04", "m10", "m13" })
                 {
                     string wynikZakupu = "brak miejsca";
-                    if (miejsca.TryGetValue(id, out var m)) { gra.Kup(m, out wynikZakupu); root.OdswiezMiejsca(); gra.Odblokowano(m); }
+                    if (miejsca.TryGetValue(id, out var m))
+                    {
+                        Sprawdz(m.Stan == MapaStan.DoKupienia, $"Pary po kolei: {id} do kupienia po poprzedniej parze ({m.Etykieta()})");
+                        gra.Kup(m, out wynikZakupu); root.OdswiezMiejsca(); gra.Odblokowano(m);
+                    }
                     raport.AppendLine($"zakup {id}: {wynikZakupu}");
                     yield return null;
                 }
@@ -560,6 +585,15 @@ namespace Ember.Mapa
                 Sprawdz(g.beds.Length == 14 && r12.Aktywna && gra.Rabata(13).Aktywna && g.beds[12].soil == r12.ziemia && g.beds[13].soil == gra.Rabata(13).ziemia,
                     $"Zakup Rabat 13–14: rabaty {g.beds.Length}, ziemia gry na polanie");
                 Sprawdz(m13.Stan == MapaStan.Odblokowane, "Polana po zakupie: " + m13.Etykieta());
+                // Kropka (już ukryta) i znak „Odblokowane” z atlasu UI, w świecie tej wielkości co dawne tekstury 48 px.
+                var kropkaM13 = m13.transform.Find("Znacznik dostępności");
+                var znakM13 = m13.tabliczka.transform.Find("Odblokowane");
+                Sprite kropkaSprite = kropkaM13 ? kropkaM13.GetComponent<SpriteRenderer>().sprite : null;
+                Sprite znakSprite = znakM13 ? znakM13.GetComponent<SpriteRenderer>().sprite : null;
+                Sprawdz(kropkaSprite && znakSprite && gra.Ui("kropka") && gra.Ui("znak_odblokowane")
+                    && kropkaSprite.texture == gra.Ui("kropka").texture && znakSprite.texture == gra.Ui("znak_odblokowane").texture
+                    && Mathf.Abs(kropkaSprite.bounds.size.x - 0.4f) < 0.001f && Mathf.Abs(znakSprite.bounds.size.x - 0.3f) < 0.001f,
+                    "Kropka i znak „Odblokowane” z atlasu UI, 0,4 j. i 0,3 j. jak dawne tekstury 48 px");
                 gra.ObsluzDotyk(r12.Srodek);
                 yield return null;
                 gra.ObsluzDotyk(r12.Srodek);
@@ -1767,6 +1801,10 @@ namespace Ember.Mapa
             st.PrzyciskZamknij.onClick.Invoke();
             yield return null;
             Sprawdz(!st.Otwarty, "Koralowe X zamyka stragan");
+            // B7: nasiona innego gatunku niż wybrana rabata — po zamknięciu straganu podpowiedź o Spiżarni i „Zmień”.
+            if (regula != null && gat != g.state.plants[g.SelectedBed].species)
+                Sprawdz(g.statusLabel.text.Contains("Spiżarni") && g.statusLabel.text.Contains("Zmień"),
+                    "Po zakupie nasion innego gatunku podpowiedz, jak ich uzyc: " + g.statusLabel.text);
             g.state.coins = Mathf.Max(g.state.coins, monetyZapas);
             gra.ZglosAktywnosc();
         }

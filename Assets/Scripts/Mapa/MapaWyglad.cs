@@ -478,13 +478,18 @@ namespace Ember.Mapa
             var b = t.GetComponent<Button>();
             var tlo = b ? b.targetGraphic : t.GetComponent<Graphic>();
             Tlo(tlo, sprite, false);
-            if (b && wcisniety != null && gra.Ui(wcisniety))
-            {
-                var stany = b.spriteState;
-                stany.pressedSprite = gra.Ui(wcisniety); stany.disabledSprite = gra.Ui("przycisk_nieaktywny");
-                b.spriteState = stany;
-                b.transition = Selectable.Transition.SpriteSwap;
-            }
+            if (b && wcisniety != null) StanyPigulki(b, wcisniety);
+        }
+
+        // Pigułka R07: stan wciśnięty i wyłączony to osobne sprite'y zestawu (SpriteSwap zamiast przyciemnienia);
+        // GardenButtonPress dalej ją ściska, a MapaStanPrzycisku tonuje napis wyłączonego.
+        void StanyPigulki(Button b, string wcisniety)
+        {
+            if (!gra.Ui(wcisniety)) return;
+            var stany = b.spriteState;
+            stany.pressedSprite = gra.Ui(wcisniety); stany.disabledSprite = gra.Ui("przycisk_nieaktywny");
+            b.spriteState = stany;
+            b.transition = Selectable.Transition.SpriteSwap;
         }
 
         // Notatnik Kroniki (ten sam co w doku) przy etykiecie śledzonego zadania; napis przesunięty w prawo.
@@ -550,6 +555,8 @@ namespace Ember.Mapa
                     : h >= 0.48f && h <= 0.7f ? "przycisk_niebieski" : null;
                 if (sprite == null) continue;
                 Tlo(img, sprite, false);
+                // Złote pigułki (np. „Kup” w panelu miejsca) wciskają się jak Podlej i Zbierz.
+                if (sprite == "przycisk_zloty") StanyPigulki(b, "przycisk_zloty_wcisniety");
             }
         }
 

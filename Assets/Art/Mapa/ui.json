@@ -113,8 +113,8 @@
   "opis": "R04: arkusz 9-slice · ciepła paleta 19.10",
   "sha256": "31a88f475800f6ffc4a9adc5c5dcc4429faf09fe8b8dd818e3107237bd1bda6f",
   "rect": [
-   1291,
-   1015,
+   714,
+   991,
    141,
    141
   ]
@@ -133,8 +133,8 @@
   "opis": "R04: koralowe X · ciepła paleta 19.10",
   "sha256": "fd2deea7c4f9ae0690ebcaedb913bce7700d5868a52ea89ed7deee133502d008",
   "rect": [
-   125,
-   880,
+   835,
+   797,
    104,
    104
   ]
@@ -233,8 +233,8 @@
   "opis": "R04: ikona doku",
   "sha256": "f32cfdfadf154d3aa7fd706da8be798e8271a32f06a9318c0f554e225abc1b15",
   "rect": [
-   561,
-   885,
+   1295,
+   778,
    113,
    98
   ]
@@ -253,8 +253,8 @@
   "opis": "R04: ikona doku",
   "sha256": "789131f1392979ee24cd40668d7f2acb90e553d85ef3e32766e8c623f43ba470",
   "rect": [
-   442,
-   891,
+   4,
+   876,
    111,
    105
   ]
@@ -273,8 +273,8 @@
   "opis": "R04: ikona doku",
   "sha256": "4cadd69832984d4dd31de182d98cc9fdab9d202ef1b02872652cc18437003938",
   "rect": [
-   237,
-   881,
+   947,
+   798,
    99,
    103
   ]
@@ -293,8 +293,8 @@
   "opis": "R04: ikona doku",
   "sha256": "8cd84e65d2932470a300390524d15334da95c72d79334998857dce2fba86d29b",
   "rect": [
-   1685,
-   888,
+   135,
+   865,
    130,
    119
   ]
@@ -313,8 +313,8 @@
   "opis": "R04: ikona doku",
   "sha256": "e087a79d776449c1b402cfe41a181a3c14c57aac463235934c3f0ed99fc0cd3e",
   "rect": [
-   815,
-   804,
+   700,
+   773,
    105,
    97
   ]
@@ -353,8 +353,8 @@
   "opis": "R04 panel 3: narzędzie z paska",
   "sha256": "2785215100b2afcd9b9b8dfaf84bcfc7d47790eb0e6ca0d7b311053e844a9f92",
   "rect": [
-   1823,
-   890,
+   523,
+   863,
    169,
    117
   ]
@@ -393,8 +393,8 @@
   "opis": "R04 panel 3: narzędzie z paska",
   "sha256": "7c6afbd65fa525f442a764b7cd33a982a108ce5ec9baa440ee94dc04e0ffce72",
   "rect": [
-   562,
-   991,
+   4,
+   989,
    123,
    141
   ]
@@ -433,8 +433,8 @@
   "opis": "R07 panel 2: domek „Mój Ogród”",
   "sha256": "cf6550191f177ac0a43e8f829a64b3d396e5e7976d4e1428f587d37713c63f7e",
   "rect": [
-   4,
-   879,
+   714,
+   878,
    113,
    105
   ]
@@ -453,8 +453,8 @@
   "opis": "paczka nasion bez kafla i ramki: Assets/ImportedEmber/seed-packet-daisy.png",
   "sha256": "e78024987c14497e5acad76c1e665e4619f31c5aa35eb67bdee986912d4134ff",
   "rect": [
-   693,
-   994,
+   135,
+   992,
    138,
    138
   ]
@@ -473,7 +473,7 @@
   "opis": "paczka nasion bez kafla i ramki: Assets/ImportedEmber/seed-packet-lavender.png",
   "sha256": "6b360b4f9dbfd7677830c42c9ec99dde259a013bf93a83f199e8de4573734478",
   "rect": [
-   4,
+   281,
    992,
    138,
    138
@@ -493,8 +493,8 @@
   "opis": "paczka nasion bez kafla i ramki: Assets/ImportedEmber/seed-packet-pansy.png",
   "sha256": "f58e9f6b1b172b56573406e71c22441caf5b14be43b9042eb7ea58bb5e2e7412",
   "rect": [
-   150,
-   992,
+   863,
+   909,
    138,
    138
   ]
@@ -513,8 +513,8 @@
   "opis": "paczka nasion bez kafla i ramki: Assets/ImportedEmber/seed-packet-rose.png",
   "sha256": "537b9b3c1196b360e23f0cad53ab1e693bcf54d854bf0a553cdbf9b945f84121",
   "rect": [
-   839,
-   909,
+   1443,
+   869,
    138,
    138
   ]
@@ -533,8 +533,8 @@
   "opis": "paczka nasion bez kafla i ramki: Assets/ImportedEmber/seed-packet-sunflower.png",
   "sha256": "9a78b617ae5ee552c34cb8ec34520b498561a5381974e8f39fcde04b61999480",
   "rect": [
-   985,
-   909,
+   1589,
+   869,
    138,
    138
   ]
@@ -553,8 +553,8 @@
   "opis": "paczka nasion bez kafla i ramki: Assets/ImportedEmber/seed-packet-tulip.png",
   "sha256": "202613bba34f6d0ef17f7f210971ed3232f08532499fc8a746134930717bce6d",
   "rect": [
-   1131,
-   909,
+   1735,
+   869,
    138,
    138
   ]
@@ -573,8 +573,8 @@
   "opis": "paczka nasion bez kafla i ramki: Assets/ImportedEmber/Inbox/Icons/seed-radish_2x-7349b5498bee.png",
   "sha256": "99721b2803342429ac107733a1c85a1992a0c7ec718ec5f4432109f099deb9f7",
   "rect": [
-   296,
-   992,
+   1009,
+   909,
    138,
    138
   ]
@@ -593,8 +593,8 @@
   "opis": "ikona ustawień narysowana w stylu ikon wzorca (brak we wzorcach)",
   "sha256": "458392f3d24991927ab8322f6bcb266317e49d3037459b59e45c2f786e56a2a7",
   "rect": [
-   693,
-   872,
+   273,
+   870,
    114,
    114
   ]
@@ -753,7 +753,7 @@
   "opis": "R07: zakładka aktywna („Rośliny”) bez napisu · ciepła paleta 19.10",
   "sha256": "e99fc84292f85fb9360be23b04045d779c4e8e40ab3b1d221b6cd5636fef3d1a",
   "rect": [
-   442,
+   427,
    1004,
    104,
    126
@@ -773,8 +773,8 @@
   "opis": "R07: zakładka („Zwierzęta”) bez napisu · ciepła paleta 19.10",
   "sha256": "1b4eb55a2fbdd3ace33d1662dcadcd32ecb524e0f27aa0627671aabc93680fc1",
   "rect": [
-   1954,
-   1041,
+   427,
+   876,
    88,
    120
   ]
@@ -793,8 +793,8 @@
   "opis": "R07: linia pod zakładkami",
   "sha256": "21071b879756bb785719f58c81d2f1c279da05710c45f36fa44aae379404b4b2",
   "rect": [
-   2000,
-   988,
+   2030,
+   2037,
    8,
    7
   ]
@@ -953,8 +953,8 @@
   "opis": "białe kółko z konturem — ikona komunikatu w kolorze sprawy (D1)",
   "sha256": "8061d2b8b40c7d259308799446be610c11857adfceac4f872d58d680a8dd1cbd",
   "rect": [
-   344,
-   832,
+   4,
+   796,
    72,
    72
   ]
@@ -973,8 +973,8 @@
   "opis": "tor pierścienia wzrostu (B1)",
   "sha256": "ad07e202693aa81ccf71fd244a48b3c14d1a571e23ef054ab9d828b07fe68843",
   "rect": [
-   1417,
-   875,
+   1155,
+   872,
    132,
    132
   ]
@@ -993,7 +993,7 @@
   "opis": "pierścień wzrostu do barwienia, wypełnienie radialne (B1)",
   "sha256": "921da6e8eae7b7879ca86bd220c339b7b199ccd2c3628a09c1f5b0da828c2edc",
   "rect": [
-   1277,
+   1881,
    875,
    132,
    132
@@ -1013,8 +1013,8 @@
   "opis": "tor paska (postęp zadania, wilgotność, czas komunikatu)",
   "sha256": "1a6213259d939aaceab9c1325dd7f6f7a7b42c616180c3e64a220e26449d2ea3",
   "rect": [
-   1135,
-   877,
+   1136,
+   840,
    64,
    24
   ]
@@ -1033,8 +1033,8 @@
   "opis": "wypełnienie paska do barwienia (bez konturu, z połyskiem)",
   "sha256": "e6598415c3ccbe747ca97dcee01afe88d635dee28568062051d619326a5149a3",
   "rect": [
-   1063,
-   877,
+   1953,
+   843,
    64,
    24
   ]
@@ -1053,8 +1053,8 @@
   "opis": "pigułka z konturem do barwienia — etykiety stanu, cena, imię postaci",
   "sha256": "c9ea6b3113dfdd5374a97fbfcceaaf9d69e418b755b61848e1cada2dd30faa49",
   "rect": [
-   991,
-   861,
+   1881,
+   827,
    64,
    40
   ]
@@ -1073,8 +1073,8 @@
   "opis": "okrągły portret Pani Haliny z R01 (D2)",
   "sha256": "fa3adc9e405cea920982372816d994a123195696f5877d5928e68c0480ace715",
   "rect": [
-   1557,
-   887,
+   1295,
+   884,
    120,
    120
   ]
@@ -1093,8 +1093,8 @@
   "opis": "moneta gry (nagroda, cena)",
   "sha256": "d956aa9b2fd109494dc7de9625d0aa7f6e57074c9ccfc0ecac9ddb9a0b230db4",
   "rect": [
-   344,
-   912,
+   1054,
+   829,
    74,
    72
   ]
@@ -1113,8 +1113,8 @@
   "opis": "kropla gry (wilgotność)",
   "sha256": "6e4d98e31c12a2ec9290953bbb7acaa5c1da7dd299707a0b7e32f772bd84b42f",
   "rect": [
-   928,
-   829,
+   395,
+   796,
    55,
    72
   ]
@@ -1133,10 +1133,50 @@
   "opis": "strzałka wskazówki samouczka (czubek w dół), biała do barwienia",
   "sha256": "dc34cd22a5ed606a7eeedf6f9566a6524979958991e277129d85ac3c3e3b5488",
   "rect": [
-   2000,
-   1003,
+   458,
+   838,
    44,
    30
+  ]
+ },
+ "kropka": {
+  "rozmiar": [
+   144,
+   144
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "złota kropka nad tabliczką dostępnego miejsca (mapa, MapaRoot: 0,4 j. w świecie)",
+  "sha256": "5e3eca34137e81a50f7703fbbab6ee8d15f61708132ba21a28ae6b65bf71dd21",
+  "rect": [
+   1291,
+   1012,
+   144,
+   144
+  ]
+ },
+ "znak_odblokowane": {
+  "rozmiar": [
+   144,
+   144
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "znak „Odblokowane” na pustej tabliczce kupionego miejsca (mapa, MapaRoot: 0,3 j. w świecie)",
+  "sha256": "a2857f6db3fe6bb496ec76838697a3e2bc6d392fcbe015a05f1a0e1aafae11fd",
+  "rect": [
+   562,
+   988,
+   144,
+   144
   ]
  },
  "_atlas": {
@@ -1145,7 +1185,7 @@
    2048,
    2048
   ],
-  "sha256": "ac654db3ca752fa7eec77167b48481167098ff6aa13c6b97c11009a40a1111fe"
+  "sha256": "4aa485fada1d99938ca2f5606aef805bd1e1fcdecfba20b5f5cd8363ea9c382d"
  },
  "_zrodla": {
   "r04": "ArtDirection/References/Gemini_Generated_Image_ulo2bqulo2bqulo2.jfif",
