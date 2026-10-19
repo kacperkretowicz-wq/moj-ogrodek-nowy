@@ -433,17 +433,28 @@ MonoBehaviour:
   - gatunek: fire_crocus
     sprite: {fileID: 21300000, guid: fba44e2948e57fd4684c58040d22b6ee, type: 3}
   czcionka: {fileID: 12800000, guid: abe5dd6e88c71484b946fcd91fbb5429, type: 3}
+  czcionkaTytul: {fileID: 12800000, guid: 970cf7322e1fafbbfa25ec242500c502, type: 3}
+  czcionkaOpis: {fileID: 12800000, guid: c87a8fd46ee3a164aa3a8ee35b2db54f, type: 3}
+  czcionkaHalina: {fileID: 12800000, guid: fd11743b56deb3df4be2c283c49ee150, type: 3}
   wyglad:
   - nazwa: arkusz
     sprite: {fileID: -774708560632931730, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: chip
+    sprite: {fileID: -8939793159203967985, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: dymek
+    sprite: {fileID: -1082897446752390993, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
   - nazwa: ikona_album
     sprite: {fileID: -8911894266029636901, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
   - nazwa: ikona_konewka
     sprite: {fileID: -6290728815637366571, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
   - nazwa: ikona_kronika
     sprite: {fileID: 1462702885560341360, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: ikona_kropla
+    sprite: {fileID: 4691080016228540007, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
   - nazwa: ikona_lopatka
     sprite: {fileID: 244201598433920652, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: ikona_moneta
+    sprite: {fileID: -4941343915264831135, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
   - nazwa: ikona_nasiona
     sprite: {fileID: 8922164744922429700, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
   - nazwa: ikona_ogrod
@@ -476,6 +487,8 @@ MonoBehaviour:
     sprite: {fileID: -8581798769859449705, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
   - nazwa: karta_wybrana
     sprite: {fileID: -6047870038481183500, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: kolo
+    sprite: {fileID: 4006338166108218562, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
   - nazwa: linia
     sprite: {fileID: -7232535776596723514, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
   - nazwa: paczka_daisy
@@ -492,6 +505,16 @@ MonoBehaviour:
     sprite: {fileID: -7437544071800933642, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
   - nazwa: paczka_tulip
     sprite: {fileID: -1618675081514076054, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: pasek
+    sprite: {fileID: 6353785597605731682, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: pasek_tor
+    sprite: {fileID: -1117756473105526946, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: pierscien
+    sprite: {fileID: -1340152001260846296, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: pierscien_tor
+    sprite: {fileID: -3809786363802049843, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: portret_halina
+    sprite: {fileID: 8696084007327898855, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
   - nazwa: przycisk_nieaktywny
     sprite: {fileID: -8524091108439585645, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
   - nazwa: przycisk_niebieski
@@ -506,8 +529,22 @@ MonoBehaviour:
     sprite: {fileID: 182830848703074721, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
   - nazwa: przycisk_zloty_wcisniety
     sprite: {fileID: -3953421232367807706, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: rozeta_fioletowa
+    sprite: {fileID: -9037055808267231662, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: rozeta_niebieska
+    sprite: {fileID: -4529189616401283815, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: rozeta_zielona
+    sprite: {fileID: -4466385023782760878, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: rozeta_zlota
+    sprite: {fileID: -4416857530772629198, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
   - nazwa: stragan
     sprite: {fileID: 6021637823807531095, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: strzalka
+    sprite: {fileID: -1443272064981684455, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: wstega
+    sprite: {fileID: -151962463243319576, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
+  - nazwa: wstega_konce
+    sprite: {fileID: 4397203796672326710, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
   - nazwa: zakladka
     sprite: {fileID: 5769070438600275037, guid: 8e4a429cc94c082703426afe65246da1, type: 3}
   - nazwa: zakladka_aktywna

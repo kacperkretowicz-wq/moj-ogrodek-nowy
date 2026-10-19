@@ -40,6 +40,8 @@ namespace Ember.Mapa
         public MapaRabata[] rabaty = new MapaRabata[0];
         public MapaSlaba[] slabe = new MapaSlaba[0];
         public Font czcionka;
+        // Zestaw czcionek „Polecana” (19.10): tytuły i liczby, opisy, słowa Pani Haliny (MapaCzcionki).
+        public Font czcionkaTytul, czcionkaOpis, czcionkaHalina;
         // Zestaw UI wycięty z wzorców R04/R01 (Tools/Mapa/ui.py): stragan, karty, arkusz, kapsuły, ikony, przyciski.
         public MapaUiSprite[] wyglad = new MapaUiSprite[0];
         public Sprite Ui(string nazwa)
@@ -107,12 +109,30 @@ namespace Ember.Mapa
             Instancja = this;
             if (kamera) cam = kamera.GetComponent<Camera>();
             foreach (var r in rabaty) if (r) poIndeksie[r.indeks] = r;
-            foreach (var s in slabe) if (s != null && s.sprite && !string.IsNullOrEmpty(s.gatunek)) slabaPoGatunku[s.gatunek] = s.sprite;
+            foreach (var s in slabe) if (s != null && s.sprite && !string.IsNullOrEmpty(s.gatunek)) slabaPoGatunku[s.gatunek] = JakFaza(s.sprite);
+            // Zestaw „Polecana”: wszystkie napisy mapy w Baloo 2 ExtraBold (stragan, dymek, wskazówka, panele MapaRoot) —
+            // jedna tekstura czcionki zamiast dwóch. MapaRoot (ten sam obiekt) buduje UI w Start, więc po tym Awake.
+            if (czcionkaTytul)
+            {
+                czcionka = czcionkaTytul;
+                if (TryGetComponent(out MapaRoot korzen)) korzen.czcionka = czcionkaTytul;
+            }
             dotyk = GetComponent<MapaDotyk>();
             foreach (var m in GetComponentsInChildren<MapaMiejsce>(true)) miejscaPoId[m.id] = m;
             miejscaPoId.TryGetValue("m01", out pierwszaPara);
             // Rabaty poza grą (do czasu podpięcia) pokazują obrazek zdjęcia.
             foreach (var r in rabaty) if (r && r.ziemia) r.ziemia.enabled = false;
+        }
+
+        // Sprite'y „-weak” mają inny import (PPU 49, pivot 0,125) niż fazy wzrostu (PPU 100, pivot u dołu), więc sucha
+        // roślina rysowała się ok. 2× większa i wyglądała na wyrośniętą (audyt 19.10). Kopia w pamięci z importem faz
+        // (ten sam wycinek tekstury, ta sama nazwa); pliki .meta bez zmian.
+        static Sprite JakFaza(Sprite s)
+        {
+            if (!s || s.packed || Mathf.Abs(s.pixelsPerUnit - 100f) < 0.5f) return s;
+            var kopia = Sprite.Create(s.texture, s.rect, new Vector2(s.pivot.x / s.rect.width, 0f), 100f, 0, SpriteMeshType.FullRect);
+            kopia.name = s.name;
+            return kopia;
         }
 
         void OnDestroy()
@@ -195,6 +215,10 @@ namespace Ember.Mapa
 
             Skala = PoliczSkale(ogrod);
             UkryjStarySwiat(scena, ogrod);
+            // D02: postać gracza nie istnieje. Dawna dziewczynka sceny ogrodu (CozyPlayerRoutine) liczyła trasę co klatkę
+            // w ukrytym świecie — na mapie wyłączona (audyt logiki 19.10, B9); scena T02 bez zmian.
+            foreach (var postac in FindObjectsByType<CozyPlayerRoutine>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                if (postac.gameObject.scene == scena) postac.gameObject.SetActive(false);
             DopasujEfekty(ogrod);
             stareRabaty = new GardenBed[ogrod.beds.Length];
             for (int i = 0; i < stareRabaty.Length; i++) stareRabaty[i] = Kopia(ogrod.beds[i]);
@@ -581,7 +605,7 @@ namespace Ember.Mapa
         {
             if (!PomocBezczynnosci || pomocPokazana || WskazanyCel == null || Ogrod.IsWorking) return;
             pomocPokazana = true;
-            string tekst = WskazanyCel == "koszyk" ? "Plony czekają w Koszyku — sprzedaj je Basi na straganie."
+            string tekst = WskazanyCel == "koszyk" ? "Plony czekają w Spiżarni — sprzedaj je Basi na straganie."
                 : WskazanyCel == "sprzedaj" ? "Dotknij „Na stragan”, aby sprzedać plony Basi."
                 : WskazanyCel == "stragan-wybierz" ? "Dotknij karty plonów, które chcesz sprzedać."
                 : WskazanyCel == "stragan-sprzedaj" ? "Sprawdź kwotę i dotknij „Sprzedaj”."
@@ -642,13 +666,22 @@ namespace Ember.Mapa
             var kanwaWskaznika = kanwa.GetComponent<Canvas>();
             var kamWskaznika = kanwaWskaznika.renderMode != RenderMode.ScreenSpaceOverlay ? kanwaWskaznika.worldCamera : null;
             // Etykieta nad przyciskiem, a gdy tam leży inny przycisk (Koszyk: „Ułóż bukiet” nad „Na stragan”) — pod nim.
-            // Nigdy nie zasłania innego celu dotyku; podskok ma zapas w odstępie od przycisku.
+            // Nigdy nie zasłania innego celu dotyku; podskok ma zapas w odstępie od przycisku. Nad plecakiem w górnym
+            // pasku nie ma miejsca na ekranie (etykieta stała dotąd poza kadrem, zrzut 06b): wtedy zawsze pod nim —
+            // widoczna wskazówka nad „Deszcz” jest lepsza niż niewidoczna, a przez etykietę dotyk przechodzi dalej.
             float skala = Mathf.Max(0.01f, kanwaWskaznika.scaleFactor);
             Vector2 rozmiar = wskaznikUi.sizeDelta * skala;
             float zapas = 8f * skala, ruch = 16f * skala;
             var nad = new Rect(cel.center.x - rozmiar.x * 0.5f, cel.yMax + zapas, rozmiar.x, rozmiar.y + ruch);
             var pod = new Rect(cel.center.x - rozmiar.x * 0.5f, cel.yMin - zapas - rozmiar.y - ruch, rozmiar.x, rozmiar.y + ruch);
-            bool spod = ZaslaniaPrzycisk(nad, CelWskaznikaUi) && !ZaslaniaPrzycisk(pod, CelWskaznikaUi) && pod.yMin >= 0f;
+            // Granice: safe area HUD w tych samych pikselach co cel (w scenariuszu kamera rysuje do tekstury 1080×2340).
+            var strefa = Ogrod ? Ogrod.safeArea : null;
+            var kanwaStrefy = strefa ? strefa.GetComponentInParent<Canvas>() : null;
+            var bezpieczny = strefa
+                ? EkranowyProstokat(strefa, kanwaStrefy && kanwaStrefy.renderMode != RenderMode.ScreenSpaceOverlay ? kanwaStrefy.worldCamera : null)
+                : kanwaWskaznika.pixelRect;
+            bool podNaEkranie = pod.yMin >= Mathf.Max(0f, bezpieczny.yMin);
+            bool spod = podNaEkranie && (nad.yMax > bezpieczny.yMax || ZaslaniaPrzycisk(nad, CelWskaznikaUi) && !ZaslaniaPrzycisk(pod, CelWskaznikaUi));
             wskaznikUi.pivot = new Vector2(0.5f, spod ? 1f : 0f);
             Vector2 kotwica = spod ? new Vector2(cel.center.x, cel.yMin) : new Vector2(cel.center.x, cel.yMax);
             RectTransformUtility.ScreenPointToLocalPointInRectangle(kanwa, kotwica, kamWskaznika, out var lok);
@@ -669,6 +702,18 @@ namespace Ember.Mapa
             var r = EkranowyProstokat(wskaznikUi, k.renderMode == RenderMode.ScreenSpaceOverlay ? null : k.worldCamera);
             r.yMin -= 16f * k.scaleFactor; r.yMax += 16f * k.scaleFactor;
             return ZaslaniaPrzycisk(r, CelWskaznikaUi);
+        }
+
+        // Kontrola scenariusza: etykieta (z pełnym podskokiem) mieści się w pionie w safe area HUD, a nie poza kadrem.
+        public bool WskaznikWKadrze()
+        {
+            if (!WskaznikUiWidoczny || !Ogrod || !Ogrod.safeArea) return false;
+            var k = wskaznikUi.GetComponentInParent<Canvas>();
+            var r = EkranowyProstokat(wskaznikUi, k.renderMode == RenderMode.ScreenSpaceOverlay ? null : k.worldCamera);
+            var ks = Ogrod.safeArea.GetComponentInParent<Canvas>();
+            var s = EkranowyProstokat(Ogrod.safeArea, ks && ks.renderMode != RenderMode.ScreenSpaceOverlay ? ks.worldCamera : null);
+            float ruch = 16f * k.scaleFactor;
+            return r.yMin - ruch >= s.yMin - 1f && r.yMax + ruch <= s.yMax + 1f;
         }
 
         Rect EkranowyProstokat(RectTransform rt, Camera kam)

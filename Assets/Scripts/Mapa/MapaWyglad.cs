@@ -65,6 +65,7 @@ namespace Ember.Mapa
                     Dziennik.Add("dok: Sklep -> stragan (Kup)");
                 }
                 DokPiecWejsc(g, dok);
+                DokPodswietlenie(g, dok);
             }
 
             // Przyciski akcji: pigułki R07 i narzędzia R04 (konewka; łopatka przy „Zbierz”, torebka nasion przy „Posadź”).
@@ -81,21 +82,52 @@ namespace Ember.Mapa
             var etykieta = Znajdz(hud, "Śledzone zadanie · etykieta");
             Tlo(etykieta?.GetComponent<Graphic>(), "kafel", false);
             SkrotKroniki(g, etykieta);
+            if (etykieta && SkrotKronikiPrzycisk && gra.Ui("rozeta_zielona"))
+            {
+                PasekZadania = Komponent<MapaPasekZadania>(gameObject);
+                PasekZadania.Zbuduj(gra, g, (RectTransform)etykieta, SkrotKronikiPrzycisk, Uklad);
+                Dziennik.Add("A1: pasek zadania z rozetą (" + PasekZadania.Tresc + ")");
+            }
             Tlo(Znajdz(hud, "Wiadomość")?.GetComponent<Graphic>(), "arkusz", true);
-            Tlo(Znajdz(hud, "Wybrana rabatka")?.GetComponent<Graphic>(), "arkusz", true);
+            var fokus = FindAnyObjectByType<GardenHudFocus>(FindObjectsInactive.Include);
+            if (fokus && fokus.statusCard && g.statusLabel && gra.Ui("dymek"))
+            {
+                Komunikat = Komponent<MapaKomunikat>(gameObject);
+                Komunikat.Zbuduj(gra, g, fokus);
+                Dziennik.Add("D1/D2: komunikat z ikoną sprawy, słowa Haliny w dymku");
+            }
+            var wybrana = Znajdz(hud, "Wybrana rabatka") as RectTransform;
+            Tlo(wybrana?.GetComponent<Graphic>(), "arkusz", true);
+            if (wybrana && gra.Ui("pierscien"))
+            {
+                KartaRabatki = Komponent<MapaKartaRabatki>(gameObject);
+                KartaRabatki.Zbuduj(gra, g, wybrana, Uklad);
+                Dziennik.Add("B1: karta rabatki (" + KartaRabatki.Nazwa + " · " + KartaRabatki.Stan + ")");
+            }
 
-            // Arkusz HUD (Kronika, Koszyk, Sklep, Halina): tło R04, nagłówki jako kafle, wiersze Koszyka jak karty, X.
+            // Arkusz HUD (Kronika, Koszyk, Sklep, Halina): tło R04, nagłówki jako wstęgi (C), wiersze Koszyka jak karty, X.
             var tresc = Znajdz(hud, "Kronika · treść");
             if (tresc)
             {
                 Tlo(tresc.GetComponent<Graphic>(), "arkusz", true);
                 foreach (var t in tresc.GetComponentsInChildren<Transform>(true))
                 {
-                    string n = t.name.ToLowerInvariant();
-                    if (n.Contains("nagłówek") || t.name.StartsWith("Zasoby · ")) Tlo(t.GetComponent<Graphic>(), "kafel", true);
+                    if (t.name.StartsWith("Zasoby · ")) Tlo(t.GetComponent<Graphic>(), "kafel", true);
+                    // Dawne wstążki po bokach kafla nagłówka Kroniki — teraz jedna wstęga z liśćmi.
+                    else if (t.name == "Lewa wstęga" || t.name == "Prawa wstęga") t.gameObject.SetActive(false);
                 }
                 var x = Znajdz(tresc, "Zamknij");
                 if (x) Zamknij(x);
+            }
+            NaglowkiJakoWstegi(g, tresc);
+            // C: pod każdym oknem ten sam ciepły, przyciemniony, rozmyty ogród (arkusz Kroniki, Spiżarni i sklepu).
+            var kronika = g.sheet ? g.sheet.GetComponent<GardenChronicle>() : null;
+            var oslona = kronika && kronika.backdrop ? kronika.backdrop.GetComponent<Graphic>() : null;
+            if (oslona)
+            {
+                TloOkna = MapaTloOkna.Dodaj(oslona, KameraMapy);
+                zrobione.Add(oslona);
+                Dziennik.Add("C: tło arkusza — rozmyty ogród i ciepłe przyciemnienie");
             }
 
             // Niskie pola jednowierszowe (np. nazwa gatunku w wierszu Koszyka): Baloo 2 ma wysoką linię, a Unity przy
@@ -141,8 +173,10 @@ namespace Ember.Mapa
                 var dymek = Znajdz(c.transform, "Dymek");
                 if (dymek) Tlo(dymek.GetComponent<Graphic>(), "arkusz", true);
                 var wskaznik = Znajdz(c.transform, "Wskaznik");
-                if (wskaznik) Tlo(wskaznik.GetComponent<Graphic>(), "przycisk_zloty", false);
+                if (wskaznik && gra.Ui("strzalka")) { MapaWskazowka.Zastosuj(gra, (RectTransform)wskaznik); if (wskaznik.TryGetComponent(out Graphic w)) zrobione.Add(w); }
+                else if (wskaznik) Tlo(wskaznik.GetComponent<Graphic>(), "przycisk_zloty", false);
             }
+            Czcionki();
             // Cele dotyku HUD >= 48 dp także na wąskich ekranach (przezroczyste strefy, wygląd bez zmian).
             int strefy = 0;
             foreach (var b in hud.GetComponentsInChildren<Button>(true))
@@ -155,6 +189,14 @@ namespace Ember.Mapa
 
         public MapaUstawienia Ustawienia { get; private set; }
         public MapaOknoInfo OknoUrzadz { get; private set; }
+        // Polecany zestaw (decyzja właściciela 19.10): A1, B1, C, D1/D2, dok z aktywnym ekranem.
+        public MapaPasekZadania PasekZadania { get; private set; }
+        public MapaKartaRabatki KartaRabatki { get; private set; }
+        public MapaKomunikat Komunikat { get; private set; }
+        public MapaDokAktywny DokAktywny { get; private set; }
+        public MapaTloOkna TloOkna { get; private set; }
+        public readonly List<MapaWstega> Wstegi = new List<MapaWstega>();
+        Camera KameraMapy => gra.kamera ? gra.kamera.GetComponent<Camera>() : Camera.main;
         MapaUkladStaly Uklad => uklad ? uklad : (uklad = Komponent<MapaUkladStaly>(gameObject));
         MapaUkladStaly uklad;
         public Button SkrotKronikiPrzycisk { get; private set; }
@@ -191,6 +233,80 @@ namespace Ember.Mapa
                 Uklad.Zapamietaj(rt);   // GardenHudFocus.LayoutNow układa dawne 4 wejścia od nowa przy zmianie safe area
             }
             Dziennik.Add("dok 5: Ogród, Sklep, Spiżarnia, Urządź, Okolica");
+        }
+
+        // Dok pokazuje otwarty ekran: jasny kafel i kreska w kolorze sprawy pod aktywnym wejściem.
+        void DokPodswietlenie(NativeGarden g, Transform dok)
+        {
+            var lista = new List<(RectTransform, MapaSprawa)>();
+            foreach (var (nazwa, sprawa) in new[] { ("Ogród", MapaSprawa.Ogrod), ("Sklep", MapaSprawa.Handel), ("Spiżarnia", MapaSprawa.Plony),
+                ("Urządź", MapaSprawa.Urzadz), ("Okolica", MapaSprawa.Kronika) })
+                if (dok.Find(nazwa) is RectTransform w && w.gameObject.activeSelf) lista.Add((w, sprawa));
+            if (lista.Count == 0 || !gra.Ui("pasek")) return;
+            DokAktywny = Komponent<MapaDokAktywny>(gameObject);
+            DokAktywny.Zbuduj(gra, g, (RectTransform)dok, lista.ToArray());
+            Dziennik.Add($"dok: podświetlenie aktywnego ekranu ({lista.Count} wejść)");
+        }
+
+        // C: nagłówki okien jako wstęga z liśćmi w kolorze sprawy okna, z jej ikoną. Arkusz HUD: Spiżarnia (koszyk,
+        // układanie, bukiety), sadzenie, stary sklep nasion; tytuł rozdziału Kroniki dostaje wstęgę pod napisem.
+        // Okienka Ustawień i Urządź: wstęga trochę szersza od dawnego kafla i wyżej, na krawędzi okna.
+        void NaglowkiJakoWstegi(NativeGarden g, Transform tresc)
+        {
+            if (!gra.Ui("wstega")) return;
+            if (tresc) foreach (var img in tresc.GetComponentsInChildren<Image>(true))
+            {
+                string n = img.name.ToLowerInvariant();
+                if (!n.Contains("nagłówek") || img.GetComponent<MapaWstega>()) continue;
+                MapaSprawa sprawa = MapaSprawa.Kronika;
+                string ikona = "ikona_kronika";
+                if (n.StartsWith("koszyk") || n.StartsWith("układanie") || n.StartsWith("bukiety")) { sprawa = MapaSprawa.Plony; ikona = "ikona_plecak"; }
+                else if (n.StartsWith("sadzenie")) { sprawa = MapaSprawa.Ogrod; ikona = "ikona_nasiona"; }
+                else if (n.Contains("sklep")) { sprawa = MapaSprawa.Handel; ikona = "ikona_sklep"; }
+                Wstega(img, sprawa, ikona, img.rectTransform.sizeDelta.x);
+            }
+            // Tytuł rozdziału Kroniki i strony Haliny to sam napis — dostaje wstęgę jako rodzica w tym samym miejscu.
+            var tytul = g.journal ? g.journal.heading : null;
+            if (tytul && !tytul.transform.parent.GetComponent<MapaWstega>())
+            {
+                var trt = tytul.rectTransform;
+                var img = MapaUi.Obraz("Nagłówek rozdziału · wstęga", trt.parent, gra.Ui("wstega"), Color.white);
+                MapaUi.Miejsce(img.rectTransform, trt.anchorMin, new Vector2(0.5f, 0.5f), trt.anchoredPosition, trt.sizeDelta);
+                img.rectTransform.SetSiblingIndex(trt.GetSiblingIndex());
+                trt.SetParent(img.rectTransform, false);
+                Wstega(img, MapaSprawa.Kronika, "ikona_kronika", 362f);
+            }
+            if (g.journal && g.journal.letter && MapaCzcionki.Halina(gra)) g.journal.letter.font = MapaCzcionki.Halina(gra);   // list Haliny jej pismem
+            var naglowekUstawien = Ustawienia && Ustawienia.Oslona ? Znajdz(Ustawienia.Oslona.transform, "Nagłówek") : null;
+            if (naglowekUstawien && naglowekUstawien.TryGetComponent(out Image u))
+            {
+                ((RectTransform)naglowekUstawien).anchoredPosition = new Vector2(0f, 110f);
+                Wstega(u, null, "ikona_ustawienia", 340f);
+            }
+            var naglowekUrzadz = OknoUrzadz && OknoUrzadz.Oslona ? Znajdz(OknoUrzadz.Oslona.transform, "Nagłówek") : null;
+            if (naglowekUrzadz && naglowekUrzadz.TryGetComponent(out Image z))
+            {
+                ((RectTransform)naglowekUrzadz).anchoredPosition = new Vector2(0f, 128f);
+                Wstega(z, MapaSprawa.Urzadz, "ikona_urzadz", 360f);
+            }
+            Dziennik.Add($"C: nagłówki jako wstęgi: {Wstegi.Count}");
+        }
+
+        void Wstega(Image img, MapaSprawa? sprawa, string ikona, float szerokosc)
+        {
+            var w = MapaWstega.Zamien(gra, img, sprawa, ikona, szerokosc);
+            if (!w) return;
+            zrobione.Add(img);
+            Wstegi.Add(w);
+            Podmienione++;
+        }
+
+        // Czcionki „Polecana”: wszystkie napisy Baloo 2 Bold -> ExtraBold (jedna tekstura czcionki), komunikaty
+        // i opisy Nunito (MapaKomunikat, MapaOknoInfo), słowa Haliny Playpen Sans (dymek, list).
+        void Czcionki()
+        {
+            if (!gra.czcionkaTytul) { Dziennik.Add("czcionki: brak Baloo 2 ExtraBold — bez zmian"); return; }
+            Dziennik.Add($"czcionki: {MapaCzcionki.PodmienBaloo(gra)} napisów Baloo 2 Bold -> ExtraBold");
         }
 
         RectTransform KopiaWejscia(RectTransform wzor, string nazwa, string ikona)

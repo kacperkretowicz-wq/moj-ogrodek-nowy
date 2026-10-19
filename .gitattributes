@@ -48,3 +48,10 @@ Tools/SceneLoop/W2/Composition/**/*.json text eol=lf
 
 # Preserve raw NUnit evidence and stack-trace spacing.
 Docs/Evidence/Mapa/qa/testy/*.xml -text whitespace=-blank-at-eol
+
+# Bez LFS (19.10): atlas UI mapy i czcionki UI jako zwykłe pliki binarne — chmurowe środowisko agenta
+# nie ma dostępu do lfs.github.com, a te pliki zmieniają się razem z kodem (ui.py, MapaCzcionki).
+Assets/Art/Mapa/UI/ui_atlas.png -filter binary
+Assets/Fonts/Baloo2-ExtraBold.ttf -filter binary
+Assets/Fonts/Nunito-Bold.ttf -filter binary
+Assets/Fonts/PlaypenSans-SemiBold.ttf -filter binary

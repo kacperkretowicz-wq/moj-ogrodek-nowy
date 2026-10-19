@@ -280,13 +280,16 @@ def arkusz(ai):
     return wynik, b
 
 def zamknij(ai):
-    """Koralowe X wzorca (okrąg z białą obwódką)."""
-    x0, y0, x1, y1 = 674, 544, 750, 620
+    """Koralowe X wzorca (okrąg z ciemną obwódką). Środek i promień dopasowane do konturu koła we wzorcu
+    (19.10): dawny kadr 674..750 x 544..620 był o 2,6 px za wysoko i o 1 px za duży, więc u góry przycisku
+    prześwitywał zielony sierp tła."""
+    cx, cy, promien = 711.94, 584.6, 35.5          # środek i zewnętrzny brzeg konturu (1x, dopasowanie okręgu)
+    x0, y0, x1, y1 = cx - 38, cy - 38, cx + 38, cy + 38
     img = wytnij(ai, x0, y0, x1, y1)
     h, w = img.shape[:2]
     yy, xx = np.mgrid[0:h, 0:w]
-    r = (min(h, w) / 2 - 1.5 * K)
-    d = np.sqrt((xx - w / 2) ** 2 + (yy - h / 2) ** 2)
+    r = promien * K
+    d = np.sqrt((xx - (cx * K - int(x0 * K))) ** 2 + (yy - (cy * K - int(y0 * K))) ** 2)
     alfa = (np.clip(r - d, 0, 1.5 * K) / (1.5 * K) * 255).astype(np.uint8)
     return kadr_alfy(do_kanwy(rgba(img, alfa)))
 
@@ -505,7 +508,7 @@ def ikona_doku(ai, x0, y0, x1, y1):
     alfa = alfa_od_tla(img, tlo, (22, 55))
     return kadr_alfy(do_kanwy(rgba(odmieszaj(img, alfa, tlo), alfa)))
 
-# Paczki nasion gry (oryginały T06 i pilot rzodkiewki) mają wpieczony kafel z ramką; R04 pokazuje torebkę bez
+# Paczki nasion gry (oryginały T06 i Inbox) mają wpieczony kafel z ramką; R04 pokazuje torebkę bez
 # ramki na karcie. Wycinamy samą torebkę: wnętrze jej zamkniętego ciemnego obrysu (zalanie kremowego tła od
 # rogów wnętrza kafla), miękki brzeg wg ciemności obrysu. Rysunek torebki bez zmian.
 PACZKI = {
@@ -515,7 +518,8 @@ PACZKI = {
     'rose': 'Assets/ImportedEmber/seed-packet-rose.png',
     'sunflower': 'Assets/ImportedEmber/seed-packet-sunflower.png',
     'tulip': 'Assets/ImportedEmber/seed-packet-tulip.png',
-    'radish': ('Assets/Art/UnityAiCandidates/RadishSeedPacketPilot.png', 0.18),   # grubsza rama kafla
+    # Rzodkiewka: oryginał z Inbox w stylu pozostałych (pilot AI miał dziurę w etykiecie i inny rysunek; audyt 19.10).
+    'radish': 'Assets/ImportedEmber/Inbox/Icons/seed-radish_2x-7349b5498bee.png',
 }
 
 
@@ -595,6 +599,200 @@ def kolo_zebate(bok=128, k=4):
 
 KRONIKA = 'UI/ui-notepad_2x-98e6fc1bea20.png'   # Inbox (T06): notatnik Kroniki, bez zmian rysunku
 ATLAS = OUT / 'ui_atlas.png'
+
+
+# ------------------------------------------------------------------ banery i okna (decyzja właściciela 19.10)
+# Wybrany zestaw z Docs/Handoff/REKOMENDACJE_2026-10-19.md: A1 (karta zadania z medalem Kroniki), B1 (karta rabatki
+# z pierścieniem wzrostu i paskiem wilgotności), C (wstęga w kolorze sprawy nad oknem), D1/D2 (komunikat ogrodu
+# z kreską czasu, dymek Pani Haliny z portretem). Rozety, wstęga i dymek to oryginały z Inbox (T06); pierścień,
+# paski, kółko i pigułka są rysowane tutaj w stylu ikon wzorca (kontur #5c3d2e, bez cieni), białe w środku,
+# bo kolor sprawy nadaje im w grze Image.color (jeden sprite na wszystkie kolory, jeden atlas).
+
+KONTUR = np.array([46, 61, 92], np.float32)          # BGR #5c3d2e
+KREM_TOR = np.array([200, 228, 243], np.float32)     # BGR #f3e4c8 — wnętrze toru paska i pierścienia
+ROZETY = {'rozeta_zielona': 'ui-rosette-green', 'rozeta_niebieska': 'ui-rosette-blue',
+          'rozeta_zlota': 'ui-rosette-gold', 'rozeta_fioletowa': 'ui-rosette-purple'}
+PORTRET_HALINY = ('Assets/ImportedEmber/HalinaR01.jpg', (82, 325, 294, 541), (108, 108, 80))  # kadr R01, środek i promień koła
+
+
+def inbox_ui(prefiks):
+    return cv2.imread(str(sorted((INBOX / 'UI').glob(prefiks + '*.png'))[0]), cv2.IMREAD_UNCHANGED)
+
+
+def wstega():
+    """Wstęga Kroniki z liśćmi (Inbox, jak R01) jako dwa sprite'y tej samej wielkości: cała wstęga z końcami
+    w jasnej, neutralnej bieli (cieniowanie zostaje) i same końce na biało — kolor sprawy nadaje im Image.color,
+    więc jedna para sprite'ów obsługuje wszystkie okna."""
+    img = inbox_ui('ui-kronika-banner')
+    hsv = cv2.cvtColor(img[..., :3], cv2.COLOR_BGR2HSV)
+    fiolet = (hsv[..., 0] > 115) & (hsv[..., 0] < 165) & (hsv[..., 1] > 25) & (img[..., 3] > 0)
+    v = hsv[..., 2].astype(np.float32)
+    cien = np.clip(v / np.median(v[fiolet]), 0.55, 1.12)[..., None]
+    baza = img.copy()
+    neutralny = np.clip(np.array([236, 243, 248], np.float32) * cien, 0, 255).astype(np.uint8)
+    baza[..., :3] = np.where(fiolet[..., None], neutralny, img[..., :3])
+    maska = cv2.GaussianBlur(fiolet.astype(np.float32), (0, 0), 0.7) * fiolet.astype(np.float32)
+    konce = np.zeros_like(img)
+    konce[..., :3] = np.clip(255 * np.minimum(cien, 1.0), 0, 255).astype(np.uint8)
+    konce[..., 3] = (np.clip(maska, 0, 1) * (img[..., 3].astype(np.float32) / 255) * 255).astype(np.uint8)
+    return baza, konce
+
+
+def dymek_postaci():
+    """Dymek rozmowy (Inbox) rozjaśniony o 30% ku kremowi papieru — czytelny tekst Haliny, ciepły jak stragan.
+    Obramowanie 9-slice: lewy koniec z ogonkiem, prawy i pionowe rogi."""
+    img = inbox_ui('ui-speech').copy()
+    krem = np.array([228, 246, 254], np.float32)
+    a = img[..., 3] > 0
+    hsv = cv2.cvtColor(img[..., :3], cv2.COLOR_BGR2HSV)
+    wnetrze = a & (hsv[..., 2] > 180)
+    f = img[..., :3].astype(np.float32)
+    f[wnetrze] = f[wnetrze] * 0.7 + krem * 0.3
+    img[..., :3] = np.clip(f, 0, 255).astype(np.uint8)
+    return img, (64, 40, 44, 40)
+
+
+def rysuj(n, k, fn):
+    """Rysowanie w 4x (fn(yy, xx, n) -> (kolor BGR float, alfa 0..1)) i zmniejszenie z gładkim brzegiem."""
+    yy, xx = np.mgrid[0:n * k, 0:n * k].astype(np.float32) if isinstance(n, int) else np.mgrid[0:n[1] * k, 0:n[0] * k].astype(np.float32)
+    kolor, alfa = fn(yy, xx)
+    w, h = (n, n) if isinstance(n, int) else n
+    kolor = cv2.resize(kolor * alfa[..., None], (w, h), interpolation=cv2.INTER_AREA)
+    alfa = cv2.resize(alfa, (w, h), interpolation=cv2.INTER_AREA)
+    kolor = kolor / np.maximum(alfa[..., None], 1e-4)
+    return rgba(np.clip(kolor, 0, 255).astype(np.uint8), (np.clip(alfa, 0, 1) * 255).astype(np.uint8))
+
+
+def kolo(bok=72, obrys=4, k=4):
+    """Białe kółko z konturem wzorca — tło ikony komunikatu (D1) w kolorze sprawy."""
+    def fn(yy, xx):
+        c = bok * k / 2
+        r = np.hypot(xx - c + 0.5, yy - c + 0.5)
+        R = c - k
+        kolor = np.where((r > R - obrys * k)[..., None], KONTUR, np.full(3, 255, np.float32))
+        return kolor, (r <= R).astype(np.float32)
+    return rysuj(bok, k, fn)
+
+
+def pierscien(bok=132, grubosc=16, obrys=3, k=4, tor=True):
+    """Pierścień wzrostu (B1): tor = kremowy pas z konturem po obu brzegach; wypełnienie = sam biały pas
+    (Image.Type.Filled, radialny), nakładany na tor w kolorze sprawy."""
+    def fn(yy, xx):
+        c = bok * k / 2
+        r = np.hypot(xx - c + 0.5, yy - c + 0.5)
+        R, Rw = c - k, c - k - grubosc * k
+        if tor:
+            pas = (r <= R) & (r >= Rw)
+            kontur = (r > R - obrys * k) | (r < Rw + obrys * k)
+            kolor = np.where(kontur[..., None], KONTUR, KREM_TOR)
+            return kolor, pas.astype(np.float32)
+        pas = (r <= R - obrys * k) & (r >= Rw + obrys * k)
+        jasny = np.clip(1.0 - (yy / (bok * k)) * 0.12, 0.88, 1.0)[..., None] * 255
+        return np.repeat(jasny, 3, 2).astype(np.float32), pas.astype(np.float32)
+    return rysuj(bok, k, fn)
+
+
+def pigulka(w, h, obrys=3, k=4, wypelnienie=None, polysk=True):
+    """Pigułka (9-slice, promień = h/2): wypełnienie (BGR; None = biel do barwienia) z konturem wzorca;
+    obrys=0 — sama pigułka bez konturu (wypełnienie paska nad torem). Lekki połysk u góry jak przyciski R07."""
+    def fn(yy, xx):
+        H, W, r = h * k, w * k, h * k / 2
+        cx = np.clip(xx + 0.5, r, W - r)
+        d = np.hypot(xx + 0.5 - cx, yy + 0.5 - r)
+        R = r - 0.5 * k
+        baza = np.full(3, 255, np.float32) if wypelnienie is None else np.asarray(wypelnienie, np.float32)
+        kolor = np.broadcast_to(baza, yy.shape + (3,)).copy()
+        if polysk:
+            gora = (yy < H * 0.42) & (d < R - (obrys + 2) * k)
+            kolor[gora] = kolor[gora] * 0.75 + 255 * 0.25
+        if obrys:
+            kolor[d > R - obrys * k] = KONTUR
+        return kolor, (d <= R).astype(np.float32)
+    img = rysuj((w, h), k, fn)
+    return img, (h // 2 + 2, h // 2, h // 2 + 2, h // 2)
+
+
+def strzalka(w=44, h=30, obrys=3, k=4, zaokraglenie=5):
+    """Strzałka wskazówki samouczka (czubek w dół): zaokrąglony trójkąt, biały do barwienia, z konturem wzorca
+    po bokach i na czubku. Góra otwarta (bez konturu, wypełnienie do krawędzi): wchodzi na etykietę jak ogonek
+    dymka i przykrywa jej dolny kontur, więc etykieta i strzałka czytają się jak jeden kształt."""
+    W, H = w * k, h * k
+    ksztalt = np.zeros((H, W), np.uint8)
+    m = (obrys + 1) * k
+    cv2.fillPoly(ksztalt, [np.array([(m, 0), (W - m, 0), (W // 2, H - m)], np.int32)], 1)
+    kolo_k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * zaokraglenie * k + 1,) * 2)
+    ksztalt = cv2.dilate(cv2.erode(ksztalt, kolo_k), kolo_k)
+    wnetrze = cv2.erode(ksztalt, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * obrys * k + 1,) * 2))
+    kolor = np.where(wnetrze[..., None] > 0, np.full(3, 255, np.float32), KONTUR).astype(np.float32)
+    alfa = ksztalt.astype(np.float32)
+    kolor = cv2.resize(kolor * alfa[..., None], (w, h), interpolation=cv2.INTER_AREA)
+    alfa = cv2.resize(alfa, (w, h), interpolation=cv2.INTER_AREA)
+    kolor = kolor / np.maximum(alfa[..., None], 1e-4)
+    return rgba(np.clip(kolor, 0, 255).astype(np.uint8), (np.clip(alfa, 0, 1) * 255).astype(np.uint8))
+
+
+def portret(sciezka, kadr, srodek_r, bok=120, obrys=4):
+    """Okrągły portret postaci (D2) z ilustracji R01: koło wycięte z kadru, kontur wzorca, bez ramki zdjęcia."""
+    src = cv2.imread(str(ROOT / sciezka), cv2.IMREAD_COLOR)
+    x0, y0, x1, y1 = kadr
+    img = src[y0:y1, x0:x1]
+    cx, cy, r = srodek_r
+    k = 4
+    duzy = cv2.resize(img[cy - r:cy + r, cx - r:cx + r], (bok * k, bok * k), interpolation=cv2.INTER_CUBIC).astype(np.float32)
+    yy, xx = np.mgrid[0:bok * k, 0:bok * k].astype(np.float32)
+    d = np.hypot(xx - bok * k / 2 + 0.5, yy - bok * k / 2 + 0.5)
+    R = bok * k / 2 - k
+    duzy[d > R - obrys * k] = KONTUR
+    alfa = (d <= R).astype(np.float32)
+    kolor = cv2.resize(duzy * alfa[..., None], (bok, bok), interpolation=cv2.INTER_AREA)
+    a = cv2.resize(alfa, (bok, bok), interpolation=cv2.INTER_AREA)
+    kolor = kolor / np.maximum(a[..., None], 1e-4)
+    return rgba(np.clip(kolor, 0, 255).astype(np.uint8), (a * 255).astype(np.uint8))
+
+
+def ikona_inbox(sciezka, wys):
+    img = cv2.imread(str(ROOT / sciezka), cv2.IMREAD_UNCHANGED)
+    k = wys / img.shape[0]
+    return kadr_alfy(cv2.resize(img, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)) if k < 1 else kadr_alfy(img)
+
+
+# Ciepła paleta (właściciel 19.10: „leciutko poprawić kolory na przyjemniejsze, cieplejsze, jak pan ze straganu”).
+# Kolory zmierzone na straganie R04 (Pan Jan): krem markizy #fee9cd, koral #fd927a, drewno #dfae7c, szałwia #729f73.
+# Elementy z wzorców dostają lekką korektę w stronę tej palety; rysunek, kontury i alfa bez zmian.
+OCIEPLENIE = {
+    # nazwa: (docelowy odcień OpenCV 0–180 albo None, mnożnik nasycenia, mnożnik jasności, ciepło kremu 0..1)
+    'przycisk_zielony': (41, 0.92, 1.03, 0), 'przycisk_zielony_wcisniety': (41, 0.92, 1.03, 0),
+    'przycisk_niebieski': (101, 0.78, 1.05, 0), 'przycisk_niebieski_wcisniety': (101, 0.78, 1.05, 0),
+    'przycisk_zloty': (None, 0.92, 1.04, 0), 'przycisk_zloty_wcisniety': (None, 0.92, 1.04, 0),
+    'zamknij': (None, 0.88, 1.03, 0),
+    'arkusz': (None, 1.0, 1.0, 0.7), 'kafel': (None, 1.0, 1.0, 0.5), 'kafel_wybrany': (None, 1.0, 1.0, 0.5),
+    'karta': (None, 1.0, 1.0, 0.5), 'karta_wybrana': (None, 1.0, 1.0, 0.5),
+    'kapsula_gwiazda': (None, 1.0, 1.0, 0.4), 'kapsula_moneta': (None, 1.0, 1.0, 0.4),
+    'kapsula_kropla': (None, 1.0, 1.0, 0.4), 'kapsula_okragla': (None, 1.0, 1.0, 0.4),
+    'zakladka': (None, 1.0, 1.0, 0.5), 'zakladka_aktywna': (None, 1.0, 1.0, 0.5),
+}
+
+
+def ociepl(img, odcien, nasycenie, jasnosc, krem):
+    """Lekka korekta koloru: nasycone piksele (przyciski) -> docelowy odcień, nasycenie, jasność; jasne kremowe
+    (arkusze, kafle, wnętrza kapsuł) -> o krok bliżej kremu markizy straganu (cieplej, bez zmiany jasności)."""
+    out = img.copy()
+    hsv = cv2.cvtColor(img[..., :3], cv2.COLOR_BGR2HSV).astype(np.float32)
+    a = img[..., 3] > 0
+    kolorowe = a & (hsv[..., 1] > 60) & (hsv[..., 2] > 70)
+    if odcien is not None and kolorowe.any():
+        zr = np.median(hsv[..., 0][kolorowe & (img[..., 3] > 200)])
+        hsv[..., 0] = np.where(kolorowe, (hsv[..., 0] + odcien - zr) % 180, hsv[..., 0])
+    hsv[..., 1] = np.where(kolorowe, np.clip(hsv[..., 1] * nasycenie, 0, 255), hsv[..., 1])
+    hsv[..., 2] = np.where(kolorowe, np.clip(hsv[..., 2] * jasnosc, 0, 255), hsv[..., 2])
+    bgr = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2BGR).astype(np.float32)
+    if krem:
+        jasne = a & (hsv[..., 2] > 200) & (hsv[..., 1] < 70)
+        # krem markizy #fee9cd względem kremu arkusza #fef6e4: mniej niebieskiego, odrobinę mniej zielonego
+        cel = bgr * np.array([0.955, 0.985, 1.0], np.float32)
+        bgr = np.where(jasne[..., None], bgr * (1 - krem) + cel * krem, bgr)
+    out[..., :3] = np.clip(bgr, 0, 255).astype(np.uint8)
+    return out
 ODSTEP = 4                                       # px między elementami atlasu (krawędzie powielone)
 
 
@@ -701,6 +899,34 @@ def main():
     nieaktywna = zakladka_r07(ai4, 392, 358, 688, 443.5, [(400, 410), (668, 678)])
     dodaj('zakladka', skroc(nieaktywna, 40, 40), (32, 4, 32, 30), 'R07: zakładka („Zwierzęta”) bez napisu')
     dodaj('linia', linia_r07(ai4), (0, 0, 0, 0), 'R07: linia pod zakładkami')
+
+    # Banery i okna (19.10): A1, B1, C, D1/D2 — oryginały Inbox i proste kształty do barwienia kolorem sprawy.
+    for nazwa, plik in ROZETY.items():
+        dodaj(nazwa, kadr_alfy(inbox_ui(plik)), (0, 0, 0, 0), 'Inbox (T06): rozeta — medal Kroniki w pasku zadania (A1)')
+    baza, konce = wstega()
+    dodaj('wstega', baza, (0, 0, 0, 0), 'Inbox (T06): wstęga Kroniki z liśćmi, końce neutralne — nagłówek okna (C)')
+    dodaj('wstega_konce', konce, (0, 0, 0, 0), 'końce wstęgi na biało (kolor sprawy z Image.color), ten sam rozmiar co wstega')
+    d, obr = dymek_postaci()
+    dodaj('dymek', d, obr, 'Inbox (T06): dymek rozmowy rozjaśniony — słowa postaci (D2)')
+    dodaj('kolo', kolo(), (0, 0, 0, 0), 'białe kółko z konturem — ikona komunikatu w kolorze sprawy (D1)')
+    dodaj('pierscien_tor', pierscien(), (0, 0, 0, 0), 'tor pierścienia wzrostu (B1)')
+    dodaj('pierscien', pierscien(tor=False), (0, 0, 0, 0), 'pierścień wzrostu do barwienia, wypełnienie radialne (B1)')
+    tor, obr = pigulka(64, 24, wypelnienie=KREM_TOR, polysk=False)
+    dodaj('pasek_tor', tor, obr, 'tor paska (postęp zadania, wilgotność, czas komunikatu)')
+    pas, obr = pigulka(64, 24, obrys=0)
+    dodaj('pasek', pas, obr, 'wypełnienie paska do barwienia (bez konturu, z połyskiem)')
+    chip, obr = pigulka(64, 40)
+    dodaj('chip', chip, obr, 'pigułka z konturem do barwienia — etykiety stanu, cena, imię postaci')
+    sciezka, kadr_p, srodek = PORTRET_HALINY
+    dodaj('portret_halina', portret(sciezka, kadr_p, srodek), (0, 0, 0, 0), 'okrągły portret Pani Haliny z R01 (D2)')
+    dodaj('ikona_moneta', ikona_inbox('Assets/ImportedEmber/coin.png', 72), (0, 0, 0, 0), 'moneta gry (nagroda, cena)')
+    dodaj('ikona_kropla', ikona_inbox('Assets/ImportedEmber/drop.png', 72), (0, 0, 0, 0), 'kropla gry (wilgotność)')
+    dodaj('strzalka', strzalka(), (0, 0, 0, 0), 'strzałka wskazówki samouczka (czubek w dół), biała do barwienia')
+    # Ciepła paleta: lekka korekta elementów z wzorców (patrz OCIEPLENIE).
+    for nazwa, (odcien, nas, jas, krem) in OCIEPLENIE.items():
+        if nazwa in el:
+            dodaj(nazwa, ociepl(el[nazwa], odcien, nas, jas, krem), info[nazwa]['obramowanie'],
+                  info[nazwa]['opis'] + ' · ciepła paleta 19.10')
 
     obraz, rect = atlas(el)
     OUT.mkdir(parents=True, exist_ok=True)

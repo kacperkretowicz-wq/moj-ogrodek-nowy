@@ -22,6 +22,35 @@ import tabliczki
 from common import ART, PPU, ROOT, SCALE, SCENE_DIR, TOOLS, WORK, ensure, load_json, save_json
 
 FONT_GUID = 'abe5dd6e88c71484b946fcd91fbb5429'  # Assets/Fonts/Baloo2-Bold.ttf
+# Czcionki zestawu „Polecana” (decyzja właściciela 19.10): tytuły i liczby Baloo 2 ExtraBold, opisy Nunito Bold,
+# słowa Pani Haliny Playpen Sans SemiBold (statyczne instancje fontów zmiennych Google Fonts, OFL; Assets/Fonts).
+CZCIONKI = {'czcionkaTytul': ('Assets/Fonts/Baloo2-ExtraBold.ttf', 'Baloo 2'),
+            'czcionkaOpis': ('Assets/Fonts/Nunito-Bold.ttf', 'Nunito'),
+            'czcionkaHalina': ('Assets/Fonts/PlaypenSans-SemiBold.ttf', 'Playpen Sans')}
+FONT_META = '''fileFormatVersion: 2
+guid: {g}
+TrueTypeFontImporter:
+  externalObjects: {{}}
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontNames:
+  - {nazwa}
+  fallbackFontReferences:
+  - {{fileID: 12800000, guid: {zapas}, type: 3}}
+  customCharacters: 
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1
+  subsetRecipes: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+'''
 SPRITES_DEFAULT = '{fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}'
 SCENE_PATH = 'Assets/Scenes/Mapa/MapaOgrodu.unity'
 # Stonowanie kolorów mapy w shaderach (MapaWiatr.odbarwienie): 0,25 = o 25% mniej nasycone (właściciel 17.10: 20–30%).
@@ -835,23 +864,7 @@ def gra_dodatki(sc, root, obj_go, mo_ids, sr_ids, sg, kam_id, cam_id, las_go):
     write(ART / 'Zycie/jablko.png.meta', texture_meta(g_jab, 1, pivot=(0.5, 0.5), alignment=0, size=256, mip=0))
     g_str = guid('Assets/Art/Mapa/Zycie/strumien.png')
     write(ART / 'Zycie/strumien.png.meta', texture_meta(g_str, 1, pivot=(0.5, 0.5), alignment=0, size=1024, mip=0, ppu=50))
-    # Zestaw UI w stylu R04/R07 (ui.py): jeden atlas (HUD batchuje się razem), sprite'y 9-slice z
-    # prostokątami i obramowaniem z ui.json, PPU 100 jak kanwa, bez mipmap.
-    ui_lista = ''
-    ui_json = ART / 'ui.json'
-    if ui_json.exists():
-        write(ROOT / 'Assets/Art/Mapa/UI.meta', FOLDER_META.format(g=guid('Assets/Art/Mapa/UI')))
-        zestaw = load_json(ui_json)
-        rel = zestaw['_atlas']['plik']
-        g_ui = guid(rel)
-        sprite_ui = []
-        for nazwa, opis in sorted(zestaw.items()):
-            if nazwa.startswith('_'):
-                continue
-            iid = stable('mapa/ui/' + nazwa)
-            sprite_ui.append((nazwa, tuple(opis['rect']), (0.5, 0.5), iid, tuple(opis['obramowanie'])))
-            ui_lista += f"  - nazwa: {ystr(nazwa)}" + chr(10) + f"    sprite: {{fileID: {iid}, guid: {g_ui}, type: 3}}" + chr(10)
-        write(ROOT / (rel + '.meta'), texture_meta(g_ui, 2, sprites=sprite_ui, size=2048, mip=0, ppu=100))
+    ui_lista = zestaw_ui()
     rab_ids = []
     for r in rab['rabaty']:
         g = obj_go[r['id']]
@@ -888,8 +901,7 @@ def gra_dodatki(sc, root, obj_go, mo_ids, sr_ids, sg, kam_id, cam_id, las_go):
     slabe = ''.join(f"  - gatunek: {ystr(gat)}\n    sprite: {{fileID: 21300000, guid: {gg}, type: 3}}\n" for gat, gg in slabe_rosliny())
     sc.mono(root, sg['MapaGra'], f"  kamera: {{fileID: {kam_id}}}\n" + ref_list('rabaty', rab_ids) +
             f"  slabe:{(' []' + chr(10)) if not slabe else chr(10) + slabe}"
-            f"  czcionka: {{fileID: 12800000, guid: {FONT_GUID}, type: 3}}\n"
-            + f"  wyglad:{(' []' + chr(10)) if not ui_lista else chr(10) + ui_lista}"
+            + pola_wygladu(ui_lista)
             + "  bezOgrodu: 0\n")
     sc.mono(root, sg['MapaWiatr'], f"  material: {mats['MapaWiatr']}\n  materialTon: {mats['MapaTon']}\n  odbarwienie: {f(ODBARWIENIE)}\n"
             f"  sila: 0.011\n  wysokosc: 0.9\n  las: {{fileID: {las_go['tr']}}}\n")
@@ -908,6 +920,52 @@ def gra_dodatki(sc, root, obj_go, mo_ids, sr_ids, sg, kam_id, cam_id, las_go):
                 f"  otwieraRozmowe: {int(cfg['rozmowa'])}\n  otwieraStragan: {int(cfg.get('stragan', False))}\n")
 
 
+def zestaw_ui():
+    """Zestaw UI w stylu R04/R07 (ui.py): jeden atlas (HUD batchuje się razem), sprite'y 9-slice z prostokątami
+    i obramowaniem z ui.json, PPU 100 jak kanwa, bez mipmap; .meta czcionek „Polecana”. Zwraca listę MapaGra.wyglad."""
+    for pole, (rel, nazwa) in CZCIONKI.items():
+        write(ROOT / (rel + '.meta'), FONT_META.format(g=guid(rel), nazwa=nazwa, zapas=FONT_GUID))
+    ui_lista = ''
+    ui_json = ART / 'ui.json'
+    if ui_json.exists():
+        write(ROOT / 'Assets/Art/Mapa/UI.meta', FOLDER_META.format(g=guid('Assets/Art/Mapa/UI')))
+        zestaw = load_json(ui_json)
+        rel = zestaw['_atlas']['plik']
+        g_ui = guid(rel)
+        sprite_ui = []
+        for nazwa, opis in sorted(zestaw.items()):
+            if nazwa.startswith('_'):
+                continue
+            iid = stable('mapa/ui/' + nazwa)
+            sprite_ui.append((nazwa, tuple(opis['rect']), (0.5, 0.5), iid, tuple(opis['obramowanie'])))
+            ui_lista += f"  - nazwa: {ystr(nazwa)}" + chr(10) + f"    sprite: {{fileID: {iid}, guid: {g_ui}, type: 3}}" + chr(10)
+        write(ROOT / (rel + '.meta'), texture_meta(g_ui, 2, sprites=sprite_ui, size=2048, mip=0, ppu=100))
+    return ui_lista
+
+
+def pola_wygladu(ui_lista):
+    """Pola MapaGra od „czcionka” do listy „wyglad” (czcionki gry i zestaw UI)."""
+    tekst = f"  czcionka: {{fileID: 12800000, guid: {FONT_GUID}, type: 3}}\n"
+    for pole, (rel, _) in CZCIONKI.items():
+        tekst += f"  {pole}: {{fileID: 12800000, guid: {guid(rel)}, type: 3}}\n"
+    return tekst + f"  wyglad:{(' []' + chr(10)) if not ui_lista else chr(10) + ui_lista}"
+
+
+def tylko_ui():
+    """Po samym ui.py: .meta atlasu UI i czcionek oraz pola wyglądu MapaGra podmienione w istniejącej scenie,
+    bez przebudowy mapy (reszta sceny i biblioteka sprite'ów zostają bajt w bajt)."""
+    ui_lista = zestaw_ui()
+    sciezka = ROOT / SCENE_PATH
+    scena = sciezka.read_text(encoding='utf-8')
+    g_gra = guid('Assets/Scripts/Mapa/MapaGra.cs')
+    blok = re.search(r'(m_Script: \{fileID: 11500000, guid: ' + g_gra + r', type: 3\}\n(?:.*\n)*?)(  czcionka: .*\n(?:.*\n)*?)(  bezOgrodu: )', scena)
+    if not blok:
+        raise SystemExit('Nie znaleziono pól wyglądu MapaGra w ' + SCENE_PATH)
+    scena = scena[:blok.start(2)] + pola_wygladu(ui_lista) + scena[blok.end(2):]
+    write(sciezka, scena)
+    print('UI: atlas, czcionki i MapaGra.wyglad w', SCENE_PATH)
+
+
 def script_metas():
     """Deterministic C# metadata only; do not touch PlayMode script GUIDs."""
     paths = (sorted((ROOT / 'Assets/Scripts/Mapa').glob('*.cs'))
@@ -922,6 +980,8 @@ def script_metas():
 
 
 def main():
+    if '--tylko-ui' in sys.argv:
+        return tylko_ui()
     uklad = load_json(WORK / 'uklad.json')
     spec = load_json(TOOLS / 'obiekty.json')
     katalog = load_json(ROOT / 'Tools/SceneLoop/W2/Source/r8/katalog-odblokowan-r8.json')

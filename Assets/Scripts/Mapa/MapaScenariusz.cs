@@ -1630,6 +1630,7 @@ namespace Ember.Mapa
             yield return null;
             Sprawdz(gra.WskazanyCel == "koszyk" && gra.WskaznikUiWidoczny && gra.CelWskaznikaUi == (RectTransform)g.journal.basketButton.transform,
                 "Przed pierwsza sprzedaza wskazanie prowadzi do prawdziwego przycisku Koszyka: " + gra.WskazanyCel);
+            Sprawdz(gra.WskaznikWKadrze(), "Etykieta „Sprzedaj plony” stoi w kadrze (pod plecakiem w górnym pasku, nie nad krawędzią ekranu)");
             Kadr(cam, "06b-wskazanie-koszyka");
             g.journal.basketButton.onClick.Invoke();
             yield return null;
@@ -1872,10 +1873,51 @@ namespace Ember.Mapa
             }
         }
 
+        // Polecany zestaw (decyzja właściciela 19.10): A1 pasek zadania z rozetą, B1 karta rabatki, C wstęgi i jedno
+        // ciepłe tło pod oknami, D1/D2 komunikat z ikoną albo dymek Haliny, dok pokazuje otwarty ekran.
+        IEnumerator SprawdzZestaw(MapaGra gra, Camera cam)
+        {
+            var w = gra.Wyglad;
+            var g = gra.Ogrod;
+            if (!w) { Sprawdz(false, "Zestaw: brak MapaWyglad"); yield break; }
+            var a1 = w.PasekZadania;
+            Sprawdz(a1 && a1.Naglowek.StartsWith("KRONIKA") && !string.IsNullOrEmpty(a1.Tresc) && a1.Rozeta && a1.Rozeta.sprite,
+                "A1: pasek zadania z rozetą: " + (a1 ? a1.Naglowek + " | " + a1.Tresc + " | " + a1.Licznik : "brak"));
+            var b1 = w.KartaRabatki;
+            Sprawdz(b1 && b1.Nazwa == g.beds[g.SelectedBed].rule.name && !string.IsNullOrEmpty(b1.Stan),
+                "B1: karta rabatki: " + (b1 ? b1.Nazwa + " | " + b1.Stan + $" | wilgotność {b1.Wilgotnosc:F2}" : "brak"));
+            var dok = w.DokAktywny;
+            Sprawdz(dok && dok.Aktywne == "Ogród", "Dok: w kadrze ogrodu aktywny „Ogród” (" + (dok ? dok.Aktywne : "brak") + ")");
+            var d = w.Komunikat;
+            if (d)
+            {
+                string poprzedni = g.statusLabel.text;
+                g.Status("Zebrano 2 kwiaty. Plony czekają w Spiżarni.");
+                yield return null;
+                Sprawdz(!d.Halina && d.Sprawa == MapaSprawa.Plony, "D1: komunikat ogrodu z ikoną sprawy (" + d.Sprawa + ")");
+                g.Status("Pani Halina: dziękuję za kwiaty, sąsiedzie!");
+                yield return null;
+                Sprawdz(d.Halina && g.statusLabel.font == gra.czcionkaHalina, "D2: słowa Haliny w dymku jej pismem");
+                Kadr(cam, "17-komunikat-halina");
+                g.statusLabel.text = poprzedni;   // dalsze kroki czytają komunikat gry, nie próbny
+                yield return null;
+            }
+            else Sprawdz(false, "D1/D2: brak komunikatu");
+            g.ShowTab(1);
+            yield return new WaitForSeconds(0.4f);
+            Sprawdz(dok && dok.Aktywne == "Spiżarnia", "Dok: przy otwartej Spiżarni aktywna „Spiżarnia” (" + (dok ? dok.Aktywne : "brak") + ")");
+            Sprawdz(w.Wstegi.Count >= 5, $"C: nagłówki okien jako wstęgi: {w.Wstegi.Count}");
+            Sprawdz(w.TloOkna && w.TloOkna.Rozmyte, "C: pod oknem rozmyty, ciepło przyciemniony ogród");
+            Kadr(cam, "17b-spizarnia-wstega");
+            g.CloseSheet();
+            yield return new WaitForSeconds(0.3f);
+        }
+
         // Kapsuła Ustawień w pasku (19.10): otwiera okienko, przełączniki zmieniają i zapisują preferencje, X zamyka.
         IEnumerator SprawdzUstawienia(MapaGra gra, Camera cam, GardenAudioFeedback audio)
         {
             yield return SprawdzDok(gra, cam);
+            yield return SprawdzZestaw(gra, cam);
             var u = gra.Wyglad ? gra.Wyglad.Ustawienia : null;
             Sprawdz(u && u.Przycisk && u.Przycisk.isActiveAndEnabled, "Pasek R04 ma kapsule Ustawien (kolo zebate)");
             if (!u || !u.Przycisk) yield break;
