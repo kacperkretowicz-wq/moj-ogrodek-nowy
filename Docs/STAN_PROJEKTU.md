@@ -3,6 +3,7 @@
 ## 19.10.2026 (popołudnie) — makiety banerów i rekomendacje
 
 - Propozycje nowych banerów HUD (pasek zadania, karta rabatki, nagłówki okien, dymek) jako makiety na kadrach gry: `Docs/Evidence/Banery-2026-10-19/makiety/` (+ `banery.py`); zrzuty przed/po: `przed-po/`. W grze bez zmian — czeka na wybór wariantów.
+- Wizualizacje z wątku (ekran ogrodu, okna Kroniki, Spiżarni, Urządź i Haliny, warianty pasków, kolory i czcionki): `Docs/Evidence/Banery-2026-10-19/wizualizacje/`; ich źródła HTML do otwarcia w przeglądarce: `prototyp-html/` (README w środku). Polecany zestaw: A1 + B1 + C + D1 i D2, czcionki „Polecana” (Baloo 2 ExtraBold, Nunito, Playpen Sans), jeden kolor na jedną sprawę.
 - Rekomendacje i kolejność dalszych prac: `Docs/Handoff/REKOMENDACJE_2026-10-19.md`.
 
 ## 19.10.2026 — grafika mapy (074, kontury), pasek R04, Ustawienia, paczki bez ramki, strefy dotyku (gałąź `claude/project-thread-27v3cy`)
