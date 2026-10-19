@@ -6,8 +6,9 @@ name: CI
 # - drafty PR nie odpalaja Unity
 # - PlayMode tylko recznie (workflow_dispatch) albo z etykieta "playmode" na PR
 # Self-hosted runner na PC BOK-016 (decyzja wlasciciela 15.10 11:03, minuty GitHub wyczerpane):
-# - wszystkie joby na [self-hosted, windows, unity] (runner bok016-ember, C:\actions-runner\ember, konto uzytkownika)
-# - Unity 6000.6.5f1 wolane bezposrednio w batchmode -nographics (bez GameCI/docker, bez okien)
+# - wszystkie joby na [self-hosted, windows, unity] (runner bok016-ogrodek, C:\actions-runner\ember, konto uzytkownika)
+# - Unity 6000.6.5f1 wolane bezposrednio w batchmode z GPU i ukrytym oknem (bez GameCI/docker); bez -nographics,
+#   bo testy EditMode renderujace kamera (np. W1RenderOrderTests) wywalaja edytor bez urzadzenia graficznego
 # - checkout w _work runnera, NIGDY zywy projekt ember-unity; Library zostaje miedzy runami (cache lokalny)
 on:
   pull_request:
@@ -96,7 +97,7 @@ jobs:
         run: |
           git clean -ffdx -e Library/ -e Logs/ -e UserSettings/
           git lfs pull
-      - name: Run Unity ${{ matrix.testMode }} (batchmode, -nographics, ukryte okno)
+      - name: Run Unity ${{ matrix.testMode }} (batchmode, ukryte okno)
         shell: powershell -NoProfile -ExecutionPolicy Bypass -Command ". '{0}'"
         env:
           TEST_MODE: ${{ matrix.testMode }}
@@ -112,7 +113,7 @@ jobs:
           New-Item -ItemType Directory -Force $out | Out-Null
           $log = Join-Path $out 'unity.log'
           $res = Join-Path $out 'results.xml'
-          $a = @('-batchmode','-nographics','-accept-apiupdate','-projectPath',"`"$proj`"",'-logFile',"`"$log`"",
+          $a = @('-batchmode','-accept-apiupdate','-projectPath',"`"$proj`"",'-logFile',"`"$log`"",
                  '-runTests','-testPlatform',$platform,'-testResults',"`"$res`"")
           $proc = Start-Process -FilePath $env:UNITY_EXE -ArgumentList $a -WindowStyle Hidden -PassThru
           if (-not $proc.WaitForExit(80 * 60000)) { $proc.Kill(); throw 'TIMEOUT 80 min' }

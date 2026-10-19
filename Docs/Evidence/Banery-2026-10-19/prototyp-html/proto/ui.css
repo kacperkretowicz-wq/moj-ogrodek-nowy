@@ -1,0 +1,244 @@
+/* Mój Ogródek — system banerów i okien (propozycja 19.10.2026).
+   Jedna anatomia dla wszystkich pasków i okien; kolor niesie rodzaj sprawy. */
+:root {
+  --line: #5c3d2e;           /* kontur gry */
+  --ink: #4a3123;            /* tekst */
+  --ink-soft: #8a6a55;       /* tekst drugi */
+  --paper: #fff8e9;          /* papier okien */
+  --paper-2: #fbefd6;        /* wnęka, tło listy */
+  --paper-3: #f3e2c0;        /* tor paska, kreski */
+  --lip: #d9bc8f;            /* dolna krawędź (zamiast cienia) */
+  --f-title: "Baloo 2", system-ui, sans-serif;
+  --w-title: 800;
+  --f-body: "Nunito", system-ui, sans-serif;
+  --f-num: "Baloo 2", system-ui, sans-serif;
+  --f-hand: "Playpen Sans", "Nunito", sans-serif;
+  --w-body: 800;
+}
+/* Kolor według rodzaju sprawy: --c główny, --cd ciemny (kontur napisów, cień przycisku), --cl jasne tło, --cx tekst na jasnym */
+.k-ogrod   { --c: #74b04a; --c2: #93c967; --cd: #3f7a26; --cl: #e7f3d9; --cx: #2f5b1c; }
+.k-woda    { --c: #4ea6dd; --c2: #79c1ec; --cd: #22679b; --cl: #dff0fb; --cx: #1d5682; }
+.k-plony   { --c: #f0a83a; --c2: #f8c460; --cd: #ad6512; --cl: #fdedcf; --cx: #7f4a0e; }
+.k-handel  { --c: #ec7b5d; --c2: #f59c80; --cd: #a8452e; --cl: #fde4dc; --cx: #8a3523; }
+.k-kronika { --c: #9883d5; --c2: #b5a5e6; --cd: #5d4a9e; --cl: #ede8fa; --cx: #4b3a86; }
+.k-urzadz  { --c: #45b3a1; --c2: #6fcbbb; --cd: #22786a; --cl: #dcf3ee; --cx: #1b5f54; }
+.k-neutral { --c: #d8c4a0; --c2: #eadbbd; --cd: #8a6a55; --cl: #f6ecd8; --cx: #6b4f3c; }
+
+* { box-sizing: border-box; }
+.ui { font-family: var(--f-body); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.ui img { display: block; }
+.ttl { font-family: var(--f-title); font-weight: var(--w-title); letter-spacing: -.005em; }
+.num { font-family: var(--f-num); font-weight: 800; font-variant-numeric: tabular-nums; }
+.hand { font-family: var(--f-hand); font-weight: 600; }
+.eyebrow { font: 900 10px/1 var(--f-body); letter-spacing: .1em; text-transform: uppercase; color: var(--cd); }
+
+/* --- Telefon --- */
+.phone { position: relative; width: 390px; height: 845px; overflow: hidden; border-radius: 34px;
+  background: #6d8f4a url(img/swiat.jpg) center / cover no-repeat; isolation: isolate; }
+.phone.shot { background-size: 390px 845px; }
+.phone .layer { position: absolute; left: 0; right: 0; }
+.scrim { position: absolute; inset: 0; background: rgba(43, 29, 20, .5); z-index: 20; }
+
+/* --- Papier: kontur, wewnętrzne światło, dolna krawędź; bez rozmytego cienia --- */
+.paper { background: var(--paper); border: 2.5px solid var(--line); border-radius: 18px;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.8), inset 0 -3px 0 rgba(217,188,143,.45), 0 3px 0 var(--lip); }
+
+/* --- Medalion: kolorowe koło z ikoną z atlasu --- */
+.medal { position: relative; display: grid; place-items: center; border-radius: 50%; flex: none;
+  background: radial-gradient(circle at 50% 35%, var(--c2), var(--c) 70%);
+  border: 2.5px solid var(--line);
+  box-shadow: inset 0 0 0 3px rgba(255,250,235,.85), inset 0 -4px 0 3px rgba(0,0,0,.08), 0 3px 0 var(--cd); }
+.medal img { width: 66%; height: 66%; object-fit: contain; filter: drop-shadow(0 1px 0 rgba(92,61,46,.25)); }
+.medal.sm { width: 34px; height: 34px; border-width: 2px; box-shadow: inset 0 0 0 2px rgba(255,250,235,.85), 0 2px 0 var(--cd); }
+.medal.md { width: 46px; height: 46px; }
+.medal.lg { width: 56px; height: 56px; }
+.medal svg { width: 62%; height: 62%; }
+
+/* --- Ikony SVG --- */
+.i { width: 18px; height: 18px; flex: none; display: inline-block; vertical-align: middle; }
+.i.s { width: 14px; height: 14px; }
+.i.l { width: 24px; height: 24px; }
+
+/* --- Pigułka (chip) --- */
+.chip { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 9px 0 6px; border-radius: 999px;
+  background: var(--cl); border: 2px solid var(--line); color: var(--cx); font: 900 12.5px/1 var(--f-body); white-space: nowrap;
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,.7); }
+.chip .num { font-size: 14px; }
+.chip.solid { background: var(--c); color: #fff; text-shadow: 0 1px 0 var(--cd); }
+.chip.ghost { background: transparent; border-color: rgba(92,61,46,.35); color: var(--ink-soft); }
+
+/* --- Kropki postępu --- */
+.pips { display: inline-flex; gap: 4px; align-items: center; }
+.pip { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line); background: var(--paper-3); display: grid; place-items: center; }
+.pip.on { background: var(--c); box-shadow: inset 0 -2px 0 var(--cd); }
+.pip.on::after { content: ""; width: 6px; height: 3.5px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: translateY(-1px) rotate(-45deg); }
+/* --- Pasek postępu z segmentami --- */
+.bar { position: relative; height: 12px; border-radius: 999px; background: var(--paper-3); border: 2px solid var(--line); overflow: hidden;
+  box-shadow: inset 0 2px 0 rgba(92,61,46,.12); }
+.bar > i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: linear-gradient(var(--c2), var(--c));
+  box-shadow: inset 0 -2px 0 var(--cd), inset 0 2px 0 rgba(255,255,255,.45); }
+.bar.seg::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(var(--seg) - 2px), rgba(92,61,46,.55) calc(var(--seg) - 2px) var(--seg)); }
+
+/* --- Przyciski (błyszczące jak w atlasie, kolor = rodzaj sprawy) --- */
+.btn { position: relative; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 50px; padding: 0 18px;
+  border-radius: 18px; border: 2.5px solid var(--line); color: #fff; font: var(--w-title) 19px/1 var(--f-title);
+  background: linear-gradient(var(--c2), var(--c) 55%);
+  box-shadow: inset 0 3px 0 rgba(255,255,255,.45), inset 0 -4px 0 var(--cd), 0 3px 0 var(--line);
+  text-shadow: 1.6px 0 var(--cd), -1.6px 0 var(--cd), 0 1.6px var(--cd), 0 -1.6px var(--cd), 1.2px 1.2px var(--cd), -1.2px 1.2px var(--cd), 1.2px -1.2px var(--cd), -1.2px -1.2px var(--cd), 0 2.6px var(--cd); }
+.btn img { width: 30px; height: 30px; object-fit: contain; margin-left: -4px; filter: drop-shadow(0 1px 0 rgba(92,61,46,.3)); }
+.btn.sm { height: 44px; font-size: 16px; border-radius: 15px; padding: 0 14px; }
+.btn.sm img { width: 24px; height: 24px; }
+.btn.off { --c: #e6dccb; --c2: #f1e9dc; --cd: #b9ab95; color: #fbf7f0; filter: saturate(.6); }
+.btn.off img { opacity: .55; filter: grayscale(.6); }
+.btn.alt { background: var(--paper); color: var(--cx); text-shadow: none; box-shadow: inset 0 2px 0 rgba(255,255,255,.9), inset 0 -3px 0 var(--paper-3), 0 3px 0 var(--line); }
+
+/* --- Pasek zadania Kroniki: A1 karta --- */
+.quest { display: flex; align-items: center; height: 60px; }
+.quest .medal { width: 58px; height: 58px; z-index: 2; margin-right: -16px; }
+.quest .card { background: linear-gradient(90deg, var(--cl), var(--paper) 45%); flex: 1; height: 54px; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 24px; }
+.quest .txt { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.quest .t { display: flex; align-items: center; gap: 6px; font-size: 17.5px; line-height: 1; white-space: nowrap; }
+.quest .t img { width: 22px; height: 22px; object-fit: contain; }
+.quest .prog { display: grid; justify-items: end; gap: 3px; }
+.quest .prog .num { font-size: 15px; line-height: 1; color: var(--cx); }
+.quest .prog .num b { color: var(--ink-soft); font-weight: 700; }
+
+/* A2 wstęga */
+.questB { position: relative; display: grid; justify-items: center; }
+.questB .ribbon { width: 300px; }
+.questB .under { margin-top: -6px; display: flex; align-items: center; gap: 8px; padding: 6px 12px 5px; border-radius: 0 0 14px 14px;
+  background: var(--paper); border: 2.5px solid var(--line); border-top: 0; box-shadow: 0 3px 0 var(--lip); }
+/* A3 kolorowa pigułka */
+.questC { display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 8px 0 5px; border-radius: 999px; border: 2.5px solid var(--line);
+  background: linear-gradient(var(--c2), var(--c) 60%); color: #fff; box-shadow: inset 0 2px 0 rgba(255,255,255,.4), inset 0 -3px 0 var(--cd), 0 3px 0 var(--line); }
+.questC .medal { width: 36px; height: 36px; border-width: 2px; background: var(--paper); box-shadow: none; }
+.questC .t { flex: 1; font-size: 17px; text-shadow: 0 1.5px 0 var(--cd), 1px 0 var(--cd), -1px 0 var(--cd); white-space: nowrap; }
+.questC .cnt { background: rgba(255,255,255,.92); color: var(--cx); border: 2px solid var(--line); border-radius: 999px; padding: 3px 9px; font-size: 14px; line-height: 1; }
+
+/* --- Pogoda --- */
+.weather { position: relative; width: 52px; height: 58px; display: grid; justify-items: center; }
+.weather .disc { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background: var(--paper); border: 2.5px solid var(--line);
+  box-shadow: inset 0 2px 0 #fff, 0 3px 0 var(--lip); }
+.weather.on .disc { background: radial-gradient(circle at 50% 35%, #bfe3f8, #8cc9ef); box-shadow: inset 0 0 0 3px rgba(255,255,255,.7), 0 3px 0 var(--cd); }
+.weather .disc svg { width: 34px; height: 34px; }
+.weather .lab { position: absolute; bottom: -1px; padding: 2px 7px; border-radius: 999px; background: var(--c); color: #fff; border: 2px solid var(--line);
+  font: 900 10.5px/1.1 var(--f-body); text-shadow: 0 1px 0 var(--cd); }
+.weather:not(.on) .lab { background: var(--paper); color: var(--cx); text-shadow: none; }
+
+/* --- Komunikat: D1 z ikoną, D2 z portretem --- */
+.toast { position: relative; display: flex; gap: 10px; align-items: center; padding: 10px 14px 12px 10px; overflow: hidden; }
+.toast p { margin: 0; font: var(--w-body) 14px/1.32 var(--f-body); }
+.toast p b { color: var(--cx); font-weight: 900; }
+.toast .timer { position: absolute; left: 14px; right: 14px; bottom: 4px; height: 3px; border-radius: 3px; background: var(--paper-3); }
+.toast .timer i { position: absolute; left: 0; top: 0; bottom: 0; width: 62%; border-radius: 3px; background: var(--c); }
+.say { position: relative; display: flex; align-items: flex-start; gap: 8px; }
+.say .ava { width: 54px; height: 54px; border-radius: 50%; overflow: hidden; border: 2.5px solid var(--line); flex: none;
+  box-shadow: 0 0 0 3px var(--c), 0 0 0 5.5px var(--line), 0 5px 0 2px var(--cd); margin: 6px 4px 0 6px; background: #fff; }
+.say .ava img { width: 100%; height: 100%; object-fit: cover; }
+.say .bubble { position: relative; flex: 1; background: #fde6d2; border: 2.5px solid var(--line); border-radius: 18px; padding: 16px 14px 11px; box-shadow: 0 3px 0 #dcb08d; }
+.say .bubble::before { content: ""; position: absolute; left: -10px; top: 22px; width: 14px; height: 14px; background: #fde6d2; border-left: 2.5px solid var(--line); border-bottom: 2.5px solid var(--line); transform: rotate(45deg); }
+.say .bubble p { margin: 0; font: var(--w-body) 14px/1.36 var(--f-body); }
+.say .name { position: absolute; top: -12px; left: 12px; transform: rotate(-3deg); padding: 3px 10px 4px; border-radius: 999px; background: var(--c); color: #fff;
+  border: 2px solid var(--line); font: var(--w-title) 13px/1 var(--f-title); text-shadow: 0 1.5px 0 var(--cd); box-shadow: 0 2px 0 var(--cd); }
+
+/* --- Karta rabatki (B1) --- */
+.bed { display: flex; align-items: center; gap: 10px; padding: 8px 8px 9px 8px; border-radius: 20px; }
+.bed .thumb { position: relative; width: 60px; height: 60px; border-radius: 16px; background: radial-gradient(circle at 50% 40%, #fff, var(--cl) 75%); border: 2.5px solid var(--line);
+  display: grid; place-items: center; box-shadow: inset 0 -3px 0 rgba(92,61,46,.1); flex: none; }
+.bed .thumb img { width: 50px; height: 50px; object-fit: contain; }
+.bed .mid { flex: 1; min-width: 0; display: grid; gap: 6px; }
+.bed .name { display: flex; align-items: center; gap: 6px; font-size: 19px; line-height: 1; white-space: nowrap; }
+.bed .row { display: flex; align-items: center; gap: 6px; }
+.moist { display: flex; align-items: center; gap: 5px; }
+.moist .bar { flex: 1; max-width: 150px; height: 12px; }
+.moist .bar .ok { position: absolute; top: 0; bottom: 0; left: 40%; width: 30%; background: rgba(78,166,221,.18); border-left: 1.5px dashed rgba(34,103,155,.6); border-right: 1.5px dashed rgba(34,103,155,.6); }
+.moist .pct { font: 900 12.5px/1 var(--f-body); color: var(--cx); min-width: 28px; }
+.swapbtn { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; gap: 0; align-content: center; flex: none;
+  background: var(--paper); border: 2.5px solid var(--line); color: var(--cx); font: 900 11px/1 var(--f-body); box-shadow: inset 0 2px 0 #fff, inset 0 -3px 0 var(--paper-3), 0 3px 0 var(--line); }
+.swapbtn svg { width: 24px; height: 24px; margin-bottom: 2px; }
+
+/* --- Dok --- */
+.dock { isolation: isolate; display: grid; grid-template-columns: repeat(5, 1fr); align-items: end; height: 70px; padding: 0 6px 4px; border-radius: 24px 24px 0 0;
+  background: var(--paper); border: 2.5px solid var(--line); border-bottom: 0; box-shadow: inset 0 2px 0 #fff; }
+.dock .it { display: grid; justify-items: center; gap: 1px; padding-bottom: 6px; font: 900 11.5px/1 var(--f-body); color: var(--ink-soft); position: relative; }
+.dock .it img { width: 38px; height: 34px; object-fit: contain; }
+.dock .it.on { color: var(--cx); }
+.dock .it.on::before { content: ""; position: absolute; left: 2px; right: 2px; top: -10px; bottom: 0; border-radius: 16px 16px 12px 12px; background: var(--cl);
+  border: 2.5px solid var(--line); box-shadow: inset 0 3px 0 rgba(255,255,255,.7); z-index: -1; }
+.dock .it.on::after { content: ""; position: absolute; bottom: 1px; width: 22px; height: 4px; border-radius: 4px; background: var(--c); }
+.dock .it.on img { transform: translateY(-6px) scale(1.12); }
+
+/* --- Pasek walut (bez zmian, odtworzony ze sprite'ów) --- */
+.topbar { display: flex; align-items: center; gap: 6px; padding: 0 10px; }
+.cap { height: 38px; display: flex; align-items: center; justify-content: flex-end; color: var(--ink); font: 800 18px/1 var(--f-num);
+  border-style: solid; border-width: 0; padding-right: 0; }
+.cap.star { border-image: url(img/kapsula_gwiazda.png) 0 78 0 118 fill / 0 19px 0 29px stretch; border-width: 0 19px 0 29px; width: 78px; }
+.cap.coin { border-image: url(img/kapsula_moneta.png) 0 79 0 131 fill / 0 19px 0 31px stretch; border-width: 0 19px 0 31px; width: 116px; }
+.cap.drop { border-image: url(img/kapsula_kropla.png) 0 78 0 94 fill / 0 19px 0 23px stretch; border-width: 0 19px 0 23px; width: 72px; }
+.roundcap { width: 41px; height: 38px; background: url(img/kapsula_okragla.png) center / 100% 100%; display: grid; place-items: center; }
+.roundcap img { width: 26px; height: 26px; object-fit: contain; }
+
+/* --- Okno --- */
+.win { position: absolute; z-index: 21; left: 16px; right: 16px; border-radius: 28px; padding: 46px 16px 16px; background: var(--paper);
+  border: 3px solid var(--line); box-shadow: inset 0 3px 0 #fff, inset 0 -5px 0 rgba(217,188,143,.5), 0 5px 0 var(--lip); }
+.win .close { position: absolute; right: -10px; top: -14px; width: 48px; height: 48px; }
+.win .head { position: absolute; left: 50%; top: -30px; transform: translateX(-50%); width: 300px; }
+.win .sub { text-align: center; font: var(--w-body) 13.5px/1.3 var(--f-body); color: var(--ink-soft); margin: -2px 0 12px; }
+.ribbon { position: relative; width: 300px; height: 64px; }
+.ribbon svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ribbon .lbl { position: absolute; left: 34px; right: 34px; top: 11px; height: 36px; display: flex; align-items: center; justify-content: center; gap: 6px;
+  color: #fffdf5; font: var(--w-title) 23px/1 var(--f-title); white-space: nowrap;
+  text-shadow: 2px 0 var(--cd), -2px 0 var(--cd), 0 2px var(--cd), 0 -2px var(--cd), 1.5px 1.5px var(--cd), -1.5px 1.5px var(--cd), 1.5px -1.5px var(--cd), -1.5px -1.5px var(--cd), 0 3.2px var(--cd); }
+.ribbon .lbl img { width: 30px; height: 30px; object-fit: contain; filter: drop-shadow(0 1.5px 0 var(--cd)); }
+.tray { background: var(--paper-2); border: 2px solid rgba(92,61,46,.25); border-radius: 18px; padding: 8px; box-shadow: inset 0 2px 0 rgba(92,61,46,.06); }
+
+/* Wiersz listy */
+.rowc { display: flex; align-items: center; gap: 10px; padding: 7px 10px 8px 7px; border-radius: 16px; background: #fffdf7; border: 2px solid var(--line);
+  box-shadow: inset 0 2px 0 #fff, 0 2.5px 0 var(--lip); }
+.rowc + .rowc { margin-top: 8px; }
+.rowc .thumb { width: 50px; height: 50px; border-radius: 13px; background: radial-gradient(circle at 50% 40%, #fff, var(--cl) 80%); border: 2px solid var(--line); display: grid; place-items: center; flex: none; }
+.rowc .thumb img { width: 42px; height: 42px; object-fit: contain; }
+.rowc .mid { flex: 1; min-width: 0; display: grid; gap: 5px; }
+.rowc .n { font-size: 17px; line-height: 1; }
+.rowc .chips { display: flex; gap: 5px; flex-wrap: wrap; }
+.rowc.dim { opacity: .62; }
+.rowc.dim .thumb { filter: grayscale(.4); }
+.val { display: grid; justify-items: end; gap: 2px; }
+.val .num { font-size: 20px; line-height: 1; display: flex; align-items: center; gap: 4px; color: var(--cx); }
+.val small { font: 800 11px/1 var(--f-body); color: var(--ink-soft); }
+
+/* Zadanie w oknie Kroniki */
+.task { display: flex; align-items: center; gap: 10px; padding: 7px 10px 7px 7px; border-radius: 16px; background: #fffdf7; border: 2px solid var(--line); box-shadow: 0 2.5px 0 var(--lip); }
+.task + .task { margin-top: 7px; }
+.task .mid { flex: 1; display: grid; gap: 5px; }
+.task .n { font-size: 16px; line-height: 1; }
+.task .bar { height: 11px; }
+.task .num { font-size: 15px; color: var(--cx); min-width: 30px; text-align: right; }
+.task.done { background: var(--cl); }
+.task.done .n { color: var(--cx); }
+.done-badge { width: 26px; height: 26px; border-radius: 50%; background: #74b04a; border: 2px solid var(--line); display: grid; place-items: center; box-shadow: 0 2px 0 #3f7a26; flex: none; }
+.done-badge::after { content: ""; width: 10px; height: 5px; border-left: 3px solid #fff; border-bottom: 3px solid #fff; transform: translateY(-1px) rotate(-45deg); }
+
+/* Wskazówka samouczka */
+.guide { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px 7px 8px; border-radius: 999px; background: #ffe58a; border: 2.5px solid var(--line);
+  font: 900 13px/1 var(--f-body); color: #6b4a00; box-shadow: 0 3px 0 #c99a1c; white-space: nowrap; }
+.guide svg { width: 22px; height: 22px; }
+.guide::after { content: ""; position: absolute; }
+.stamp { display: inline-block; padding: 5px 12px; border: 3px solid var(--cd); color: var(--cd); border-radius: 10px; font: var(--w-title) 18px/1 var(--f-title); letter-spacing: .06em; text-transform: uppercase; transform: rotate(-8deg); background: rgba(255,255,255,.6); }
+
+/* Sloty postępu: puste kółko z kreską, pełne z ikoną rzeczy, której dotyczy zadanie */
+.slots { display: inline-flex; gap: 3px; align-items: center; }
+.slot { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; border: 2px dashed rgba(92,61,46,.45); background: rgba(243,226,192,.7); }
+.slot.on { border: 2px solid var(--line); background: var(--cl); box-shadow: inset 0 -2px 0 rgba(92,61,46,.12); }
+.slot .i { width: 15px; height: 15px; }
+.slot:not(.on) .i { display: none; }
+/* Pieczątka na końcu zadania (jak karta społeczności w TOEM) */
+.stampc { width: 30px; height: 30px; border-radius: 50%; flex: none; border: 2px dashed rgba(92,61,46,.4); display: grid; place-items: center; }
+.stampc.on { border: 2.5px solid var(--cd); background: var(--cl); transform: rotate(-12deg); box-shadow: inset 0 0 0 2px #fff; }
+.stampc .i { width: 18px; height: 18px; opacity: .3; filter: grayscale(1); }
+.stampc.on .i { width: 20px; height: 20px; opacity: 1; filter: none; }
+/* Fonty do porównania */
+.fs-obecna  { --f-title: "Baloo 2"; --w-title: 700; --f-body: "Baloo 2"; --w-body: 700; --f-hand: "Baloo 2"; }
+.fs-polecana{ --f-title: "Baloo 2"; --w-title: 800; --f-body: "Nunito"; --w-body: 800; --f-hand: "Playpen Sans"; }
+.fs-bajkowa { --f-title: "Sour Gummy"; --w-title: 700; --f-body: "Nunito"; --w-body: 800; --f-hand: "Playpen Sans"; }
+.fs-grand   { --f-title: "Grandstander"; --w-title: 800; --f-body: "Nunito"; --w-body: 800; --f-hand: "Playpen Sans"; }

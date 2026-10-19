@@ -1,5 +1,18 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 19.10.2026 (popołudnie) — makiety banerów i rekomendacje
+
+- Propozycje nowych banerów HUD (pasek zadania, karta rabatki, nagłówki okien, dymek) jako makiety na kadrach gry: `Docs/Evidence/Banery-2026-10-19/makiety/` (+ `banery.py`); zrzuty przed/po: `przed-po/`. W grze bez zmian — czeka na wybór wariantów.
+- Wizualizacje z wątku (ekran ogrodu, okna Kroniki, Spiżarni, Urządź i Haliny, warianty pasków, kolory i czcionki): `Docs/Evidence/Banery-2026-10-19/wizualizacje/`; ich źródła HTML do otwarcia w przeglądarce: `prototyp-html/` (README w środku). Polecany zestaw: A1 + B1 + C + D1 i D2, czcionki „Polecana” (Baloo 2 ExtraBold, Nunito, Playpen Sans), jeden kolor na jedną sprawę.
+- Rekomendacje i kolejność dalszych prac: `Docs/Handoff/REKOMENDACJE_2026-10-19.md`.
+
+## 19.10.2026 — grafika mapy (074, kontury), pasek R04, Ustawienia, paczki bez ramki, strefy dotyku (gałąź `claude/project-thread-27v3cy`)
+
+- Decyzje właściciela: główny sklep = stragan (dok „Sklep” → stragan Kup, stary arkusz nasion bez wejścia); Dźwięk/Wibracje w kapsule z kołem zębatym w pasku (ostateczne); Album wycofany; dok 5 wejść: Ogród, Sklep (stragan Kup), Spiżarnia (Koszyk), Urządź (okienko „wkrótce” → rozbudowa na mapie), Okolica; Kronika jako okrągły skrót przy pasku.
+- Mapa: podłoże pod brzegami koron domalowane Telea, pierścień AA konturu jedzie ze sprite'em (także przy zamrożonych sylwetkach 074/086/050/052); rekonstrukcja max 0. Rendery póz: pas 074 762 → 259 px (lewo), duchy 086 lewo 85 → 10 px; została kreska konturu w pikselach sąsiada przy 051/053 („prawo”).
+- UI: pasek w kolejności R04, okienko Ustawień, paczki nasion bez ramki (atlas 2048×1024), wskaźnik Koszyka nie zasłania „Ułóż bukiet”, karty Koszyka z odstępem, strefy dotyku ≥ 48 dp na każdym ekranie (720×1600: 29 → 48 dp), doliczające się liczniki i sprężyste przyciski.
+- Sprawdzone: offline 42 + 7, pipeline PASS, EditMode 23/23, PlayMode 225 PASS / 0 FAIL (z kontrolami doku), budżet Ogród 72 draw / 6,5 ms, Mapa 128 / 9,8 ms. Raport: `Docs/Handoff/RAPORT_GRAFIKA_2026-10-19.md`.
+
 ## 18.10.2026 (noc) — nowe repozytorium `moj-ogrodek-nowy`, raport i instrukcja dla następcy
 
 - Na prośbę właściciela cała praca (gałąź `claude/mapa-wg-zdjecia`) wypchnięta jako `main` do nowego prywatnego repo
@@ -760,3 +773,11 @@ Prośba właściciela: Unity nie może wyskakiwać na główny ekran, a okna (za
 ### W0 — zaakceptowany dług DepthRule po merge main (16.10.2026, PR #38)
 - Do `depth-baseline.json` dopisano wyłącznie trzy rekordy `PlanSceneBuilder.cs:64/74/90` (`sortingOrder=-1/-3990/order`); `codeCount` 35→38. Wszystkie wcześniejsze wpisy i metadane zachowano. Kod buildera i wartości renderowania bez zmian.
 - Nowa weryfikacja statyczna poza Unity (odpowiednik skanerów i porównania wielozbiorów w Pythonie): nowe wpisy 3→0; 38 wpisów kodu, 319 YAML. Testu EditMode nie uruchomiono, zgodnie ze zleceniem; historyczne 13/13 powyżej nie weryfikuje tej poprawki. Raport i dowody: `/workspace/koordynacja/noc/codex-c-depth38/WYNIK.md`. Bez commita, zmian mapy v3, scen, sprite'ów i prefabów.
+
+### 19.10.2026 — pierwsze CI w moj-ogrodek-nowy: naprawa EditMode (PR #1)
+- `ci.yml`: Unity w batchmode bez `-nographics` (okno nadal ukryte). Bez GPU edytor wywracał się (exit -1073741819) na `W1RenderOrderTests.CaptureRestoresActiveRenderTexture` (`Camera.Render`), więc pełne EditMode nie dawało wyników.
+- DepthRule, dług zaakceptowany świadomie: do `depth-baseline.json` dopisano wyłącznie 28 rekordów kodu (`codeCount` 38→66; 22 skrypty `Assets/Scripts/Mapa` z main, 4 z PR #1: `MapaOknoInfo`, `MapaUstawienia`, 2× `W2FarmGenerator` = ranga z DepthRule). Wcześniejsze wpisy i metadane bez zmian, jak przy W0.
+- DepthRule: skan YAML pomija wyjście generatorów (`GeneratedYaml` w `DepthAudit.cs`): folder `Assets/Scenes/W2/` (każda przebudowa, także w `W2FarmGeneratorTests`, daje nowe `fileID`) i tylko plik `Assets/Scenes/Mapa/MapaOgrodu.unity` (pisze go `Tools/Mapa/unity.py`; order = wiersz podstawy na zdjęciu). To 9522 z 9550 zgłoszeń. Kolejności zapisanej w scenie mapy nie sprawdza CI, tylko narzędzia offline Tools/Mapa. Nowy test `AuditSkipsOnlyGeneratedMapAndW2ScenesNotTheirCode`; opis w `Docs/Tools/DepthRule.md`.
+- `PlanJsonEdit.Format`: koniec linii jawny i taki jak w źródle (Newtonsoft brał `Environment.NewLine`, a końcowe `"\n"` było na sztywno, więc na Windows z autocrlf wynik różnił się o 1 znak i `FormatRoundTripKeepsPlanFileBytes` padał). Test bez zmian.
+- Uwaga: lokalny pełny EditMode przepisuje `Assets/Scenes/W2/W2Farma.unity/.prefab` i `Generated/Meshes*.asset` (`W2FarmGeneratorTests` → `W2FarmGenerator.Persist`); tych zmian nie commitować.
+- Asystent AI (`com.unity.ai.assistant` 2.20.0-pre.2) w batchmode: `RelayService` startował relay przy starcie edytora, a gdy ten nie przeszedł walidacji szyny, ~30 s później logował błąd i ścisły LogAssert oblewał akurat trwający test (w CI 47aded7: `PlanBuildW1Tests.EveryStandingObjectHasAVisibleContactShadow`). `Assets/Editor/AgentAutomation/AssistantRelayBatchmode.cs` w batchmode woła przewidziane przez pakiet `RelayService.SuppressAutoStart()` (refleksja, typ jest internal); w zwykłym edytorze bez zmian.

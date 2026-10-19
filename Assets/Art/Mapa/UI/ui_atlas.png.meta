@@ -36,6 +36,9 @@ TextureImporter:
       213: 6652351081673855505
     second: ikona_urzadz
   - first:
+      213: -2202913417687424927
+    second: ikona_ustawienia
+  - first:
       213: 1464809661425507821
     second: ikona_worek
   - first:
@@ -65,6 +68,27 @@ TextureImporter:
   - first:
       213: -7232535776596723514
     second: linia
+  - first:
+      213: 8288846726938953711
+    second: paczka_daisy
+  - first:
+      213: -8322074718395472810
+    second: paczka_lavender
+  - first:
+      213: -7730399882130268577
+    second: paczka_pansy
+  - first:
+      213: 300973645659103588
+    second: paczka_radish
+  - first:
+      213: -3560463297975324537
+    second: paczka_rose
+  - first:
+      213: -7437544071800933642
+    second: paczka_sunflower
+  - first:
+      213: -1618675081514076054
+    second: paczka_tulip
   - first:
       213: -8524091108439585645
     second: przycisk_nieaktywny
@@ -237,7 +261,7 @@ TextureImporter:
       name: arkusz
       rect:
         serializedVersion: 2
-        x: 1062
+        x: 1214
         y: 199
         width: 141
         height: 141
@@ -259,8 +283,8 @@ TextureImporter:
       name: ikona_album
       rect:
         serializedVersion: 2
-        x: 1723
-        y: 117
+        x: 610
+        y: 30
         width: 105
         height: 97
       alignment: 9
@@ -281,8 +305,8 @@ TextureImporter:
       name: ikona_konewka
       rect:
         serializedVersion: 2
-        x: 366
-        y: 156
+        x: 1501
+        y: 76
         width: 169
         height: 117
       alignment: 9
@@ -347,8 +371,8 @@ TextureImporter:
       name: ikona_nasiona
       rect:
         serializedVersion: 2
-        x: 1211
-        y: 199
+        x: 132
+        y: 132
         width: 123
         height: 141
       alignment: 9
@@ -369,8 +393,8 @@ TextureImporter:
       name: ikona_ogrod
       rect:
         serializedVersion: 2
-        x: 658
-        y: 168
+        x: 4
+        y: 33
         width: 113
         height: 105
       alignment: 9
@@ -391,8 +415,8 @@ TextureImporter:
       name: ikona_plecak
       rect:
         serializedVersion: 2
-        x: 779
-        y: 168
+        x: 263
+        y: 22
         width: 111
         height: 105
       alignment: 9
@@ -413,8 +437,8 @@ TextureImporter:
       name: ikona_sasiedzi
       rect:
         serializedVersion: 2
-        x: 228
-        y: 154
+        x: 1363
+        y: 74
         width: 130
         height: 119
       alignment: 9
@@ -435,8 +459,8 @@ TextureImporter:
       name: ikona_sklep
       rect:
         serializedVersion: 2
-        x: 4
-        y: 174
+        x: 489
+        y: 29
         width: 113
         height: 98
       alignment: 9
@@ -457,8 +481,8 @@ TextureImporter:
       name: ikona_urzadz
       rect:
         serializedVersion: 2
-        x: 898
-        y: 170
+        x: 382
+        y: 24
         width: 99
         height: 103
       alignment: 9
@@ -471,6 +495,28 @@ TextureImporter:
       bones: []
       spriteID: 29b476c8ac9e2bae295e32fe32e47a96
       internalID: 6652351081673855505
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ikona_ustawienia
+      rect:
+        serializedVersion: 2
+        x: 1214
+        y: 77
+        width: 114
+        height: 114
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39d7cf98645b1b58d174bddcd09ad404
+      internalID: -2202913417687424927
       vertices: []
       indices:
       edges: []
@@ -696,6 +742,160 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
+      name: paczka_daisy
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 135
+        width: 138
+        height: 138
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5da952bc7451814f370720c637b87aca
+      internalID: 8288846726938953711
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: paczka_lavender
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 135
+        width: 138
+        height: 138
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 958770c1dc3a5bcc4dae7a20b4be97eb
+      internalID: -8322074718395472810
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: paczka_pansy
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 135
+        width: 138
+        height: 138
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cf60e73d0fd6a9a432e9e0c17415fc9
+      internalID: -7730399882130268577
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: paczka_radish
+      rect:
+        serializedVersion: 2
+        x: 1062
+        y: 196
+        width: 144
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69cc03ce5aeb2af040eb3a23c56e4880
+      internalID: 300973645659103588
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: paczka_rose
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 135
+        width: 138
+        height: 138
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a029767beda11c2059999b814ded2a59
+      internalID: -3560463297975324537
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: paczka_sunflower
+      rect:
+        serializedVersion: 2
+        x: 847
+        y: 135
+        width: 138
+        height: 138
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0faeafa61938066a050e70d2798336d4
+      internalID: -7437544071800933642
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: paczka_tulip
+      rect:
+        serializedVersion: 2
+        x: 1723
+        y: 63
+        width: 138
+        height: 138
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04bf46dceb2b3c5e9ba4b4a29e7fc54d
+      internalID: -1618675081514076054
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
       name: przycisk_nieaktywny
       rect:
         serializedVersion: 2
@@ -875,8 +1075,8 @@ TextureImporter:
       name: zakladka
       rect:
         serializedVersion: 2
-        x: 132
-        y: 153
+        x: 1869
+        y: 81
         width: 88
         height: 120
       alignment: 9
@@ -897,8 +1097,8 @@ TextureImporter:
       name: zakladka_aktywna
       rect:
         serializedVersion: 2
-        x: 1723
-        y: 222
+        x: 4
+        y: 146
         width: 104
         height: 126
       alignment: 9
@@ -919,8 +1119,8 @@ TextureImporter:
       name: zamknij
       rect:
         serializedVersion: 2
-        x: 543
-        y: 166
+        x: 993
+        y: 81
         width: 107
         height: 107
       alignment: 9
@@ -962,6 +1162,7 @@ TextureImporter:
       ikona_sasiedzi: 664000722884091694
       ikona_sklep: 3692289819458038861
       ikona_urzadz: 6652351081673855505
+      ikona_ustawienia: -2202913417687424927
       ikona_worek: 1464809661425507821
       kafel: -1377357448726263104
       kafel_wybrany: -3825110563158691988
@@ -972,6 +1173,13 @@ TextureImporter:
       karta: -8581798769859449705
       karta_wybrana: -6047870038481183500
       linia: -7232535776596723514
+      paczka_daisy: 8288846726938953711
+      paczka_lavender: -8322074718395472810
+      paczka_pansy: -7730399882130268577
+      paczka_radish: 300973645659103588
+      paczka_rose: -3560463297975324537
+      paczka_sunflower: -7437544071800933642
+      paczka_tulip: -1618675081514076054
       przycisk_nieaktywny: -8524091108439585645
       przycisk_niebieski: 8092408240017722606
       przycisk_niebieski_wcisniety: 250438230401215917

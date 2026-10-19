@@ -96,6 +96,7 @@ namespace Ember.Mapa
         RectTransform wskaznikUi;
         Text wskaznikTekst;
         readonly Vector3[] rogiCelu = new Vector3[4];
+        Selectable[] przyciski = new Selectable[32];
         float bezczynnosc;
         bool pomocPokazana;
         public int WidoczneIkonyStanu { get; private set; }
@@ -636,17 +637,64 @@ namespace Ember.Mapa
             if (!widac) return;
             var kanwaCelu = CelWskaznikaUi.GetComponentInParent<Canvas>();
             var kamCelu = kanwaCelu && kanwaCelu.renderMode != RenderMode.ScreenSpaceOverlay ? kanwaCelu.worldCamera : null;
-            CelWskaznikaUi.GetWorldCorners(rogiCelu);
-            Vector2 gora = RectTransformUtility.WorldToScreenPoint(kamCelu, (rogiCelu[1] + rogiCelu[2]) * 0.5f);
+            var cel = EkranowyProstokat(CelWskaznikaUi, kamCelu);
             var kanwa = (RectTransform)wskaznikUi.parent;
             var kanwaWskaznika = kanwa.GetComponent<Canvas>();
             var kamWskaznika = kanwaWskaznika.renderMode != RenderMode.ScreenSpaceOverlay ? kanwaWskaznika.worldCamera : null;
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(kanwa, gora, kamWskaznika, out var lok);
+            // Etykieta nad przyciskiem, a gdy tam leży inny przycisk (Koszyk: „Ułóż bukiet” nad „Na stragan”) — pod nim.
+            // Nigdy nie zasłania innego celu dotyku; podskok ma zapas w odstępie od przycisku.
+            float skala = Mathf.Max(0.01f, kanwaWskaznika.scaleFactor);
+            Vector2 rozmiar = wskaznikUi.sizeDelta * skala;
+            float zapas = 8f * skala, ruch = 16f * skala;
+            var nad = new Rect(cel.center.x - rozmiar.x * 0.5f, cel.yMax + zapas, rozmiar.x, rozmiar.y + ruch);
+            var pod = new Rect(cel.center.x - rozmiar.x * 0.5f, cel.yMin - zapas - rozmiar.y - ruch, rozmiar.x, rozmiar.y + ruch);
+            bool spod = ZaslaniaPrzycisk(nad, CelWskaznikaUi) && !ZaslaniaPrzycisk(pod, CelWskaznikaUi) && pod.yMin >= 0f;
+            wskaznikUi.pivot = new Vector2(0.5f, spod ? 1f : 0f);
+            Vector2 kotwica = spod ? new Vector2(cel.center.x, cel.yMin) : new Vector2(cel.center.x, cel.yMax);
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(kanwa, kotwica, kamWskaznika, out var lok);
             var rect = kanwa.rect;
-            string napis = WskazanyCel == "koszyk" ? "Sprzedaj plony" : "Na stragan";
+            // Tekst mówi, co się stanie, a nie powtarza napisu przycisku.
+            string napis = WskazanyCel == "koszyk" ? "Sprzedaj plony" : "Sprzedaj Basi";
             if (wskaznikTekst.text != napis) wskaznikTekst.text = napis;
             float podskok = (PomocBezczynnosci ? 16f : 9f) * (0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * (PomocBezczynnosci ? 7f : 4f)));
-            wskaznikUi.anchoredPosition = new Vector2(Mathf.Clamp(lok.x - rect.xMin, 160, rect.width - 160), lok.y - rect.yMin + 8f + podskok);
+            float y = lok.y - rect.yMin + (spod ? -(8f + podskok) : 8f + podskok);
+            wskaznikUi.anchoredPosition = new Vector2(Mathf.Clamp(lok.x - rect.xMin, 160, rect.width - 160), y);
+        }
+
+        // Kontrola scenariusza: etykieta (z pełnym podskokiem) nie leży na innym przycisku.
+        public bool WskaznikZaslaniaPrzycisk()
+        {
+            if (!WskaznikUiWidoczny || !CelWskaznikaUi) return false;
+            var k = wskaznikUi.GetComponentInParent<Canvas>();
+            var r = EkranowyProstokat(wskaznikUi, k.renderMode == RenderMode.ScreenSpaceOverlay ? null : k.worldCamera);
+            r.yMin -= 16f * k.scaleFactor; r.yMax += 16f * k.scaleFactor;
+            return ZaslaniaPrzycisk(r, CelWskaznikaUi);
+        }
+
+        Rect EkranowyProstokat(RectTransform rt, Camera kam)
+        {
+            rt.GetWorldCorners(rogiCelu);
+            Vector2 a = RectTransformUtility.WorldToScreenPoint(kam, rogiCelu[0]), c = RectTransformUtility.WorldToScreenPoint(kam, rogiCelu[2]);
+            return Rect.MinMaxRect(Mathf.Min(a.x, c.x), Mathf.Min(a.y, c.y), Mathf.Max(a.x, c.x), Mathf.Max(a.y, c.y));
+        }
+
+        // Czy prostokąt ekranu nachodzi na inny aktywny przycisk (poza celem i jego dziećmi).
+        bool ZaslaniaPrzycisk(Rect obszar, RectTransform cel)
+        {
+            if (przyciski.Length < Selectable.allSelectableCount) przyciski = new Selectable[Selectable.allSelectableCount * 2];
+            int n = Selectable.AllSelectablesNoAlloc(przyciski);
+            for (int i = 0; i < n; i++)
+            {
+                var s = przyciski[i];
+                if (!s || !s.isActiveAndEnabled || s.transform == cel || s.transform.IsChildOf(cel)) continue;
+                var grupa = s.GetComponentInParent<CanvasGroup>();
+                if (grupa && grupa.alpha < 0.05f) continue;
+                var k = s.GetComponentInParent<Canvas>();
+                if (!k) continue;
+                var r = EkranowyProstokat((RectTransform)s.transform, k.renderMode == RenderMode.ScreenSpaceOverlay ? null : k.worldCamera);
+                if (r.width >= 1f && r.Overlaps(obszar)) return true;
+            }
+            return false;
         }
 
         void ZbudujDymek()
@@ -697,7 +745,7 @@ namespace Ember.Mapa
             dymekTekst.color = new Color(0.36f, 0.24f, 0.18f, 1f);
             dymekTekst.raycastTarget = false;
             // Cel dotyku ≥ 48 dp także przy 16:9 (audyt proporcji 18.10: 96 px ≈ 37 dp), bez powiększania dymka.
-            MapaRoot.StrefaDotyku(dymek, new Vector2(10, 22));
+            MapaStrefaDotyku.Dodaj(dymek);
             dymek.gameObject.SetActive(false);
         }
 

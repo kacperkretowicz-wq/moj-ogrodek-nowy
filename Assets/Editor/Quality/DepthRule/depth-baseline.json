@@ -4,7 +4,7 @@
     "projectRoot": "/workspace/wt-tools-depth",
     "baselinePath": "/workspace/wt-tools-depth/Assets/Editor/Quality/DepthRule/depth-baseline.json",
     "summary": {
-        "codeCount": 38,
+        "codeCount": 66,
         "yamlCount": 319,
         "newViolationCount": 0
     },
@@ -148,6 +148,26 @@
             "normalizedExpression": "sortingOrder=order",
             "classification": "Inne",
             "key": "code|Assets/Editor/SceneBuild/PlanSceneBuilder.cs|sortingOrder=order"
+        },
+        {
+            "path": "Assets/Editor/W2Farm/W2FarmGenerator.cs",
+            "line": 164,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "entry.Value",
+            "normalizedExpression": "sortingOrder=entry.Value",
+            "classification": "Inne",
+            "key": "code|Assets/Editor/W2Farm/W2FarmGenerator.cs|sortingOrder=entry.Value"
+        },
+        {
+            "path": "Assets/Editor/W2Farm/W2FarmGenerator.cs",
+            "line": 165,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "entry.Value",
+            "normalizedExpression": "sortingOrder=entry.Value",
+            "classification": "Inne",
+            "key": "code|Assets/Editor/W2Farm/W2FarmGenerator.cs|sortingOrder=entry.Value"
         },
         {
             "path": "Assets/Scripts/CozyPlayerWork.cs",
@@ -368,6 +388,266 @@
             "normalizedExpression": "sortingOrder=order+1",
             "classification": "Względne",
             "key": "code|Assets/Scripts/GardenWaterSplash.cs|sortingOrder=order+1"
+        },
+        {
+            "path": "Assets/Scripts/Mapa/MapaDotyk.cs",
+            "line": 374,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "o.obraz.sortingOrder + 2",
+            "normalizedExpression": "sortingOrder=o.obraz.sortingOrder+2",
+            "classification": "Względne",
+            "key": "code|Assets/Scripts/Mapa/MapaDotyk.cs|sortingOrder=o.obraz.sortingOrder+2"
+        },
+        {
+            "path": "Assets/Scripts/Mapa/MapaGra.cs",
+            "line": 179,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "10",
+            "normalizedExpression": "sortingOrder=10",
+            "classification": "Stała",
+            "key": "code|Assets/Scripts/Mapa/MapaGra.cs|sortingOrder=10"
+        },
+        {
+            "path": "Assets/Scripts/Mapa/MapaGra.cs",
+            "line": 292,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "5000 + p.sortingOrder % 100",
+            "normalizedExpression": "sortingOrder=5000+p.sortingOrder%100",
+            "classification": "Inne",
+            "key": "code|Assets/Scripts/Mapa/MapaGra.cs|sortingOrder=5000+p.sortingOrder%100"
+        },
+        {
+            "path": "Assets/Scripts/Mapa/MapaGra.cs",
+            "line": 599,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "11",
+            "normalizedExpression": "sortingOrder=11",
+            "classification": "Stała",
+            "key": "code|Assets/Scripts/Mapa/MapaGra.cs|sortingOrder=11"
+        },
+        {
+            "path": "Assets/Scripts/Mapa/MapaGra.cs",
+            "line": 706,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "5",
+            "normalizedExpression": "sortingOrder=5",
+            "classification": "Stała",
+            "key": "code|Assets/Scripts/Mapa/MapaGra.cs|sortingOrder=5"
+        },
+        {
+            "path": "Assets/Scripts/Mapa/MapaGra.cs",
+            "line": 818,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "5100",
+            "normalizedExpression": "sortingOrder=5100",
+            "classification": "Stała",
+            "key": "code|Assets/Scripts/Mapa/MapaGra.cs|sortingOrder=5100"
+        },
+        {
+            "path": "Assets/Scripts/Mapa/MapaGra.cs",
+            "line": 831,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "5200",
+            "normalizedExpression": "sortingOrder=5200",
+            "classification": "Stała",
+            "key": "code|Assets/Scripts/Mapa/MapaGra.cs|sortingOrder=5200"
+        },
+        {
+            "path": "Assets/Scripts/Mapa/MapaMiejsce.cs",
+            "line": 93,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "4500",
+            "normalizedExpression": "sortingOrder=4500",
+            "classification": "Stała",
+            "key": "code|Assets/Scripts/Mapa/MapaMiejsce.cs|sortingOrder=4500"
+        },
+        {
+            "path": "Assets/Scripts/Mapa/MapaMiejsce.cs",
+            "line": 112,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "tabliczka.sortingOrder + 1",
+            "normalizedExpression": "sortingOrder=tabliczka.sortingOrder+1",
+            "classification": "Względne",
+            "key": "code|Assets/Scripts/Mapa/MapaMiejsce.cs|sortingOrder=tabliczka.sortingOrder+1"
+        },
+        {
+            "path": "Assets/Scripts/Mapa/MapaNpc.cs",
+            "line": 401,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "kol",
+            "normalizedExpression": "sortingOrder=kol",
+            "classification": "Inne",
+            "key": "code|Assets/Scripts/Mapa/MapaNpc.cs|sortingOrder=kol"
+        },
+        {
+            "path": "Assets/Scripts/Mapa/MapaNpc.cs",
+            "line": 405,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "kol - 1",
+            "normalizedExpression": "sortingOrder=kol-1",
+            "classification": "Inne",
+            "key": "code|Assets/Scripts/Mapa/MapaNpc.cs|sortingOrder=kol-1"
+        },
+        {
+            "path": "Assets/Scripts/Mapa/MapaOknoInfo.cs",
+            "line": 116,
+            "property": "sortingLayerID",
+            "assignmentOperator": "=",
+            "expression": "korzen.sortingLayerID",
+            "normalizedExpression": "sortingLayerID=korzen.sortingLayerID",
+            "classification": "Inne",
+            "key": "code|Assets/Scripts/Mapa/MapaOknoInfo.cs|sortingLayerID=korzen.sortingLayerID"
+        },
+        {
+            "path": "Assets/Scripts/Mapa/MapaOknoInfo.cs",
+            "line": 117,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "najwyzej + 1",
+            "normalizedExpression": "sortingOrder=najwyzej+1",
+            "classification": "Inne",
+            "key": "code|Assets/Scripts/Mapa/MapaOknoInfo.cs|sortingOrder=najwyzej+1"
+        },
+        {
+            "path": "Assets/Scripts/Mapa/MapaPowrot.cs",
+            "line": 27,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "30",
+            "normalizedExpression": "sortingOrder=30",
+            "classification": "Stała",
+            "key": "code|Assets/Scripts/Mapa/MapaPowrot.cs|sortingOrder=30"
+        },
+        {
+            "path": "Assets/Scripts/Mapa/MapaRabata.cs",
+            "line": 204,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "(obiekt && obiekt.obraz ? obiekt.obraz.sortingOrder : 0) + 9",
+            "normalizedExpression": "sortingOrder=(obiekt&&obiekt.obraz?obiekt.obraz.sortingOrder:0)+9",
+            "classification": "Względne",
+            "key": "code|Assets/Scripts/Mapa/MapaRabata.cs|sortingOrder=(obiekt&&obiekt.obraz?obiekt.obraz.sortingOrder:0)+9"
+        },
+        {
+            "path": "Assets/Scripts/Mapa/MapaRoot.cs",
+            "line": 280,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "40",
+            "normalizedExpression": "sortingOrder=40",
+            "classification": "Stała",
+            "key": "code|Assets/Scripts/Mapa/MapaRoot.cs|sortingOrder=40"
+        },
+        {
+            "path": "Assets/Scripts/Mapa/MapaScenariusz.cs",
+            "line": 114,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "32000 + Mathf.Clamp(c.sortingOrder, 0, 700)",
+            "normalizedExpression": "sortingOrder=32000+Mathf.Clamp(c.sortingOrder,0,700)",
+            "classification": "Inne",
+            "key": "code|Assets/Scripts/Mapa/MapaScenariusz.cs|sortingOrder=32000+Mathf.Clamp(c.sortingOrder,0,700)"
+        },
+        {
+            "path": "Assets/Scripts/Mapa/MapaScenariusz.cs",
+            "line": 624,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "32000 + Mathf.Clamp(c.sortingOrder, 0, 700)",
+            "normalizedExpression": "sortingOrder=32000+Mathf.Clamp(c.sortingOrder,0,700)",
+            "classification": "Inne",
+            "key": "code|Assets/Scripts/Mapa/MapaScenariusz.cs|sortingOrder=32000+Mathf.Clamp(c.sortingOrder,0,700)"
+        },
+        {
+            "path": "Assets/Scripts/Mapa/MapaStragan.cs",
+            "line": 110,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "45",
+            "normalizedExpression": "sortingOrder=45",
+            "classification": "Stała",
+            "key": "code|Assets/Scripts/Mapa/MapaStragan.cs|sortingOrder=45"
+        },
+        {
+            "path": "Assets/Scripts/Mapa/MapaUstawienia.cs",
+            "line": 167,
+            "property": "sortingLayerID",
+            "assignmentOperator": "=",
+            "expression": "korzen.sortingLayerID",
+            "normalizedExpression": "sortingLayerID=korzen.sortingLayerID",
+            "classification": "Inne",
+            "key": "code|Assets/Scripts/Mapa/MapaUstawienia.cs|sortingLayerID=korzen.sortingLayerID"
+        },
+        {
+            "path": "Assets/Scripts/Mapa/MapaUstawienia.cs",
+            "line": 168,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "najwyzej + 1",
+            "normalizedExpression": "sortingOrder=najwyzej+1",
+            "classification": "Inne",
+            "key": "code|Assets/Scripts/Mapa/MapaUstawienia.cs|sortingOrder=najwyzej+1"
+        },
+        {
+            "path": "Assets/Scripts/Mapa/MapaWoda.cs",
+            "line": 30,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "-999",
+            "normalizedExpression": "sortingOrder=-999",
+            "classification": "Stała",
+            "key": "code|Assets/Scripts/Mapa/MapaWoda.cs|sortingOrder=-999"
+        },
+        {
+            "path": "Assets/Scripts/Mapa/MapaZycie.cs",
+            "line": 178,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "MapaObiekt.Kolejnosc(krolikMiejsce.y, 8.36f) + (x.sortingOrder % 10)",
+            "normalizedExpression": "sortingOrder=MapaObiekt.Kolejnosc(krolikMiejsce.y,8.36f)+(x.sortingOrder%10)",
+            "classification": "FormułaY",
+            "key": "code|Assets/Scripts/Mapa/MapaZycie.cs|sortingOrder=MapaObiekt.Kolejnosc(krolikMiejsce.y,8.36f)+(x.sortingOrder%10)"
+        },
+        {
+            "path": "Assets/Scripts/Mapa/MapaZycie.cs",
+            "line": 235,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "kolejnosc",
+            "normalizedExpression": "sortingOrder=kolejnosc",
+            "classification": "Inne",
+            "key": "code|Assets/Scripts/Mapa/MapaZycie.cs|sortingOrder=kolejnosc"
+        },
+        {
+            "path": "Assets/Scripts/Mapa/MapaZycie.cs",
+            "line": 282,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "kolejnosc + 5",
+            "normalizedExpression": "sortingOrder=kolejnosc+5",
+            "classification": "Inne",
+            "key": "code|Assets/Scripts/Mapa/MapaZycie.cs|sortingOrder=kolejnosc+5"
+        },
+        {
+            "path": "Assets/Scripts/Mapa/MapaZycie.cs",
+            "line": 301,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "kolejnosc + 1",
+            "normalizedExpression": "sortingOrder=kolejnosc+1",
+            "classification": "Inne",
+            "key": "code|Assets/Scripts/Mapa/MapaZycie.cs|sortingOrder=kolejnosc+1"
         },
         {
             "path": "Assets/Scripts/NativeGarden.cs",

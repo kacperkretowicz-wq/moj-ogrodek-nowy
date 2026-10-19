@@ -1,3 +1,5 @@
+using System;
+using System.IO;
 using System.Linq;
 using NUnit.Framework;
 
@@ -75,6 +77,40 @@ SpriteRenderer:
             Assert.That(findings[0].gameObjectName, Is.EqualTo("Basia"));
             Assert.That(findings[0].property, Is.EqualTo("m_SortingOrder"));
             Assert.That(findings[0].value, Is.EqualTo("12"));
+        }
+
+        [Test]
+        public void AuditSkipsOnlyGeneratedMapAndW2ScenesNotTheirCode()
+        {
+            var root = Path.Combine(Path.GetTempPath(), "depth-audit-" + Guid.NewGuid().ToString("N"));
+            const string yaml = "%YAML 1.1\n--- !u!212 &20\nSpriteRenderer:\n  m_SortingOrder: 12\n";
+            try
+            {
+                Write(root, "Assets/Scenes/Mapa/MapaOgrodu.unity", yaml);
+                Write(root, "Assets/Scenes/Mapa/MapaRecznie.unity", yaml);
+                Write(root, "Assets/Scenes/W2/W2Farma.prefab", yaml);
+                Write(root, "Assets/Scenes/Inna.unity", yaml);
+                Write(root, "Assets/Scripts/Mapa/MapaNowy.cs", "class A { void B() { r.sortingOrder = 3; } }");
+                Write(root, "Assets/Editor/W2Farm/W2Nowy.cs", "class C { void D() { r.sortingOrder = 4; } }");
+
+                var report = DepthAudit.ScanProject(root);
+
+                Assert.That(report.yamlFindings.Select(item => item.path),
+                    Is.EqualTo(new[] { "Assets/Scenes/Inna.unity", "Assets/Scenes/Mapa/MapaRecznie.unity" }));
+                Assert.That(report.codeFindings.Select(item => item.path),
+                    Is.EqualTo(new[] { "Assets/Editor/W2Farm/W2Nowy.cs", "Assets/Scripts/Mapa/MapaNowy.cs" }));
+            }
+            finally
+            {
+                if (Directory.Exists(root)) Directory.Delete(root, true);
+            }
+        }
+
+        static void Write(string root, string relativePath, string text)
+        {
+            var path = Path.Combine(root, relativePath);
+            Directory.CreateDirectory(Path.GetDirectoryName(path));
+            File.WriteAllText(path, text);
         }
     }
 }

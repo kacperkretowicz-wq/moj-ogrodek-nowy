@@ -17,6 +17,7 @@ import wyciecia
 import kepy
 import sylwetka074
 import sylwetki
+import tabliczki
 from common import ART, OBRAZ, PPU, SCALE, WORK, ensure, load_json, load_ref, save_json, upscale
 
 PAGE = 4096
@@ -69,9 +70,10 @@ def push_pull(img, known):
 # kontynuuje to, co widać tuż obok niego (trawę, ścieżkę, płot za drzewem), a nie globalny ton klasy.
 ODSL_PIERSCIEN = 2    # teksele AA obrysu własnej kępy pomijane jako źródło (ciemny kontur nie wycieka)
 ODSL_MARGINES = 24    # zasięg kontekstu wokół kępy
-ODSL_PELNY = 6.0      # do tej odległości od kontekstu — sam kontekst
+ODSL_PELNY = 8.0      # do tej odległości od kontekstu — sam kontekst
 ODSL_PRZEJSCIE = 10.0  # dalej łagodne przejście do wypełnienia klas
-ODSL_ROZMYCIE = 1.5   # bez pojedynczych ciemnych tekseli obrysów sąsiadów
+ODSL_INPAINT = 4      # promień Telea: linie kontekstu (szczeble płotu, brzeg ścieżki) biegną dalej pod kępą
+ODSL_AA = 3           # teksele podłoża ≤ tyle od obiektu: AA jego obrysu jedzie ze sprite'em (bez nieruchomych „duchów”)
 ODSL_OBRYS = 0        # graniczne teksele innych obiektów (± tyle dodatkowo) nie są kontekstem: bez wciągania ich AA
 ODSL_KRAWEDZ = 36     # górny/dolny pas zdjęcia zostaje przy wypełnieniu klas — las.py przedłuża z niego szew w las
 
@@ -85,16 +87,28 @@ def grupy_etykiet(meta, wiatr):
     return grupy
 
 
-def odsloniecie(out, img, Lz, grupy):
-    """Pod każdą grupą: wypełnienie z widocznych pikseli wokół niej (podłoże i inne obiekty,
-    bez własnych segmentów i pierścienia AA), wygładzone; głębiej dotychczasowe `out`.
-    Zmienia wyłącznie piksele pod obiektami — statyczne złożenie zostaje równe zdjęciu."""
+def pierscien_aa(Lz, r=ODSL_AA):
+    """Etykieta najbliższego obiektu dla tekseli podłoża ≤ r od niego (0 = dalej). Te teksele to zwykle
+    antyaliasing obrysu obiektu: sprite obiektu nosi je z pełną alfą, więc ruszają się razem z nim."""
+    d, (iy, ix) = ndimage.distance_transform_edt(Lz == 0, return_indices=True)
+    wl = Lz[iy, ix].astype(np.int32)
+    wl[(Lz != 0) | (d > r)] = 0
+    return wl
+
+
+def odsloniecie(out, img, Lz, grupy, wl=None):
+    """Pod każdą grupą (i w jej pierścieniu AA `wl`): wypełnienie Telea z widocznych pikseli wokół niej
+    (podłoże i inne obiekty, bez własnych segmentów, pierścieni AA i granicznych tekseli obiektów) —
+    linie kontekstu przechodzą pod brzeg zamiast rozmytej plamy; głębiej dotychczasowe `out`.
+    Zmienia wyłącznie piksele pod obiektami i w pierścieniach, które sprite'y pokrywają zdjęciem —
+    statyczne złożenie zostaje równe zdjęciu."""
     H, W = Lz.shape
     G = grupy[Lz]
     G[Lz == 0] = 0
-    imgf = img.astype(np.float32)
+    Gp = np.where(wl > 0, grupy[wl], 0) if wl is not None else np.zeros_like(G)
+    pierscienie = Gp > 0
     granica = cv2.morphologyEx(Lz.astype(np.float32), cv2.MORPH_GRADIENT, np.ones((3, 3), np.uint8)) > 0
-    obrysy = cv2.dilate(granica.astype(np.uint8), np.ones((2 * ODSL_OBRYS + 1,) * 2, np.uint8)).astype(bool) & (Lz > 0)
+    obrysy = granica & (Lz > 0)
     wiersze = np.arange(H, dtype=np.float32)
     krawedz = np.clip((ODSL_KRAWEDZ - np.minimum(wiersze, H - 1 - wiersze)) / 12.0, 0, 1)
     for g, sl in enumerate(ndimage.find_objects(G), start=1):
@@ -104,21 +118,26 @@ def odsloniecie(out, img, Lz, grupy):
         y0, y1 = max(0, ys.start - ODSL_MARGINES), min(H, ys.stop + ODSL_MARGINES)
         x0, x1 = max(0, xs.start - ODSL_MARGINES), min(W, xs.stop + ODSL_MARGINES)
         m = G[y0:y1, x0:x1] == g
-        kontekst = ~m & (ndimage.distance_transform_edt(~m) > ODSL_PIERSCIEN) & ~obrysy[y0:y1, x0:x1]
+        kontekst = (~m & (ndimage.distance_transform_edt(~m) > ODSL_PIERSCIEN)
+                    & ~obrysy[y0:y1, x0:x1] & ~pierscienie[y0:y1, x0:x1])
         if kontekst.sum() < 16:
             continue
-        ciag = cv2.GaussianBlur(push_pull(imgf[y0:y1, x0:x1], kontekst), (0, 0), ODSL_ROZMYCIE)
+        ciag = cv2.inpaint(np.ascontiguousarray(img[y0:y1, x0:x1]), (~kontekst).astype(np.uint8),
+                           ODSL_INPAINT, cv2.INPAINT_TELEA).astype(np.float32)
         d = ndimage.distance_transform_edt(~kontekst)
         w = np.maximum(np.clip((d - ODSL_PELNY) / ODSL_PRZEJSCIE, 0, 1), krawedz[y0:y1, None])[..., None]
+        cel = m | (Gp[y0:y1, x0:x1] == g)
         lok = out[y0:y1, x0:x1]
-        lok[m] = ((1 - w) * ciag + w * lok)[m]
+        lok[cel] = ((1 - w) * ciag + w * lok)[cel]
     return out
 
 
-def ground_layer(img, Lz, gmask, grupy=None):
+def ground_layer(img, Lz, gmask, grupy=None, pokryte=None):
     """Piksele podłoża ze zdjęcia; pod obiektami — gładka mieszanka klas
     (trawa / ścieżka / woda) z tonem klasy i łagodną fakturą, a przy brzegu
-    każdej kępy kontynuacja jej lokalnego otoczenia (`odsloniecie`)."""
+    każdej kępy kontynuacja jej lokalnego otoczenia (`odsloniecie`). `pokryte` — etykiety właścicieli
+    tekseli podłoża, które sprite właściciela pokrywa pikselami zdjęcia z pełną alfą (pierścień AA);
+    tam podłoże też jest wypełniane, poza nimi widoczne podłoże zostaje pikselem zdjęcia."""
     known = Lz == 0
     H, W = Lz.shape
     base = push_pull(img, known)
@@ -147,8 +166,9 @@ def ground_layer(img, Lz, gmask, grupy=None):
     out = (1 - w) * base + w * fill
     if grupy is not None:
         # Kolejność jak w dotychczasowym wyniku: najpierw zaokrąglenie wypełnienia klas.
-        out = odsloniecie(np.clip(out, 0, 255).astype(np.uint8).astype(np.float32), img, Lz, grupy)
-    out[known] = img[known]
+        out = odsloniecie(np.clip(out, 0, 255).astype(np.uint8).astype(np.float32), img, Lz, grupy, pokryte)
+    widoczne = known if pokryte is None else known & (pokryte == 0)
+    out[widoczne] = img[widoczne]
     return np.clip(out, 0, 255).astype(np.uint8)
 
 
@@ -201,10 +221,9 @@ def main():
     print('wiatr:', len(set(o['kepa_wiatru'] for o in wiatr.values())), 'kęp,', len(wiatr), 'segmentów')
     H, W = Lz.shape
 
-    # Podłoże.
-    gdir = ensure(ART / 'Podloze')
-    ground = ground_layer(img, Lz, gmask, grupy_etykiet(meta, wiatr))
-    cv2.imwrite(str(gdir / 'mapa_podloze.png'), ground, [cv2.IMWRITE_PNG_COMPRESSION, 9])
+    # Pierścień AA obrysów (teksele podłoża przy obiekcie): właściciel = najbliższy obiekt.
+    wl = pierscien_aa(Lz)
+    pokryte = np.zeros_like(wl)
 
     # Obiekty: wycinki z alfą. Otoczka 1 px podłoża z alfą 0.5 wygładza brzeg
     # (w złożeniu daje dokładnie piksel zdjęcia, bo podłoże ma tam ten sam piksel).
@@ -229,8 +248,16 @@ def main():
         alpha = np.zeros(m.shape, np.uint8)
         alpha[m | over] = 255
         alpha[halo] = 128
+        # Tabliczki mają zamrożoną geometrię pustych wariantów (tabliczki.py) — ich pierścień zostaje w podłożu.
+        wlasny = (wl[y0:y1, x0:x1] == k) if o['id'] not in tabliczki.ROZMIARY else np.zeros(m.shape, bool)
+        alpha[wlasny] = 255
         sylwetka074.przytnij_alfe(alpha, o['id'], x0, y0)
         sylwetki.przytnij_alfe(alpha, o['id'], x0, y0)
+        # Zamrożone sylwetki (074, 086, 050, 052) przycinają sprite do konturu drzewa; pierścień AA na podłożu
+        # wraca do właściciela (bez nieruchomych „duchów” obrysu), o ile nie leży w cudzej sylwetce.
+        alpha[wlasny & ~sylwetka074.cudze(o['id'], x0, y0, m.shape) & ~sylwetki.cudze(o['id'], x0, y0, m.shape)] = 255
+        # Tylko teksele, które sprite naprawdę nosi z pełną alfą, podłoże może wypełnić pod spodem.
+        pokryte[y0:y1, x0:x1][wlasny & (alpha == 255)] = k
         rgba = np.dstack([img[y0:y1, x0:x1], alpha])
         rgba[alpha == 0, :3] = 0
         yy, xx = np.nonzero(alpha)
@@ -239,6 +266,12 @@ def main():
         y0, x0 = y0 + ty0, x0 + tx0
         bx, by = o['podstawa']
         objs.append(dict(o, rgba=rgba, x0=x0, y0=y0, base2=(bx * SCALE + SCALE / 2, by * SCALE)))
+
+    # Podłoże (po sprite'ach: zna pierścienie AA, które sprite'y pokrywają).
+    gdir = ensure(ART / 'Podloze')
+    ground = ground_layer(img, Lz, gmask, grupy_etykiet(meta, wiatr), pokryte)
+    cv2.imwrite(str(gdir / 'mapa_podloze.png'), ground, [cv2.IMWRITE_PNG_COMPRESSION, 9])
+    print('pierścień AA:', int((wl > 0).sum()), 'tekseli, pokryte przez sprite:', int((pokryte > 0).sum()))
 
     # Strony atlasu według wiersza rysowania (kolejnosc): obiekty jednej strony rysują się po kolei,
     # więc paczki sprite'ów przerywa tylko granica stron, a nie każda zmiana tekstury (assety 3x nie

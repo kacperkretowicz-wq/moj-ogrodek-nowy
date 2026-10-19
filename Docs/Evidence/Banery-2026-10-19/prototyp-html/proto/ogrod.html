@@ -1,0 +1,47 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><link rel="stylesheet" href="../allfonts.css"><link rel="stylesheet" href="ui.css">
+<style>
+body{margin:0;background:#efe6d2;font-family:Nunito}
+.board{padding:28px;display:flex;gap:36px;align-items:flex-start}
+.col{display:grid;gap:12px;justify-items:center;align-content:start}
+.cap-lab{font:900 13px/1 Nunito;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:999px;border:2px solid #5c3d2e;background:#fff8e9;color:#5c3d2e}
+.cap-lab.po{background:#74b04a;color:#fff;text-shadow:0 1px 0 #3f7a26}
+.phone{box-shadow:0 0 0 6px #2b211b, 0 0 0 8px #5c4a3e}
+.bed .tag{position:absolute;top:-13px;left:80px;height:22px;font-size:11.5px;padding:0 9px;z-index:3}
+.bed .thumb .ring{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px)}
+.btn .cost{display:inline-flex;align-items:center;gap:3px;margin-left:4px;padding:3px 8px 3px 4px;border-radius:999px;background:#fffdf3;border:2px solid #5c3d2e;color:#7f4a0e;font:800 14px/1 "Baloo 2";text-shadow:none}
+
+.bed .note{font:900 11px/1 Nunito;color:#a8452e;margin-left:2px}
+.bed2{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:18px}
+.thumb2{width:46px;height:46px;border-radius:13px;border:2px solid #5c3d2e;background:radial-gradient(circle at 50% 40%,#fff,#e7f3d9 80%);display:grid;place-items:center;flex:none}
+.thumb2 img{width:40px;height:40px;object-fit:contain}
+.mid2{flex:1;display:grid;gap:4px;justify-items:start}
+.n2{font-size:17px;line-height:1}
+.gauge{position:relative;width:46px;height:46px;flex:none}
+.gauge svg{position:absolute;inset:0}
+.gauge span{position:absolute;left:0;right:0;top:7px;display:flex;justify-content:center}
+.gauge b{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:11px;color:#1d5682}
+.swapbtn.sm{width:46px;height:46px;border-radius:14px}
+
+button.btn,button.swapbtn,button.it,button.close{-webkit-appearance:none;appearance:none;margin:0;cursor:pointer}
+button.it{background:none;border:0;font-family:inherit}
+button.close{padding:0;border:0;background:none}
+button.close img{width:100%;height:100%;display:block}
+.bg-start{background-image:url(img/swiat-start.jpg)}.bg-swiat{background-image:url(img/swiat.jpg)}.bg-p-ogrod{background-image:url(img/przed-01-start.jpg)}.bg-p-spizarnia{background-image:url(img/przed-06c-wskazanie-straganu.jpg)}.bg-p-urzadz{background-image:url(img/przed-16c-urzadz.jpg)}.bg-p-kronika{background-image:url(img/przed-16d-kronika-ze-skrotu.jpg)}.bg-p-halina{background-image:url(img/przed-11-halina.jpg)}
+</style></head><body class="ui"><div class="board">
+<div class="col"><span class="cap-lab">Teraz</span><div class="phone shot bg-p-ogrod"></div></div>
+<div class="col"><span class="cap-lab po">Propozycja</span><div class="phone bg-start"><div class="layer" style="top:54px;padding:0 8px 0 10px;display:flex;gap:6px;align-items:center"><div class="quest k-kronika" style="flex:1">
+<div class="medal"><img src="img/ikona_kronika.png" class="" alt=""></div>
+<div class="card paper"><div class="txt"><div class="eyebrow">Kronika · rozdział 1</div>
+<div class="t ttl k-ogrod"><img src="img/ikona_nasiona.png" class="" alt="">Posadź 3 rośliny</div></div>
+<div class="prog k-ogrod"><div class="num">1<b>/3</b></div><span class="slots"><i class="slot on"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5v-8" stroke="#5c3d2e" stroke-width="2" stroke-linecap="round"/><path d="M12 13.2c-.5-3.8-3.3-6.1-7.4-5.9.1 4 3 6.3 7.4 5.9z" fill="#86c25e" stroke="#5c3d2e" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 11.6c.3-4.3 3.3-6.9 7.7-6.7-.1 4.4-3.2 7-7.7 6.7z" fill="#a6d874" stroke="#5c3d2e" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.5 20.6h11" stroke="#9a6a45" stroke-width="2.4" stroke-linecap="round"/></svg></i><i class="slot"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5v-8" stroke="#5c3d2e" stroke-width="2" stroke-linecap="round"/><path d="M12 13.2c-.5-3.8-3.3-6.1-7.4-5.9.1 4 3 6.3 7.4 5.9z" fill="#86c25e" stroke="#5c3d2e" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 11.6c.3-4.3 3.3-6.9 7.7-6.7-.1 4.4-3.2 7-7.7 6.7z" fill="#a6d874" stroke="#5c3d2e" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.5 20.6h11" stroke="#9a6a45" stroke-width="2.4" stroke-linecap="round"/></svg></i><i class="slot"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5v-8" stroke="#5c3d2e" stroke-width="2" stroke-linecap="round"/><path d="M12 13.2c-.5-3.8-3.3-6.1-7.4-5.9.1 4 3 6.3 7.4 5.9z" fill="#86c25e" stroke="#5c3d2e" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 11.6c.3-4.3 3.3-6.9 7.7-6.7-.1 4.4-3.2 7-7.7 6.7z" fill="#a6d874" stroke="#5c3d2e" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.5 20.6h11" stroke="#9a6a45" stroke-width="2.4" stroke-linecap="round"/></svg></i></span></div></div></div><div class="weather k-woda"><div class="disc"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="15.6" cy="8.2" r="4.3" fill="#ffd24f" stroke="#5c3d2e" stroke-width="1.6"/><path d="M15.6 1.8v1.4M21.6 8.2h-1.3M19.9 3.9l-1 1" stroke="#e0a21c" stroke-width="1.6" stroke-linecap="round"/><path d="M5.6 19h9.6a3.5 3.5 0 0 0 .3-7 5 5 0 0 0-9.5-.9A3.9 3.9 0 0 0 5.6 19z" fill="#fffdf6" stroke="#5c3d2e" stroke-width="1.7" stroke-linejoin="round"/></svg></div><div class="lab">Deszcz</div></div></div>
+<div class="layer" style="top:118px;padding:0 10px"><div class="toast paper k-ogrod"><div class="medal sm"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M4.8 19.2c-.6-7.7 4.6-13.5 14.5-14.1.4 9.4-5.3 14.7-14.5 14.1z" fill="#86c25e" stroke="#5c3d2e" stroke-width="1.7" stroke-linejoin="round"/><path d="M5.4 18.6c3-3.6 6.4-6.8 10.5-9.7" stroke="#4f8a2f" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></div><p>Ogród spokojnie na Ciebie czekał. <b>Rośliny są na swoich rabatkach.</b></p><div class="timer"><i style="width:62%"></i></div></div></div>
+<div class="layer" style="bottom:140px;padding:0 10px"><div class="bed paper k-ogrod" style="position:relative">
+<span class="chip solid k-neutral tag">Pusta rabatka</span>
+<div class="thumb"><img src="img/paczka_rose.png" class="" alt=""></div>
+<div class="mid"><div class="name ttl">Róża angielska</div>
+<div class="moist k-woda"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8C12 2.8 5.6 10.2 5.6 14.6a6.4 6.4 0 0 0 12.8 0C18.4 10.2 12 2.8 12 2.8z" fill="#5db8ea" stroke="#5c3d2e" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 14.4c0-1.6.8-3.1 1.7-4.3" stroke="#e6f6ff" stroke-width="1.7" stroke-linecap="round" fill="none"/></svg><div class="bar"><span class="ok"></span><i style="width:24%"></i></div><span class="pct">24%</span></div></div>
+<button type="button" class="swapbtn"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.2h11.6l-3.1-3.1M19 14.8H7.4l3.1 3.1" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Zmień</button></div></div>
+<div class="layer" style="bottom:82px;padding:0 10px;display:flex;gap:10px"><button type="button" class="btn k-woda off" style="flex:1"><img src="img/ikona_konewka.png" class="" alt="">Podlej</button>
+<button type="button" class="btn k-ogrod" style="flex:1.3"><img src="img/ikona_nasiona.png" class="" alt="">Posadź<span class="cost"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="#f8c94f" stroke="#5c3d2e" stroke-width="1.8"/><circle cx="12" cy="12" r="6.1" fill="#f2b33d" stroke="#c98a22" stroke-width="1.2"/><path d="M9.2 14l.9-3.6 1.9 1.7 1.9-1.7.9 3.6z" fill="#ffe08a" stroke="#c98a22" stroke-width="1" stroke-linejoin="round"/><path d="M6.4 9a6.6 6.6 0 0 1 3.6-3.3" stroke="#fff6d0" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>35</span></button></div>
+<div class="layer dock" style="bottom:0"><button type="button" class="it k-ogrod on"><img src="img/ikona_ogrod.png" class="" alt="">Ogród</button><button type="button" class="it k-handel"><img src="img/ikona_sklep.png" class="" alt="">Sklep</button><button type="button" class="it k-plony"><img src="img/ikona_plecak.png" class="" alt="">Spiżarnia</button><button type="button" class="it k-urzadz"><img src="img/ikona_urzadz.png" class="" alt="">Urządź</button><button type="button" class="it k-kronika"><img src="img/ikona_sasiedzi.png" class="" alt="">Okolica</button></div></div></div>
+</div></body></html>

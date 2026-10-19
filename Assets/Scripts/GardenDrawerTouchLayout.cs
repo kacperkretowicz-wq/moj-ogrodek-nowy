@@ -122,9 +122,9 @@ public sealed class GardenDrawerTouchLayout : MonoBehaviour
         float width=sheet?sheet.sizeDelta.x-44:456;
         for(int i=0;i<workshop.stockTexts.Length;i++){
             var row=workshop.stockNames[i].transform.parent as RectTransform;var title=workshop.stockNames[i].rectTransform;var caption=workshop.stockTexts[i].rectTransform;
-            Top(title,36,-8,width-108,28);Top(caption,36,-46,width-108,Mathf.Max(62,workshop.stockTexts[i].preferredHeight));
-            var element=row.GetComponent<LayoutElement>();if(!element)element=row.gameObject.AddComponent<LayoutElement>();element.preferredHeight=Mathf.Max(132,caption.sizeDelta.y+58);
-            foreach(var image in row.GetComponentsInChildren<Image>(true))if(image.sprite&&image.transform!=row)Place(image.rectTransform,-width*.5f+42,-8,64,66);
+            Top(title,36,-18,width-108,28);Top(caption,36,-52,width-108,Mathf.Max(62,workshop.stockTexts[i].preferredHeight));
+            var element=row.GetComponent<LayoutElement>();if(!element)element=row.gameObject.AddComponent<LayoutElement>();element.preferredHeight=Mathf.Max(140,caption.sizeDelta.y+70);
+            foreach(var image in row.GetComponentsInChildren<Image>(true))if(image.sprite&&image.transform!=row)Place(image.rectTransform,-width*.5f+60,-10,64,66);
         }
     }
     static void Grid(ScrollRect scroll,float width,float height,int columns){if(!scroll)return;var grid=scroll.content.GetComponent<GridLayoutGroup>();if(!grid)return;grid.cellSize=new Vector2((width-(columns-1)*12)/columns,height);grid.constraintCount=columns;}

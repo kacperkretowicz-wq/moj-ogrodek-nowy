@@ -113,7 +113,7 @@
   "opis": "R04: arkusz 9-slice",
   "sha256": "75b1ea7272452be0fbe2502044c1cffeba52634020d74c432800a89c8ed89c86",
   "rect": [
-   1062,
+   1214,
    199,
    141,
    141
@@ -133,8 +133,8 @@
   "opis": "R04: koralowe X",
   "sha256": "40d8b7565e6eba041bf1bc4888fd03e0d8baee338fd973523c86913d73787ce9",
   "rect": [
-   543,
-   166,
+   993,
+   81,
    107,
    107
   ]
@@ -233,8 +233,8 @@
   "opis": "R04: ikona doku",
   "sha256": "f32cfdfadf154d3aa7fd706da8be798e8271a32f06a9318c0f554e225abc1b15",
   "rect": [
-   4,
-   174,
+   489,
+   29,
    113,
    98
   ]
@@ -253,8 +253,8 @@
   "opis": "R04: ikona doku",
   "sha256": "789131f1392979ee24cd40668d7f2acb90e553d85ef3e32766e8c623f43ba470",
   "rect": [
-   779,
-   168,
+   263,
+   22,
    111,
    105
   ]
@@ -273,8 +273,8 @@
   "opis": "R04: ikona doku",
   "sha256": "4cadd69832984d4dd31de182d98cc9fdab9d202ef1b02872652cc18437003938",
   "rect": [
-   898,
-   170,
+   382,
+   24,
    99,
    103
   ]
@@ -293,8 +293,8 @@
   "opis": "R04: ikona doku",
   "sha256": "8cd84e65d2932470a300390524d15334da95c72d79334998857dce2fba86d29b",
   "rect": [
-   228,
-   154,
+   1363,
+   74,
    130,
    119
   ]
@@ -313,8 +313,8 @@
   "opis": "R04: ikona doku",
   "sha256": "e087a79d776449c1b402cfe41a181a3c14c57aac463235934c3f0ed99fc0cd3e",
   "rect": [
-   1723,
-   117,
+   610,
+   30,
    105,
    97
   ]
@@ -353,8 +353,8 @@
   "opis": "R04 panel 3: narzędzie z paska",
   "sha256": "2785215100b2afcd9b9b8dfaf84bcfc7d47790eb0e6ca0d7b311053e844a9f92",
   "rect": [
-   366,
-   156,
+   1501,
+   76,
    169,
    117
   ]
@@ -393,8 +393,8 @@
   "opis": "R04 panel 3: narzędzie z paska",
   "sha256": "7c6afbd65fa525f442a764b7cd33a982a108ce5ec9baa440ee94dc04e0ffce72",
   "rect": [
-   1211,
-   199,
+   132,
+   132,
    123,
    141
   ]
@@ -433,10 +433,170 @@
   "opis": "R07 panel 2: domek „Mój Ogród”",
   "sha256": "cf6550191f177ac0a43e8f829a64b3d396e5e7976d4e1428f587d37713c63f7e",
   "rect": [
-   658,
-   168,
+   4,
+   33,
    113,
    105
+  ]
+ },
+ "paczka_daisy": {
+  "rozmiar": [
+   138,
+   138
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "paczka nasion bez kafla i ramki: Assets/ImportedEmber/seed-packet-daisy.png",
+  "sha256": "e78024987c14497e5acad76c1e665e4619f31c5aa35eb67bdee986912d4134ff",
+  "rect": [
+   263,
+   135,
+   138,
+   138
+  ]
+ },
+ "paczka_lavender": {
+  "rozmiar": [
+   138,
+   138
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "paczka nasion bez kafla i ramki: Assets/ImportedEmber/seed-packet-lavender.png",
+  "sha256": "6b360b4f9dbfd7677830c42c9ec99dde259a013bf93a83f199e8de4573734478",
+  "rect": [
+   409,
+   135,
+   138,
+   138
+  ]
+ },
+ "paczka_pansy": {
+  "rozmiar": [
+   138,
+   138
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "paczka nasion bez kafla i ramki: Assets/ImportedEmber/seed-packet-pansy.png",
+  "sha256": "f58e9f6b1b172b56573406e71c22441caf5b14be43b9042eb7ea58bb5e2e7412",
+  "rect": [
+   555,
+   135,
+   138,
+   138
+  ]
+ },
+ "paczka_rose": {
+  "rozmiar": [
+   138,
+   138
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "paczka nasion bez kafla i ramki: Assets/ImportedEmber/seed-packet-rose.png",
+  "sha256": "537b9b3c1196b360e23f0cad53ab1e693bcf54d854bf0a553cdbf9b945f84121",
+  "rect": [
+   701,
+   135,
+   138,
+   138
+  ]
+ },
+ "paczka_sunflower": {
+  "rozmiar": [
+   138,
+   138
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "paczka nasion bez kafla i ramki: Assets/ImportedEmber/seed-packet-sunflower.png",
+  "sha256": "9a78b617ae5ee552c34cb8ec34520b498561a5381974e8f39fcde04b61999480",
+  "rect": [
+   847,
+   135,
+   138,
+   138
+  ]
+ },
+ "paczka_tulip": {
+  "rozmiar": [
+   138,
+   138
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "paczka nasion bez kafla i ramki: Assets/ImportedEmber/seed-packet-tulip.png",
+  "sha256": "202613bba34f6d0ef17f7f210971ed3232f08532499fc8a746134930717bce6d",
+  "rect": [
+   1723,
+   63,
+   138,
+   138
+  ]
+ },
+ "paczka_radish": {
+  "rozmiar": [
+   144,
+   144
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "paczka nasion bez kafla i ramki: Assets/Art/UnityAiCandidates/RadishSeedPacketPilot.png",
+  "sha256": "26a739febca868a317234932d8bb40f330349ad3f7a0d81bc4b6f3b55d3c5a66",
+  "rect": [
+   1062,
+   196,
+   144,
+   144
+  ]
+ },
+ "ikona_ustawienia": {
+  "rozmiar": [
+   114,
+   114
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "ikona ustawień narysowana w stylu ikon wzorca (brak we wzorcach)",
+  "sha256": "458392f3d24991927ab8322f6bcb266317e49d3037459b59e45c2f786e56a2a7",
+  "rect": [
+   1214,
+   77,
+   114,
+   114
   ]
  },
  "przycisk_zielony": {
@@ -593,8 +753,8 @@
   "opis": "R07: zakładka aktywna („Rośliny”) bez napisu",
   "sha256": "4ea6290b89fe3d11f84d56875bd7726f31c85376592d13eb0eb4ee3f026efd3d",
   "rect": [
-   1723,
-   222,
+   4,
+   146,
    104,
    126
   ]
@@ -613,8 +773,8 @@
   "opis": "R07: zakładka („Zwierzęta”) bez napisu",
   "sha256": "a6b180596e0459f04137f1565597d3ec03933625dae22b563d1b568f4b65f67a",
   "rect": [
-   132,
-   153,
+   1869,
+   81,
    88,
    120
   ]
@@ -645,7 +805,7 @@
    2048,
    1024
   ],
-  "sha256": "6e206d439849b99d7ff0bd108b6ad9a2798e0f710f4d0ccffa250c2988792f86"
+  "sha256": "a62d432818b6e6516cfb83e319655e8ccd8cf0b79e5ebde0aba5045804daacbb"
  },
  "_zrodla": {
   "r04": "ArtDirection/References/Gemini_Generated_Image_ulo2bqulo2bqulo2.jfif",

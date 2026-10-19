@@ -124,6 +124,14 @@ namespace Ember.Mapa
             for (int i = 0; i < 6; i++) Sprawdz(gra.Rabata(i).ziemia.enabled && gra.Rabata(i).ziemia.sprite, $"rabata {i}: ziemia z assetów gry ({gra.Rabata(i).ziemia.sprite?.name})");
             yield return new WaitForSeconds(1.5f);
             Kadr(cam, "01-start");
+            ZapiszHierarchieHud(g);
+            // -mapaSzybkiUi: krótki przebieg do pracy nad wyglądem (kadry arkuszy i audyt proporcji), bez reszty scenariusza.
+            if (System.Array.IndexOf(argumentyKatalogu, "-mapaSzybkiUi") >= 0)
+            {
+                yield return SzybkiPrzegladUi(gra, g, root, kam, cam);
+                Koniec();
+                yield break;
+            }
             bool pustyStart = g.beds.Length == 6;
             for (int i = 0; i < 6; i++) pustyStart &= !g.state.plants[i].planted;
             Sprawdz(pustyStart, "Nowy profil mapy zaczyna z szescioma pustymi rabatami");
@@ -850,6 +858,7 @@ namespace Ember.Mapa
                 }
                 g.CloseSheet();
                 audio.SetSoundEnabled(false); audio.SetSoundEnabled(true); audio.SetHapticsEnabled(true);
+                yield return SprawdzUstawienia(gra, cam, audio);
                 g.SelectBed(0);
                 var rule = g.beds[0].rule;
                 g.state.plants[0].moisture = Mathf.Min(100f, rule.moistureMax + 5f);
@@ -1560,8 +1569,9 @@ namespace Ember.Mapa
                     raport.AppendLine("proporcje " + linia);
                     Sprawdz(przyciski > 0 && poza == 0, $"Proporcje {k.nazwa}: {przyciski} aktywnych przyciskow w ekranie i w safe area");
                     Sprawdz(wGranicach, $"Proporcje {k.nazwa}: maksymalne oddalenie nie wychodzi poza pokryte tlo mapy");
-                    if (k.w == 1080)
-                        Sprawdz(minMapaDp >= 47.5f && minMapaDp < float.MaxValue, $"Proporcje {k.nazwa}: cele dotyku UI mapy (dymek, Mapa/Ogrod) maja >= 48 dp ({minMapaDp:F0} dp)");
+                    Sprawdz(minMapaDp >= 47.5f && minMapaDp < float.MaxValue, $"Proporcje {k.nazwa}: cele dotyku UI mapy (dymek, Mapa/Ogrod) maja >= 48 dp ({minMapaDp:F0} dp)");
+                    // Od 19.10 także HUD (pigułki, dok, etykieta Kroniki) i każdy ekran, w tym 720x1600.
+                    Sprawdz(minDp >= 47.5f, $"Proporcje {k.nazwa}: kazdy aktywny cel dotyku ma >= 48 dp (najmniejszy {minDp:F0} dp: {najmniejszy})");
                     cam.targetTexture = stareEkran;
                     rt.Release(); Destroy(rt);
                 }
@@ -1628,6 +1638,8 @@ namespace Ember.Mapa
             Sprawdz(g.sheet.activeSelf && g.sellButton.gameObject.activeInHierarchy && gra.WskazanyCel == "sprzedaj"
                 && gra.CelWskaznikaUi == (RectTransform)g.sellButton.transform && napis && napis.text == "Na stragan",
                 "W Koszyku przycisk sprzedazy prowadzi „Na stragan” i ma wskazanie: " + gra.WskazanyCel);
+            Sprawdz(gra.WskaznikUiWidoczny && !gra.WskaznikZaslaniaPrzycisk(),
+                "Etykieta wskazania w Koszyku nie zaslania innego przycisku (np. „Ułóż bukiet”)");
             Kadr(cam, "06c-wskazanie-straganu");
             int monety0 = g.state.coins, akcje0 = g.CompletedActions;
             g.sellButton.onClick.Invoke();
@@ -1768,6 +1780,148 @@ namespace Ember.Mapa
         }
 
         RenderTexture ekran;
+
+        // Spis HUD (ścieżka, aktywność, kotwice, pozycja, rozmiar, komponenty) — do przeglądu układu bez Edytora.
+        void ZapiszHierarchieHud(NativeGarden g)
+        {
+            if (!g || !g.hud) return;
+            var sb = new StringBuilder();
+            void Wypisz(Transform t, string sciezka)
+            {
+                string p = sciezka.Length > 0 ? sciezka + "/" + t.name : t.name;
+                if (t is RectTransform rt)
+                {
+                    var typy = new List<string>();
+                    foreach (var c in t.GetComponents<Component>()) if (c && !(c is RectTransform) && !(c is CanvasRenderer)) typy.Add(c.GetType().Name);
+                    var tekst = t.GetComponent<UnityEngine.UI.Text>();
+                    sb.AppendLine($"{(t.gameObject.activeInHierarchy ? "+" : "-")} {p} | a {rt.anchorMin}-{rt.anchorMax} pos {rt.anchoredPosition} size {rt.sizeDelta} rect {rt.rect.size} | {string.Join(",", typy)}"
+                        + (tekst ? " | \"" + tekst.text.Replace("\n", "\\n") + "\" " + tekst.fontSize : ""));
+                }
+                foreach (Transform c in t) Wypisz(c, p);
+            }
+            Wypisz(g.hud.transform, "");
+            File.WriteAllText(Path.Combine(katalog, "hud.txt"), sb.ToString());
+        }
+
+        // Dok 5 wejść (19.10): Ogród, Sklep (stragan Kup), Spiżarnia (Koszyk), Urządź (okienko + rozbudowa), Okolica;
+        // Kronika ze skrótu przy pasku. Każde wejście otwiera właściwy ekran, a kolejność od lewej jest zgodna z decyzją.
+        IEnumerator SprawdzDok(MapaGra gra, Camera cam)
+        {
+            var ogrod = gra.Ogrod;
+            var wejscia = new Dictionary<string, UnityEngine.UI.Button>();
+            foreach (var b in ogrod.hud.GetComponentsInChildren<UnityEngine.UI.Button>(true))
+                if (b.transform.parent && b.transform.parent.name.StartsWith("Nawigacja") && b.gameObject.activeInHierarchy) wejscia[b.name] = b;
+            var oczekiwane = new[] { "Ogród", "Sklep", "Spiżarnia", "Urządź", "Okolica" };
+            var x = new List<float>();
+            foreach (var n in oczekiwane) if (wejscia.TryGetValue(n, out var b)) x.Add(((RectTransform)b.transform).anchoredPosition.x);
+            bool rosnie = x.Count == 5;
+            for (int i = 1; i < x.Count; i++) rosnie &= x[i] > x[i - 1];
+            Sprawdz(wejscia.Count == 5 && rosnie, "Dok ma 5 aktywnych wejsc w kolejnosci Ogrod, Sklep, Spizarnia, Urzadz, Okolica: " + string.Join(", ", wejscia.Keys));
+            Kadr(cam, "16-dok-5-wejsc");
+            if (wejscia.TryGetValue("Sklep", out var sklep))
+            {
+                sklep.onClick.Invoke();
+                yield return new WaitForSeconds(0.4f);
+                var st = gra.Stragan;
+                Sprawdz(st && st.Otwarty && !st.Sprzedaz && !(ogrod.sheet && ogrod.sheet.activeSelf),
+                    "Dok „Sklep” otwiera stragan na zakladce Kup (stary arkusz nasion wygaszony)");
+                if (st) st.Zamknij();
+                yield return new WaitForSeconds(0.35f);
+            }
+            if (wejscia.TryGetValue("Spiżarnia", out var spiz))
+            {
+                spiz.onClick.Invoke();
+                yield return new WaitForSeconds(0.4f);
+                Sprawdz(ogrod.sheet.activeSelf && ogrod.dialogue.text.StartsWith("Koszyk"), "Dok „Spizarnia” otwiera Koszyk (plony, nasiona, bukiety)");
+                Kadr(cam, "16b-spizarnia");
+                ogrod.CloseSheet();
+                yield return new WaitForSeconds(0.3f);
+            }
+            if (wejscia.TryGetValue("Urządź", out var urz))
+            {
+                urz.onClick.Invoke();
+                yield return new WaitForSeconds(0.4f);
+                var okno = gra.Wyglad.OknoUrzadz;
+                Sprawdz(okno && okno.Otwarte, "Dok „Urzadz” otwiera okienko R04 (dekoracje wkrotce, przejscie do rozbudowy)");
+                Kadr(cam, "16c-urzadz");
+                if (okno && okno.PrzyciskAkcji) okno.PrzyciskAkcji.onClick.Invoke();
+                yield return new WaitForSeconds(0.9f);
+                var kam = FindAnyObjectByType<MapaKamera>();
+                Sprawdz(okno && !okno.Otwarte && kam && !kam.WOgrodzie, "„Rozbuduj ogrod” zamyka okienko i pokazuje mape z tabliczkami");
+                if (kam) kam.UstawOgrod(true);
+                yield return new WaitForSeconds(0.4f);
+            }
+            if (wejscia.TryGetValue("Okolica", out var okol))
+            {
+                okol.onClick.Invoke();
+                yield return new WaitForSeconds(0.4f);
+                Sprawdz(ogrod.sheet.activeSelf && ogrod.dialogue.text.Contains("sąsiad"), "Dok „Okolica” otwiera sasiadke: " + ogrod.dialogue.text.Split((char)10)[0]);
+                ogrod.CloseSheet();
+                yield return new WaitForSeconds(0.3f);
+            }
+            var skrot = gra.Wyglad.SkrotKronikiPrzycisk;
+            Sprawdz(skrot && skrot.isActiveAndEnabled, "Kronika ma okragly skrot przy gornym pasku");
+            if (skrot)
+            {
+                skrot.onClick.Invoke();
+                yield return new WaitForSeconds(0.4f);
+                Sprawdz(ogrod.sheet.activeSelf && ogrod.dialogue.text.StartsWith("Kronika"), "Skrot Kroniki otwiera Kronike ogrodu");
+                Kadr(cam, "16d-kronika-ze-skrotu");
+                ogrod.CloseSheet();
+                yield return new WaitForSeconds(0.3f);
+            }
+        }
+
+        // Kapsuła Ustawień w pasku (19.10): otwiera okienko, przełączniki zmieniają i zapisują preferencje, X zamyka.
+        IEnumerator SprawdzUstawienia(MapaGra gra, Camera cam, GardenAudioFeedback audio)
+        {
+            yield return SprawdzDok(gra, cam);
+            var u = gra.Wyglad ? gra.Wyglad.Ustawienia : null;
+            Sprawdz(u && u.Przycisk && u.Przycisk.isActiveAndEnabled, "Pasek R04 ma kapsule Ustawien (kolo zebate)");
+            if (!u || !u.Przycisk) yield break;
+            u.Przycisk.onClick.Invoke();
+            yield return new WaitForSeconds(0.4f);
+            Sprawdz(u.Otwarte, "Kapsula Ustawien otwiera okienko Dzwiek/Wibracje");
+            Kadr(cam, "10c-ustawienia-okienko");
+            bool dzwiek = audio.SoundEnabled, wibracje = audio.HapticsEnabled;
+            u.PrzyciskDzwieku.onClick.Invoke();
+            Sprawdz(audio.SoundEnabled != dzwiek && audio.HapticsEnabled == wibracje
+                && PlayerPrefs.GetInt(audio.PreferenceKey, 1) == (audio.SoundEnabled ? 1 : 0),
+                "Przelacznik Dzwiek zmienia i zapisuje tylko dzwiek");
+            u.PrzyciskWibracji.onClick.Invoke();
+            Sprawdz(audio.HapticsEnabled != wibracje, "Przelacznik Wibracje zmienia haptyke");
+            yield return null;
+            Kadr(cam, "10d-ustawienia-wylaczone");
+            audio.SetSoundEnabled(dzwiek); audio.SetHapticsEnabled(wibracje);
+            u.Zamknij();
+            yield return new WaitForSeconds(0.35f);
+            Sprawdz(!u.Otwarte, "X/oslona zamyka okienko Ustawien");
+        }
+
+        IEnumerator SzybkiPrzegladUi(MapaGra gra, NativeGarden g, MapaRoot root, MapaKamera kam, Camera cam)
+        {
+            bool dodane = g.InventoryValue() == 0 && g.AddProducts("rose", 4, "plain");
+            try
+            {
+                g.journal.basketButton.onClick.Invoke();
+                yield return new WaitForSeconds(0.6f);
+                Kadr(cam, "ui-koszyk");
+                ZapiszHierarchieHud(g);
+                if (gra.WskaznikUiWidoczny)
+                    Sprawdz(!gra.WskaznikZaslaniaPrzycisk(), "Etykieta wskazania w Koszyku nie zaslania innego przycisku");
+                g.CloseSheet();
+                yield return new WaitForSeconds(0.4f);
+                gra.OtworzStragan(GardenStall.FirstCustomer, false);
+                yield return new WaitForSeconds(0.6f);
+                Kadr(cam, "ui-stragan-kup");
+                if (gra.Stragan) gra.Stragan.Zamknij();
+                yield return new WaitForSeconds(0.4f);
+                Kadr(cam, "ui-hud");
+                if (gra.Dzwieki) yield return SprawdzUstawienia(gra, cam, gra.Dzwieki);
+                yield return AudytProporcji(gra, g, root, kam, cam);
+            }
+            finally { if (dodane) g.ConsumeProducts("rose", 4); }
+        }
 
         void OnDestroy()
         {
