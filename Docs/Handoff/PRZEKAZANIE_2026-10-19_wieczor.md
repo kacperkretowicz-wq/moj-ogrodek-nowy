@@ -1,7 +1,8 @@
 # Mój Ogródek — przekazanie 19.10.2026 (wieczór): co zrobione, jak jutro zacząć, co dalej
 
-Gałąź: `claude/project-thread-2o3ezr` (PR #2). Ma w sobie wszystko z PR #1 (`claude/project-thread-27v3cy`)
-i całą pracę z 19.10 wieczorem. Właściciel 19.10 o 22:17: „na wszystko masz zgodę, nie chcę podejmować żadnej
+Gałąź: `claude/project-thread-2o3ezr` (PR #2 do `main`). PR #1 (`claude/project-thread-27v3cy`, CI zielone) jest
+scalony do `main` 19.10 wieczorem; PR #2 ma resztę pracy z 19.10 i zostanie scalony do `main`, gdy CI na runnerze
+w biurze będzie zielone (zgoda właściciela). Właściciel 19.10 o 22:17: „na wszystko masz zgodę, nie chcę podejmować żadnej
 decyzji” — dlatego sprawy, które wcześniej czekały na decyzję, mają niżej **decyzję podjętą przez Claude**
 z uzasadnieniem. Kolejny agent wdraża je w podanej kolejności i nie pyta o nie ponownie.
 
