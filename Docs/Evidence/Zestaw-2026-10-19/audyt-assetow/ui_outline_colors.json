@@ -1,0 +1,230 @@
+[
+ {
+  "name": "arkusz",
+  "darkFrac": 0.0,
+  "outline": null,
+  "maxDiffVs5c3d2e": null
+ },
+ {
+  "name": "ikona_album",
+  "darkFrac": 0.96,
+  "outline": "#532917",
+  "maxDiffVs5c3d2e": 23
+ },
+ {
+  "name": "ikona_konewka",
+  "darkFrac": 0.72,
+  "outline": "#3d140e",
+  "maxDiffVs5c3d2e": 41
+ },
+ {
+  "name": "ikona_kronika",
+  "darkFrac": 0.97,
+  "outline": "#693e23",
+  "maxDiffVs5c3d2e": 13
+ },
+ {
+  "name": "ikona_lopatka",
+  "darkFrac": 0.8,
+  "outline": "#58180e",
+  "maxDiffVs5c3d2e": 37
+ },
+ {
+  "name": "ikona_nasiona",
+  "darkFrac": 0.82,
+  "outline": "#521306",
+  "maxDiffVs5c3d2e": 42
+ },
+ {
+  "name": "ikona_ogrod",
+  "darkFrac": 0.66,
+  "outline": "#4d1a10",
+  "maxDiffVs5c3d2e": 35
+ },
+ {
+  "name": "ikona_plecak",
+  "darkFrac": 0.82,
+  "outline": "#591d0d",
+  "maxDiffVs5c3d2e": 33
+ },
+ {
+  "name": "ikona_sasiedzi",
+  "darkFrac": 0.76,
+  "outline": "#541e12",
+  "maxDiffVs5c3d2e": 31
+ },
+ {
+  "name": "ikona_sklep",
+  "darkFrac": 0.82,
+  "outline": "#56170e",
+  "maxDiffVs5c3d2e": 38
+ },
+ {
+  "name": "ikona_urzadz",
+  "darkFrac": 0.78,
+  "outline": "#5c2311",
+  "maxDiffVs5c3d2e": 29
+ },
+ {
+  "name": "ikona_ustawienia",
+  "darkFrac": 0.99,
+  "outline": "#5c3d2e",
+  "maxDiffVs5c3d2e": 0
+ },
+ {
+  "name": "ikona_worek",
+  "darkFrac": 0.79,
+  "outline": "#531408",
+  "maxDiffVs5c3d2e": 41
+ },
+ {
+  "name": "kafel",
+  "darkFrac": 0.0,
+  "outline": null,
+  "maxDiffVs5c3d2e": null
+ },
+ {
+  "name": "kafel_wybrany",
+  "darkFrac": 0.0,
+  "outline": null,
+  "maxDiffVs5c3d2e": null
+ },
+ {
+  "name": "kapsula_gwiazda",
+  "darkFrac": 0.41,
+  "outline": "#557a31",
+  "maxDiffVs5c3d2e": 61
+ },
+ {
+  "name": "kapsula_kropla",
+  "darkFrac": 0.05,
+  "outline": "#355c79",
+  "maxDiffVs5c3d2e": 75
+ },
+ {
+  "name": "kapsula_moneta",
+  "darkFrac": 0.01,
+  "outline": "#663825",
+  "maxDiffVs5c3d2e": 10
+ },
+ {
+  "name": "kapsula_okragla",
+  "darkFrac": 0.0,
+  "outline": null,
+  "maxDiffVs5c3d2e": null
+ },
+ {
+  "name": "karta",
+  "darkFrac": 0.0,
+  "outline": null,
+  "maxDiffVs5c3d2e": null
+ },
+ {
+  "name": "karta_wybrana",
+  "darkFrac": 0.0,
+  "outline": null,
+  "maxDiffVs5c3d2e": null
+ },
+ {
+  "name": "paczka_daisy",
+  "darkFrac": 0.62,
+  "outline": "#5d3c24",
+  "maxDiffVs5c3d2e": 10
+ },
+ {
+  "name": "paczka_lavender",
+  "darkFrac": 0.61,
+  "outline": "#5d3c24",
+  "maxDiffVs5c3d2e": 10
+ },
+ {
+  "name": "paczka_pansy",
+  "darkFrac": 0.61,
+  "outline": "#5d3c24",
+  "maxDiffVs5c3d2e": 10
+ },
+ {
+  "name": "paczka_radish",
+  "darkFrac": 0.33,
+  "outline": "#603417",
+  "maxDiffVs5c3d2e": 23
+ },
+ {
+  "name": "paczka_rose",
+  "darkFrac": 0.61,
+  "outline": "#5d3c24",
+  "maxDiffVs5c3d2e": 10
+ },
+ {
+  "name": "paczka_sunflower",
+  "darkFrac": 0.61,
+  "outline": "#5d3c24",
+  "maxDiffVs5c3d2e": 10
+ },
+ {
+  "name": "paczka_tulip",
+  "darkFrac": 0.61,
+  "outline": "#5d3c24",
+  "maxDiffVs5c3d2e": 10
+ },
+ {
+  "name": "przycisk_nieaktywny",
+  "darkFrac": 0.25,
+  "outline": "#79746c",
+  "maxDiffVs5c3d2e": 62
+ },
+ {
+  "name": "przycisk_niebieski",
+  "darkFrac": 0.6,
+  "outline": "#335f7c",
+  "maxDiffVs5c3d2e": 78
+ },
+ {
+  "name": "przycisk_niebieski_wcisniety",
+  "darkFrac": 0.88,
+  "outline": "#2f566f",
+  "maxDiffVs5c3d2e": 65
+ },
+ {
+  "name": "przycisk_zielony",
+  "darkFrac": 0.6,
+  "outline": "#587c33",
+  "maxDiffVs5c3d2e": 63
+ },
+ {
+  "name": "przycisk_zielony_wcisniety",
+  "darkFrac": 0.88,
+  "outline": "#506f30",
+  "maxDiffVs5c3d2e": 50
+ },
+ {
+  "name": "przycisk_zloty",
+  "darkFrac": 0.14,
+  "outline": "#78501b",
+  "maxDiffVs5c3d2e": 28
+ },
+ {
+  "name": "przycisk_zloty_wcisniety",
+  "darkFrac": 0.75,
+  "outline": "#7b5621",
+  "maxDiffVs5c3d2e": 31
+ },
+ {
+  "name": "zakladka",
+  "darkFrac": 0.0,
+  "outline": null,
+  "maxDiffVs5c3d2e": null
+ },
+ {
+  "name": "zakladka_aktywna",
+  "darkFrac": 0.0,
+  "outline": null,
+  "maxDiffVs5c3d2e": null
+ },
+ {
+  "name": "zamknij",
+  "darkFrac": 0.34,
+  "outline": "#721a19",
+  "maxDiffVs5c3d2e": 35
+ }
+]

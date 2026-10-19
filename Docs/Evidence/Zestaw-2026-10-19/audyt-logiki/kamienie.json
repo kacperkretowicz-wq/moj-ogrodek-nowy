@@ -1,0 +1,165 @@
+{
+ "samouczek / co 20s / 8h": {
+  "ms": {
+   "stopień 2": 0.7,
+   "rozdział 1 odebrany": 16.0,
+   "8 rabat": 16.0,
+   "stopień 3": 30.3,
+   "stopień 4": 60.7,
+   "10 rabat": 60.7,
+   "rozdział 2 odebrany": 62.0,
+   "stopień 5": 76.0,
+   "stopień 6": 92.7,
+   "420 monet (tunel foliowy)": 169.3,
+   "stopień 8": 182.0,
+   "stopień 9": 229.3,
+   "stopień 10": 276.7,
+   "12 rabat": 276.7,
+   "900 monet (Łąka sąsiadki)": 336.7,
+   "stopień 12": 368.7,
+   "stopień 13": 430.0,
+   "14 rabat": 430.0
+  },
+  "koniec": {
+   "monety": 1429,
+   "pkt": 1801,
+   "stopien": 14,
+   "zbiory": 202,
+   "rabaty": 14,
+   "prosby": 0,
+   "wymiany": 0,
+   "rozdzial": 2
+  }
+ },
+ "samouczek / co 120s / 8h": {
+  "ms": {
+   "stopień 2": 2.0,
+   "rozdział 1 odebrany": 18.0,
+   "8 rabat": 18.0,
+   "stopień 3": 32.0,
+   "stopień 4": 64.0,
+   "10 rabat": 64.0,
+   "rozdział 2 odebrany": 66.0,
+   "stopień 5": 80.0,
+   "stopień 6": 98.0,
+   "420 monet (tunel foliowy)": 178.0,
+   "stopień 8": 192.0,
+   "stopień 9": 240.0,
+   "stopień 10": 290.0,
+   "12 rabat": 290.0,
+   "900 monet (Łąka sąsiadki)": 352.0,
+   "stopień 12": 386.0,
+   "stopień 13": 450.0,
+   "14 rabat": 450.0
+  },
+  "koniec": {
+   "monety": 1296,
+   "pkt": 1673,
+   "stopien": 13,
+   "zbiory": 186,
+   "rabaty": 14,
+   "prosby": 0,
+   "wymiany": 0,
+   "rozdzial": 2
+  }
+ },
+ "sprytny / co 20s / 8h": {
+  "ms": {
+   "stopień 2": 12.3,
+   "stopień 3": 12.3,
+   "rozdział 1 odebrany": 12.3,
+   "8 rabat": 12.3,
+   "stopień 4": 30.3,
+   "rozdział 2 odebrany": 30.3,
+   "10 rabat": 30.3,
+   "420 monet (tunel foliowy)": 40.3,
+   "stopień 5": 50.3,
+   "stopień 6": 68.3,
+   "900 monet (Łąka sąsiadki)": 68.3,
+   "stopień 8": 128.3,
+   "stopień 9": 160.3,
+   "stopień 10": 208.3,
+   "12 rabat": 208.3,
+   "stopień 12": 290.3,
+   "stopień 13": 336.3,
+   "14 rabat": 336.3,
+   "stopień 15": 438.3
+  },
+  "koniec": {
+   "monety": 9759,
+   "pkt": 2333,
+   "stopien": 15,
+   "zbiory": 538,
+   "rabaty": 16,
+   "prosby": 0,
+   "wymiany": 0,
+   "rozdzial": 2
+  }
+ },
+ "stokrotki+halina / co 20s / 8h": {
+  "ms": {
+   "stopień 2": 0.7,
+   "8 rabat": 0.7,
+   "stopień 3": 15.3,
+   "rozdział 1 odebrany": 15.3,
+   "stopień 4": 16.0,
+   "10 rabat": 16.0,
+   "stopień 5": 30.7,
+   "stopień 6": 46.0,
+   "rozdział 2 odebrany": 46.7,
+   "420 monet (tunel foliowy)": 46.7,
+   "stopień 8": 76.7,
+   "stopień 9": 92.0,
+   "stopień 10": 108.0,
+   "12 rabat": 108.3,
+   "stopień 12": 154.0,
+   "900 monet (Łąka sąsiadki)": 154.0,
+   "stopień 13": 184.0,
+   "14 rabat": 184.3,
+   "stopień 15": 230.7
+  },
+  "koniec": {
+   "monety": 3125,
+   "pkt": 5190,
+   "stopien": 22,
+   "zbiory": 427,
+   "rabaty": 16,
+   "prosby": 111,
+   "wymiany": 591,
+   "rozdzial": 2
+  }
+ },
+ "samouczek / co 10800s / 72h": {
+  "ms": {
+   "stopień 2": 180.0,
+   "stopień 3": 180.0,
+   "rozdział 1 odebrany": 180.0,
+   "8 rabat": 180.0,
+   "stopień 4": 360.0,
+   "rozdział 2 odebrany": 360.0,
+   "10 rabat": 360.0,
+   "stopień 5": 540.0,
+   "stopień 6": 720.0,
+   "420 monet (tunel foliowy)": 720.0,
+   "stopień 8": 1260.0,
+   "900 monet (Łąka sąsiadki)": 1440.0,
+   "stopień 9": 1620.0,
+   "stopień 10": 1980.0,
+   "12 rabat": 2160.0,
+   "stopień 12": 2880.0,
+   "stopień 13": 3240.0,
+   "14 rabat": 3420.0,
+   "stopień 15": 4320.0
+  },
+  "koniec": {
+   "monety": 2833,
+   "pkt": 2163,
+   "stopien": 15,
+   "zbiory": 231,
+   "rabaty": 16,
+   "prosby": 0,
+   "wymiany": 0,
+   "rozdzial": 2
+  }
+ }
+}

@@ -55,3 +55,4 @@ Assets/Art/Mapa/UI/ui_atlas.png -filter binary
 Assets/Fonts/Baloo2-ExtraBold.ttf -filter binary
 Assets/Fonts/Nunito-Bold.ttf -filter binary
 Assets/Fonts/PlaypenSans-SemiBold.ttf -filter binary
+Docs/Evidence/Zestaw-2026-10-19/*.png -filter binary

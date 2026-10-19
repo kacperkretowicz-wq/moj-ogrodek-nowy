@@ -1,0 +1,74 @@
+[
+ {
+  "name": "tab-15-bez-liczby",
+  "w": 219,
+  "h": 238,
+  "opaque": 30627,
+  "holes_px": 13,
+  "largest": 13
+ },
+ {
+  "name": "tab-4-bez-liczby",
+  "w": 219,
+  "h": 253,
+  "opaque": 33410,
+  "holes_px": 1,
+  "largest": 1
+ },
+ {
+  "name": "tab-5-bez-liczby",
+  "w": 217,
+  "h": 244,
+  "opaque": 31637,
+  "holes_px": 17,
+  "largest": 13
+ },
+ {
+  "name": "tab-1-bez-liczby",
+  "w": 211,
+  "h": 252,
+  "opaque": 25146,
+  "holes_px": 145,
+  "largest": 143
+ },
+ {
+  "name": "tab-10-bez-liczby",
+  "w": 238,
+  "h": 259,
+  "opaque": 41271,
+  "holes_px": 4,
+  "largest": 1
+ },
+ {
+  "name": "tab-8-bez-liczby",
+  "w": 213,
+  "h": 248,
+  "opaque": 28564,
+  "holes_px": 15,
+  "largest": 8
+ },
+ {
+  "name": "tab-9-bez-liczby",
+  "w": 225,
+  "h": 295,
+  "opaque": 32487,
+  "holes_px": 9,
+  "largest": 7
+ },
+ {
+  "name": "tab-12-bez-liczby",
+  "w": 226,
+  "h": 313,
+  "opaque": 42443,
+  "holes_px": 0,
+  "largest": 0
+ },
+ {
+  "name": "tab-13-bez-liczby",
+  "w": 219,
+  "h": 253,
+  "opaque": 32183,
+  "holes_px": 0,
+  "largest": 0
+ }
+]
