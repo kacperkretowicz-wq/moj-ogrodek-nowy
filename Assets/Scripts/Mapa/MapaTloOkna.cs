@@ -90,12 +90,15 @@ namespace Ember.Mapa
                 rt.Create();
             }
             // Dwa kroki: kadr w 1/3 ekranu, potem zmniejszenie do 1/6 (uśrednienie pikseli zamiast schodków).
+            // Blit zostawia rt jako RenderTexture.active; bez przywrócenia Zwolnij (OnDisable) zwalniałby aktywną teksturę.
+            var aktywna = RenderTexture.active;
             var posredni = RenderTexture.GetTemporary(w * 2, h * 2, 16, RenderTextureFormat.ARGB32);
             posredni.filterMode = FilterMode.Bilinear;
             kamera.targetTexture = posredni;
             kamera.Render();
             kamera.targetTexture = cel;
             Graphics.Blit(posredni, rt);
+            RenderTexture.active = aktywna;
             RenderTexture.ReleaseTemporary(posredni);
             obraz.texture = rt;
             // Osłona leży w safe area, kadr obejmuje cały ekran: bierzemy z niego ten sam wycinek (ogród pod oknem
