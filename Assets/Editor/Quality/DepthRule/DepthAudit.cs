@@ -12,6 +12,20 @@ namespace Ember.Quality.DepthRule
     {
         const string OwnFolder = "Assets/Editor/Quality/DepthRule/";
 
+        // Wyjście generatorów (folder z "/" albo dokładny plik): ręczna edycja i tak znika przy
+        // przebudowie, a baseline po fileID nie nadąża za przebudową.
+        // W2: każda przebudowa (także w W2FarmGeneratorTests) nadaje wszystkim obiektom nowe fileID;
+        //     wartości liczy W2FarmGenerator z DepthRule, a jego kod nadal skanuje DepthCodeScanner.
+        // Mapa: scenę pisze Python (Tools/Mapa/unity.py), którego ten skaner nie czyta; order to wiersz
+        //     podstawy na zdjęciu (MapaObiekt.Kolejnosc), więc każdy obiekt ma niezerowy order, a dodanie
+        //     obiektu przenumerowuje dalsze fileID. Kolejności zapisanej w tej scenie nie sprawdza CI,
+        //     tylko narzędzia offline Tools/Mapa. Skrypty Assets/Scripts/Mapa nadal są skanowane.
+        static readonly string[] GeneratedYaml =
+        {
+            "Assets/Scenes/W2/",
+            "Assets/Scenes/Mapa/MapaOgrodu.unity"
+        };
+
         public static DepthAuditReport ScanProject(string projectRoot)
         {
             var root = RequireProjectRoot(projectRoot);
@@ -31,9 +45,11 @@ namespace Ember.Quality.DepthRule
                     path.EndsWith(".prefab", StringComparison.OrdinalIgnoreCase))
                 .OrderBy(path => path, StringComparer.Ordinal);
             foreach (var path in yamlFiles)
-                yaml.AddRange(DepthYamlScanner.Scan(
-                    RelativePath(root, path),
-                    File.ReadAllText(path)));
+            {
+                var relative = RelativePath(root, path);
+                if (ShouldSkipYaml(relative)) continue;
+                yaml.AddRange(DepthYamlScanner.Scan(relative, File.ReadAllText(path)));
+            }
 
             var orderedCode = code
                 .OrderBy(finding => finding.path, StringComparer.Ordinal)
@@ -126,6 +142,12 @@ namespace Ember.Quality.DepthRule
             var path = relativePath.Replace('\\', '/');
             return path.StartsWith(OwnFolder, StringComparison.Ordinal) ||
                    path.IndexOf("/Tests/", StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
+        static bool ShouldSkipYaml(string relativePath)
+        {
+            var path = relativePath.Replace('\\', '/');
+            return GeneratedYaml.Any(prefix => path.StartsWith(prefix, StringComparison.Ordinal));
         }
 
         static string RelativePath(string root, string path)

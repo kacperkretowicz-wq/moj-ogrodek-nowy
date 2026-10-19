@@ -76,13 +76,33 @@ Klasyfikacje kodu:
 Skaner nie ładuje scen. Czyta tekstowo:
 
 - `Assets/Scripts/**/*.cs` i `Assets/Editor/**/*.cs`;
-- wszystkie `*.unity` i `*.prefab` pod `Assets/`;
+- wszystkie `*.unity` i `*.prefab` pod `Assets/` poza wyjściem generatorów (niżej);
 - komponenty YAML `SpriteRenderer`, `SortingGroup`,
   `ParticleSystemRenderer`, `Canvas`, `MeshRenderer`, `LineRenderer`,
   `TrailRenderer` i `SkinnedMeshRenderer`.
 
 Pomija własny folder `DepthRule` oraz katalogi `Tests`. Komentarze i literały
 tekstowe C# nie tworzą fałszywych przypisań.
+
+Skan YAML pomija też wyjście generatorów (`GeneratedYaml` w `DepthAudit.cs`).
+Ręczna edycja tych plików i tak znika przy przebudowie, a baseline po `fileID`
+nie nadąża za przebudową:
+
+- folder `Assets/Scenes/W2/` — scenę i prefab `W2Farma` (oraz
+  `Generated/Session-*.unity`) pisze `W2FarmGenerator`: `DepthRule.ActorBaseOrder`
+  + ranga Y stóp, kontrola w CI: `W2LayoutValidator` i `W2FarmGeneratorTests`.
+  Każda przebudowa, także ta w `W2FarmGeneratorTests`, nadaje wszystkim obiektom
+  nowe `fileID`.
+- tylko plik `Assets/Scenes/Mapa/MapaOgrodu.unity` — pisze go Python
+  (`Tools/Mapa/unity.py`), którego skaner C# nie czyta. `sortingOrder` to wiersz
+  podstawy obiektu na zdjęciu (`MapaObiekt.Kolejnosc`), więc każdy obiekt ma
+  niezerowy order z założenia, a dodanie obiektu przenumerowuje dalsze `fileID`.
+  Kolejności zapisanej w tej scenie nie sprawdza żaden test CI; sprawdzają ją
+  tylko narzędzia offline (`podglad.py`, `qa_wyciecia.py`). Inne sceny w
+  `Assets/Scenes/Mapa/` są skanowane normalnie.
+
+Kod C# generatorów i skryptów mapy (`Assets/Editor/W2Farm`, `Assets/Scripts/Mapa`)
+nadal przechodzi przez skaner i baseline.
 
 ## Baseline i guard
 
