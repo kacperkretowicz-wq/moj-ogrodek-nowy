@@ -297,7 +297,7 @@ namespace Ember.Mapa
             // Przełącznik kadru: prawa krawędź, nad dolnym paskiem HUD ogrodu.
             przelacz = Przycisk("Przełącz kadr", safe, new Vector2(1, 0.5f), new Vector2(-24, 120), new Vector2(190, 110), "Mapa", out przelaczTekst);
             // Cel dotyku ≥ 48 dp także przy 16:9 (audyt proporcji 18.10: 110 px ≈ 42 dp), bez zmiany wyglądu.
-            StrefaDotyku((RectTransform)przelacz.transform, new Vector2(12, 22));
+            MapaStrefaDotyku.Dodaj((RectTransform)przelacz.transform);
             przelacz.onClick.AddListener(Przelacz);
 
             // Panel miejsca: pod górnymi kapsułami i dymkiem statusu HUD.

@@ -505,6 +505,94 @@ def ikona_doku(ai, x0, y0, x1, y1):
     alfa = alfa_od_tla(img, tlo, (22, 55))
     return kadr_alfy(do_kanwy(rgba(odmieszaj(img, alfa, tlo), alfa)))
 
+# Paczki nasion gry (oryginały T06 i pilot rzodkiewki) mają wpieczony kafel z ramką; R04 pokazuje torebkę bez
+# ramki na karcie. Wycinamy samą torebkę: wnętrze jej zamkniętego ciemnego obrysu (zalanie kremowego tła od
+# rogów wnętrza kafla), miękki brzeg wg ciemności obrysu. Rysunek torebki bez zmian.
+PACZKI = {
+    'daisy': 'Assets/ImportedEmber/seed-packet-daisy.png',
+    'lavender': 'Assets/ImportedEmber/seed-packet-lavender.png',
+    'pansy': 'Assets/ImportedEmber/seed-packet-pansy.png',
+    'rose': 'Assets/ImportedEmber/seed-packet-rose.png',
+    'sunflower': 'Assets/ImportedEmber/seed-packet-sunflower.png',
+    'tulip': 'Assets/ImportedEmber/seed-packet-tulip.png',
+    'radish': ('Assets/Art/UnityAiCandidates/RadishSeedPacketPilot.png', 0.18),   # grubsza rama kafla
+}
+
+
+def paczka_bez_ramki(sciezka, wnetrze_kafla=0.14):
+    src = cv2.imread(str(ROOT / sciezka), cv2.IMREAD_UNCHANGED)
+    if src is None:
+        raise SystemExit('brak paczki ' + sciezka)
+    h, w = src.shape[:2]
+    m = int(round(min(h, w) * wnetrze_kafla))
+    if src.shape[2] == 4 and src[m, m, 3] == 0 and src[h - m - 1, w - m - 1, 3] == 0:
+        # Wnętrze kafla już przezroczyste (pilot rzodkiewki): torebka = nieprzezroczysta część ze środkiem kafla
+        # (rama to osobny pierścień).
+        wyc = src.copy()
+        _, etyk = cv2.connectedComponents((wyc[..., 3] > 8).astype(np.uint8))
+        wyc[etyk != etyk[h // 2, w // 2], 3] = 0
+        wynik = kadr_alfy(wyc)
+        k = 144 / max(wynik.shape[:2])
+        return cv2.resize(wynik, None, fx=k, fy=k, interpolation=cv2.INTER_AREA) if k < 1 else wynik
+    if src.shape[2] == 4:
+        a = src[..., 3:4].astype(np.float32) / 255
+        src = (src[..., :3] * a + 255 * (1 - a)).astype(np.uint8)
+    h, w = src.shape[:2]
+    m = int(round(min(h, w) * wnetrze_kafla))
+    img = src[m:h - m, m:w - m].copy()
+    h, w = img.shape[:2]
+    v = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)[..., 2].astype(np.float32)
+    ciemny = cv2.morphologyEx((v < 120).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
+    zalew = ciemny.copy()
+    znacznik = np.zeros((h + 2, w + 2), np.uint8)
+    for y, x in ((0, 0), (0, w - 1), (h - 1, 0), (h - 1, w - 1)):
+        if zalew[y, x] == 0:
+            cv2.floodFill(zalew, znacznik, (x, y), 2)
+    wnetrze = zalew != 2
+    # tylko największa spójna część (bez okruchów obrysu kafla przy rogach)
+    n, etyk, st, _ = cv2.connectedComponentsWithStats(wnetrze.astype(np.uint8))
+    if n > 1:
+        wnetrze = etyk == 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))
+    poza = cv2.erode((~wnetrze).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)
+    tlo = np.median(img[poza], 0)
+    v_tlo = float(np.median(v[poza]))
+    pas = cv2.dilate(wnetrze.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool) & ~wnetrze
+    miekka = np.clip((v_tlo - v) / max(1.0, v_tlo - 95.0), 0, 1)
+    alfa = (np.where(wnetrze, 1.0, np.where(pas, miekka, 0.0)) * 255).astype(np.uint8)
+    wynik = kadr_alfy(rgba(odmieszaj(img, alfa, tlo), alfa))
+    # Na kartach torebka ma ~110–140 px kanwy; 144 px wystarcza i atlas zostaje 2048x1024.
+    k = 144 / max(wynik.shape[:2])
+    return cv2.resize(wynik, None, fx=k, fy=k, interpolation=cv2.INTER_AREA) if k < 1 else wynik
+
+
+def kolo_zebate(bok=128, k=4):
+    """Ikona ustawień. Wzorce R01/R04/R07 nie mają koła zębatego (w miejscu zegara R04 stoi teraz przycisk
+    Dźwięk/Wibracje), więc rysujemy je w stylu ikon wzorca: kontur #5c3d2e, ciepłe drewno z jaśniejszą górą,
+    kremowy środek; rysunek w 4x i zmniejszenie (gładki brzeg), bez cienia."""
+    n = bok * k
+    c = n / 2
+    yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
+    r, kat = np.hypot(xx - c, yy - c), np.arctan2(yy - c, xx - c)
+    zeby = 8
+    faza = (kat * zeby / (2 * np.pi)) % 1.0
+    zab = np.clip(1.0 - np.abs(faza - 0.5) * 2.6, 0, 1) > 0.18           # zęby z lekko ściętymi bokami
+    R_wew, R_zew, R_dziura = 0.33 * n, 0.43 * n, 0.15 * n
+    ksztalt = ((r <= R_wew) | ((r <= R_zew) & zab)) & (r > R_dziura)
+    kontur = 0.035 * n
+    d = cv2.distanceTransform(ksztalt.astype(np.uint8), cv2.DIST_L2, 5)
+    obrys = np.array([46, 61, 92], np.float32)
+    jasne, ciemne = np.array([132, 196, 236], np.float32), np.array([82, 138, 190], np.float32)
+    t = np.clip((yy - (c - R_zew)) / (2 * R_zew), 0, 1)[..., None]             # jaśniej u góry
+    kolor = jasne * (1 - t) + ciemne * t
+    pierscien = (r > R_dziura) & (r < R_dziura + 0.05 * n)
+    kolor[pierscien] = kolor[pierscien] * 0.85 + np.array([200, 225, 245], np.float32) * 0.15
+    img = np.where((d <= kontur)[..., None], obrys, kolor)
+    alfa = ksztalt.astype(np.float32)
+    img = cv2.resize(img, (bok, bok), interpolation=cv2.INTER_AREA)
+    alfa = cv2.resize(alfa, (bok, bok), interpolation=cv2.INTER_AREA)
+    return kadr_alfy(rgba(np.clip(img, 0, 255).astype(np.uint8), (alfa * 255).astype(np.uint8)))
+
+
 KRONIKA = 'UI/ui-notepad_2x-98e6fc1bea20.png'   # Inbox (T06): notatnik Kroniki, bez zmian rysunku
 ATLAS = OUT / 'ui_atlas.png'
 ODSTEP = 4                                       # px między elementami atlasu (krawędzie powielone)
@@ -593,6 +681,10 @@ def main():
         dodaj(nazwa, ikona_z_obrysem(ai3, *box, dziury=DZIURY.get(nazwa, ())), (0, 0, 0, 0), 'R04 panel 3: narzędzie z paska')
     dodaj('ikona_ogrod', ikona_z_obrysem(zrodlo_ai(R07, PANELE[2], R07_AI[2]), *DOMEK), (0, 0, 0, 0),
           'R07 panel 2: domek „Mój Ogród”')
+    for gatunek, sciezka in PACZKI.items():
+        sciezka, wnetrze = sciezka if isinstance(sciezka, tuple) else (sciezka, 0.14)
+        dodaj('paczka_' + gatunek, paczka_bez_ramki(sciezka, wnetrze), (0, 0, 0, 0), 'paczka nasion bez kafla i ramki: ' + sciezka)
+    dodaj('ikona_ustawienia', kolo_zebate(), (0, 0, 0, 0), 'ikona ustawień narysowana w stylu ikon wzorca (brak we wzorcach)')
     # R07: przyciski (zielony wzorca, niebieski i złoty w odcieniu obręczy kropli i monety R04)
     zielony, koniec = przycisk_r07(ai1)
     obr = (koniec, 0, koniec, 0)

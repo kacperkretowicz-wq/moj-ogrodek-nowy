@@ -25,6 +25,10 @@ namespace Ember.Mapa
 
             // Ikona podlewania gry (dymek nad rabatą, reakcja „Podlane”, panele): konewka z R04 panel 3.
             if (gra.Ui("ikona_konewka")) g.waterIcon = gra.Ui("ikona_konewka");
+            PaczkiBezRamki(g);
+            // Liczby w kapsułach doliczają się do nowej wartości (monety, Mądrość, Krople Rosy).
+            foreach (var licznik in new[] { g.coinsLabel, g.waterLabel, g.dewLabel })
+                if (licznik) Komponent<MapaLicznik>(licznik.gameObject);
 
             // Górny pasek: kapsuły z ikonami wzorca (osobne stare ikony ukryte), liczby na środku kapsuł.
             Kapsula(hud, "Monety · kapsuła", "kapsula_moneta", "coin");
@@ -36,6 +40,7 @@ namespace Ember.Mapa
                 var ikona = Znajdz(g.journal.basketButton.transform, "Ikona źródłowa")?.GetComponent<Image>();
                 Ikona(ikona, "ikona_plecak", 1.15f);
             }
+            UkladPaskaR04(g, hud);
 
             // Dolny dok: tło jak arkusz wzorca; ikony R04 (Sklep, Sąsiedzi), domek „Mój Ogród” z R07, notatnik Kroniki.
             var dok = Znajdz(hud, "Nawigacja z oryginalnymi ikonami");
@@ -49,6 +54,15 @@ namespace Ember.Mapa
                     var tlo = p.GetComponent<Graphic>();
                     if (tlo && tlo != dok.GetComponent<Graphic>()) { tlo.color = new Color(1, 1, 1, 0); zrobione.Add(tlo); }
                     Ikona(Znajdz(p, "Ikona źródłowa")?.GetComponent<Image>(), sprite, 1.3f);
+                }
+                // Decyzja właściciela 19.10: główny sklep = stragan. „Sklep” w doku otwiera stragan na zakładce Kup;
+                // stary arkusz „Sklep z nasionami” nie ma już wejścia (Dźwięk/Wibracje: kapsuła Ustawień w pasku).
+                var sklep = Znajdz(dok, "Sklep")?.GetComponent<Button>();
+                if (sklep)
+                {
+                    sklep.onClick = new Button.ButtonClickedEvent();   // także trwałe wywołania ze sceny T02
+                    sklep.onClick.AddListener(() => gra.OtworzStragan(GardenStall.FirstCustomer, false));
+                    Dziennik.Add("dok: Sklep -> stragan (Kup)");
                 }
             }
 
@@ -128,10 +142,97 @@ namespace Ember.Mapa
                 var wskaznik = Znajdz(c.transform, "Wskaznik");
                 if (wskaznik) Tlo(wskaznik.GetComponent<Graphic>(), "przycisk_zloty", false);
             }
+            // Cele dotyku HUD >= 48 dp także na wąskich ekranach (przezroczyste strefy, wygląd bez zmian).
+            int strefy = 0;
+            foreach (var b in hud.GetComponentsInChildren<Button>(true))
+                if (MapaStrefaDotyku.Dodaj((RectTransform)b.transform)) strefy++;
+            Dziennik.Add($"strefy dotyku HUD: {strefy}");
             Dziennik.Add($"podmienione grafiki: {Podmienione}");
         }
 
         // --- reguły ---
+
+        public MapaUstawienia Ustawienia { get; private set; }
+
+        // Kolejność paska jak R04: gwiazda (Mądrość), monety, kropla, a w miejscu zegara wzorca — Ustawienia
+        // (Dźwięk/Wibracje), na końcu plecak Koszyka. Każda kapsuła jedzie razem ze swoją liczbą i starą ikoną
+        // (rodzeństwo w jej dawnym zakresie x); liczba na środku części kapsuły na prawo od ikony.
+        void UkladPaskaR04(NativeGarden g, Transform hud)
+        {
+            var pasek = Znajdz(hud, "Waluty") as RectTransform;
+            var plecak = g.journal && g.journal.basketButton ? g.journal.basketButton.transform as RectTransform : null;
+            var gwiazda = Znajdz(pasek, "Mądrość · kapsuła") as RectTransform;
+            var monety = Znajdz(pasek, "Monety · kapsuła") as RectTransform;
+            var kropla = Znajdz(pasek, "Krople Rosy · kapsuła") as RectTransform;
+            if (!pasek || !gwiazda || !monety || !kropla || !plecak || plecak.parent != pasek) { Dziennik.Add("pasek R04: brak elementów"); return; }
+            float szer = pasek.rect.width, wys = gwiazda.sizeDelta.y, okragla = Mathf.Min(plecak.sizeDelta.x, wys) - 2f;
+            // Szerokości: gwiazda i monety ciaśniej niż dotąd, by zmieścić okrągłą kapsułę Ustawień.
+            var elementy = new (RectTransform rt, float w)[] { (gwiazda, 120f), (monety, 152f), (kropla, kropla.sizeDelta.x), (null, okragla), (plecak, okragla) };
+            float suma = 0f; foreach (var e in elementy) suma += e.w;
+            float odstep = Mathf.Max(4f, (szer - suma) / (elementy.Length - 1)), x = -szer * 0.5f;
+            var towarzysze = new Dictionary<RectTransform, List<RectTransform>>();
+            foreach (var e in elementy)
+            {
+                if (!e.rt || e.rt == plecak) continue;
+                var lista = new List<RectTransform>();
+                float x0 = e.rt.anchoredPosition.x - e.rt.sizeDelta.x * 0.5f, x1 = e.rt.anchoredPosition.x + e.rt.sizeDelta.x * 0.5f;
+                foreach (Transform s in pasek)
+                    if (s != e.rt && s is RectTransform srt && srt.anchorMin == e.rt.anchorMin && srt.anchoredPosition.x > x0 && srt.anchoredPosition.x < x1
+                        && System.Array.FindIndex(elementy, o => o.rt == srt) < 0)
+                        lista.Add(srt);
+                towarzysze[e.rt] = lista;
+            }
+            Vector2 miejsceUstawien = Vector2.zero;
+            foreach (var e in elementy)
+            {
+                float srodek = x + e.w * 0.5f;
+                x += e.w + odstep;
+                if (!e.rt) { miejsceUstawien = new Vector2(srodek, gwiazda.anchoredPosition.y); continue; }
+                float stary = e.rt.anchoredPosition.x, staraSzer = e.rt.sizeDelta.x;
+                e.rt.anchoredPosition = new Vector2(srodek, e.rt.anchoredPosition.y);
+                if (e.rt == plecak) { e.rt.sizeDelta = new Vector2(e.w, e.w); continue; }
+                e.rt.sizeDelta = new Vector2(e.w, e.rt.sizeDelta.y);
+                if (!towarzysze.TryGetValue(e.rt, out var lista)) continue;
+                float ikona = wys * 0.9f, cyfry = srodek - e.w * 0.5f + ikona + (e.w - ikona) * 0.5f;
+                foreach (var t in lista)
+                {
+                    bool liczba = t.GetComponent<Text>();
+                    t.anchoredPosition = new Vector2(liczba ? cyfry : srodek + (t.anchoredPosition.x - stary) * e.w / staraSzer, t.anchoredPosition.y);
+                    if (liczba) t.sizeDelta = new Vector2(Mathf.Min(t.sizeDelta.x, e.w - ikona - 6f), t.sizeDelta.y);
+                }
+            }
+            // Dzieci kapsuły (np. liczba Kropli Rosy) — wewnątrz kapsuły, bez zmian.
+            Ustawienia = Komponent<MapaUstawienia>(gameObject);
+            var warstwa = pasek.parent as RectTransform;
+            Ustawienia.Zbuduj(gra, pasek, miejsceUstawien, new Vector2(okragla, okragla), warstwa);
+            if (Ustawienia.Oslona) zrobione.Add(Ustawienia.Oslona);   // przyciemnienie, nie pigułka (Wszystkie)
+            Dziennik.Add($"pasek R04: gwiazda, monety, kropla, ustawienia, plecak (odstęp {odstep:F0})");
+        }
+
+        // Paczki nasion jak w R04: sama torebka, bez wpieczonego kafla z ramką (ui.py: paczka_<gatunek>).
+        // Katalog gatunków dostaje kopię w pamięci (asset w projekcie bez zmian), więc stragan, dymek „Posadź”
+        // i reakcje biorą nowe paczki; obrazy już zbudowanego HUD podmieniamy wg starego sprite'a.
+        public readonly Dictionary<Sprite, Sprite> Paczki = new Dictionary<Sprite, Sprite>();
+
+        void PaczkiBezRamki(NativeGarden g)
+        {
+            if (!g.speciesCatalog || g.speciesCatalog.entries == null) return;
+            var kopia = Instantiate(g.speciesCatalog);
+            kopia.name = g.speciesCatalog.name + " (mapa)";
+            foreach (var w in kopia.entries)
+            {
+                if (w?.rule == null || !w.seedPacket) continue;
+                var nowa = gra.Ui("paczka_" + w.rule.id);
+                if (!nowa) continue;
+                Paczki[w.seedPacket] = nowa;
+                w.seedPacket = nowa;
+            }
+            g.speciesCatalog = kopia;
+            int n = 0;
+            foreach (var img in g.hud.GetComponentsInChildren<Image>(true))
+                if (img.sprite && Paczki.TryGetValue(img.sprite, out var s)) { img.sprite = s; img.preserveAspect = true; n++; }
+            Dziennik.Add($"paczki bez ramki: {Paczki.Count} gatunków, {n} obrazów HUD");
+        }
 
         void Kapsula(Transform hud, string nazwa, string sprite, string staraIkona)
         {

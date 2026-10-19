@@ -1,0 +1,45 @@
+PASS MapaGra podłączyła NativeGarden ze sceny ogrodu
+skala 0,961, rabaty 6, monety 120, stopień 1
+PASS Wyglad R04/R01: zestaw UI podpiety, podmienione grafiki HUD i paneli: 353 (paczki bez ramki: 7 gatunków, 14 obrazów HUD; pasek R04: gwiazda, monety, kropla, ustawienia, plecak (odstęp 9); dok: Sklep -> stragan (Kup); niskie pola tekstu bez przycinania: 121; strefy dotyku HUD: 249; podmienione grafiki: 353)
+PASS 6 rabat NativeGarden podpiętych pod rabaty mapy
+PASS Kamera mapy jest kamerą gry
+PASS Bez awatara (konewka jako narzędzie dotyku)
+PASS rabata 0: ziemia z assetów gry (bed-soil-dry)
+PASS rabata 1: ziemia z assetów gry (bed-soil-ok)
+PASS rabata 2: ziemia z assetów gry (bed-soil-dry)
+PASS rabata 3: ziemia z assetów gry (bed-soil-ok)
+PASS rabata 4: ziemia z assetów gry (bed-soil-dry)
+PASS rabata 5: ziemia z assetów gry (bed-soil-ok)
+PASS Dok ma wejscie Sklep
+PASS Dok „Sklep” otwiera stragan na zakladce Kup (stary arkusz nasion wygaszony)
+PASS Pasek R04 ma kapsule Ustawien (kolo zebate)
+PASS Kapsula Ustawien otwiera okienko Dzwiek/Wibracje
+PASS Przelacznik Dzwiek zmienia i zapisuje tylko dzwiek
+PASS Przelacznik Wibracje zmienia haptyke
+PASS X/oslona zamyka okienko Ustawien
+PASS Proporcje 1080x2340: stragan (1 kart) - karty >= 52 dp, przyciski >= 48 dp, tekst >= 11 dp, arkusz nie zaslania straganu
+proporcje 1080x2340: przyciski 11, poza ekranem/safe 0, najmniejszy cel 58 dp (Przełącz kadr), tekstow 15, najmniejszy tekst 13,7 dp (Wybór gatunku w rabatce · opis: Zmień), mapa 9,41x20,39 w granicach: True
+PASS Proporcje 1080x2340: 11 aktywnych przyciskow w ekranie i w safe area
+PASS Proporcje 1080x2340: maksymalne oddalenie nie wychodzi poza pokryte tlo mapy
+PASS Proporcje 1080x2340: cele dotyku UI mapy (dymek, Mapa/Ogrod) maja >= 48 dp (58 dp)
+PASS Proporcje 1080x2340: kazdy aktywny cel dotyku ma >= 48 dp (najmniejszy 58 dp: Przełącz kadr)
+PASS Proporcje 1080x1920: stragan (1 kart) - karty >= 52 dp, przyciski >= 48 dp, tekst >= 11 dp, arkusz nie zaslania straganu
+proporcje 1080x1920: przyciski 11, poza ekranem/safe 0, najmniejszy cel 58 dp (Deszcz), tekstow 15, najmniejszy tekst 13,7 dp (Wybór gatunku w rabatce · opis: Zmień), mapa 9,41x16,73 w granicach: True
+PASS Proporcje 1080x1920: 11 aktywnych przyciskow w ekranie i w safe area
+PASS Proporcje 1080x1920: maksymalne oddalenie nie wychodzi poza pokryte tlo mapy
+PASS Proporcje 1080x1920: cele dotyku UI mapy (dymek, Mapa/Ogrod) maja >= 48 dp (58 dp)
+PASS Proporcje 1080x1920: kazdy aktywny cel dotyku ma >= 48 dp (najmniejszy 58 dp: Deszcz)
+PASS Proporcje 720x1600: stragan (1 kart) - karty >= 52 dp, przyciski >= 48 dp, tekst >= 11 dp, arkusz nie zaslania straganu
+proporcje 720x1600: przyciski 11, poza ekranem/safe 0, najmniejszy cel 51 dp (Sklep), tekstow 15, najmniejszy tekst 12,0 dp (Wybór gatunku w rabatce · opis: Zmień), mapa 9,41x20,91 w granicach: True
+PASS Proporcje 720x1600: 11 aktywnych przyciskow w ekranie i w safe area
+PASS Proporcje 720x1600: maksymalne oddalenie nie wychodzi poza pokryte tlo mapy
+PASS Proporcje 720x1600: cele dotyku UI mapy (dymek, Mapa/Ogrod) maja >= 48 dp (51 dp)
+PASS Proporcje 720x1600: kazdy aktywny cel dotyku ma >= 48 dp (najmniejszy 51 dp: Sklep)
+PASS Proporcje 1080x2340-safe: stragan (1 kart) - karty >= 52 dp, przyciski >= 48 dp, tekst >= 11 dp, arkusz nie zaslania straganu
+proporcje 1080x2340-safe: przyciski 11, poza ekranem/safe 0, najmniejszy cel 58 dp (Sklep), tekstow 15, najmniejszy tekst 13,7 dp (Wybór gatunku w rabatce · opis: Zmień), mapa 9,41x20,39 w granicach: True
+PASS Proporcje 1080x2340-safe: 11 aktywnych przyciskow w ekranie i w safe area
+PASS Proporcje 1080x2340-safe: maksymalne oddalenie nie wychodzi poza pokryte tlo mapy
+PASS Proporcje 1080x2340-safe: cele dotyku UI mapy (dymek, Mapa/Ogrod) maja >= 48 dp (58 dp)
+PASS Proporcje 1080x2340-safe: kazdy aktywny cel dotyku ma >= 48 dp (najmniejszy 58 dp: Sklep)
+Czas scenariusza: 20,04 s
+WYNIK: PASS

@@ -1,0 +1,4 @@
+1080x2340: przyciski 11, poza ekranem/safe 0, najmniejszy cel 57 dp (Dymek), tekstow 16, najmniejszy tekst 13,7 dp (Wilgotność: Wilgotność 24%  ·  Sucha ziemia · podlej), mapa 9,41x20,39 w granicach: True
+1080x1920: przyciski 11, poza ekranem/safe 0, najmniejszy cel 57 dp (Dymek), tekstow 16, najmniejszy tekst 13,7 dp (Wilgotność: Wilgotność 24%  ·  Sucha ziemia · podlej), mapa 9,41x16,73 w granicach: True
+720x1600: przyciski 11, poza ekranem/safe 0, najmniejszy cel 51 dp (Dymek), tekstow 16, najmniejszy tekst 12,0 dp (Wilgotność: Wilgotność 24%  ·  Sucha ziemia · podlej), mapa 9,41x20,91 w granicach: True
+1080x2340-safe: przyciski 11, poza ekranem/safe 0, najmniejszy cel 58 dp (), tekstow 16, najmniejszy tekst 13,7 dp (Wilgotność: Wilgotność 24%  ·  Sucha ziemia · podlej), mapa 9,41x20,39 w granicach: True

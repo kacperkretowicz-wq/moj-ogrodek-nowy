@@ -78,6 +78,9 @@ TextureImporter:
       213: 9217511960652185522
     second: tunel-foliowy
   - first:
+      213: 4521812239385095138
+    second: rabata-8
+  - first:
       213: 951589925770357280
     second: plot-15c
   - first:
@@ -96,17 +99,32 @@ TextureImporter:
       213: 8191663016505081307
     second: plot-1a
   - first:
+      213: -235004740116367104
+    second: drzewo-lisciaste-314
+  - first:
+      213: -5288989907523523356
+    second: drzewo-lisciaste-317
+  - first:
       213: -5791778976495427962
     second: drzewo-lisciaste-319
   - first:
+      213: 5971083832252317361
+    second: drzewo-lisciaste-321
+  - first:
       213: -6742855119221891333
     second: drzewo-lisciaste-323
+  - first:
+      213: -1689174682423523458
+    second: drzewo-lisciaste-326
   - first:
       213: 1867407254557099918
     second: krzew-kwitnacy-015
   - first:
       213: 580620140099194380
     second: drzewo-lisciaste-328
+  - first:
+      213: 5469410740270026131
+    second: drzewo-lisciaste-330
   - first:
       213: 7357818388072635667
     second: drzewo-lisciaste-331
@@ -825,12 +843,12 @@ TextureImporter:
       name: drogowskaz-sw
       rect:
         serializedVersion: 2
-        x: 3843
-        y: 2880
-        width: 161
-        height: 175
+        x: 3582
+        y: 2874
+        width: 163
+        height: 179
       alignment: 9
-      pivot: {x: 0.458882, y: 0}
+      pivot: {x: 0.453252, y: 0.011173}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -848,7 +866,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1138
-        y: 3293
+        y: 3292
         width: 219
         height: 238
       alignment: 9
@@ -869,7 +887,7 @@ TextureImporter:
       name: tab-4
       rect:
         serializedVersion: 2
-        x: 3763
+        x: 3774
         y: 3839
         width: 219
         height: 253
@@ -892,7 +910,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 913
-        y: 3287
+        y: 3286
         width: 217
         height: 244
       alignment: 9
@@ -914,7 +932,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 4
-        y: 3279
+        y: 3278
         width: 211
         height: 252
       alignment: 9
@@ -935,12 +953,12 @@ TextureImporter:
       name: drogowskaz-e
       rect:
         serializedVersion: 2
-        x: 3497
-        y: 3078
-        width: 176
-        height: 193
+        x: 3341
+        y: 3076
+        width: 180
+        height: 194
       alignment: 9
-      pivot: {x: 0.550284, y: 0.010363}
+      pivot: {x: 0.549167, y: 0.010309}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -957,12 +975,12 @@ TextureImporter:
       name: tab-wkrotce
       rect:
         serializedVersion: 2
-        x: 1239
-        y: 3771
+        x: 1243
+        y: 3768
         width: 298
-        height: 321
+        height: 324
       alignment: 9
-      pivot: {x: 0.45057, y: 0.003115}
+      pivot: {x: 0.45057, y: 0.009259}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -979,7 +997,7 @@ TextureImporter:
       name: tab-10
       rect:
         serializedVersion: 2
-        x: 3517
+        x: 3528
         y: 3833
         width: 238
         height: 259
@@ -1002,7 +1020,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 445
-        y: 3283
+        y: 3282
         width: 213
         height: 248
       alignment: 9
@@ -1023,7 +1041,7 @@ TextureImporter:
       name: tab-9
       rect:
         serializedVersion: 2
-        x: 2043
+        x: 2049
         y: 3797
         width: 225
         height: 295
@@ -1045,12 +1063,12 @@ TextureImporter:
       name: drogowskaz-nw
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2686
+        x: 716
+        y: 2677
         width: 157
-        height: 174
+        height: 176
       alignment: 9
-      pivot: {x: 0.490255, y: 0.005747}
+      pivot: {x: 0.490255, y: 0.017045}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1067,7 +1085,7 @@ TextureImporter:
       name: tab-12
       rect:
         serializedVersion: 2
-        x: 1545
+        x: 1549
         y: 3779
         width: 226
         height: 313
@@ -1089,12 +1107,12 @@ TextureImporter:
       name: rabata-16
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2362
-        width: 242
-        height: 146
+        x: 303
+        y: 2347
+        width: 246
+        height: 150
       alignment: 9
-      pivot: {x: 0.552314, y: 0.006849}
+      pivot: {x: 0.551463, y: 0.02}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1111,12 +1129,12 @@ TextureImporter:
       name: donice-15b
       rect:
         serializedVersion: 2
-        x: 3699
-        y: 2530
-        width: 118
+        x: 686
+        y: 2349
+        width: 120
         height: 148
       alignment: 9
-      pivot: {x: 0.686356, y: 0.013514}
+      pivot: {x: 0.68325, y: 0.013514}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1133,8 +1151,8 @@ TextureImporter:
       name: kamien-s
       rect:
         serializedVersion: 2
-        x: 2329
-        y: 2877
+        x: 3753
+        y: 2875
         width: 235
         height: 178
       alignment: 9
@@ -1155,12 +1173,12 @@ TextureImporter:
       name: rabata-15
       rect:
         serializedVersion: 2
-        x: 2542
-        y: 2371
-        width: 239
-        height: 137
+        x: 2411
+        y: 2356
+        width: 243
+        height: 141
       alignment: 9
-      pivot: {x: 0.51205, y: 0.007299}
+      pivot: {x: 0.511852, y: 0.021277}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1178,11 +1196,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 4
-        y: 3539
+        y: 3538
         width: 613
-        height: 553
+        height: 554
       alignment: 9
-      pivot: {x: 0.682594, y: 0.003617}
+      pivot: {x: 0.682594, y: 0.005415}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1199,12 +1217,12 @@ TextureImporter:
       name: donice-15a
       rect:
         serializedVersion: 2
-        x: 2993
-        y: 2122
-        width: 148
-        height: 94
+        x: 4
+        y: 1969
+        width: 150
+        height: 95
       alignment: 9
-      pivot: {x: 0.807095, y: 0.021277}
+      pivot: {x: 0.803, y: 0.031579}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1221,12 +1239,12 @@ TextureImporter:
       name: kamienie-sw
       rect:
         serializedVersion: 2
-        x: 436
-        y: 2227
+        x: 1737
+        y: 2209
         width: 190
-        height: 127
+        height: 128
       alignment: 9
-      pivot: {x: 0.518, y: 0.015748}
+      pivot: {x: 0.518, y: 0.023438}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1243,12 +1261,12 @@ TextureImporter:
       name: kamien-sw2
       rect:
         serializedVersion: 2
-        x: 2699
-        y: 2039
-        width: 84
-        height: 56
+        x: 3680
+        y: 2004
+        width: 87
+        height: 60
       alignment: 9
-      pivot: {x: 0.677619, y: 0.017857}
+      pivot: {x: 0.677241, y: 0.05}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1265,12 +1283,12 @@ TextureImporter:
       name: rabata-9
       rect:
         serializedVersion: 2
-        x: 2897
-        y: 2879
-        width: 329
-        height: 176
+        x: 2690
+        y: 2873
+        width: 333
+        height: 180
       alignment: 9
-      pivot: {x: 0.601581, y: 0.005682}
+      pivot: {x: 0.60036, y: 0.016667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1287,12 +1305,12 @@ TextureImporter:
       name: rabata-10
       rect:
         serializedVersion: 2
-        x: 3378
-        y: 3319
-        width: 335
-        height: 212
+        x: 3274
+        y: 3314
+        width: 339
+        height: 216
       alignment: 9
-      pivot: {x: 0.594925, y: 0.004717}
+      pivot: {x: 0.593805, y: 0.013889}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1309,8 +1327,8 @@ TextureImporter:
       name: lodka
       rect:
         serializedVersion: 2
-        x: 1035
-        y: 2521
+        x: 2068
+        y: 2512
         width: 244
         height: 157
       alignment: 9
@@ -1331,12 +1349,12 @@ TextureImporter:
       name: wiadro
       rect:
         serializedVersion: 2
-        x: 4063
-        y: 2616
-        width: 21
-        height: 62
+        x: 3649
+        y: 1998
+        width: 23
+        height: 66
       alignment: 9
-      pivot: {x: 0.370952, y: 0.016129}
+      pivot: {x: 0.338696, y: 0.045455}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1354,11 +1372,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 625
-        y: 3734
-        width: 468
-        height: 358
+        y: 3733
+        width: 471
+        height: 359
       alignment: 9
-      pivot: {x: 0.56485, y: 0.005587}
+      pivot: {x: 0.563376, y: 0.008357}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1372,15 +1390,37 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
+      name: rabata-8
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 3066
+        width: 318
+        height: 204
+      alignment: 9
+      pivot: {x: 0.371981, y: 0.014706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee7127277225307d6470d4407ca0ee5c
+      internalID: 4521812239385095138
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
       name: plot-15c
       rect:
         serializedVersion: 2
-        x: 875
-        y: 2519
-        width: 152
-        height: 159
+        x: 748
+        y: 2508
+        width: 154
+        height: 161
       alignment: 9
-      pivot: {x: 0.164013, y: 0.012579}
+      pivot: {x: 0.17487, y: 0.012422}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1397,12 +1437,12 @@ TextureImporter:
       name: plot-15a
       rect:
         serializedVersion: 2
-        x: 2448
-        y: 3807
+        x: 2455
+        y: 3805
         width: 160
-        height: 285
+        height: 287
       alignment: 9
-      pivot: {x: 0.631437, y: -0.007018}
+      pivot: {x: 0.631437, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1419,8 +1459,8 @@ TextureImporter:
       name: plot-15b
       rect:
         serializedVersion: 2
-        x: 971
-        y: 3069
+        x: 1781
+        y: 3068
         width: 268
         height: 202
       alignment: 9
@@ -1441,12 +1481,12 @@ TextureImporter:
       name: plot-4a
       rect:
         serializedVersion: 2
-        x: 2823
-        y: 3830
-        width: 309
-        height: 262
+        x: 2830
+        y: 3828
+        width: 311
+        height: 264
       alignment: 9
-      pivot: {x: 0.091003, y: -0.003817}
+      pivot: {x: 0.096849, y: 0.003788}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1463,12 +1503,12 @@ TextureImporter:
       name: pomost
       rect:
         serializedVersion: 2
-        x: 976
-        y: 2870
-        width: 278
-        height: 185
+        x: 411
+        y: 2864
+        width: 282
+        height: 189
       alignment: 9
-      pivot: {x: 0.561511, y: 0.005405}
+      pivot: {x: 0.560638, y: 0.015873}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1485,12 +1525,12 @@ TextureImporter:
       name: plot-1a
       rect:
         serializedVersion: 2
-        x: 1977
-        y: 3306
-        width: 279
-        height: 225
+        x: 1979
+        y: 3303
+        width: 281
+        height: 227
       alignment: 9
-      pivot: {x: 0.9119, y: 0.004444}
+      pivot: {x: 0.905409, y: 0.013216}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1504,15 +1544,59 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
+      name: drzewo-lisciaste-314
+      rect:
+        serializedVersion: 2
+        x: 1985
+        y: 2871
+        width: 159
+        height: 182
+      alignment: 9
+      pivot: {x: 0.127358, y: 0.010989}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2943b030a5d9c33f1c5a84178f887c49
+      internalID: -235004740116367104
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drzewo-lisciaste-317
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 2511
+        width: 212
+        height: 158
+      alignment: 9
+      pivot: {x: 0.335189, y: 0.018987}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8bcff11fc7b7f2b4960b58ff85f55e4
+      internalID: -5288989907523523356
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
       name: drzewo-lisciaste-319
       rect:
         serializedVersion: 2
-        x: 2432
-        y: 2371
-        width: 102
-        height: 137
+        x: 2842
+        y: 2358
+        width: 104
+        height: 139
       alignment: 9
-      pivot: {x: 0.430196, y: 0.014599}
+      pivot: {x: 0.421923, y: 0.014388}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1526,15 +1610,37 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
+      name: drzewo-lisciaste-321
+      rect:
+        serializedVersion: 2
+        x: 3612
+        y: 2359
+        width: 94
+        height: 138
+      alignment: 9
+      pivot: {x: 0.784362, y: 0.021739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53239e91937895187547854add15d485
+      internalID: 5971083832252317361
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
       name: drzewo-lisciaste-323
       rect:
         serializedVersion: 2
-        x: 1577
-        y: 2231
+        x: 2272
+        y: 2212
         width: 214
-        height: 123
+        height: 125
       alignment: 9
-      pivot: {x: 0.977477, y: -0.260163}
+      pivot: {x: 0.977477, y: -0.24}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1548,15 +1654,37 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
+      name: drzewo-lisciaste-326
+      rect:
+        serializedVersion: 2
+        x: 859
+        y: 1973
+        width: 98
+        height: 91
+      alignment: 9
+      pivot: {x: 0.54449, y: 0.010989}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9ba186fa66bf5229003c2476154fef9
+      internalID: -1689174682423523458
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
       name: krzew-kwitnacy-015
       rect:
         serializedVersion: 2
-        x: 1076
-        y: 2017
-        width: 142
-        height: 78
+        x: 2253
+        y: 1984
+        width: 144
+        height: 80
       alignment: 9
-      pivot: {x: 0.35338, y: 0.025641}
+      pivot: {x: 0.355417, y: 0.025}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1573,12 +1701,12 @@ TextureImporter:
       name: drzewo-lisciaste-328
       rect:
         serializedVersion: 2
-        x: 232
-        y: 2869
-        width: 191
-        height: 186
+        x: 701
+        y: 2864
+        width: 193
+        height: 189
       alignment: 9
-      pivot: {x: 0.401414, y: 0.010753}
+      pivot: {x: 0.397254, y: 0.015873}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1592,15 +1720,37 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
+      name: drzewo-lisciaste-330
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 1922
+        width: 35
+        height: 39
+      alignment: 9
+      pivot: {x: 0.595429, y: 0.076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7f95d0857ca8fda665b0d5bbe649090
+      internalID: 5469410740270026131
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
       name: drzewo-lisciaste-331
       rect:
         serializedVersion: 2
-        x: 3149
-        y: 2123
-        width: 106
-        height: 93
+        x: 3916
+        y: 2097
+        width: 107
+        height: 95
       alignment: 9
-      pivot: {x: 0.152453, y: -0.021505}
+      pivot: {x: 0.160374, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1617,8 +1767,8 @@ TextureImporter:
       name: drzewo-iglaste-112
       rect:
         serializedVersion: 2
-        x: 4
-        y: 3063
+        x: 215
+        y: 3062
         width: 128
         height: 208
       alignment: 9
@@ -1639,12 +1789,12 @@ TextureImporter:
       name: drzewo-lisciaste-332
       rect:
         serializedVersion: 2
-        x: 2067
-        y: 2021
-        width: 75
-        height: 74
+        x: 4013
+        y: 2419
+        width: 78
+        height: 78
       alignment: 9
-      pivot: {x: 0.886667, y: 0.013514}
+      pivot: {x: 0.865385, y: 0.038462}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1661,8 +1811,8 @@ TextureImporter:
       name: krzew-kwitnacy-016
       rect:
         serializedVersion: 2
-        x: 1820
-        y: 2116
+        x: 2839
+        y: 2092
         width: 139
         height: 100
       alignment: 9
@@ -1683,12 +1833,12 @@ TextureImporter:
       name: drzewo-lisciaste-333
       rect:
         serializedVersion: 2
-        x: 3153
-        y: 2059
-        width: 30
-        height: 36
+        x: 281
+        y: 1923
+        width: 32
+        height: 38
       alignment: 9
-      pivot: {x: 0.583333, y: 0.027778}
+      pivot: {x: 0.609375, y: 0.078947}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1705,12 +1855,12 @@ TextureImporter:
       name: krzew-kwitnacy-017
       rect:
         serializedVersion: 2
-        x: 183
-        y: 2518
-        width: 222
+        x: 1043
+        y: 2509
+        width: 224
         height: 160
       alignment: 9
-      pivot: {x: 0.649234, y: 0.0125}
+      pivot: {x: 0.652366, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1727,12 +1877,12 @@ TextureImporter:
       name: drzewo-lisciaste-334
       rect:
         serializedVersion: 2
-        x: 1538
-        y: 2113
-        width: 128
-        height: 103
+        x: 2263
+        y: 2085
+        width: 132
+        height: 107
       alignment: 9
-      pivot: {x: 0.514531, y: 0}
+      pivot: {x: 0.514091, y: 0.018692}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1749,12 +1899,12 @@ TextureImporter:
       name: trzcina-016
       rect:
         serializedVersion: 2
-        x: 3938
-        y: 2533
-        width: 117
-        height: 145
+        x: 1134
+        y: 2351
+        width: 118
+        height: 146
       alignment: 9
-      pivot: {x: 0.083419, y: 0.013793}
+      pivot: {x: 0.091186, y: 0.013699}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1771,12 +1921,12 @@ TextureImporter:
       name: drzewo-lisciaste-335
       rect:
         serializedVersion: 2
-        x: 305
-        y: 2009
-        width: 131
-        height: 86
+        x: 1055
+        y: 1974
+        width: 135
+        height: 90
       alignment: 9
-      pivot: {x: 0.614733, y: -0.023256}
+      pivot: {x: 0.611333, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1793,12 +1943,12 @@ TextureImporter:
       name: drzewo-lisciaste-336
       rect:
         serializedVersion: 2
-        x: 3403
-        y: 2068
-        width: 45
-        height: 27
+        x: 587
+        y: 1932
+        width: 48
+        height: 29
       alignment: 9
-      pivot: {x: 0.509556, y: 0.037037}
+      pivot: {x: 0.519375, y: 0.103448}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1815,12 +1965,12 @@ TextureImporter:
       name: drzewo-lisciaste-337
       rect:
         serializedVersion: 2
-        x: 169
-        y: 2687
-        width: 239
-        height: 173
+        x: 4
+        y: 2677
+        width: 243
+        height: 176
       alignment: 9
-      pivot: {x: 0.892887, y: -0.138728}
+      pivot: {x: 0.88642, y: -0.125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1837,12 +1987,12 @@ TextureImporter:
       name: drzewo-lisciaste-338
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2103
-        width: 234
-        height: 113
+        x: 731
+        y: 2075
+        width: 238
+        height: 117
       alignment: 9
-      pivot: {x: 0.570342, y: 0.00885}
+      pivot: {x: 0.56916, y: 0.025641}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1859,12 +2009,12 @@ TextureImporter:
       name: drzewo-iglaste-113
       rect:
         serializedVersion: 2
-        x: 3971
-        y: 3082
-        width: 104
-        height: 189
+        x: 296
+        y: 2862
+        width: 107
+        height: 191
       alignment: 9
-      pivot: {x: 0.203462, y: 0.010582}
+      pivot: {x: 0.216449, y: 0.010471}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1881,12 +2031,12 @@ TextureImporter:
       name: drzewo-iglaste-114
       rect:
         serializedVersion: 2
-        x: 3317
+        x: 3326
         y: 3833
-        width: 192
+        width: 194
         height: 259
       alignment: 9
-      pivot: {x: 0.581615, y: 0.007722}
+      pivot: {x: 0.585928, y: 0.007722}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1903,12 +2053,12 @@ TextureImporter:
       name: drzewo-iglaste-115
       rect:
         serializedVersion: 2
-        x: 2694
-        y: 2234
+        x: 3556
+        y: 2215
         width: 118
-        height: 120
+        height: 122
       alignment: 9
-      pivot: {x: 0.283136, y: 0.016667}
+      pivot: {x: 0.283136, y: 0.016393}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1925,12 +2075,12 @@ TextureImporter:
       name: drzewo-lisciaste-339
       rect:
         serializedVersion: 2
-        x: 795
-        y: 2228
+        x: 1554
+        y: 2209
         width: 175
-        height: 126
+        height: 128
       alignment: 9
-      pivot: {x: 0.277657, y: 0.015873}
+      pivot: {x: 0.277657, y: 0.015625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1947,12 +2097,12 @@ TextureImporter:
       name: drzewo-iglaste-116
       rect:
         serializedVersion: 2
-        x: 1708
-        y: 3070
-        width: 210
-        height: 201
+        x: 1299
+        y: 3067
+        width: 212
+        height: 203
       alignment: 9
-      pivot: {x: 0.570238, y: 0.00995}
+      pivot: {x: 0.564858, y: 0.009852}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1970,11 +2120,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 543
-        y: 3066
-        width: 168
+        y: 3065
+        width: 170
         height: 205
       alignment: 9
-      pivot: {x: 0.55494, y: 0.009756}
+      pivot: {x: 0.548412, y: 0.009756}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -1991,12 +2141,12 @@ TextureImporter:
       name: drzewo-iglaste-118
       rect:
         serializedVersion: 2
-        x: 409
-        y: 2365
+        x: 929
+        y: 2350
         width: 197
-        height: 143
+        height: 147
       alignment: 9
-      pivot: {x: 0.896751, y: 0.006993}
+      pivot: {x: 0.896751, y: 0.020408}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -2013,12 +2163,12 @@ TextureImporter:
       name: drzewo-lisciaste-340
       rect:
         serializedVersion: 2
-        x: 1127
-        y: 2230
-        width: 91
-        height: 124
+        x: 2494
+        y: 2212
+        width: 92
+        height: 125
       alignment: 9
-      pivot: {x: 0.755824, y: 0.016129}
+      pivot: {x: 0.747609, y: 0.024}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -2035,12 +2185,12 @@ TextureImporter:
       name: drzewo-lisciaste-341
       rect:
         serializedVersion: 2
-        x: 1695
-        y: 2692
-        width: 114
-        height: 168
+        x: 1683
+        y: 2682
+        width: 116
+        height: 171
       alignment: 9
-      pivot: {x: 0.477456, y: 0.011905}
+      pivot: {x: 0.486466, y: 0.017544}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -2057,12 +2207,12 @@ TextureImporter:
       name: drzewo-lisciaste-342
       rect:
         serializedVersion: 2
-        x: 982
-        y: 2014
-        width: 86
-        height: 81
+        x: 2155
+        y: 1981
+        width: 90
+        height: 83
       alignment: 9
-      pivot: {x: 0.587209, y: 0.024691}
+      pivot: {x: 0.583333, y: 0.024096}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -2079,7 +2229,7 @@ TextureImporter:
       name: drzewo-lisciaste-343
       rect:
         serializedVersion: 2
-        x: 3990
+        x: 4001
         y: 3917
         width: 89
         height: 175
@@ -2102,7 +2252,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 666
-        y: 3284
+        y: 3283
         width: 239
         height: 247
       alignment: 9
@@ -2123,12 +2273,12 @@ TextureImporter:
       name: drzewo-lisciaste-345
       rect:
         serializedVersion: 2
-        x: 3473
-        y: 2125
-        width: 204
-        height: 91
+        x: 261
+        y: 1971
+        width: 207
+        height: 93
       alignment: 9
-      pivot: {x: 0.87701, y: 0.021978}
+      pivot: {x: 0.86913, y: 0.021505}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -2145,8 +2295,8 @@ TextureImporter:
       name: drzewo-iglaste-119
       rect:
         serializedVersion: 2
-        x: 1065
-        y: 2691
+        x: 2042
+        y: 2684
         width: 268
         height: 169
       alignment: 9
@@ -2167,12 +2317,12 @@ TextureImporter:
       name: drzewo-iglaste-120
       rect:
         serializedVersion: 2
-        x: 2276
-        y: 3804
-        width: 164
-        height: 288
+        x: 2282
+        y: 3802
+        width: 165
+        height: 290
       alignment: 9
-      pivot: {x: 0.134634, y: 0.003472}
+      pivot: {x: 0.133818, y: 0.010345}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -2189,12 +2339,12 @@ TextureImporter:
       name: drzewo-lisciaste-346
       rect:
         serializedVersion: 2
-        x: 2890
-        y: 2045
-        width: 117
-        height: 50
+        x: 3901
+        y: 2010
+        width: 119
+        height: 54
       alignment: 9
-      pivot: {x: 0.559145, y: 0.02}
+      pivot: {x: 0.549748, y: 0.055556}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -2211,12 +2361,12 @@ TextureImporter:
       name: drzewo-lisciaste-347
       rect:
         serializedVersion: 2
-        x: 1375
-        y: 2369
-        width: 218
-        height: 139
+        x: 2181
+        y: 2356
+        width: 222
+        height: 141
       alignment: 9
-      pivot: {x: 0.91656, y: -0.007194}
+      pivot: {x: 0.909054, y: 0.007092}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -2233,12 +2383,12 @@ TextureImporter:
       name: trzcina-018
       rect:
         serializedVersion: 2
-        x: 1165
-        y: 2368
+        x: 1860
+        y: 2355
         width: 202
-        height: 140
+        height: 142
       alignment: 9
-      pivot: {x: 0.672723, y: 0}
+      pivot: {x: 0.672723, y: 0.014085}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -2255,12 +2405,12 @@ TextureImporter:
       name: drzewo-iglaste-121
       rect:
         serializedVersion: 2
-        x: 3113
-        y: 2373
-        width: 108
-        height: 135
+        x: 3714
+        y: 2360
+        width: 111
+        height: 137
       alignment: 9
-      pivot: {x: 0.302037, y: 0.014815}
+      pivot: {x: 0.311892, y: 0.014599}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -2277,12 +2427,12 @@ TextureImporter:
       name: drzewo-lisciaste-348
       rect:
         serializedVersion: 2
-        x: 3351
-        y: 2529
+        x: 3766
+        y: 2516
         width: 211
-        height: 149
+        height: 153
       alignment: 9
-      pivot: {x: 0.674739, y: 0.006711}
+      pivot: {x: 0.674739, y: 0.019608}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -2299,12 +2449,12 @@ TextureImporter:
       name: drzewo-lisciaste-349
       rect:
         serializedVersion: 2
-        x: 2294
-        y: 2119
-        width: 126
-        height: 97
+        x: 2986
+        y: 2092
+        width: 128
+        height: 100
       alignment: 9
-      pivot: {x: 0.47754, y: 0}
+      pivot: {x: 0.470078, y: 0.01}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -2321,12 +2471,12 @@ TextureImporter:
       name: drzewo-iglaste-122
       rect:
         serializedVersion: 2
-        x: 413
-        y: 2518
-        width: 97
-        height: 160
+        x: 3992
+        y: 2691
+        width: 99
+        height: 162
       alignment: 9
-      pivot: {x: 0.279794, y: 0.0125}
+      pivot: {x: 0.284242, y: 0.012346}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -2343,7 +2493,7 @@ TextureImporter:
       name: drzewo-iglaste-123
       rect:
         serializedVersion: 2
-        x: 3140
+        x: 3149
         y: 3830
         width: 169
         height: 262
@@ -2365,8 +2515,8 @@ TextureImporter:
       name: drzewo-lisciaste-350
       rect:
         serializedVersion: 2
-        x: 1767
-        y: 3299
+        x: 1769
+        y: 3298
         width: 202
         height: 232
       alignment: 9
@@ -2387,12 +2537,12 @@ TextureImporter:
       name: drzewo-lisciaste-351
       rect:
         serializedVersion: 2
-        x: 1601
-        y: 2369
-        width: 141
+        x: 2954
+        y: 2358
+        width: 143
         height: 139
       alignment: 9
-      pivot: {x: 0.373333, y: 0.014388}
+      pivot: {x: 0.368112, y: 0.014388}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -2409,12 +2559,12 @@ TextureImporter:
       name: drzewo-lisciaste-352
       rect:
         serializedVersion: 2
-        x: 509
-        y: 2106
-        width: 236
-        height: 110
+        x: 1148
+        y: 2078
+        width: 240
+        height: 114
       alignment: 9
-      pivot: {x: 1.055636, y: -0.454545}
+      pivot: {x: 1.046375, y: -0.421053}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -2431,12 +2581,12 @@ TextureImporter:
       name: drzewo-lisciaste-353
       rect:
         serializedVersion: 2
-        x: 3208
-        y: 2528
-        width: 135
-        height: 150
+        x: 4
+        y: 2345
+        width: 137
+        height: 152
       alignment: 9
-      pivot: {x: 0.658074, y: 0.013333}
+      pivot: {x: 0.663066, y: 0.013158}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -2453,12 +2603,12 @@ TextureImporter:
       name: drzewo-lisciaste-354
       rect:
         serializedVersion: 2
-        x: 254
-        y: 2363
-        width: 147
+        x: 1260
+        y: 2352
+        width: 149
         height: 145
       alignment: 9
-      pivot: {x: 0.458844, y: 0.013793}
+      pivot: {x: 0.466107, y: 0.013793}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -2475,12 +2625,12 @@ TextureImporter:
       name: drzewo-lisciaste-355
       rect:
         serializedVersion: 2
-        x: 3110
-        y: 2696
-        width: 243
-        height: 164
+        x: 2781
+        y: 2685
+        width: 245
+        height: 168
       alignment: 9
-      pivot: {x: 0.777366, y: 0.006098}
+      pivot: {x: 0.77102, y: 0.017857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -2497,8 +2647,8 @@ TextureImporter:
       name: drzewo-lisciaste-356
       rect:
         serializedVersion: 2
-        x: 753
-        y: 2107
+        x: 1862
+        y: 2083
         width: 133
         height: 109
       alignment: 9
@@ -2519,12 +2669,12 @@ TextureImporter:
       name: drzewo-lisciaste-357
       rect:
         serializedVersion: 2
-        x: 2669
-        y: 3077
-        width: 202
-        height: 194
+        x: 3003
+        y: 3074
+        width: 204
+        height: 196
       alignment: 9
-      pivot: {x: 0.90302, y: -0.185567}
+      pivot: {x: 0.903971, y: -0.173469}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -2541,12 +2691,12 @@ TextureImporter:
       name: krzew-kwitnacy-018
       rect:
         serializedVersion: 2
-        x: 4048
-        y: 2455
-        width: 35
-        height: 53
+        x: 3854
+        y: 2007
+        width: 39
+        height: 57
       alignment: 9
-      pivot: {x: 0.439143, y: 0.018868}
+      pivot: {x: 0.445385, y: 0.052632}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -2563,8 +2713,8 @@ TextureImporter:
       name: drzewo-iglaste-124
       rect:
         serializedVersion: 2
-        x: 614
-        y: 2366
+        x: 2070
+        y: 2355
         width: 103
         height: 142
       alignment: 9
@@ -2585,12 +2735,12 @@ TextureImporter:
       name: drzewo-lisciaste-358
       rect:
         serializedVersion: 2
-        x: 3553
-        y: 2238
+        x: 232
+        y: 2074
         width: 145
-        height: 116
+        height: 118
       alignment: 9
-      pivot: {x: 0.177862, y: 0}
+      pivot: {x: 0.177862, y: 0.016949}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -2607,12 +2757,12 @@ TextureImporter:
       name: drzewo-lisciaste-359
       rect:
         serializedVersion: 2
-        x: 3015
-        y: 2048
-        width: 87
-        height: 47
+        x: 50
+        y: 1910
+        width: 90
+        height: 51
       alignment: 9
-      pivot: {x: 0.41023, y: -0.361702}
+      pivot: {x: 0.407667, y: -0.294118}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -2629,8 +2779,8 @@ TextureImporter:
       name: drzewo-iglaste-125
       rect:
         serializedVersion: 2
-        x: 1995
-        y: 2524
+        x: 2812
+        y: 2515
         width: 175
         height: 154
       alignment: 9
@@ -2651,12 +2801,12 @@ TextureImporter:
       name: drzewo-lisciaste-360
       rect:
         serializedVersion: 2
-        x: 4058
-        y: 2173
-        width: 33
-        height: 43
+        x: 148
+        y: 1916
+        width: 35
+        height: 45
       alignment: 9
-      pivot: {x: 1.054242, y: 0.023256}
+      pivot: {x: 0.994, y: 0.066667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -2673,12 +2823,12 @@ TextureImporter:
       name: drzewo-lisciaste-361
       rect:
         serializedVersion: 2
-        x: 2683
-        y: 2695
-        width: 290
-        height: 165
+        x: 3034
+        y: 2686
+        width: 294
+        height: 167
       alignment: 9
-      pivot: {x: 0.776828, y: 0.006061}
+      pivot: {x: 0.773061, y: 0.017964}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -2695,12 +2845,12 @@ TextureImporter:
       name: drzewo-lisciaste-362
       rect:
         serializedVersion: 2
-        x: 2264
-        y: 3306
-        width: 247
-        height: 225
+        x: 2268
+        y: 3303
+        width: 249
+        height: 227
       alignment: 9
-      pivot: {x: 0.187854, y: 0.008889}
+      pivot: {x: 0.186345, y: 0.008811}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -2717,12 +2867,12 @@ TextureImporter:
       name: krzew-kwitnacy-019
       rect:
         serializedVersion: 2
-        x: 1799
-        y: 2231
-        width: 141
-        height: 123
+        x: 2594
+        y: 2212
+        width: 143
+        height: 125
       alignment: 9
-      pivot: {x: 0.225035, y: 0.01626}
+      pivot: {x: 0.221888, y: 0.016}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -2739,8 +2889,8 @@ TextureImporter:
       name: drzewo-lisciaste-364
       rect:
         serializedVersion: 2
-        x: 1967
-        y: 2116
+        x: 3122
+        y: 2092
         width: 205
         height: 100
       alignment: 9
@@ -2761,12 +2911,12 @@ TextureImporter:
       name: drzewo-lisciaste-365
       rect:
         serializedVersion: 2
-        x: 2820
-        y: 2235
-        width: 153
-        height: 119
+        x: 3296
+        y: 2214
+        width: 155
+        height: 123
       alignment: 9
-      pivot: {x: 0.518954, y: 0.008403}
+      pivot: {x: 0.512258, y: 0.02439}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -2783,8 +2933,8 @@ TextureImporter:
       name: drzewo-iglaste-126
       rect:
         serializedVersion: 2
-        x: 2178
-        y: 2524
+        x: 2995
+        y: 2515
         width: 94
         height: 154
       alignment: 9
@@ -2805,12 +2955,12 @@ TextureImporter:
       name: drzewo-iglaste-127
       rect:
         serializedVersion: 2
-        x: 1926
-        y: 3070
-        width: 252
-        height: 201
+        x: 1519
+        y: 3067
+        width: 254
+        height: 203
       alignment: 9
-      pivot: {x: 0.498651, y: 0.00995}
+      pivot: {x: 0.494724, y: 0.009852}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -2827,12 +2977,12 @@ TextureImporter:
       name: drzewo-lisciaste-366
       rect:
         serializedVersion: 2
-        x: 1750
-        y: 2369
+        x: 2662
+        y: 2357
         width: 172
-        height: 139
+        height: 140
       alignment: 9
-      pivot: {x: 0.707035, y: 0.014388}
+      pivot: {x: 0.707035, y: 0.014286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -2849,8 +2999,8 @@ TextureImporter:
       name: drzewo-lisciaste-367
       rect:
         serializedVersion: 2
-        x: 2428
-        y: 2119
+        x: 3449
+        y: 2095
         width: 151
         height: 97
       alignment: 9
@@ -2871,12 +3021,12 @@ TextureImporter:
       name: drzewo-lisciaste-368
       rect:
         serializedVersion: 2
-        x: 2791
-        y: 2044
-        width: 45
-        height: 51
+        x: 4028
+        y: 2010
+        width: 47
+        height: 54
       alignment: 9
-      pivot: {x: 0.344222, y: 0.039216}
+      pivot: {x: 0.372128, y: 0.055556}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -2893,12 +3043,12 @@ TextureImporter:
       name: drzewo-lisciaste-369
       rect:
         serializedVersion: 2
-        x: 3681
-        y: 3080
-        width: 282
-        height: 191
+        x: 4
+        y: 2861
+        width: 284
+        height: 192
       alignment: 9
-      pivot: {x: 0.353475, y: 0}
+      pivot: {x: 0.350986, y: 0.005208}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -2915,12 +3065,12 @@ TextureImporter:
       name: drzewo-lisciaste-370
       rect:
         serializedVersion: 2
-        x: 4054
-        y: 2786
-        width: 33
-        height: 74
+        x: 4031
+        y: 2114
+        width: 36
+        height: 78
       alignment: 9
-      pivot: {x: 0.469697, y: 0.013514}
+      pivot: {x: 0.458333, y: 0.038462}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -2937,12 +3087,12 @@ TextureImporter:
       name: drzewo-iglaste-128
       rect:
         serializedVersion: 2
-        x: 332
-        y: 3064
+        x: 4
+        y: 3061
         width: 203
-        height: 207
+        height: 209
       alignment: 9
-      pivot: {x: 0.059261, y: 0.004831}
+      pivot: {x: 0.059261, y: 0.014354}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -2959,8 +3109,8 @@ TextureImporter:
       name: drzewo-lisciaste-371
       rect:
         serializedVersion: 2
-        x: 1287
-        y: 2521
+        x: 2320
+        y: 2512
         width: 142
         height: 157
       alignment: 9
@@ -2981,12 +3131,12 @@ TextureImporter:
       name: drzewo-lisciaste-372
       rect:
         serializedVersion: 2
-        x: 1226
-        y: 2017
+        x: 2405
+        y: 1984
         width: 122
-        height: 78
+        height: 80
       alignment: 9
-      pivot: {x: 0.692705, y: 0.025641}
+      pivot: {x: 0.692705, y: 0.025}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -3003,12 +3153,12 @@ TextureImporter:
       name: drzewo-lisciaste-373
       rect:
         serializedVersion: 2
-        x: 2372
-        y: 3073
+        x: 2706
+        y: 3069
         width: 289
-        height: 198
+        height: 201
       alignment: 9
-      pivot: {x: 0.76346, y: 0.010101}
+      pivot: {x: 0.76346, y: 0.014925}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -3025,12 +3175,12 @@ TextureImporter:
       name: krzew-kwitnacy-020
       rect:
         serializedVersion: 2
-        x: 2981
-        y: 2236
-        width: 156
+        x: 385
+        y: 2074
+        width: 158
         height: 118
       alignment: 9
-      pivot: {x: 0.171603, y: 0.016949}
+      pivot: {x: 0.182089, y: 0.016949}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -3047,8 +3197,8 @@ TextureImporter:
       name: drzewo-iglaste-129
       rect:
         serializedVersion: 2
-        x: 518
-        y: 2518
+        x: 1275
+        y: 2509
         width: 130
         height: 160
       alignment: 9
@@ -3069,12 +3219,12 @@ TextureImporter:
       name: drzewo-iglaste-130
       rect:
         serializedVersion: 2
-        x: 2981
-        y: 2695
+        x: 3336
+        y: 2686
         width: 121
-        height: 165
+        height: 167
       alignment: 9
-      pivot: {x: 0.520579, y: 0.012121}
+      pivot: {x: 0.520579, y: 0.011976}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -3091,12 +3241,12 @@ TextureImporter:
       name: drzewo-iglaste-131
       rect:
         serializedVersion: 2
-        x: 2280
-        y: 2524
-        width: 198
+        x: 3097
+        y: 2515
+        width: 200
         height: 154
       alignment: 9
-      pivot: {x: 0.359949, y: 0.012987}
+      pivot: {x: 0.35635, y: 0.012987}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -3113,8 +3263,8 @@ TextureImporter:
       name: drzewo-iglaste-132
       rect:
         serializedVersion: 2
-        x: 3234
-        y: 2880
+        x: 881
+        y: 2678
         width: 199
         height: 175
       alignment: 9
@@ -3135,12 +3285,12 @@ TextureImporter:
       name: drzewo-iglaste-133
       rect:
         serializedVersion: 2
-        x: 322
-        y: 2225
+        x: 760
+        y: 2206
         width: 106
-        height: 129
+        height: 131
       alignment: 9
-      pivot: {x: 0.519245, y: 0.015504}
+      pivot: {x: 0.519245, y: 0.015267}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -3157,12 +3307,12 @@ TextureImporter:
       name: drzewo-iglaste-134
       rect:
         serializedVersion: 2
-        x: 2675
-        y: 3308
-        width: 133
+        x: 2907
+        y: 3307
+        width: 134
         height: 223
       alignment: 9
-      pivot: {x: 0.753308, y: 0.008969}
+      pivot: {x: 0.747687, y: 0.008969}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -3179,12 +3329,12 @@ TextureImporter:
       name: drzewo-lisciaste-374
       rect:
         serializedVersion: 2
-        x: 1562
-        y: 2875
-        width: 229
-        height: 180
+        x: 2152
+        y: 2871
+        width: 230
+        height: 182
       alignment: 9
-      pivot: {x: 0.239825, y: 0.005556}
+      pivot: {x: 0.238783, y: 0.016484}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -3202,7 +3352,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 223
-        y: 3281
+        y: 3280
         width: 214
         height: 250
       alignment: 9
@@ -3223,8 +3373,8 @@ TextureImporter:
       name: drzewo-lisciaste-376
       rect:
         serializedVersion: 2
-        x: 1226
-        y: 2230
+        x: 2902
+        y: 2213
         width: 169
         height: 124
       alignment: 9
@@ -3245,12 +3395,12 @@ TextureImporter:
       name: drzewo-lisciaste-377
       rect:
         serializedVersion: 2
-        x: 725
-        y: 2366
-        width: 204
-        height: 142
+        x: 1417
+        y: 2353
+        width: 206
+        height: 144
       alignment: 9
-      pivot: {x: 1.001716, y: -0.042254}
+      pivot: {x: 0.99199, y: -0.041667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -3267,12 +3417,12 @@ TextureImporter:
       name: drzewo-lisciaste-378
       rect:
         serializedVersion: 2
-        x: 416
-        y: 2688
-        width: 222
-        height: 172
+        x: 255
+        y: 2677
+        width: 225
+        height: 176
       alignment: 9
-      pivot: {x: 0.657207, y: 0}
+      pivot: {x: 0.657333, y: 0.011364}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -3289,8 +3439,8 @@ TextureImporter:
       name: drzewo-iglaste-135
       rect:
         serializedVersion: 2
-        x: 2816
-        y: 3308
+        x: 3049
+        y: 3307
         width: 217
         height: 223
       alignment: 9
@@ -3311,12 +3461,12 @@ TextureImporter:
       name: drzewo-lisciaste-379
       rect:
         serializedVersion: 2
-        x: 2621
-        y: 2037
-        width: 70
-        height: 58
+        x: 3775
+        y: 2004
+        width: 71
+        height: 60
       alignment: 9
-      pivot: {x: 0.316571, y: 0.034483}
+      pivot: {x: 0.326197, y: 0.033333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -3333,8 +3483,8 @@ TextureImporter:
       name: drzewo-lisciaste-380
       rect:
         serializedVersion: 2
-        x: 648
-        y: 2010
+        x: 1981
+        y: 1979
         width: 166
         height: 85
       alignment: 9
@@ -3355,12 +3505,12 @@ TextureImporter:
       name: drzewo-lisciaste-381
       rect:
         serializedVersion: 2
-        x: 1437
-        y: 2521
+        x: 1852
+        y: 2511
         width: 208
-        height: 157
+        height: 158
       alignment: 9
-      pivot: {x: 0.872837, y: 0.012739}
+      pivot: {x: 0.872837, y: 0.012658}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -3377,12 +3527,12 @@ TextureImporter:
       name: drzewo-lisciaste-382
       rect:
         serializedVersion: 2
-        x: 3366
-        y: 2066
-        width: 29
-        height: 29
+        x: 456
+        y: 1928
+        width: 33
+        height: 33
       alignment: 9
-      pivot: {x: 0.448276, y: 0.034483}
+      pivot: {x: 0.454545, y: 0.090909}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -3399,8 +3549,8 @@ TextureImporter:
       name: drzewo-iglaste-136
       rect:
         serializedVersion: 2
-        x: 140
-        y: 3063
+        x: 351
+        y: 3062
         width: 184
         height: 208
       alignment: 9
@@ -3421,12 +3571,12 @@ TextureImporter:
       name: drzewo-iglaste-137
       rect:
         serializedVersion: 2
-        x: 1356
-        y: 2017
-        width: 66
-        height: 78
+        x: 4023
+        y: 3190
+        width: 68
+        height: 80
       alignment: 9
-      pivot: {x: 0.499848, y: 0.025641}
+      pivot: {x: 0.485147, y: 0.025}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -3443,12 +3593,12 @@ TextureImporter:
       name: drzewo-lisciaste-383
       rect:
         serializedVersion: 2
-        x: 2789
-        y: 2372
+        x: 3833
+        y: 2360
         width: 172
-        height: 136
+        height: 137
       alignment: 9
-      pivot: {x: 0.400581, y: 0.014706}
+      pivot: {x: 0.400581, y: 0.014599}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -3465,12 +3615,12 @@ TextureImporter:
       name: drzewo-iglaste-138
       rect:
         serializedVersion: 2
-        x: 1365
-        y: 3296
+        x: 1624
+        y: 3294
         width: 137
-        height: 235
+        height: 236
       alignment: 9
-      pivot: {x: 0.480146, y: 0.008511}
+      pivot: {x: 0.480146, y: 0.012712}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -3487,12 +3637,12 @@ TextureImporter:
       name: drzewo-lisciaste-384
       rect:
         serializedVersion: 2
-        x: 431
-        y: 2869
+        x: 902
+        y: 2865
         width: 205
-        height: 186
+        height: 188
       alignment: 9
-      pivot: {x: 0.467073, y: 0.005376}
+      pivot: {x: 0.467073, y: 0.015957}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -3509,8 +3659,8 @@ TextureImporter:
       name: drzewo-iglaste-139
       rect:
         serializedVersion: 2
-        x: 719
-        y: 3066
+        x: 721
+        y: 3065
         width: 244
         height: 205
       alignment: 9
@@ -3531,12 +3681,12 @@ TextureImporter:
       name: drzewo-lisciaste-385
       rect:
         serializedVersion: 2
-        x: 3041
-        y: 3309
+        x: 2681
+        y: 3306
         width: 218
-        height: 222
+        height: 224
       alignment: 9
-      pivot: {x: 0.082018, y: 0.009009}
+      pivot: {x: 0.082018, y: 0.008929}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -3553,12 +3703,12 @@ TextureImporter:
       name: drzewo-lisciaste-386
       rect:
         serializedVersion: 2
-        x: 1510
-        y: 3298
-        width: 249
-        height: 233
+        x: 1365
+        y: 3293
+        width: 251
+        height: 237
       alignment: 9
-      pivot: {x: 0.481486, y: 0.004292}
+      pivot: {x: 0.485618, y: 0.012658}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -3575,12 +3725,12 @@ TextureImporter:
       name: drzewo-lisciaste-387
       rect:
         serializedVersion: 2
-        x: 2616
-        y: 3825
+        x: 2623
+        y: 3823
         width: 199
-        height: 267
+        height: 269
       alignment: 9
-      pivot: {x: 0.584874, y: 0.007491}
+      pivot: {x: 0.584874, y: 0.007435}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -3597,12 +3747,12 @@ TextureImporter:
       name: drzewo-iglaste-140
       rect:
         serializedVersion: 2
-        x: 644
-        y: 2869
+        x: 1115
+        y: 2865
         width: 160
-        height: 186
+        height: 188
       alignment: 9
-      pivot: {x: 0.170375, y: 0.005376}
+      pivot: {x: 0.170375, y: 0.015957}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -3619,8 +3769,8 @@ TextureImporter:
       name: drzewo-lisciaste-388
       rect:
         serializedVersion: 2
-        x: 3944
-        y: 2128
+        x: 1298
+        y: 1976
         width: 106
         height: 88
       alignment: 9
@@ -3641,8 +3791,8 @@ TextureImporter:
       name: drzewo-lisciaste-389
       rect:
         serializedVersion: 2
-        x: 3570
-        y: 2530
+        x: 557
+        y: 2349
         width: 121
         height: 148
       alignment: 9
@@ -3663,8 +3813,8 @@ TextureImporter:
       name: drzewo-lisciaste-390
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2868
+        x: 1449
+        y: 2866
         width: 220
         height: 187
       alignment: 9
@@ -3685,12 +3835,12 @@ TextureImporter:
       name: drzewo-lisciaste-391
       rect:
         serializedVersion: 2
-        x: 2943
-        y: 2527
-        width: 145
-        height: 151
+        x: 149
+        y: 2345
+        width: 146
+        height: 152
       alignment: 9
-      pivot: {x: 0.309655, y: -0.006623}
+      pivot: {x: 0.307534, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -3707,12 +3857,12 @@ TextureImporter:
       name: drzewo-lisciaste-392
       rect:
         serializedVersion: 2
-        x: 2186
-        y: 3071
+        x: 2057
+        y: 3068
         width: 178
-        height: 200
+        height: 202
       alignment: 9
-      pivot: {x: 0.600787, y: 0}
+      pivot: {x: 0.600787, y: 0.009901}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -3729,8 +3879,8 @@ TextureImporter:
       name: drzewo-iglaste-141
       rect:
         serializedVersion: 2
-        x: 3565
-        y: 2697
+        x: 390
+        y: 2506
         width: 160
         height: 163
       alignment: 9
@@ -3751,12 +3901,12 @@ TextureImporter:
       name: drzewo-iglaste-142
       rect:
         serializedVersion: 2
-        x: 2519
-        y: 3306
+        x: 2525
+        y: 3303
         width: 148
-        height: 225
+        height: 227
       alignment: 9
-      pivot: {x: 0.182162, y: 0.008889}
+      pivot: {x: 0.182162, y: 0.008811}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -3773,12 +3923,12 @@ TextureImporter:
       name: drzewo-lisciaste-393
       rect:
         serializedVersion: 2
-        x: 1948
-        y: 2231
-        width: 147
-        height: 123
+        x: 2745
+        y: 2212
+        width: 149
+        height: 125
       alignment: 9
-      pivot: {x: 0.17483, y: 0.01626}
+      pivot: {x: 0.172483, y: 0.016}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -3795,8 +3945,8 @@ TextureImporter:
       name: drzewo-lisciaste-394
       rect:
         serializedVersion: 2
-        x: 3191
-        y: 2061
+        x: 423
+        y: 1927
         width: 25
         height: 34
       alignment: 9
@@ -3817,12 +3967,12 @@ TextureImporter:
       name: drzewo-lisciaste-395
       rect:
         serializedVersion: 2
-        x: 1779
-        y: 3791
-        width: 256
-        height: 301
+        x: 1783
+        y: 3789
+        width: 258
+        height: 303
       alignment: 9
-      pivot: {x: 0.106523, y: -0.003322}
+      pivot: {x: 0.105698, y: 0.0033}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -3839,12 +3989,12 @@ TextureImporter:
       name: drzewo-lisciaste-396
       rect:
         serializedVersion: 2
-        x: 3321
-        y: 2065
-        width: 37
-        height: 30
+        x: 497
+        y: 1929
+        width: 38
+        height: 32
       alignment: 9
-      pivot: {x: 0.482973, y: 0.033333}
+      pivot: {x: 0.496579, y: 0.09375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -3861,8 +4011,8 @@ TextureImporter:
       name: drzewo-lisciaste-397
       rect:
         serializedVersion: 2
-        x: 2894
-        y: 2122
+        x: 162
+        y: 1970
         width: 91
         height: 94
       alignment: 9
@@ -3883,8 +4033,8 @@ TextureImporter:
       name: drzewo-iglaste-143
       rect:
         serializedVersion: 2
-        x: 1247
-        y: 3069
+        x: 2243
+        y: 3068
         width: 118
         height: 202
       alignment: 9
@@ -3905,8 +4055,8 @@ TextureImporter:
       name: drzewo-lisciaste-398
       rect:
         serializedVersion: 2
-        x: 3096
-        y: 2527
+        x: 3985
+        y: 2518
         width: 104
         height: 151
       alignment: 9
@@ -3927,12 +4077,12 @@ TextureImporter:
       name: drzewo-lisciaste-399
       rect:
         serializedVersion: 2
-        x: 2587
-        y: 2119
-        width: 155
+        x: 3608
+        y: 2095
+        width: 156
         height: 97
       alignment: 9
-      pivot: {x: 0.900194, y: -0.474227}
+      pivot: {x: 0.900833, y: -0.474227}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -3949,12 +4099,12 @@ TextureImporter:
       name: drzewo-lisciaste-400
       rect:
         serializedVersion: 2
-        x: 3838
-        y: 2378
-        width: 202
+        x: 874
+        y: 2207
+        width: 203
         height: 130
       alignment: 9
-      pivot: {x: 0.362772, y: 0.015385}
+      pivot: {x: 0.365911, y: 0.015385}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -3971,12 +4121,12 @@ TextureImporter:
       name: drzewo-lisciaste-401
       rect:
         serializedVersion: 2
-        x: 3224
-        y: 2062
-        width: 51
-        height: 33
+        x: 362
+        y: 1926
+        width: 53
+        height: 35
       alignment: 9
-      pivot: {x: 0.646078, y: 0.030303}
+      pivot: {x: 0.659434, y: 0.085714}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -3993,12 +4143,12 @@ TextureImporter:
       name: drzewo-lisciaste-402
       rect:
         serializedVersion: 2
-        x: 2844
-        y: 2044
+        x: 4
+        y: 1908
         width: 38
-        height: 51
+        height: 53
       alignment: 9
-      pivot: {x: 0.492632, y: -0.392157}
+      pivot: {x: 0.492632, y: -0.339623}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4015,12 +4165,12 @@ TextureImporter:
       name: drzewo-lisciaste-403
       rect:
         serializedVersion: 2
-        x: 634
-        y: 2227
-        width: 153
+        x: 1935
+        y: 2210
+        width: 155
         height: 127
       alignment: 9
-      pivot: {x: 0.341307, y: 0.015748}
+      pivot: {x: 0.336903, y: 0.015748}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4037,12 +4187,12 @@ TextureImporter:
       name: drzewo-lisciaste-404
       rect:
         serializedVersion: 2
-        x: 3283
-        y: 2063
-        width: 30
-        height: 32
+        x: 321
+        y: 1925
+        width: 33
+        height: 36
       alignment: 9
-      pivot: {x: 0.540667, y: 0.03125}
+      pivot: {x: 0.521818, y: 0.083333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4059,12 +4209,12 @@ TextureImporter:
       name: drzewo-lisciaste-405
       rect:
         serializedVersion: 2
-        x: 978
-        y: 2228
-        width: 141
-        height: 126
+        x: 1403
+        y: 2208
+        width: 143
+        height: 129
       alignment: 9
-      pivot: {x: 0.841135, y: -0.087302}
+      pivot: {x: 0.843357, y: -0.069767}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4081,8 +4231,8 @@ TextureImporter:
       name: drzewo-iglaste-144
       rect:
         serializedVersion: 2
-        x: 3733
-        y: 2697
+        x: 558
+        y: 2506
         width: 182
         height: 163
       alignment: 9
@@ -4103,12 +4253,12 @@ TextureImporter:
       name: drzewo-lisciaste-406
       rect:
         serializedVersion: 2
-        x: 3820
-        y: 2239
+        x: 977
+        y: 2076
         width: 163
-        height: 115
+        height: 116
       alignment: 9
-      pivot: {x: 0.375583, y: 0.017391}
+      pivot: {x: 0.375583, y: 0.025862}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4125,12 +4275,12 @@ TextureImporter:
       name: drzewo-lisciaste-407
       rect:
         serializedVersion: 2
-        x: 2707
-        y: 2526
-        width: 228
-        height: 152
+        x: 3305
+        y: 2515
+        width: 230
+        height: 154
       alignment: 9
-      pivot: {x: 0.637851, y: 0}
+      pivot: {x: 0.632304, y: 0.012987}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4147,12 +4297,12 @@ TextureImporter:
       name: drzewo-iglaste-145
       rect:
         serializedVersion: 2
-        x: 2486
-        y: 2524
-        width: 213
+        x: 3543
+        y: 2515
+        width: 215
         height: 154
       alignment: 9
-      pivot: {x: 0.723897, y: 0.012987}
+      pivot: {x: 0.717163, y: 0.012987}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4169,12 +4319,12 @@ TextureImporter:
       name: drzewo-lisciaste-408
       rect:
         serializedVersion: 2
-        x: 2318
-        y: 2233
-        width: 86
-        height: 121
+        x: 3459
+        y: 2214
+        width: 89
+        height: 123
       alignment: 9
-      pivot: {x: 0.046512, y: 0}
+      pivot: {x: 0.067416, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4191,8 +4341,8 @@ TextureImporter:
       name: drzewo-lisciaste-409
       rect:
         serializedVersion: 2
-        x: 3685
-        y: 2125
+        x: 965
+        y: 1973
         width: 82
         height: 91
       alignment: 9
@@ -4213,12 +4363,12 @@ TextureImporter:
       name: drzewo-lisciaste-410
       rect:
         serializedVersion: 2
-        x: 4002
-        y: 3373
+        x: 3996
+        y: 2893
         width: 89
-        height: 158
+        height: 160
       alignment: 9
-      pivot: {x: 0.192135, y: 0}
+      pivot: {x: 0.192135, y: 0.0125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4235,8 +4385,8 @@ TextureImporter:
       name: drzewo-iglaste-146
       rect:
         serializedVersion: 2
-        x: 1373
-        y: 3069
+        x: 2369
+        y: 3068
         width: 154
         height: 202
       alignment: 9
@@ -4257,8 +4407,8 @@ TextureImporter:
       name: drzewo-lisciaste-411
       rect:
         serializedVersion: 2
-        x: 1767
-        y: 2019
+        x: 3045
+        y: 1988
         width: 190
         height: 76
       alignment: 9
@@ -4279,12 +4429,12 @@ TextureImporter:
       name: drzewo-lisciaste-412
       rect:
         serializedVersion: 2
-        x: 894
-        y: 2107
+        x: 1661
+        y: 2082
         width: 193
-        height: 109
+        height: 110
       alignment: 9
-      pivot: {x: 0.512591, y: 0.018349}
+      pivot: {x: 0.512591, y: 0.027273}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4301,12 +4451,12 @@ TextureImporter:
       name: drzewo-lisciaste-413
       rect:
         serializedVersion: 2
-        x: 3507
-        y: 2069
-        width: 33
-        height: 26
+        x: 543
+        y: 1931
+        width: 36
+        height: 30
       alignment: 9
-      pivot: {x: 0.484848, y: 0.038462}
+      pivot: {x: 0.5, y: 0.1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4323,12 +4473,12 @@ TextureImporter:
       name: drzewo-iglaste-147
       rect:
         serializedVersion: 2
-        x: 2051
-        y: 2693
-        width: 99
-        height: 167
+        x: 2318
+        y: 2684
+        width: 101
+        height: 169
       alignment: 9
-      pivot: {x: 0.182929, y: 0.011976}
+      pivot: {x: 0.179307, y: 0.011834}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4345,12 +4495,12 @@ TextureImporter:
       name: drzewo-lisciaste-414
       rect:
         serializedVersion: 2
-        x: 3441
-        y: 2880
+        x: 488
+        y: 2677
         width: 220
-        height: 175
+        height: 176
       alignment: 9
-      pivot: {x: 0.411227, y: 0.011429}
+      pivot: {x: 0.411227, y: 0.011364}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4367,12 +4517,12 @@ TextureImporter:
       name: drzewo-iglaste-148
       rect:
         serializedVersion: 2
-        x: 1535
-        y: 3069
-        width: 165
+        x: 2531
+        y: 3068
+        width: 167
         height: 202
       alignment: 9
-      pivot: {x: 0.518848, y: 0.009901}
+      pivot: {x: 0.512635, y: 0.009901}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4389,12 +4539,12 @@ TextureImporter:
       name: drzewo-lisciaste-415
       rect:
         serializedVersion: 2
-        x: 3456
-        y: 2068
-        width: 43
-        height: 27
+        x: 643
+        y: 1932
+        width: 45
+        height: 29
       alignment: 9
-      pivot: {x: 0.614419, y: -0.074074}
+      pivot: {x: 0.609333, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4411,12 +4561,12 @@ TextureImporter:
       name: drzewo-lisciaste-416
       rect:
         serializedVersion: 2
-        x: 3229
-        y: 2373
-        width: 83
-        height: 135
+        x: 4
+        y: 2200
+        width: 84
+        height: 137
       alignment: 9
-      pivot: {x: 0.641446, y: 0.014815}
+      pivot: {x: 0.63381, y: 0.014599}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4433,12 +4583,12 @@ TextureImporter:
       name: drzewo-iglaste-149
       rect:
         serializedVersion: 2
-        x: 2879
-        y: 3078
-        width: 183
+        x: 3529
+        y: 3077
+        width: 185
         height: 193
       alignment: 9
-      pivot: {x: 0.523388, y: 0.010363}
+      pivot: {x: 0.51773, y: 0.010363}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4455,12 +4605,12 @@ TextureImporter:
       name: drzewo-lisciaste-417
       rect:
         serializedVersion: 2
-        x: 2497
-        y: 2694
-        width: 178
+        x: 3804
+        y: 2687
+        width: 180
         height: 166
       alignment: 9
-      pivot: {x: 0.295169, y: 0.012048}
+      pivot: {x: 0.303, y: 0.012048}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4477,12 +4627,12 @@ TextureImporter:
       name: drzewo-lisciaste-418
       rect:
         serializedVersion: 2
-        x: 3320
-        y: 2373
-        width: 306
-        height: 135
+        x: 96
+        y: 2200
+        width: 308
+        height: 137
       alignment: 9
-      pivot: {x: 0.612582, y: 0.007407}
+      pivot: {x: 0.615097, y: 0.021898}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4499,12 +4649,12 @@ TextureImporter:
       name: drzewo-lisciaste-419
       rect:
         serializedVersion: 2
-        x: 2103
-        y: 2232
-        width: 207
-        height: 122
+        x: 3079
+        y: 2213
+        width: 209
+        height: 124
       alignment: 9
-      pivot: {x: 0.243237, y: 0}
+      pivot: {x: 0.250478, y: 0.016129}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4521,12 +4671,12 @@ TextureImporter:
       name: drzewo-lisciaste-420
       rect:
         serializedVersion: 2
-        x: 1095
-        y: 2107
-        width: 133
+        x: 2003
+        y: 2083
+        width: 134
         height: 109
       alignment: 9
-      pivot: {x: 0.610301, y: 0.018349}
+      pivot: {x: 0.613209, y: 0.018349}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4543,12 +4693,12 @@ TextureImporter:
       name: drzewo-lisciaste-421
       rect:
         serializedVersion: 2
-        x: 1430
-        y: 2017
+        x: 2535
+        y: 1984
         width: 178
-        height: 78
+        height: 80
       alignment: 9
-      pivot: {x: 0.377303, y: 0.012821}
+      pivot: {x: 0.377303, y: 0.0375}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4565,8 +4715,8 @@ TextureImporter:
       name: drzewo-iglaste-150
       rect:
         serializedVersion: 2
-        x: 1653
-        y: 2521
+        x: 2470
+        y: 2512
         width: 154
         height: 157
       alignment: 9
@@ -4587,12 +4737,12 @@ TextureImporter:
       name: drzewo-lisciaste-422
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2007
+        x: 1198
+        y: 1974
         width: 92
-        height: 88
+        height: 90
       alignment: 9
-      pivot: {x: 0.579674, y: 0.022727}
+      pivot: {x: 0.579674, y: 0.022222}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4609,12 +4759,12 @@ TextureImporter:
       name: drzewo-lisciaste-423
       rect:
         serializedVersion: 2
-        x: 1799
-        y: 2875
-        width: 296
-        height: 180
+        x: 1677
+        y: 2870
+        width: 300
+        height: 183
       alignment: 9
-      pivot: {x: 0.429054, y: -0.077778}
+      pivot: {x: 0.43, y: -0.065574}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4631,12 +4781,12 @@ TextureImporter:
       name: drzewo-lisciaste-424
       rect:
         serializedVersion: 2
-        x: 2150
-        y: 2021
-        width: 161
-        height: 74
+        x: 2721
+        y: 1986
+        width: 165
+        height: 78
       alignment: 9
-      pivot: {x: 0.456398, y: -0.013514}
+      pivot: {x: 0.457455, y: 0.012821}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4653,12 +4803,12 @@ TextureImporter:
       name: drzewo-iglaste-151
       rect:
         serializedVersion: 2
-        x: 1101
+        x: 1104
         y: 3755
-        width: 130
+        width: 131
         height: 337
       alignment: 9
-      pivot: {x: 0.500692, y: 0.005935}
+      pivot: {x: 0.49687, y: 0.005935}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4675,8 +4825,8 @@ TextureImporter:
       name: drzewo-iglaste-152
       rect:
         serializedVersion: 2
-        x: 656
-        y: 2518
+        x: 1413
+        y: 2509
         width: 211
         height: 160
       alignment: 9
@@ -4697,12 +4847,12 @@ TextureImporter:
       name: drzewo-lisciaste-425
       rect:
         serializedVersion: 2
-        x: 892
-        y: 2689
-        width: 165
-        height: 171
+        x: 1262
+        y: 2680
+        width: 167
+        height: 173
       alignment: 9
-      pivot: {x: 0.502848, y: 0.011696}
+      pivot: {x: 0.496826, y: 0.011561}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4719,12 +4869,12 @@ TextureImporter:
       name: drzewo-iglaste-153
       rect:
         serializedVersion: 2
-        x: 1817
-        y: 2692
-        width: 226
-        height: 168
+        x: 1807
+        y: 2683
+        width: 227
+        height: 170
       alignment: 9
-      pivot: {x: 0.756858, y: 0.005952}
+      pivot: {x: 0.753524, y: 0.017647}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4741,12 +4891,12 @@ TextureImporter:
       name: drzewo-iglaste-154
       rect:
         serializedVersion: 2
-        x: 3070
-        y: 3078
+        x: 3215
+        y: 3076
         width: 118
-        height: 193
+        height: 194
       alignment: 9
-      pivot: {x: 0.188305, y: 0.010363}
+      pivot: {x: 0.188305, y: 0.010309}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4763,12 +4913,12 @@ TextureImporter:
       name: drzewo-lisciaste-426
       rect:
         serializedVersion: 2
-        x: 2572
-        y: 2878
+        x: 3031
+        y: 2874
         width: 317
-        height: 177
+        height: 179
       alignment: 9
-      pivot: {x: 0.198991, y: 0.00565}
+      pivot: {x: 0.198991, y: 0.01676}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4785,12 +4935,12 @@ TextureImporter:
       name: drzewo-lisciaste-427
       rect:
         serializedVersion: 2
-        x: 3110
-        y: 2057
-        width: 35
-        height: 38
+        x: 191
+        y: 1919
+        width: 39
+        height: 42
       alignment: 9
-      pivot: {x: 0.278857, y: 0.026316}
+      pivot: {x: 0.301538, y: 0.071429}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4807,12 +4957,12 @@ TextureImporter:
       name: drzewo-lisciaste-428
       rect:
         serializedVersion: 2
-        x: 1236
-        y: 2111
-        width: 108
-        height: 105
+        x: 2145
+        y: 2084
+        width: 110
+        height: 108
       alignment: 9
-      pivot: {x: 0.169815, y: -0.209524}
+      pivot: {x: 0.184909, y: -0.194444}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4829,12 +4979,12 @@ TextureImporter:
       name: drzewo-iglaste-155
       rect:
         serializedVersion: 2
-        x: 3706
-        y: 2238
+        x: 3964
+        y: 2220
         width: 106
-        height: 116
+        height: 117
       alignment: 9
-      pivot: {x: 0.319151, y: 0.017241}
+      pivot: {x: 0.319151, y: 0.017094}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4851,12 +5001,12 @@ TextureImporter:
       name: drzewo-lisciaste-429
       rect:
         serializedVersion: 2
-        x: 3775
-        y: 2127
-        width: 161
-        height: 89
+        x: 476
+        y: 1971
+        width: 165
+        height: 93
       alignment: 9
-      pivot: {x: 0.328385, y: 0.011236}
+      pivot: {x: 0.332545, y: 0.032258}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4873,12 +5023,12 @@ TextureImporter:
       name: drzewo-iglaste-156
       rect:
         serializedVersion: 2
-        x: 812
-        y: 2869
-        width: 156
-        height: 186
+        x: 1283
+        y: 2865
+        width: 158
+        height: 188
       alignment: 9
-      pivot: {x: 0.559359, y: 0.010753}
+      pivot: {x: 0.552278, y: 0.010638}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4895,12 +5045,12 @@ TextureImporter:
       name: drzewo-lisciaste-430
       rect:
         serializedVersion: 2
-        x: 1674
-        y: 2114
-        width: 138
-        height: 102
+        x: 2506
+        y: 2088
+        width: 139
+        height: 104
       alignment: 9
-      pivot: {x: 0.61058, y: 0.019608}
+      pivot: {x: 0.606187, y: 0.019231}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4917,8 +5067,8 @@ TextureImporter:
       name: drzewo-iglaste-157
       rect:
         serializedVersion: 2
-        x: 2969
-        y: 2372
+        x: 412
+        y: 2201
         width: 136
         height: 136
       alignment: 9
@@ -4939,12 +5089,12 @@ TextureImporter:
       name: drzewo-iglaste-158
       rect:
         serializedVersion: 2
-        x: 3825
-        y: 2530
-        width: 105
+        x: 814
+        y: 2349
+        width: 107
         height: 148
       alignment: 9
-      pivot: {x: 0.288667, y: 0.013514}
+      pivot: {x: 0.301963, y: 0.013514}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -4961,8 +5111,8 @@ TextureImporter:
       name: drzewo-lisciaste-431
       rect:
         serializedVersion: 2
-        x: 3196
-        y: 3078
+        x: 3722
+        y: 3077
         width: 293
         height: 193
       alignment: 9
@@ -4983,8 +5133,8 @@ TextureImporter:
       name: drzewo-iglaste-159
       rect:
         serializedVersion: 2
-        x: 104
-        y: 2007
+        x: 1412
+        y: 1976
         width: 193
         height: 88
       alignment: 9
@@ -5005,12 +5155,12 @@ TextureImporter:
       name: drzewo-iglaste-160
       rect:
         serializedVersion: 2
-        x: 3721
-        y: 3320
-        width: 273
+        x: 3732
+        y: 3319
+        width: 274
         height: 211
       alignment: 9
-      pivot: {x: 0.832381, y: 0.009479}
+      pivot: {x: 0.829343, y: 0.009479}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -5027,12 +5177,12 @@ TextureImporter:
       name: drzewo-iglaste-161
       rect:
         serializedVersion: 2
-        x: 1930
-        y: 2369
-        width: 100
+        x: 3105
+        y: 2358
+        width: 101
         height: 139
       alignment: 9
-      pivot: {x: 0.5915, y: 0.014388}
+      pivot: {x: 0.585644, y: 0.014388}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -5049,12 +5199,12 @@ TextureImporter:
       name: drzewo-iglaste-162
       rect:
         serializedVersion: 2
-        x: 2038
-        y: 2369
-        width: 237
+        x: 3214
+        y: 2358
+        width: 239
         height: 139
       alignment: 9
-      pivot: {x: 0.230422, y: 0.014388}
+      pivot: {x: 0.236862, y: 0.014388}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -5071,8 +5221,8 @@ TextureImporter:
       name: drzewo-iglaste-163
       rect:
         serializedVersion: 2
-        x: 2412
-        y: 2233
+        x: 3682
+        y: 2216
         width: 163
         height: 121
       alignment: 9
@@ -5093,8 +5243,8 @@ TextureImporter:
       name: drzewo-iglaste-164
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2224
+        x: 1085
+        y: 2207
         width: 169
         height: 130
       alignment: 9
@@ -5115,8 +5265,8 @@ TextureImporter:
       name: drzewo-lisciaste-432
       rect:
         serializedVersion: 2
-        x: 1341
-        y: 2691
+        x: 2427
+        y: 2684
         width: 217
         height: 169
       alignment: 9
@@ -5137,8 +5287,8 @@ TextureImporter:
       name: drzewo-iglaste-165
       rect:
         serializedVersion: 2
-        x: 2583
-        y: 2233
+        x: 3853
+        y: 2216
         width: 103
         height: 121
       alignment: 9
@@ -5159,12 +5309,12 @@ TextureImporter:
       name: drzewo-iglaste-166
       rect:
         serializedVersion: 2
-        x: 937
-        y: 2367
-        width: 220
-        height: 141
+        x: 1631
+        y: 2354
+        width: 221
+        height: 143
       alignment: 9
-      pivot: {x: 0.413955, y: 0.014184}
+      pivot: {x: 0.412081, y: 0.013986}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -5182,11 +5332,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 4
-        y: 2516
-        width: 171
-        height: 162
+        y: 2505
+        width: 173
+        height: 164
       alignment: 9
-      pivot: {x: 0.428304, y: 0.012346}
+      pivot: {x: 0.434913, y: 0.012195}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -5203,8 +5353,8 @@ TextureImporter:
       name: drzewo-iglaste-168
       rect:
         serializedVersion: 2
-        x: 3267
-        y: 3316
+        x: 3621
+        y: 3315
         width: 103
         height: 215
       alignment: 9
@@ -5225,8 +5375,8 @@ TextureImporter:
       name: drzewo-lisciaste-434
       rect:
         serializedVersion: 2
-        x: 3669
-        y: 2880
+        x: 1088
+        y: 2678
         width: 166
         height: 175
       alignment: 9
@@ -5247,12 +5397,12 @@ TextureImporter:
       name: drzewo-iglaste-169
       rect:
         serializedVersion: 2
-        x: 2283
-        y: 2369
-        width: 141
+        x: 3461
+        y: 2358
+        width: 143
         height: 139
       alignment: 9
-      pivot: {x: 0.631631, y: 0.014388}
+      pivot: {x: 0.622797, y: 0.014388}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -5269,8 +5419,8 @@ TextureImporter:
       name: drzewo-iglaste-170
       rect:
         serializedVersion: 2
-        x: 1566
-        y: 2691
+        x: 2652
+        y: 2684
         width: 121
         height: 169
       alignment: 9
@@ -5291,8 +5441,8 @@ TextureImporter:
       name: drzewo-iglaste-171
       rect:
         serializedVersion: 2
-        x: 646
-        y: 2688
+        x: 1437
+        y: 2681
         width: 238
         height: 172
       alignment: 9
@@ -5313,8 +5463,8 @@ TextureImporter:
       name: drzewo-lisciaste-435
       rect:
         serializedVersion: 2
-        x: 1262
-        y: 2873
+        x: 2390
+        y: 2871
         width: 292
         height: 182
       alignment: 9
@@ -5335,8 +5485,8 @@ TextureImporter:
       name: drzewo-iglaste-172
       rect:
         serializedVersion: 2
-        x: 2103
-        y: 2876
+        x: 3356
+        y: 2874
         width: 218
         height: 179
       alignment: 9
@@ -5357,8 +5507,8 @@ TextureImporter:
       name: drzewo-iglaste-173
       rect:
         serializedVersion: 2
-        x: 2158
-        y: 2693
+        x: 3465
+        y: 2686
         width: 331
         height: 167
       alignment: 9
@@ -5379,12 +5529,12 @@ TextureImporter:
       name: drzewo-iglaste-174
       rect:
         serializedVersion: 2
-        x: 3361
-        y: 2696
-        width: 196
+        x: 185
+        y: 2505
+        width: 197
         height: 164
       alignment: 9
-      pivot: {x: 0.364133, y: 0}
+      pivot: {x: 0.362284, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -5401,12 +5551,12 @@ TextureImporter:
       name: drzewo-iglaste-175
       rect:
         serializedVersion: 2
-        x: 3923
-        y: 2699
-        width: 123
+        x: 910
+        y: 2508
+        width: 125
         height: 161
       alignment: 9
-      pivot: {x: 0.541789, y: 0}
+      pivot: {x: 0.54912, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -5423,8 +5573,8 @@ TextureImporter:
       name: drzewo-iglaste-176
       rect:
         serializedVersion: 2
-        x: 3145
-        y: 2236
+        x: 551
+        y: 2074
         width: 172
         height: 118
       alignment: 9
@@ -5445,8 +5595,8 @@ TextureImporter:
       name: drzewo-lisciaste-436
       rect:
         serializedVersion: 2
-        x: 1815
-        y: 2523
+        x: 2632
+        y: 2514
         width: 172
         height: 155
       alignment: 9
@@ -5467,8 +5617,8 @@ TextureImporter:
       name: drzewo-lisciaste-437
       rect:
         serializedVersion: 2
-        x: 181
-        y: 2224
+        x: 1262
+        y: 2207
         width: 133
         height: 130
       alignment: 9
@@ -5489,8 +5639,8 @@ TextureImporter:
       name: drzewo-lisciaste-438
       rect:
         serializedVersion: 2
-        x: 1965
-        y: 2019
+        x: 3243
+        y: 1988
         width: 94
         height: 76
       alignment: 9
@@ -5511,12 +5661,12 @@ TextureImporter:
       name: drzewo-lisciaste-439
       rect:
         serializedVersion: 2
-        x: 3325
-        y: 2236
+        x: 4
+        y: 2072
         width: 220
-        height: 118
+        height: 120
       alignment: 9
-      pivot: {x: 0.4685, y: 0.016949}
+      pivot: {x: 0.4685, y: 0.025}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -5533,8 +5683,8 @@ TextureImporter:
       name: drzewo-iglaste-177
       rect:
         serializedVersion: 2
-        x: 3634
-        y: 2374
+        x: 556
+        y: 2203
         width: 196
         height: 134
       alignment: 9
@@ -5555,8 +5705,8 @@ TextureImporter:
       name: drzewo-iglaste-178
       rect:
         serializedVersion: 2
-        x: 3991
-        y: 2248
+        x: 2403
+        y: 2086
         width: 95
         height: 106
       alignment: 9
@@ -5577,10 +5727,10 @@ TextureImporter:
       name: drzewo-lisciaste-440
       rect:
         serializedVersion: 2
-        x: 1403
-        y: 2230
+        x: 2098
+        y: 2211
         width: 166
-        height: 124
+        height: 126
       alignment: 9
       pivot: {x: 0.381084, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5599,12 +5749,12 @@ TextureImporter:
       name: drzewo-iglaste-179
       rect:
         serializedVersion: 2
-        x: 246
-        y: 2103
-        width: 255
+        x: 1396
+        y: 2079
+        width: 257
         height: 113
       alignment: 9
-      pivot: {x: 0.47949, y: 0}
+      pivot: {x: 0.475759, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -5621,8 +5771,8 @@ TextureImporter:
       name: drzewo-iglaste-180
       rect:
         serializedVersion: 2
-        x: 1352
-        y: 2112
+        x: 2653
+        y: 2088
         width: 178
         height: 104
       alignment: 9
@@ -5643,8 +5793,8 @@ TextureImporter:
       name: drzewo-lisciaste-441
       rect:
         serializedVersion: 2
-        x: 4012
-        y: 2954
+        x: 4014
+        y: 3429
         width: 73
         height: 101
       alignment: 9
@@ -5665,8 +5815,8 @@ TextureImporter:
       name: drzewo-lisciaste-442
       rect:
         serializedVersion: 2
-        x: 2180
-        y: 2118
+        x: 3335
+        y: 2094
         width: 106
         height: 98
       alignment: 9
@@ -5687,10 +5837,10 @@ TextureImporter:
       name: drzewo-lisciaste-443
       rect:
         serializedVersion: 2
-        x: 2750
-        y: 2121
+        x: 3772
+        y: 2096
         width: 136
-        height: 95
+        height: 96
       alignment: 9
       pivot: {x: 0.389926, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5709,8 +5859,8 @@ TextureImporter:
       name: drzewo-iglaste-181
       rect:
         serializedVersion: 2
-        x: 3263
-        y: 2124
+        x: 649
+        y: 1972
         width: 202
         height: 92
       alignment: 9
@@ -5731,12 +5881,12 @@ TextureImporter:
       name: drzewo-lisciaste-444
       rect:
         serializedVersion: 2
-        x: 822
-        y: 2010
-        width: 152
-        height: 85
+        x: 1613
+        y: 1977
+        width: 156
+        height: 87
       alignment: 9
-      pivot: {x: 0.628289, y: 0}
+      pivot: {x: 0.625, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -5753,8 +5903,8 @@ TextureImporter:
       name: drzewo-lisciaste-445
       rect:
         serializedVersion: 2
-        x: 444
-        y: 2009
+        x: 1777
+        y: 1978
         width: 196
         height: 86
       alignment: 9
@@ -5775,8 +5925,8 @@ TextureImporter:
       name: drzewo-lisciaste-446
       rect:
         serializedVersion: 2
-        x: 1616
-        y: 2018
+        x: 2894
+        y: 1987
         width: 143
         height: 77
       alignment: 9
@@ -5797,12 +5947,12 @@ TextureImporter:
       name: drzewo-lisciaste-447
       rect:
         serializedVersion: 2
-        x: 2319
-        y: 2024
-        width: 168
+        x: 3345
+        y: 1993
+        width: 170
         height: 71
       alignment: 9
-      pivot: {x: 0.589345, y: 0}
+      pivot: {x: 0.594176, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -5819,8 +5969,8 @@ TextureImporter:
       name: drzewo-lisciaste-448
       rect:
         serializedVersion: 2
-        x: 2495
-        y: 2027
+        x: 3523
+        y: 1996
         width: 118
         height: 68
       alignment: 9
@@ -5926,9 +6076,14 @@ TextureImporter:
       drzewo-iglaste-179: -1311233753186995629
       drzewo-iglaste-180: -780448310983206858
       drzewo-iglaste-181: -4541712363606943451
+      drzewo-lisciaste-314: -235004740116367104
+      drzewo-lisciaste-317: -5288989907523523356
       drzewo-lisciaste-319: -5791778976495427962
+      drzewo-lisciaste-321: 5971083832252317361
       drzewo-lisciaste-323: -6742855119221891333
+      drzewo-lisciaste-326: -1689174682423523458
       drzewo-lisciaste-328: 580620140099194380
+      drzewo-lisciaste-330: 5469410740270026131
       drzewo-lisciaste-331: 7357818388072635667
       drzewo-lisciaste-332: -4526433636726925878
       drzewo-lisciaste-333: 1706407775259858985
@@ -6064,6 +6219,7 @@ TextureImporter:
       rabata-10: 9172287988775767024
       rabata-15: -8263282362788981618
       rabata-16: -1226528052339820460
+      rabata-8: 4521812239385095138
       rabata-9: -4433222606076662422
       tab-1: 4327590330110159381
       tab-10: -2342440209277597176

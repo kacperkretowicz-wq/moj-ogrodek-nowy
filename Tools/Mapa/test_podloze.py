@@ -84,6 +84,29 @@ class PodlozeOdslonieciaTests(unittest.TestCase):
         np.testing.assert_array_equal(nowe[-24:], stare[-24:])
         self.assertFalse(np.array_equal(nowe[60:80], stare[60:80]))
 
+    def test_aa_ring_moves_with_sprite_and_ground_below_has_no_outline(self):
+        """Duchy obrysu: ciemny AA konturu leżący na podłożu jedzie ze sprite'em, a podłoże pod nim
+        kontynuuje trawę. Teksele pierścienia, których sprite nie pokrywa, zostają pikselem zdjęcia."""
+        H, W = 150, 150                              # obiekt dalej niż ODSL_KRAWEDZ od krawędzi zdjęcia
+        img = np.zeros((H, W, 3), np.uint8)
+        img[:] = (60, 180, 120)
+        lab = np.zeros((H, W), np.int32)
+        lab[55:95, 55:95] = 1
+        img[lab == 1] = (40, 110, 40)
+        ring = (ndimage.distance_transform_edt(lab == 0) <= 2) & (lab == 0)
+        img[ring] = (20, 25, 20)                     # ciemny obrys poza segmentacją
+        gmask = {'sciezka': np.zeros((H // 3, W // 3), bool), 'woda': np.zeros((H // 3, W // 3), bool)}
+        wl = buduj.pierscien_aa(lab)
+        self.assertTrue((wl[ring] == 1).all())
+        pokryte = wl.copy()
+        pokryte[:, :75] = 0                          # lewej połowy sprite nie pokrywa (np. przycięta alfa)
+        g = buduj.ground_layer(img, lab, gmask, np.array([0, 1], np.int32), pokryte)
+        prawy, lewy = ring & (pokryte == 1), ring & (pokryte == 0)
+        self.assertGreater(float(jasnosc(g)[prawy].mean()), 120)   # pod obrysem trawa, nie ciemny ślad
+        np.testing.assert_array_equal(g[lewy], img[lewy])
+        dalej = (lab == 0) & (pokryte == 0)
+        np.testing.assert_array_equal(g[dalej], img[dalej])
+
 
 if __name__ == '__main__':
     unittest.main()

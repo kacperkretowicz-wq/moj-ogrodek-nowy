@@ -100,6 +100,19 @@ def dozwolone(przed, czyste, meta, skala):
     return ok
 
 
+def cudze(identifier, x0, y0, shape):
+    """Teksele kadru (x0, y0, shape) wewnątrz zamrożonych sylwetek, których obiekt nie jest segmentem."""
+    out = np.zeros(shape, bool)
+    for name, (r, keep) in reguly().items():
+        if identifier in r['segmenty']:
+            continue
+        rx0, ry0, rx1, ry1 = r['roi3']
+        xa, ya, xb, yb = max(x0, rx0), max(y0, ry0), min(x0 + shape[1], rx1), min(y0 + shape[0], ry1)
+        if xa < xb and ya < yb:
+            out[ya - y0:yb - y0, xa - x0:xb - x0] |= keep[ya - ry0:yb - ry0, xa - rx0:xb - rx0]
+    return out
+
+
 def przytnij_alfe(alpha, identifier, x0, y0):
     """Segment drzewa nie wychodzi poza sylwetkę (bez over/halo); sąsiedzi nie noszą kopii drzewa."""
     x1, y1 = x0 + alpha.shape[1], y0 + alpha.shape[0]

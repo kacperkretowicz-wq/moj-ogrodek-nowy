@@ -25,6 +25,18 @@ def kontur():
     return r, (x0, y0, x1, y1), mask.astype(bool)
 
 
+def cudze(identifier, x0, y0, shape):
+    """Teksele kadru (x0, y0, shape) wewnątrz konturu iglaka, gdy obiekt nie jest jego segmentem."""
+    out = np.zeros(shape, bool)
+    if identifier in (TARGET, SECOND):
+        return out
+    _, (rx0, ry0, rx1, ry1), keep = kontur()
+    xa, ya, xb, yb = max(x0, rx0), max(y0, ry0), min(x0 + shape[1], rx1), min(y0 + shape[0], ry1)
+    if xa < xb and ya < yb:
+        out[ya - y0:yb - y0, xa - x0:xb - x0] = keep[ya - ry0:yb - ry0, xa - rx0:xb - rx0]
+    return out
+
+
 def przytnij_alfe(alpha, identifier, x0, y0):
     """Zamknij lokalny over/halo; żadna druga warstwa nie nosi kopii iglaka."""
     _, (rx0, ry0, rx1, ry1), keep = kontur()

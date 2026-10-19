@@ -1,5 +1,12 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 19.10.2026 — grafika mapy (074, kontury), pasek R04, Ustawienia, paczki bez ramki, strefy dotyku (gałąź `claude/project-thread-27v3cy`)
+
+- Decyzje właściciela: główny sklep = stragan (dok „Sklep” → stragan Kup, stary arkusz nasion bez wejścia); Dźwięk/Wibracje w kapsule z kołem zębatym w pasku (ostateczne); Album wycofany, dok czeka na potwierdzenie.
+- Mapa: podłoże pod brzegami koron domalowane Telea, pierścień AA konturu jedzie ze sprite'em (także przy zamrożonych sylwetkach 074/086/050/052); rekonstrukcja max 0. Rendery póz: pas 074 762 → 259 px (lewo), duchy 086 lewo 85 → 10 px; została kreska konturu w pikselach sąsiada przy 051/053 („prawo”).
+- UI: pasek w kolejności R04, okienko Ustawień, paczki nasion bez ramki (atlas 2048×1024), wskaźnik Koszyka nie zasłania „Ułóż bukiet”, karty Koszyka z odstępem, strefy dotyku ≥ 48 dp na każdym ekranie (720×1600: 29 → 48 dp), doliczające się liczniki i sprężyste przyciski.
+- Sprawdzone: offline 42 + 7, pipeline PASS, EditMode 23/23, PlayMode 219 PASS / 0 FAIL, budżet Ogród 74 draw / 6,2 ms, Mapa 129 / 8,6 ms. Raport: `Docs/Handoff/RAPORT_GRAFIKA_2026-10-19.md`.
+
 ## 18.10.2026 (noc) — nowe repozytorium `moj-ogrodek-nowy`, raport i instrukcja dla następcy
 
 - Na prośbę właściciela cała praca (gałąź `claude/mapa-wg-zdjecia`) wypchnięta jako `main` do nowego prywatnego repo

@@ -1,0 +1,4 @@
+1080x2340: przyciski 11, poza ekranem/safe 0, najmniejszy cel 58 dp (Przełącz kadr), tekstow 15, najmniejszy tekst 13,7 dp (Wybór gatunku w rabatce · opis: Zmień), mapa 9,41x20,39 w granicach: True
+1080x1920: przyciski 11, poza ekranem/safe 0, najmniejszy cel 58 dp (Deszcz), tekstow 15, najmniejszy tekst 13,7 dp (Wybór gatunku w rabatce · opis: Zmień), mapa 9,41x16,73 w granicach: True
+720x1600: przyciski 11, poza ekranem/safe 0, najmniejszy cel 51 dp (Sklep), tekstow 15, najmniejszy tekst 12,0 dp (Wybór gatunku w rabatce · opis: Zmień), mapa 9,41x20,91 w granicach: True
+1080x2340-safe: przyciski 11, poza ekranem/safe 0, najmniejszy cel 58 dp (Sklep), tekstow 15, najmniejszy tekst 13,7 dp (Wybór gatunku w rabatce · opis: Zmień), mapa 9,41x20,39 w granicach: True
