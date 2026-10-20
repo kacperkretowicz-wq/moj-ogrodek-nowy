@@ -1,5 +1,12 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 20.10.2026 — Codex: przejęcie dzisiejszego PR #3 i naprawa kompilacji offline
+
+- Aktualna baza: `ffb82c4` z `claude/project-thread-572om5`; kontynuacja w osobnym worktree `codex/continue-2026-10-20`. Stara kopia na pulpicie i jej zmiany zachowane. Kontekst: `Docs/Handoff/KONTEKST_CODEX_2026-10-20.md`.
+- W `Tools/KompilacjaOffline` brakowało śledzonego `Testy.csproj`; `kompiluj.sh` filtrował komunikaty i mógł zgłosić sukces po błędzie samego procesu. Projekt został dołączony, a kod wyjścia procesu jest sprawdzany. Wariant Windows `kompiluj.ps1` korzysta z prawdziwych bibliotek z zainstalowanej Unity 6000.6.5f1.
+- Nowa walidacja kompilacji baseline `ffb82c4`: 0 błędów, 82 ostrzeżenia. Negatywne przypadki brakującego projektu/referencji zwracają błąd i nie wypisują „KOMPILACJA OK”. To kontrola typów C#, nie wykonanie testów ani potwierdzenie obrazu gry. Starszy wariant referencji chmurowych ma opisane w README ograniczenia API.
+- Uruchomiony osobny baseline Unity batchmode z GPU; wynik zostanie dopisany po zakończeniu. Użytkownik potwierdził brak dostępnego telefonu: T17 na fizycznym Androidzie oczekuje.
+
 ## 20.10.2026 — plan dopracowania, PR #2 scalony, P0 grupa 1 (Kronika, zapis, seed), kompilacja offline (gałąź `claude/project-thread-572om5`)
 
 - Przegląd i plan braków (P0 logika, P1 animacje i dźwięk, P2 treść): `Docs/Handoff/PLAN_DOPRACOWANIA_2026-10-20.md`.
