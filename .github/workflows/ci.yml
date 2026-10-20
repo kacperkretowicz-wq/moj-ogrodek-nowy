@@ -26,8 +26,10 @@ permissions:
   actions: read
   pull-requests: read
 
+# Grupa po numerze PR: jeden aktywny run na PR, nowszy anuluje starszy. (Dawna grupa ci-refs/pull/N/merge
+# zostala zablokowana przez anulowany run, ktorego job "ci" z if: always() czekal na wylaczony runner.)
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 env:
@@ -142,7 +144,9 @@ jobs:
     name: ci
     runs-on: [self-hosted, windows, unity]
     needs: [plan, test]
-    if: always()
+    # !cancelled() zamiast always(): wymagany status raportuje sukces i porazke, ale anulowany run nie zostawia
+    # joba w kolejce do runnera (always() trzymal anulowany run i grupe concurrency, gdy BOK-016 byl wylaczony).
+    if: ${{ !cancelled() }}
     timeout-minutes: 5
     steps:
       - shell: powershell -NoProfile -ExecutionPolicy Bypass -Command ". '{0}'"
