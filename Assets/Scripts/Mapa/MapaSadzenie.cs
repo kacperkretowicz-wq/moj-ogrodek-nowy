@@ -20,6 +20,7 @@ namespace Ember.Mapa
 
         public int LiczbaSadzen { get; private set; }
         public bool Trwa => rabata && wiek < Czas;
+        public float Wiek => wiek;
         public bool LopatkaWidoczna => lopatka && lopatka.enabled && uklad.gameObject.activeInHierarchy;
         public bool NasionoWidoczne => nasiono && nasiono.enabled && uklad.gameObject.activeInHierarchy;
         public Vector2 PozycjaLopatki => NaEkranie(lopatka);

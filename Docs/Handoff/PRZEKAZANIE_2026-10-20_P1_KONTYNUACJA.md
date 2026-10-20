@@ -37,6 +37,18 @@ kadru A/B. Krople (SpriteRenderer) nie zmienione.
 Nowe testy EditMode: `GardenWaterRingBatchTests` (4): jedna siatka dla 8 kręgów, geometria/szerokość/kolor,
 osobne ordery deszczu, oddanie rysowania po wygaszeniu i `Przywroc`.
 
+## Wyniki CI PR #6 (run 39414807143, `8102419`)
+
+- **EditMode: nie uruchomiony** — Unity zakończyło się przed importem (`Could not connect to IPC stream "Upm-…"`,
+  Package Manager na runnerze). Brak results.xml; ponowiony kolejnym pushem.
+- **PlayMode: NUnit 5 PASS / 1 FAIL; scenariusz FAIL (2)**. Budżety (te same progi): spoczynek Ogród max 76 ≤ 79,35,
+  Mapa max 138 ≤ 139,15; **aktywne efekty Ogród max 70** (wcześniej 80 na `089e5d3`), Mapa max 137 ≤ 139,15.
+  Pomiar aktywnych efektów obejmuje sadzenie/lot/odżycie i nie jest osobnym pomiarem samej wody (attribution v2).
+- Dwa FAIL to sadzenie (`MapaSadzenie`, poza tym PR): „rzeczywista łopatka zmienia pozycję, nasiono spada przed
+  kiełkiem” i „rzeczywista grafika nasiona opada do ziemi”. Poprawka współrzędnych `b81c742` nie wystarczyła.
+  Kolejny push dopisuje do komunikatów pozycje, wiek animacji, deltaTime i alfę kiełka, żeby następny PM pokazał
+  przyczynę zamiast samego FAIL.
+
 ## Dalej (bez zmian względem raportu Codex)
 
 Po zielonym EM: 4 testy `MapaDokWarstwyTests`, PM `SzkieletIChodMieszkancow`, nagrania ruchu postaci, pełny PM

@@ -1572,10 +1572,13 @@ namespace Ember.Mapa
                 for (int i = 0; i < 15; i++) yield return null;
                 Vector2 nasionoPrzed = sadzenie ? sadzenie.PozycjaNasiona : Vector2.zero;
                 Sprawdz(sadzenie && sadzenie.NasionoWidoczne && Vector2.Distance(lopatkaPrzed, sadzenie.PozycjaLopatki) > 1f
-                    && rabata.rosliny[0].color.a < .001f, "Sadzenie: rzeczywista łopatka zmienia pozycję, nasiono spada przed kiełkiem");
+                    && rabata.rosliny[0].color.a < .001f, "Sadzenie: rzeczywista łopatka zmienia pozycję, nasiono spada przed kiełkiem"
+                    + (sadzenie ? " (łopatka " + lopatkaPrzed + " -> " + sadzenie.PozycjaLopatki + ", nasiono widoczne " + sadzenie.NasionoWidoczne
+                    + ", wiek " + sadzenie.Wiek.ToString("0.000") + ", dt " + Time.deltaTime.ToString("0.0000") + ", alfa kiełka " + rabata.rosliny[0].color.a.ToString("0.000") + ")" : ""));
                 for (int i = 0; i < 5; i++) yield return null;
                 Sprawdz(sadzenie && sadzenie.NasionoWidoczne && sadzenie.PozycjaNasiona.y < nasionoPrzed.y - 1f,
-                    "Sadzenie: rzeczywista grafika nasiona opada do ziemi");
+                    "Sadzenie: rzeczywista grafika nasiona opada do ziemi"
+                    + (sadzenie ? " (nasiono " + nasionoPrzed + " -> " + sadzenie.PozycjaNasiona + ", widoczne " + sadzenie.NasionoWidoczne + ", wiek " + sadzenie.Wiek.ToString("0.000") + ")" : ""));
                 Kadr(cam, "01h-sadzenie-nasiono");
                 for (int i = 0; i < 9; i++) yield return null;
                 Sprawdz(!rabata.KielekUkryty && rabata.rosliny[0].color.a > .99f && rabata.LiczbaPopowRoslin == 1 && rabata.SkalaPopuRosliny(0) > 1.02f,
