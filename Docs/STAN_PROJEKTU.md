@@ -6,6 +6,7 @@
 - P1 pozostaje robocze: szkielet 15kości/6SpriteSkin każdego NPC, A1–A7/audio i testy w źródłach. Target EM `ebdb82e`: **57PASS/6FAIL** — 5testów A3 z ObjectDisposedException w odczycie Sprite oraz1test neutralnej pozy riga (2,321381e-5 wobec progu1e-5). Prawdziwe scenowe rigi3/3 i nagrody15/15 PASS. PMszkieletu/nagród oraz nagrania nieuruchomione.
 - Aktywna woda nadal przekracza budżet; nie podnoszono limitów. Naprawa warstw tła doku `fde400f` ma4nowe przypadki regresji, jeszcze bez uruchomienia.
 - Nieukończoną generalizację capture zapisano jako patch w Docs/Handoff/WIP i wyłączono z aktywnych źródeł. T17 czeka na telefon. Brak deklaracji naturalnego ruchu lub ukończenia P1/P2.
+- Końcowa kompilacja offline całego runtime i testów na `0f49f4a`: 0błędów/88ostrzeżeń,11,67s,exit0; prawdziwe DLL Unity6/2DAnimation/Collections. To nie usuwa6FAIL ostatniego EditMode. Dalej tylko zapis logu i dokumentacji.
 - **Najnowsze przekazanie:** `Docs/Handoff/PRZEKAZANIE_CODEX_2026-10-20_P1_W_TOKU.md`; surowe wyniki `Docs/Evidence/P1-Checkpoint-2026-10-20/`. Właściciel poprosił o zapis/push bieżącej pracy, dlatego publikacja P1 jako DRAFT z jawnymi brakami.
 
 ## 20.10.2026 — Codex: szkielety NPC i osobny odbiór ruchu przygotowane

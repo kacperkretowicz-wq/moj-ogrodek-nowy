@@ -104,6 +104,7 @@ Surowe XML/summary, wcześniejszy pełny scenariusz FAIL i kompilacja skopiowane
 | `87d650f`, target EM | 20/20 PASS | audio, preferencje, sadzenie/odżycie |
 | `87d650f`, prawdziwy lifecycle PM | 2/2 PASS | rzeczywisty Awake/disable/recreation |
 | `64124f7`, offline runtime + wszystkie testy | 0 błędów / 88 ostrzeżeń | kontrola typów z prawdziwymi DLL, nie test ruchu |
+| **`0f49f4a`, końcowy checkpoint źródeł, offline runtime + wszystkie testy** | **0 błędów / 88 ostrzeżeń, exit0,11,67s** | obejmuje merge poprawki doku i zapis WIP; później tylko dokumentacja/log |
 | `ebdb82e`, target EM | **57 PASS / 6 FAIL / 0 SKIP**, 63 razem | 5 A3 ObjectDisposed + 1 błąd pozy riga |
 | `fde400f`, warstwy doku | dodano 4 testy, nie uruchomiono | odbiór dopiero do wykonania |
 
@@ -149,6 +150,6 @@ Hipoteza źródłowa: `GardenWaterImpact` ma pulę12 `GardenWaterSplash`, każdy
 
 ## 9. Co jest zapisane, a czego nie należy deklarować
 
-Źródła gry, testy, surowe ważne wyniki i to przekazanie są w gałęzi P1 na GitHub. Lokalne pełne logi/importbackup/scratch pozostają pod `.../work/`; duplikaty wszystkich kadrów nie są wymagane do odtworzenia kodu. Istotne niedokończone fragmenty zachowano w WIP.
+Źródła gry, testy, surowe ważne wyniki i to przekazanie są w gałęzi P1 na GitHub. Końcowa kontrola typów checkpointu `0f49f4a` dała 0błędów/88ostrzeżeń, nie zmienia to6FAIL ostatniego silnikowego EM. Log `Docs/Evidence/P1-Checkpoint-2026-10-20/p1-final-0f49f4a-compile.log`. Lokalne pełne logi/importbackup/scratch pozostają pod `.../work/`; duplikaty wszystkich kadrów nie są wymagane do odtworzenia kodu. Istotne niedokończone fragmenty zachowano w WIP.
 
 **Nie deklarować:** ukończonego P1, naturalnego ruchu, odebranych czynności A8, Pana Jana A9, pełnego P2, poprawionego aktywnego budżetu, nowego zielonego CI P1, odsłuchu/60FPS/dotyku na fizycznym Androidzie. Użytkownik zlecił zapis i przekazanie tego stanu, nie ukrywanie braków ani wymuszanie zielonych testów.
