@@ -509,6 +509,10 @@ namespace Ember.Mapa
 
         void OnDisable()
         {
+            Idzie = false;
+            v = 0f;
+            if (anim && maChod) anim.SetBool("Walking", false);
+            if (szkielet) szkielet.Wstrzymaj();
             ruchNog = 0f;
             if (lewaGrafika) { lewaGrafika.localRotation = lewaRot; lewaGrafika.localPosition = lewaPoz; }
             if (prawaGrafika) { prawaGrafika.localRotation = prawaRot; prawaGrafika.localPosition = prawaPoz; }

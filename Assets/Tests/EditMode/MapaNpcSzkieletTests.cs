@@ -221,4 +221,27 @@ public class MapaNpcSzkieletTests
         Assert.That(Czytaj(szkielet, "UdzialChodu"), Is.EqualTo(0f));
         Assert.That((float)Wywolaj(szkielet, "BladPozyZrodlowej"), Is.LessThan(.00001f));
     }
+
+    [Test]
+    public void WylaczenieSamegoKontroleraNeutralizujeChodIZrzucaStareKotwice()
+    {
+        for (int f = 1; f <= 30; f++)
+        {
+            var p = new Vector2(f * .22f / 60f, 0f); aktor.position = p;
+            Wywolaj(szkielet, "Krok", 1f / 60f, p, true, false);
+        }
+        Assert.That((float)Czytaj(szkielet, "UdzialChodu"), Is.GreaterThan(.99f));
+        ((Behaviour)npc).enabled = false;
+        // Guard jest prawdziwym odczytem enabled. Nie wywołujemy ręcznie callbacku OnDisable w EditMode.
+        Wywolaj(szkielet, "Krok", 1f / 60f, new Vector2(.11f, 0f), true, false);
+        Assert.That(Czytaj(szkielet, "UdzialChodu"), Is.EqualTo(0f));
+        Assert.That(Czytaj(szkielet, "LewaStopaPodparta"), Is.False);
+        Assert.That(Czytaj(szkielet, "PrawaStopaPodparta"), Is.False);
+        Assert.That((float)Wywolaj(szkielet, "BladPozyZrodlowej"), Is.LessThan(.00001f));
+        ((Behaviour)npc).enabled = true;
+        aktor.position = new Vector2(.117f, 0f);
+        Wywolaj(szkielet, "Krok", 1f / 60f, new Vector2(.117f, 0f), true, false);
+        Assert.That((float)Czytaj(szkielet, "UdzialChodu"), Is.GreaterThan(0f));
+        Assert.That((float)Czytaj(szkielet, "UdzialChodu"), Is.LessThan(.2f));
+    }
 }

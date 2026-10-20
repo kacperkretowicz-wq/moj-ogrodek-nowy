@@ -280,7 +280,9 @@ namespace Ember.Mapa
         // Jawny krok umożliwia rzeczywiste testy kości przy 30/60 FPS bez zmiany globalnego zegara.
         public void Krok(float dt, Vector2 podstawa, bool idzie, bool obraca)
         {
-            if (!gotowy || dt <= 0f) return;
+            if (!gotowy) return;
+            if (!npc || !npc.isActiveAndEnabled) { Wstrzymaj(); return; }
+            if (dt <= 0f) return;
             Vector2 delta = podstawaZnana ? podstawa - poprzedniaPodstawa : Vector2.zero;
             poprzedniaPodstawa = podstawa; podstawaZnana = true;
             float odleglosc = delta.magnitude;
@@ -395,11 +397,13 @@ namespace Ember.Mapa
             if (prawaNoga != null) { prawaNoga.znana = prawaNoga.podparcie = prawaNoga.wczesnyLot = false; prawaNoga.bladKotwicy = 0f; prawaNoga.przesuniecieFazy = 0f; }
         }
 
-        void OnDisable()
+        public void Wstrzymaj()
         {
             udzial = 0f; podstawaZnana = false; WyzerujStopy();
             if (gotowy && aktor) KopiujPoze();
         }
+
+        void OnDisable() => Wstrzymaj();
 
         void OnDestroy() => Zwolnij();
 
