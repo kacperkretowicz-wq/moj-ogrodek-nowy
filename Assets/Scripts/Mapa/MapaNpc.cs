@@ -369,10 +369,12 @@ namespace Ember.Mapa
             return false;
         }
 
-        void Update()
+        void Update() => Krok(Time.deltaTime);
+
+        // Ten sam krok używany przez Update i deterministyczny test ruchu na prawdziwych trasach.
+        void Krok(float dt)
         {
-            if (!Postac || droga.Length < 2) return;
-            float dt = Time.deltaTime;
+            if (!Postac || droga.Length < 2 || dt <= 0f) return;
             float poprzednieS = s;
             Vector2 poprzednieOdsuniecie = odsuniecie;
             Vector2 poprzedniaPoz = poz;
