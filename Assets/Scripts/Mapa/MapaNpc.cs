@@ -332,6 +332,8 @@ namespace Ember.Mapa
         {
             bok = Vector2.zero;
             float tempo = 1f;
+            float bliskiDystans = float.PositiveInfinity;
+            Vector2 odBliskiego = Vector2.zero;
             foreach (var n in sasiedzi)
             {
                 if (!n || n == this || !n.Postac || !n.isActiveAndEnabled) continue;
@@ -339,6 +341,11 @@ namespace Ember.Mapa
                 float d = delta.magnitude;
                 float odstep = Mathf.Max(wysokosc, n.wysokosc) * 0.55f;
                 if (d >= odstep * 3.2f) continue;
+                if (d < odstep * 1.5f && d < bliskiDystans && d > 0.00001f)
+                {
+                    bliskiDystans = d;
+                    odBliskiego = -delta / d;
+                }
                 float zgodnosc = Vector2.Dot(kierunekTrasy, n.kierunekTrasy);
                 if (zgodnosc < -0.25f)
                 {
@@ -352,6 +359,18 @@ namespace Ember.Mapa
                     float wBok = Mathf.Abs(delta.x * kierunekTrasy.y - delta.y * kierunekTrasy.x);
                     if (wBok < odstep) tempo = Mathf.Min(tempo, Mathf.Clamp01((d - odstep * 1.1f) / odstep));
                 }
+            }
+            if (bliskiDystans < float.PositiveInfinity)
+            {
+                // Na zakręcie prostopadłe do tras boki mogą nadal kierować obie postacie
+                // w ten sam styk. Obracamy cel w stronę wolną od najbliższego sąsiada,
+                // zachowując dotychczasowy limit i szybkość odsuwania oraz strażnik odstępu.
+                Vector2 lewo = new Vector2(-kierunekTrasy.y, kierunekTrasy.x);
+                // Dokładnie współliniowa para potrzebuje wyboru strony, aby nie cofała się
+                // symetrycznie wzdłuż tras. Mały skręt zachowuje stronę zwykłego mijania.
+                if (Mathf.Abs(Vector2.Dot(odBliskiego, lewo)) < 0.01f)
+                    odBliskiego = (odBliskiego + lewo * 0.25f).normalized;
+                bok = odBliskiego * (wysokosc * 0.36f);
             }
             bok = Vector2.ClampMagnitude(bok, wysokosc * 0.36f);
             return tempo;
