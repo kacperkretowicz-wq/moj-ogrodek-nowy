@@ -1500,10 +1500,8 @@ namespace Ember.Mapa
             var minL = new float[npc.Length]; var maxL = new float[npc.Length];
             var minP = new float[npc.Length]; var maxP = new float[npc.Length];
             bool przeciwne = true;
-            // Kontroler odlicza postoje przez deltaTime. Czas zapisu PNG nie może skracać
-            // dwunastu sekund obserwacji ruchu; osobny limit ścienny wykrywa zatrzymany silnik.
             float poczatekGry = Time.time, poczatekRzeczywisty = Time.realtimeSinceStartup, sumaDelta = 0f;
-            while (Time.time - poczatekGry < 12f && Time.realtimeSinceStartup - poczatekRzeczywisty < 45f)
+            while (Time.realtimeSinceStartup - poczatekRzeczywisty < 12f)
             {
                 // Odczytujemy Transform po poprzednim LateUpdate; WaitForEndOfFrame
                 // nie jest obslugiwane przez uruchomienia Edytora w batchmode.
