@@ -1,5 +1,13 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 20.10.2026 — plan dopracowania, PR #2 scalony, P0 grupa 1 (Kronika, zapis, seed), kompilacja offline (gałąź `claude/project-thread-572om5`)
+
+- Przegląd i plan braków (P0 logika, P1 animacje i dźwięk, P2 treść): `Docs/Handoff/PLAN_DOPRACOWANIA_2026-10-20.md`.
+- PR #2 scalony do `main` 20.10 (squash `b2e6072`) na prośbę właściciela, bez czekania na CI. Pierwszy przebieg PlayMode na CI: `MapaGraTests` PASS, `T01SceneIntegrityTests` FAIL przez wyciek sceny ogrodu z 14 rabatami — naprawione w `MapaGraTests.TearDown`.
+- P0 grupa 1: Kronika bez niewykonalnych zadań (łatka „ciąg dalszy wkrótce” + rozdziały 3–14 przepisane na liczone rodzaje), bezpieczny zapis (kopia `.nieczytelny-*`, migracja nieznanego gatunku do pustej rabatki stokrotek), losowy seed nowego profilu (walidacja przy 31051987). Testy EditMode `KronikaIZapisTests`, kontrole w `MapaScenariusz`, symulacja `audyt-logiki/kronika.py`.
+- Nowe narzędzie `Tools/KompilacjaOffline/` — sprawdzanie kompilacji C# (runtime + testy) bez Unity: KOMPILACJA OK.
+- Nie uruchomione: Unity (EditMode/PlayMode) — czeka na CI w biurze. Pozostałe grupy P0 (2–4), recenzje i dalsze etapy: `Docs/Handoff/PRZEKAZANIE_2026-10-20.md`.
+
 ## 19.10.2026 (wieczór) — polecany zestaw w grze, cieplejsze kolory, audyt assetów i logiki (gałąź `claude/project-thread-2o3ezr`)
 
 - Decyzja właściciela: polecany zestaw A1 + B1 + C + D1 i D2, czcionki „Polecana”, odrobinę przytulniej i cieplej (kolory jak sprzedawca na straganie). W grze (HUD T02 przerabiany w `MapaWyglad`, scena T02 bez zmian):
