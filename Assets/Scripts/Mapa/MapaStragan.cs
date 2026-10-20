@@ -366,7 +366,7 @@ namespace Ember.Mapa
             if (!g || g.state?.stock == null) return;
             int n = Sprzedaz ? KartySprzedazy(g) : KartyZakupu(g);
             for (int i = n; i < karty.Count; i++) { karty[i].go.SetActive(false); karty[i].partia = null; karty[i].gatunek = null; }
-            pustyTekst.text = Sprzedaz ? "Koszyk jest pusty.\nZbierz dojrzałe kwiaty z rabatek." : "Brak nasion do kupienia.";
+            pustyTekst.text = Sprzedaz ? "Spiżarnia jest pusta.\nZbierz dojrzałe kwiaty z rabatek." : "Brak nasion do kupienia.";
             pustyTekst.gameObject.SetActive(n == 0);
             if (Sprzedaz)
             {
@@ -634,7 +634,7 @@ namespace Ember.Mapa
             int przed = g.SeedCount(wybranyGatunek);
             if (!g.BuySeedsForSpecies(wybranyGatunek)) { opis.text = rule != null && g.state.coins < rule.seedPrice ? "Brakuje monet na te nasiona." : "Tych nasion nie można teraz kupić."; return; }
             OstatnioKupione = g.SeedCount(wybranyGatunek) - przed;
-            gra.ZaliczZakupNasion();
+            gra.ZaliczZakupNasion(wybranyGatunek);
             gra.Dzwieki?.PurchaseConfirmed();
             LotMonet((RectTransform)glowny.transform, false);
             Odswiez();
@@ -736,7 +736,7 @@ namespace Ember.Mapa
                 var k = KartaNr(i);
                 k.nazwa.text = "Róża Angielska · zwykły"; k.licznik.text = "×4"; k.cena.text = "16";
             }
-            pustyTekst.text = kart == 0 ? "Koszyk jest pusty." : "";
+            pustyTekst.text = kart == 0 ? "Spiżarnia jest pusta." : "";
             pustyTekst.gameObject.SetActive(kart == 0);
             glowny.gameObject.SetActive(kart > 0);
             opis.text = "Basia zapłaci: 4 × 16 = 64 monety";

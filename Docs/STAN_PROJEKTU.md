@@ -1,5 +1,16 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 19.10.2026 (wieczór) — polecany zestaw w grze, cieplejsze kolory, audyt assetów i logiki (gałąź `claude/project-thread-2o3ezr`)
+
+- Decyzja właściciela: polecany zestaw A1 + B1 + C + D1 i D2, czcionki „Polecana”, odrobinę przytulniej i cieplej (kolory jak sprzedawca na straganie). W grze (HUD T02 przerabiany w `MapaWyglad`, scena T02 bez zmian):
+  A1 karta zadania z rozetą (`MapaPasekZadania`), B1 karta rabatki z pierścieniem (`MapaKartaRabatki`), C nagłówki okien jako wstęgi z ikoną sprawy (`MapaWstega`) i jedno ciepłe, rozmyte tło pod każdym oknem (`MapaTloOkna`), D1 komunikat z ikoną sprawy i kreską czasu, D2 słowa Pani Haliny w dymku z portretem (`MapaKomunikat`), dok pokazuje otwarty ekran (`MapaDokAktywny`), jedna żółta wskazówka ze strzałką (`MapaWskazowka`), jedna nazwa „Spiżarnia”. Czcionki Baloo 2 ExtraBold, Nunito Bold, Playpen Sans SemiBold (OFL) w `Assets/Fonts`, kolory spraw w `MapaPaleta`, grafiki w atlasie `ui.py` (57 elementów, ocieplona paleta; po dopracowaniu 59).
+- Poprawki z audytu: etykieta „Sprzedaj plony” stała nad górną krawędzią ekranu (zrzut 06b) — teraz pod plecakiem; zwiędłe rośliny rysowane 2× za duże (inny import `-weak`); paczka rzodkiewki z dziurą → oryginał z Inbox; nowy profil mapy nie „czekał 72 h”; mokra ziemia wg reguły gatunku; liczebniki „rabatka/rabatki/rabatek”; dawna postać gracza wyłączona na mapie (D02).
+- Dopracowanie (bez decyzji właściciela, bez zmian ekonomii): dymek nad pustą rabatą pokazuje cenę paczki („Posadź · 18” z monetą), bez monet „Brak monet · 18” na szarym tle, przy zamkniętym gatunku „Niedostępne”; po kupnie nasion innego gatunku na straganie podpowiedź o Spiżarni i „Zmień”; dalsze pary rabat na mapie zamknięte z powodem „Najpierw: Rabaty n–m” (ta sama kolejność co w `MapaGra.Kup`); złote pigułki (np. „Kup”) mają sprite wciśnięty i nieaktywny; cień postaci alfa 0,28 (limit biblii); kropka i znak „Odblokowane” z atlasu UI (59 elementów) zamiast rysunku 48 px w kodzie. Nowe kontrole w `MapaScenariusz`.
+- Atlas UI i trzy nowe czcionki poza LFS (`.gitattributes`): środowisko chmurowe nie ma dostępu do lfs.github.com.
+- CI (20.10): anulowany run zostawiał w kolejce job `ci` (`if: always()`) czekający na wyłączony runner i blokował grupę concurrency, więc nowsze runy PR #2 stały jako „pending” bez jobów. Teraz `if: ${{ !cancelled() }}` i grupa po numerze PR (`ci-<numer>`).
+- Sprawdzone: `sprawdz_unity.py` PASS, scena przepięta `unity.py --tylko-ui`; Unity nie było dostępne w chmurze — EditMode/PlayMode (nowe kontrole `SprawdzZestaw`, kadry 17/17b) na runnerze CI. Ryzyko: bramka draw calls (nowe czcionki i tekstury w HUD).
+- Audyty logiki i assetów z dowodami i symulacją ekonomii: `Docs/Evidence/Zestaw-2026-10-19/`. Właściciel przekazał decyzje Claude (19.10, 22:17: „na wszystko masz zgodę, nie chcę podejmować żadnej decyzji”) — decyzje, kolejność wdrożenia i jak zacząć na innym komputerze: `Docs/Handoff/PRZEKAZANIE_2026-10-19_wieczor.md`.
+
 ## 19.10.2026 (popołudnie) — makiety banerów i rekomendacje
 
 - Propozycje nowych banerów HUD (pasek zadania, karta rabatki, nagłówki okien, dymek) jako makiety na kadrach gry: `Docs/Evidence/Banery-2026-10-19/makiety/` (+ `banery.py`); zrzuty przed/po: `przed-po/`. W grze bez zmian — czeka na wybór wariantów.

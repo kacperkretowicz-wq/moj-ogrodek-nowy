@@ -1,0 +1,848 @@
+{
+ "samouczek": {
+  "snaps": [
+   {
+    "min": 5,
+    "monety": 32,
+    "pkt": 32,
+    "stopien": 2,
+    "zbiory": 1,
+    "rabaty": 6,
+    "rozdzial": "Pierwsza wiosna",
+    "zadania": "Posadź 3 rośliny 3/3; Podlej 4 razy 4/4; Zbierz 2 plony 1/2",
+    "gatunki": 1,
+    "prosby": 0
+   },
+   {
+    "min": 10,
+    "monety": 32,
+    "pkt": 32,
+    "stopien": 2,
+    "zbiory": 1,
+    "rabaty": 6,
+    "rozdzial": "Pierwsza wiosna",
+    "zadania": "Posadź 3 rośliny 3/3; Podlej 4 razy 4/4; Zbierz 2 plony 1/2",
+    "gatunki": 1,
+    "prosby": 0
+   },
+   {
+    "min": 15,
+    "monety": 32,
+    "pkt": 32,
+    "stopien": 2,
+    "zbiory": 1,
+    "rabaty": 6,
+    "rozdzial": "Pierwsza wiosna",
+    "zadania": "Posadź 3 rośliny 3/3; Podlej 4 razy 4/4; Zbierz 2 plony 1/2",
+    "gatunki": 1,
+    "prosby": 0
+   },
+   {
+    "min": 20,
+    "monety": 58,
+    "pkt": 68,
+    "stopien": 2,
+    "zbiory": 2,
+    "rabaty": 8,
+    "rozdzial": "Bukiet na sprzedaż",
+    "zadania": "Zbierz 4 plony 0/4; Zarób 60 monet 0/60; Miej 8 rabatek w gruncie 8/8",
+    "gatunki": 1,
+    "prosby": 0
+   },
+   {
+    "min": 30,
+    "monety": 58,
+    "pkt": 68,
+    "stopien": 2,
+    "zbiory": 2,
+    "rabaty": 8,
+    "rozdzial": "Bukiet na sprzedaż",
+    "zadania": "Zbierz 4 plony 0/4; Zarób 60 monet 0/60; Miej 8 rabatek w gruncie 8/8",
+    "gatunki": 1,
+    "prosby": 0
+   },
+   {
+    "min": 45,
+    "monety": 94,
+    "pkt": 104,
+    "stopien": 3,
+    "zbiory": 6,
+    "rabaty": 8,
+    "rozdzial": "Bukiet na sprzedaż",
+    "zadania": "Zbierz 4 plony 4/4; Zarób 60 monet 29/60; Miej 8 rabatek w gruncie 8/8",
+    "gatunki": 2,
+    "prosby": 0
+   },
+   {
+    "min": 60,
+    "monety": 108,
+    "pkt": 130,
+    "stopien": 3,
+    "zbiory": 9,
+    "rabaty": 8,
+    "rozdzial": "Bukiet na sprzedaż",
+    "zadania": "Zbierz 4 plony 4/4; Zarób 60 monet 43/60; Miej 8 rabatek w gruncie 8/8",
+    "gatunki": 2,
+    "prosby": 0
+   },
+   {
+    "min": 90,
+    "monety": 207,
+    "pkt": 239,
+    "stopien": 5,
+    "zbiory": 18,
+    "rabaty": 10,
+    "rozdzial": "Ogród pełen gości",
+    "zadania": "Postaw 2 ozdoby w ogrodzie 0/2; Przyjrzyj się 2 gościom ogrodu 0/2; Miej 6 gatunków w Zielniku 2/6",
+    "gatunki": 2,
+    "prosby": 0
+   },
+   {
+    "min": 120,
+    "monety": 300,
+    "pkt": 343,
+    "stopien": 6,
+    "zbiory": 30,
+    "rabaty": 10,
+    "rozdzial": "Ogród pełen gości",
+    "zadania": "Postaw 2 ozdoby w ogrodzie 0/2; Przyjrzyj się 2 gościom ogrodu 0/2; Miej 6 gatunków w Zielniku 3/6",
+    "gatunki": 3,
+    "prosby": 0
+   },
+   {
+    "min": 180,
+    "monety": 428,
+    "pkt": 529,
+    "stopien": 7,
+    "zbiory": 52,
+    "rabaty": 10,
+    "rozdzial": "Ogród pełen gości",
+    "zadania": "Postaw 2 ozdoby w ogrodzie 0/2; Przyjrzyj się 2 gościom ogrodu 0/2; Miej 6 gatunków w Zielniku 3/6",
+    "gatunki": 3,
+    "prosby": 0
+   },
+   {
+    "min": 240,
+    "monety": 676,
+    "pkt": 731,
+    "stopien": 9,
+    "zbiory": 76,
+    "rabaty": 10,
+    "rozdzial": "Ogród pełen gości",
+    "zadania": "Postaw 2 ozdoby w ogrodzie 0/2; Przyjrzyj się 2 gościom ogrodu 0/2; Miej 6 gatunków w Zielniku 4/6",
+    "gatunki": 4,
+    "prosby": 0
+   }
+  ],
+  "events": [
+   [
+    0.0,
+    "odkryto radish"
+   ],
+   [
+    0.7,
+    "odkryto basil"
+   ],
+   [
+    0.7,
+    "awans na stopień 2 (+10 monet)"
+   ],
+   [
+    16.0,
+    "Kronika: odebrano 'Pierwsza wiosna' (+60 monet, +20 Mądrości)"
+   ],
+   [
+    16.0,
+    "kupiono parę rabat -> 8 rabat (40 monet)"
+   ],
+   [
+    30.3,
+    "odkryto mint"
+   ],
+   [
+    30.3,
+    "odkryto dill"
+   ],
+   [
+    30.3,
+    "awans na stopień 3 (+15 monet)"
+   ],
+   [
+    31.3,
+    "odkryto chives"
+   ],
+   [
+    31.3,
+    "odkryto cucumber"
+   ],
+   [
+    46.7,
+    "odkryto lettuce"
+   ],
+   [
+    60.7,
+    "odkryto marigold"
+   ],
+   [
+    60.7,
+    "odkryto zinnia"
+   ],
+   [
+    60.7,
+    "awans na stopień 4 (+20 monet)"
+   ],
+   [
+    60.7,
+    "kupiono parę rabat -> 10 rabat (80 monet)"
+   ],
+   [
+    62.0,
+    "odkryto daffodil"
+   ],
+   [
+    62.0,
+    "Kronika: odebrano 'Bukiet na sprzedaż' (+90 monet, +25 Mądrości)"
+   ],
+   [
+    76.0,
+    "odkryto chamomile"
+   ],
+   [
+    76.0,
+    "odkryto dahlia"
+   ],
+   [
+    76.0,
+    "awans na stopień 5 (+25 monet)"
+   ],
+   [
+    92.7,
+    "odkryto bellflower"
+   ],
+   [
+    92.7,
+    "awans na stopień 6 (+30 monet)"
+   ],
+   [
+    108.0,
+    "odkryto carrot"
+   ],
+   [
+    123.3,
+    "odkryto wild_rose"
+   ],
+   [
+    137.3,
+    "awans na stopień 7 (+35 monet)"
+   ],
+   [
+    154.0,
+    "odkryto strawberry"
+   ],
+   [
+    182.0,
+    "odkryto carnation"
+   ],
+   [
+    182.0,
+    "awans na stopień 8 (+40 monet)"
+   ],
+   [
+    212.3,
+    "odkryto hydrangea"
+   ],
+   [
+    215.3,
+    "odkryto iris"
+   ],
+   [
+    229.3,
+    "awans na stopień 9 (+45 monet)"
+   ],
+   [
+    230.7,
+    "odkryto pumpkin"
+   ]
+  ]
+ },
+ "sprytny": {
+  "snaps": [
+   {
+    "min": 5,
+    "monety": 96,
+    "pkt": 24,
+    "stopien": 1,
+    "zbiory": 0,
+    "rabaty": 6,
+    "rozdzial": "Pierwsza wiosna",
+    "zadania": "Posadź 3 rośliny 3/3; Podlej 4 razy 4/4; Zbierz 2 plony 0/2",
+    "gatunki": 0,
+    "prosby": 0
+   },
+   {
+    "min": 10,
+    "monety": 96,
+    "pkt": 24,
+    "stopien": 1,
+    "zbiory": 0,
+    "rabaty": 6,
+    "rozdzial": "Pierwsza wiosna",
+    "zadania": "Posadź 3 rośliny 3/3; Podlej 4 razy 4/4; Zbierz 2 plony 0/2",
+    "gatunki": 0,
+    "prosby": 0
+   },
+   {
+    "min": 15,
+    "monety": 139,
+    "pkt": 100,
+    "stopien": 3,
+    "zbiory": 6,
+    "rabaty": 8,
+    "rozdzial": "Bukiet na sprzedaż",
+    "zadania": "Zbierz 4 plony 0/4; Zarób 60 monet 0/60; Miej 8 rabatek w gruncie 8/8",
+    "gatunki": 1,
+    "prosby": 0
+   },
+   {
+    "min": 20,
+    "monety": 139,
+    "pkt": 100,
+    "stopien": 3,
+    "zbiory": 6,
+    "rabaty": 8,
+    "rozdzial": "Bukiet na sprzedaż",
+    "zadania": "Zbierz 4 plony 0/4; Zarób 60 monet 0/60; Miej 8 rabatek w gruncie 8/8",
+    "gatunki": 1,
+    "prosby": 0
+   },
+   {
+    "min": 30,
+    "monety": 139,
+    "pkt": 100,
+    "stopien": 3,
+    "zbiory": 6,
+    "rabaty": 8,
+    "rozdzial": "Bukiet na sprzedaż",
+    "zadania": "Zbierz 4 plony 0/4; Zarób 60 monet 0/60; Miej 8 rabatek w gruncie 8/8",
+    "gatunki": 1,
+    "prosby": 0
+   },
+   {
+    "min": 45,
+    "monety": 446,
+    "pkt": 197,
+    "stopien": 4,
+    "zbiory": 22,
+    "rabaty": 10,
+    "rozdzial": "Ogród pełen gości",
+    "zadania": "Postaw 2 ozdoby w ogrodzie 0/2; Przyjrzyj się 2 gościom ogrodu 0/2; Miej 6 gatunków w Zielniku 2/6",
+    "gatunki": 2,
+    "prosby": 0
+   },
+   {
+    "min": 60,
+    "monety": 745,
+    "pkt": 261,
+    "stopien": 5,
+    "zbiory": 34,
+    "rabaty": 10,
+    "rozdzial": "Ogród pełen gości",
+    "zadania": "Postaw 2 ozdoby w ogrodzie 0/2; Przyjrzyj się 2 gościom ogrodu 0/2; Miej 6 gatunków w Zielniku 2/6",
+    "gatunki": 2,
+    "prosby": 0
+   },
+   {
+    "min": 90,
+    "monety": 1267,
+    "pkt": 385,
+    "stopien": 6,
+    "zbiory": 64,
+    "rabaty": 10,
+    "rozdzial": "Ogród pełen gości",
+    "zadania": "Postaw 2 ozdoby w ogrodzie 0/2; Przyjrzyj się 2 gościom ogrodu 0/2; Miej 6 gatunków w Zielniku 2/6",
+    "gatunki": 2,
+    "prosby": 0
+   },
+   {
+    "min": 120,
+    "monety": 1876,
+    "pkt": 505,
+    "stopien": 7,
+    "zbiory": 94,
+    "rabaty": 10,
+    "rozdzial": "Ogród pełen gości",
+    "zadania": "Postaw 2 ozdoby w ogrodzie 0/2; Przyjrzyj się 2 gościom ogrodu 0/2; Miej 6 gatunków w Zielniku 2/6",
+    "gatunki": 2,
+    "prosby": 0
+   },
+   {
+    "min": 180,
+    "monety": 3111,
+    "pkt": 745,
+    "stopien": 9,
+    "zbiory": 154,
+    "rabaty": 10,
+    "rozdzial": "Ogród pełen gości",
+    "zadania": "Postaw 2 ozdoby w ogrodzie 0/2; Przyjrzyj się 2 gościom ogrodu 0/2; Miej 6 gatunków w Zielniku 2/6",
+    "gatunki": 2,
+    "prosby": 0
+   },
+   {
+    "min": 240,
+    "monety": 4210,
+    "pkt": 1009,
+    "stopien": 10,
+    "zbiory": 218,
+    "rabaty": 12,
+    "rozdzial": "Ogród pełen gości",
+    "zadania": "Postaw 2 ozdoby w ogrodzie 0/2; Przyjrzyj się 2 gościom ogrodu 0/2; Miej 6 gatunków w Zielniku 2/6",
+    "gatunki": 2,
+    "prosby": 0
+   }
+  ],
+  "events": [
+   [
+    0.0,
+    "odkryto radish"
+   ],
+   [
+    12.3,
+    "odkryto basil"
+   ],
+   [
+    12.3,
+    "awans na stopień 2 (+10 monet)"
+   ],
+   [
+    12.3,
+    "odkryto chives"
+   ],
+   [
+    12.3,
+    "odkryto cucumber"
+   ],
+   [
+    12.3,
+    "Kronika: odebrano 'Pierwsza wiosna' (+60 monet, +20 Mądrości)"
+   ],
+   [
+    12.3,
+    "kupiono parę rabat -> 8 rabat (40 monet)"
+   ],
+   [
+    12.3,
+    "odkryto mint"
+   ],
+   [
+    12.3,
+    "odkryto dill"
+   ],
+   [
+    12.3,
+    "awans na stopień 3 (+15 monet)"
+   ],
+   [
+    30.3,
+    "odkryto lettuce"
+   ],
+   [
+    30.3,
+    "odkryto marigold"
+   ],
+   [
+    30.3,
+    "odkryto daffodil"
+   ],
+   [
+    30.3,
+    "Kronika: odebrano 'Bukiet na sprzedaż' (+90 monet, +25 Mądrości)"
+   ],
+   [
+    30.3,
+    "odkryto zinnia"
+   ],
+   [
+    30.3,
+    "awans na stopień 4 (+20 monet)"
+   ],
+   [
+    30.3,
+    "kupiono parę rabat -> 10 rabat (80 monet)"
+   ],
+   [
+    40.3,
+    "odkryto chamomile"
+   ],
+   [
+    50.3,
+    "odkryto dahlia"
+   ],
+   [
+    50.3,
+    "awans na stopień 5 (+25 monet)"
+   ],
+   [
+    50.3,
+    "odkryto carrot"
+   ],
+   [
+    60.3,
+    "odkryto wild_rose"
+   ],
+   [
+    68.3,
+    "odkryto bellflower"
+   ],
+   [
+    68.3,
+    "awans na stopień 6 (+30 monet)"
+   ],
+   [
+    70.3,
+    "odkryto strawberry"
+   ],
+   [
+    90.3,
+    "odkryto hydrangea"
+   ],
+   [
+    90.3,
+    "odkryto iris"
+   ],
+   [
+    90.3,
+    "awans na stopień 7 (+35 monet)"
+   ],
+   [
+    100.3,
+    "odkryto pumpkin"
+   ],
+   [
+    100.3,
+    "odkryto carnation"
+   ],
+   [
+    100.3,
+    "odkryto tomato"
+   ],
+   [
+    110.3,
+    "odkryto peony"
+   ],
+   [
+    120.3,
+    "odkryto sage"
+   ],
+   [
+    128.3,
+    "awans na stopień 8 (+40 monet)"
+   ],
+   [
+    160.3,
+    "odkryto wildstrawberry"
+   ],
+   [
+    160.3,
+    "awans na stopień 9 (+45 monet)"
+   ],
+   [
+    208.3,
+    "awans na stopień 10 (+50 monet)"
+   ],
+   [
+    208.3,
+    "kupiono parę rabat -> 12 rabat (120 monet)"
+   ]
+  ]
+ },
+ "sprytny+halina": {
+  "snaps": [
+   {
+    "min": 5,
+    "monety": 96,
+    "pkt": 24,
+    "stopien": 1,
+    "zbiory": 0,
+    "rabaty": 6,
+    "rozdzial": "Pierwsza wiosna",
+    "zadania": "Posadź 3 rośliny 3/3; Podlej 4 razy 4/4; Zbierz 2 plony 0/2",
+    "gatunki": 0,
+    "prosby": 0
+   },
+   {
+    "min": 10,
+    "monety": 96,
+    "pkt": 24,
+    "stopien": 1,
+    "zbiory": 0,
+    "rabaty": 6,
+    "rozdzial": "Pierwsza wiosna",
+    "zadania": "Posadź 3 rośliny 3/3; Podlej 4 razy 4/4; Zbierz 2 plony 0/2",
+    "gatunki": 0,
+    "prosby": 0
+   },
+   {
+    "min": 15,
+    "monety": 139,
+    "pkt": 100,
+    "stopien": 3,
+    "zbiory": 6,
+    "rabaty": 8,
+    "rozdzial": "Bukiet na sprzedaż",
+    "zadania": "Zbierz 4 plony 0/4; Zarób 60 monet 0/60; Miej 8 rabatek w gruncie 8/8",
+    "gatunki": 1,
+    "prosby": 0
+   },
+   {
+    "min": 20,
+    "monety": 139,
+    "pkt": 100,
+    "stopien": 3,
+    "zbiory": 6,
+    "rabaty": 8,
+    "rozdzial": "Bukiet na sprzedaż",
+    "zadania": "Zbierz 4 plony 0/4; Zarób 60 monet 0/60; Miej 8 rabatek w gruncie 8/8",
+    "gatunki": 1,
+    "prosby": 0
+   },
+   {
+    "min": 30,
+    "monety": 139,
+    "pkt": 100,
+    "stopien": 3,
+    "zbiory": 6,
+    "rabaty": 8,
+    "rozdzial": "Bukiet na sprzedaż",
+    "zadania": "Zbierz 4 plony 0/4; Zarób 60 monet 0/60; Miej 8 rabatek w gruncie 8/8",
+    "gatunki": 1,
+    "prosby": 0
+   },
+   {
+    "min": 45,
+    "monety": 446,
+    "pkt": 197,
+    "stopien": 4,
+    "zbiory": 22,
+    "rabaty": 10,
+    "rozdzial": "Ogród pełen gości",
+    "zadania": "Postaw 2 ozdoby w ogrodzie 0/2; Przyjrzyj się 2 gościom ogrodu 0/2; Miej 6 gatunków w Zielniku 2/6",
+    "gatunki": 2,
+    "prosby": 0
+   },
+   {
+    "min": 60,
+    "monety": 745,
+    "pkt": 261,
+    "stopien": 5,
+    "zbiory": 34,
+    "rabaty": 10,
+    "rozdzial": "Ogród pełen gości",
+    "zadania": "Postaw 2 ozdoby w ogrodzie 0/2; Przyjrzyj się 2 gościom ogrodu 0/2; Miej 6 gatunków w Zielniku 2/6",
+    "gatunki": 2,
+    "prosby": 0
+   },
+   {
+    "min": 90,
+    "monety": 1267,
+    "pkt": 385,
+    "stopien": 6,
+    "zbiory": 64,
+    "rabaty": 10,
+    "rozdzial": "Ogród pełen gości",
+    "zadania": "Postaw 2 ozdoby w ogrodzie 0/2; Przyjrzyj się 2 gościom ogrodu 0/2; Miej 6 gatunków w Zielniku 2/6",
+    "gatunki": 2,
+    "prosby": 0
+   },
+   {
+    "min": 120,
+    "monety": 1876,
+    "pkt": 505,
+    "stopien": 7,
+    "zbiory": 94,
+    "rabaty": 10,
+    "rozdzial": "Ogród pełen gości",
+    "zadania": "Postaw 2 ozdoby w ogrodzie 0/2; Przyjrzyj się 2 gościom ogrodu 0/2; Miej 6 gatunków w Zielniku 2/6",
+    "gatunki": 2,
+    "prosby": 0
+   },
+   {
+    "min": 180,
+    "monety": 3111,
+    "pkt": 745,
+    "stopien": 9,
+    "zbiory": 154,
+    "rabaty": 10,
+    "rozdzial": "Ogród pełen gości",
+    "zadania": "Postaw 2 ozdoby w ogrodzie 0/2; Przyjrzyj się 2 gościom ogrodu 0/2; Miej 6 gatunków w Zielniku 2/6",
+    "gatunki": 2,
+    "prosby": 0
+   },
+   {
+    "min": 240,
+    "monety": 4210,
+    "pkt": 1009,
+    "stopien": 10,
+    "zbiory": 218,
+    "rabaty": 12,
+    "rozdzial": "Ogród pełen gości",
+    "zadania": "Postaw 2 ozdoby w ogrodzie 0/2; Przyjrzyj się 2 gościom ogrodu 0/2; Miej 6 gatunków w Zielniku 2/6",
+    "gatunki": 2,
+    "prosby": 0
+   }
+  ],
+  "events": [
+   [
+    0.0,
+    "odkryto radish"
+   ],
+   [
+    12.3,
+    "odkryto basil"
+   ],
+   [
+    12.3,
+    "awans na stopień 2 (+10 monet)"
+   ],
+   [
+    12.3,
+    "odkryto chives"
+   ],
+   [
+    12.3,
+    "odkryto cucumber"
+   ],
+   [
+    12.3,
+    "Kronika: odebrano 'Pierwsza wiosna' (+60 monet, +20 Mądrości)"
+   ],
+   [
+    12.3,
+    "kupiono parę rabat -> 8 rabat (40 monet)"
+   ],
+   [
+    12.3,
+    "odkryto mint"
+   ],
+   [
+    12.3,
+    "odkryto dill"
+   ],
+   [
+    12.3,
+    "awans na stopień 3 (+15 monet)"
+   ],
+   [
+    30.3,
+    "odkryto lettuce"
+   ],
+   [
+    30.3,
+    "odkryto marigold"
+   ],
+   [
+    30.3,
+    "odkryto daffodil"
+   ],
+   [
+    30.3,
+    "Kronika: odebrano 'Bukiet na sprzedaż' (+90 monet, +25 Mądrości)"
+   ],
+   [
+    30.3,
+    "odkryto zinnia"
+   ],
+   [
+    30.3,
+    "awans na stopień 4 (+20 monet)"
+   ],
+   [
+    30.3,
+    "kupiono parę rabat -> 10 rabat (80 monet)"
+   ],
+   [
+    40.3,
+    "odkryto chamomile"
+   ],
+   [
+    50.3,
+    "odkryto dahlia"
+   ],
+   [
+    50.3,
+    "awans na stopień 5 (+25 monet)"
+   ],
+   [
+    50.3,
+    "odkryto carrot"
+   ],
+   [
+    60.3,
+    "odkryto wild_rose"
+   ],
+   [
+    68.3,
+    "odkryto bellflower"
+   ],
+   [
+    68.3,
+    "awans na stopień 6 (+30 monet)"
+   ],
+   [
+    70.3,
+    "odkryto strawberry"
+   ],
+   [
+    90.3,
+    "odkryto hydrangea"
+   ],
+   [
+    90.3,
+    "odkryto iris"
+   ],
+   [
+    90.3,
+    "awans na stopień 7 (+35 monet)"
+   ],
+   [
+    100.3,
+    "odkryto pumpkin"
+   ],
+   [
+    100.3,
+    "odkryto carnation"
+   ],
+   [
+    100.3,
+    "odkryto tomato"
+   ],
+   [
+    110.3,
+    "odkryto peony"
+   ],
+   [
+    120.3,
+    "odkryto sage"
+   ],
+   [
+    128.3,
+    "awans na stopień 8 (+40 monet)"
+   ],
+   [
+    160.3,
+    "odkryto wildstrawberry"
+   ],
+   [
+    160.3,
+    "awans na stopień 9 (+45 monet)"
+   ],
+   [
+    208.3,
+    "awans na stopień 10 (+50 monet)"
+   ],
+   [
+    208.3,
+    "kupiono parę rabat -> 12 rabat (120 monet)"
+   ]
+  ]
+ }
+}

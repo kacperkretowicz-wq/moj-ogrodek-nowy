@@ -1,0 +1,1270 @@
+[
+ {
+  "path": "Assets/ImportedEmber/golden-butterfly.png",
+  "bytes_rgba32": 6291456
+ },
+ {
+  "path": "Assets/ImportedEmber/HalinaR01.jpg",
+  "bytes_rgba32": 4227072
+ },
+ {
+  "path": "Assets/ImportedEmber/house-walls.png",
+  "bytes_rgba32": 907200
+ },
+ {
+  "path": "Assets/ImportedEmber/house-trim.png",
+  "bytes_rgba32": 907200
+ },
+ {
+  "path": "Assets/ImportedEmber/house-shutters.png",
+  "bytes_rgba32": 907200
+ },
+ {
+  "path": "Assets/ImportedEmber/house-roof.png",
+  "bytes_rgba32": 907200
+ },
+ {
+  "path": "Assets/ImportedEmber/house-porch.png",
+  "bytes_rgba32": 907200
+ },
+ {
+  "path": "Assets/ImportedEmber/house-door.png",
+  "bytes_rgba32": 907200
+ },
+ {
+  "path": "Assets/ImportedEmber/house-details.png",
+  "bytes_rgba32": 907200
+ },
+ {
+  "path": "Assets/Art/Cozy/PlayerLayers/UpperArmR.png",
+  "bytes_rgba32": 430528
+ },
+ {
+  "path": "Assets/Art/Cozy/PlayerLayers/UpperArmL.png",
+  "bytes_rgba32": 430528
+ },
+ {
+  "path": "Assets/Art/Cozy/PlayerLayers/Outfit.png",
+  "bytes_rgba32": 430528
+ },
+ {
+  "path": "Assets/Art/Cozy/PlayerLayers/LegR.png",
+  "bytes_rgba32": 430528
+ },
+ {
+  "path": "Assets/Art/Cozy/PlayerLayers/LegL.png",
+  "bytes_rgba32": 430528
+ },
+ {
+  "path": "Assets/Art/Cozy/PlayerLayers/Hair.png",
+  "bytes_rgba32": 430528
+ },
+ {
+  "path": "Assets/Art/Cozy/PlayerLayers/ForearmR.png",
+  "bytes_rgba32": 430528
+ },
+ {
+  "path": "Assets/Art/Cozy/PlayerLayers/ForearmL.png",
+  "bytes_rgba32": 430528
+ },
+ {
+  "path": "Assets/Art/Cozy/PlayerLayers/Face.png",
+  "bytes_rgba32": 430528
+ },
+ {
+  "path": "Assets/Art/Cozy/PlayerLayers/Body.png",
+  "bytes_rgba32": 430528
+ },
+ {
+  "path": "Assets/Art/Cozy/Player-Exact-Reference.png",
+  "bytes_rgba32": 430528
+ },
+ {
+  "path": "Assets/ImportedEmber/grass-a.png",
+  "bytes_rgba32": 262144
+ },
+ {
+  "path": "Assets/ImportedEmber/gold-tree.png",
+  "bytes_rgba32": 247968
+ },
+ {
+  "path": "Assets/ImportedEmber/estate_a5-04-well.png",
+  "bytes_rgba32": 175680
+ },
+ {
+  "path": "Assets/Art/Cozy/StationLayers/Well-front.png",
+  "bytes_rgba32": 175680
+ },
+ {
+  "path": "Assets/Art/Cozy/StationLayers/Well-back.png",
+  "bytes_rgba32": 175680
+ },
+ {
+  "path": "Assets/ImportedEmber/BouquetWorldParts/OriginalLinenBow.png",
+  "bytes_rgba32": 155200
+ },
+ {
+  "path": "Assets/ImportedEmber/BouquetWorldParts/OriginalGlassVase.png",
+  "bytes_rgba32": 152000
+ },
+ {
+  "path": "Assets/ImportedEmber/rabbit.png",
+  "bytes_rgba32": 147600
+ },
+ {
+  "path": "Assets/ImportedEmber/wisdom-star-outline.png",
+  "bytes_rgba32": 147456
+ },
+ {
+  "path": "Assets/ImportedEmber/sunflower-weak.png",
+  "bytes_rgba32": 147456
+ },
+ {
+  "path": "Assets/ImportedEmber/sunflower-sprout.png",
+  "bytes_rgba32": 147456
+ },
+ {
+  "path": "Assets/ImportedEmber/sunflower-ready.png",
+  "bytes_rgba32": 147456
+ },
+ {
+  "path": "Assets/ImportedEmber/sunflower-growing.png",
+  "bytes_rgba32": 147456
+ },
+ {
+  "path": "Assets/ImportedEmber/sunflower-bud.png",
+  "bytes_rgba32": 147456
+ },
+ {
+  "path": "Assets/ImportedEmber/seed-packet-tulip.png",
+  "bytes_rgba32": 147456
+ },
+ {
+  "path": "Assets/ImportedEmber/seed-packet-sunflower.png",
+  "bytes_rgba32": 147456
+ },
+ {
+  "path": "Assets/ImportedEmber/seed-packet-rose.png",
+  "bytes_rgba32": 147456
+ },
+ {
+  "path": "Assets/ImportedEmber/seed-packet-pansy.png",
+  "bytes_rgba32": 147456
+ },
+ {
+  "path": "Assets/ImportedEmber/seed-packet-lavender.png",
+  "bytes_rgba32": 147456
+ },
+ {
+  "path": "Assets/ImportedEmber/seed-packet-daisy.png",
+  "bytes_rgba32": 147456
+ },
+ {
+  "path": "Assets/ImportedEmber/original-bouquet-ribbon-wild.png",
+  "bytes_rgba32": 147456
+ },
+ {
+  "path": "Assets/ImportedEmber/original-bouquet-ribbon-round.png",
+  "bytes_rgba32": 147456
+ },
+ {
+  "path": "Assets/ImportedEmber/original-bouquet-jar-wild.png",
+  "bytes_rgba32": 147456
+ },
+ {
+  "path": "Assets/ImportedEmber/original-bouquet-jar-round.png",
+  "bytes_rgba32": 147456
+ },
+ {
+  "path": "Assets/ImportedEmber/dahlia-weak.png",
+  "bytes_rgba32": 147456
+ },
+ {
+  "path": "Assets/ImportedEmber/dahlia-sprout.png",
+  "bytes_rgba32": 147456
+ },
+ {
+  "path": "Assets/ImportedEmber/dahlia-ready.png",
+  "bytes_rgba32": 147456
+ },
+ {
+  "path": "Assets/ImportedEmber/dahlia-growing.png",
+  "bytes_rgba32": 147456
+ },
+ {
+  "path": "Assets/ImportedEmber/dahlia-bud.png",
+  "bytes_rgba32": 147456
+ },
+ {
+  "path": "Assets/ImportedEmber/bed-soil-wet.png",
+  "bytes_rgba32": 133120
+ },
+ {
+  "path": "Assets/ImportedEmber/bed-soil-ok.png",
+  "bytes_rgba32": 133120
+ },
+ {
+  "path": "Assets/ImportedEmber/bed-soil-dry.png",
+  "bytes_rgba32": 133120
+ },
+ {
+  "path": "Assets/ImportedEmber/bed-frame.png",
+  "bytes_rgba32": 133120
+ },
+ {
+  "path": "Assets/ImportedEmber/coin.png",
+  "bytes_rgba32": 93620
+ },
+ {
+  "path": "Assets/Art/Cozy/VFX/BasketBubble.png",
+  "bytes_rgba32": 87768
+ },
+ {
+  "path": "Assets/Art/Cozy/Reference-Watering-Can.png",
+  "bytes_rgba32": 76112
+ },
+ {
+  "path": "Assets/ImportedEmber/zinnia-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/zinnia-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/zinnia-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/zinnia-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/zinnia-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/wildstrawberry-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/wildstrawberry-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/wildstrawberry-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/wildstrawberry-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/wildstrawberry-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/wild_rose-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/wild_rose-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/wild_rose-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/wild_rose-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/wild_rose-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/tulip-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/tulip-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/tulip-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/tulip-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/tulip-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/tomato-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/tomato-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/tomato-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/tomato-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/tomato-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/sun_rose-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/sun_rose-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/sun_rose-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/sun_rose-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/sun_rose-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/strawberry-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/strawberry-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/strawberry-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/strawberry-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/strawberry-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/star_jasmine-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/star_jasmine-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/star_jasmine-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/star_jasmine-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/star_jasmine-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/silver_edelweiss-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/silver_edelweiss-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/silver_edelweiss-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/silver_edelweiss-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/silver_edelweiss-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/scarlet_amaryllis-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/scarlet_amaryllis-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/scarlet_amaryllis-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/scarlet_amaryllis-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/scarlet_amaryllis-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/sapphire_iris-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/sapphire_iris-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/sapphire_iris-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/sapphire_iris-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/sapphire_iris-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/sage-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/sage-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/sage-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/sage-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/sage-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/rose-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/rose-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/rose-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/rose-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/rose-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/radish-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/radish-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/radish-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/radish-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/radish-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/pumpkin-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/pumpkin-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/pumpkin-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/pumpkin-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/pumpkin-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/phoenix_blossom-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/phoenix_blossom-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/phoenix_blossom-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/phoenix_blossom-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/phoenix_blossom-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/peony-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/peony-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/peony-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/peony-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/peony-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/pansy-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/pansy-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/pansy-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/pansy-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/pansy-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/orchid-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/orchid-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/orchid-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/orchid-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/orchid-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/night_cactus-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/night_cactus-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/night_cactus-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/night_cactus-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/night_cactus-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/moon_fern-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/moon_fern-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/moon_fern-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/moon_fern-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/moon_fern-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/mint-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/mint-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/mint-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/mint-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/mint-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/marigold-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/marigold-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/marigold-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/marigold-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/marigold-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/lucky_bamboo-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/lucky_bamboo-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/lucky_bamboo-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/lucky_bamboo-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/lucky_bamboo-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/lettuce-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/lettuce-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/lettuce-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/lettuce-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/lettuce-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/lavender-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/lavender-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/lavender-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/lavender-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/lavender-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/iris-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/iris-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/iris-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/iris-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/iris-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/hydrangea-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/hydrangea-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/hydrangea-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/hydrangea-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/hydrangea-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/hibiscus-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/hibiscus-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/hibiscus-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/hibiscus-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/hibiscus-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/grandma_orchid-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/grandma_orchid-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/grandma_orchid-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/grandma_orchid-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/grandma_orchid-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/golden_waterlily-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/golden_waterlily-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/golden_waterlily-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/golden_waterlily-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/golden_waterlily-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/ginger-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/ginger-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/ginger-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/ginger-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/ginger-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/fire_crocus-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/fire_crocus-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/fire_crocus-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/fire_crocus-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/fire_crocus-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/dill-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/dill-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/dill-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/dill-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/dill-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/damask_rose-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/damask_rose-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/damask_rose-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/damask_rose-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/damask_rose-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/daisy-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/daisy-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/daisy-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/daisy-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/daisy-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/daffodil-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/daffodil-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/daffodil-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/daffodil-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/daffodil-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/cucumber-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/cucumber-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/cucumber-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/cucumber-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/cucumber-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/crystal_lotus-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/crystal_lotus-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/crystal_lotus-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/crystal_lotus-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/crystal_lotus-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/chives-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/chives-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/chives-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/chives-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/chives-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/chamomile-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/chamomile-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/chamomile-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/chamomile-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/chamomile-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/carrot-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/carrot-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/carrot-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/carrot-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/carrot-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/carnivorous_plant-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/carnivorous_plant-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/carnivorous_plant-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/carnivorous_plant-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/carnivorous_plant-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/carnation-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/carnation-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/carnation-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/carnation-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/carnation-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/blue_magnolia-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/blue_magnolia-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/blue_magnolia-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/blue_magnolia-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/blue_magnolia-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/bird_of_paradise-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/bird_of_paradise-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/bird_of_paradise-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/bird_of_paradise-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/bird_of_paradise-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/bellflower-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/bellflower-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/bellflower-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/bellflower-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/bellflower-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/basil-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/basil-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/basil-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/basil-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/basil-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/amber_drop-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/amber_drop-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/amber_drop-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/amber_drop-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/amber_drop-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/aloe-weak.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/aloe-sprout.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/aloe-ready.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/aloe-growing.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/aloe-bud.png",
+  "bytes_rgba32": 65536
+ },
+ {
+  "path": "Assets/ImportedEmber/drop.png",
+  "bytes_rgba32": 56032
+ },
+ {
+  "path": "Assets/ImportedEmber/decorations_lantern_default.png",
+  "bytes_rgba32": 52992
+ },
+ {
+  "path": "Assets/ImportedEmber/table.png",
+  "bytes_rgba32": 51040
+ },
+ {
+  "path": "Assets/Art/Cozy/StationLayers/Table-front.png",
+  "bytes_rgba32": 51040
+ },
+ {
+  "path": "Assets/Art/Cozy/StationLayers/Table-back.png",
+  "bytes_rgba32": 51040
+ },
+ {
+  "path": "Assets/ImportedEmber/gold-bush.png",
+  "bytes_rgba32": 50960
+ },
+ {
+  "path": "Assets/ImportedEmber/decorations_gate_default.png",
+  "bytes_rgba32": 44544
+ },
+ {
+  "path": "Assets/ImportedEmber/fence.png",
+  "bytes_rgba32": 37440
+ },
+ {
+  "path": "Assets/Art/Cozy/VFX/HappyDrop.png",
+  "bytes_rgba32": 29876
+ },
+ {
+  "path": "Assets/ImportedEmber/chair.png",
+  "bytes_rgba32": 29600
+ },
+ {
+  "path": "Assets/Art/Cozy/VFX/Heart.png",
+  "bytes_rgba32": 16048
+ }
+]

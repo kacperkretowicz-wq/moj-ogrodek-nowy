@@ -14,7 +14,7 @@
   "sha256": "9b482cf1332d7ccec974678bbc24bd868376820af31f783a6133c87688600d1d",
   "rect": [
    4,
-   436,
+   1460,
    1080,
    584
   ]
@@ -30,11 +30,11 @@
    52,
    52
   ],
-  "opis": "R04: karta oferty, pusty środek i pasek ceny",
-  "sha256": "36b803a5acce0a410d55162c966343ce40fd4c357658f59a252a6f600fbaeefc",
+  "opis": "R04: karta oferty, pusty środek i pasek ceny · ciepła paleta 19.10",
+  "sha256": "d40ad470011417d5f4cd21746f969687d10449850befc4159b0755fe7a634a35",
   "rect": [
    1710,
-   688,
+   1712,
    301,
    332
   ]
@@ -50,11 +50,11 @@
    52,
    52
   ],
-  "opis": "karta ze złotą obwódką",
-  "sha256": "c1b598022d340a295c45afd8d3a860c1d0ffe1ff030c458401510b1fca04c2b9",
+  "opis": "karta ze złotą obwódką · ciepła paleta 19.10",
+  "sha256": "586ef3ecd8abec66f39193dd62c857482377a0f859f301491e907a31aaad307c",
   "rect": [
    1092,
-   348,
+   1372,
    301,
    332
   ]
@@ -70,11 +70,11 @@
    56,
    56
   ],
-  "opis": "R04: kafel (karta bez paska ceny) — małe przyciski, etykiety, odznaki",
-  "sha256": "abac9e41c0d6738c7e58a79ff5bc3ad4edd3de9520af135b4b3e1979800e414d",
+  "opis": "R04: kafel (karta bez paska ceny) — małe przyciski, etykiety, odznaki · ciepła paleta 19.10",
+  "sha256": "8a8de7179f3efcb98f957ac34ec4792731db24b7da8e3fdd61598d0b09b00642",
   "rect": [
    1092,
-   688,
+   1712,
    301,
    332
   ]
@@ -90,11 +90,11 @@
    56,
    56
   ],
-  "opis": "kafel ze złotą obwódką (wybrany)",
-  "sha256": "b5b96081b72708006ed353e0dec432efdb809061a84b13b3d5577a54dd08fb2b",
+  "opis": "kafel ze złotą obwódką (wybrany) · ciepła paleta 19.10",
+  "sha256": "ed9a80ef903af03b64e0b6415661c2af0e43ac1e3a24a4da7b4bb5727b878e06",
   "rect": [
    1401,
-   688,
+   1712,
    301,
    332
   ]
@@ -110,19 +110,19 @@
    48,
    48
   ],
-  "opis": "R04: arkusz 9-slice",
-  "sha256": "75b1ea7272452be0fbe2502044c1cffeba52634020d74c432800a89c8ed89c86",
+  "opis": "R04: arkusz 9-slice · ciepła paleta 19.10",
+  "sha256": "31a88f475800f6ffc4a9adc5c5dcc4429faf09fe8b8dd818e3107237bd1bda6f",
   "rect": [
-   1214,
-   199,
+   714,
+   991,
    141,
    141
   ]
  },
  "zamknij": {
   "rozmiar": [
-   107,
-   107
+   104,
+   104
   ],
   "obramowanie": [
    0,
@@ -130,13 +130,13 @@
    0,
    0
   ],
-  "opis": "R04: koralowe X",
-  "sha256": "40d8b7565e6eba041bf1bc4888fd03e0d8baee338fd973523c86913d73787ce9",
+  "opis": "R04: koralowe X · ciepła paleta 19.10",
+  "sha256": "fd2deea7c4f9ae0690ebcaedb913bce7700d5868a52ea89ed7deee133502d008",
   "rect": [
-   993,
-   81,
-   107,
-   107
+   835,
+   797,
+   104,
+   104
   ]
  },
  "kapsula_gwiazda": {
@@ -150,11 +150,11 @@
    78,
    0
   ],
-  "opis": "R04: kapsuła paska z ikoną, bez liczby i cienia",
-  "sha256": "c7c816e33aa73c01097ba13037841377b4613bf51d4a6ca2c1c4775edda21e19",
+  "opis": "R04: kapsuła paska z ikoną, bez liczby i cienia · ciepła paleta 19.10",
+  "sha256": "688f0bfed7552b72d63c46c1870f4eaa3a40edfa39345c2595966865eb26b167",
   "rect": [
-   1401,
-   356,
+   597,
+   1295,
    223,
    157
   ]
@@ -170,11 +170,11 @@
    79,
    0
   ],
-  "opis": "R04: kapsuła paska z ikoną, bez liczby i cienia",
-  "sha256": "77e02d8415307b974b70fd9cf2564e521b8d0134286e7cf1ac353bd4282b3ee7",
+  "opis": "R04: kapsuła paska z ikoną, bez liczby i cienia · ciepła paleta 19.10",
+  "sha256": "8eef05cd99c3d70a94dbfe404a6b92c4115ab322542a94d6337e177cc545b98d",
   "rect": [
-   1401,
-   521,
+   4,
+   1293,
    404,
    159
   ]
@@ -190,11 +190,11 @@
    78,
    0
   ],
-  "opis": "R04: kapsuła paska z ikoną, bez liczby i cienia",
-  "sha256": "e2d43dc6807b4654cdecb61f1a728dee3cf3672e4b474b765d8192aab983f0d8",
+  "opis": "R04: kapsuła paska z ikoną, bez liczby i cienia · ciepła paleta 19.10",
+  "sha256": "555ab3fa09587959f81c0a0b1a95826d9efe027a66545963b8279646ac378acf",
   "rect": [
-   1632,
-   356,
+   828,
+   1295,
    206,
    157
   ]
@@ -210,11 +210,11 @@
    0,
    0
   ],
-  "opis": "R04: okrągła kapsuła bez zegara i cienia",
-  "sha256": "c630f0933f8a13f1cb7e380c675f41fe753014545ad4f1e4970741a97000b365",
+  "opis": "R04: okrągła kapsuła bez zegara i cienia · ciepła paleta 19.10",
+  "sha256": "33494725c89c95a68dd841644f7cf6ad6a9d466726ed9c5eb5bdfd5cc5e92da6",
   "rect": [
-   1813,
-   521,
+   416,
+   1293,
    173,
    159
   ]
@@ -233,8 +233,8 @@
   "opis": "R04: ikona doku",
   "sha256": "f32cfdfadf154d3aa7fd706da8be798e8271a32f06a9318c0f554e225abc1b15",
   "rect": [
-   489,
-   29,
+   1295,
+   778,
    113,
    98
   ]
@@ -253,8 +253,8 @@
   "opis": "R04: ikona doku",
   "sha256": "789131f1392979ee24cd40668d7f2acb90e553d85ef3e32766e8c623f43ba470",
   "rect": [
-   263,
-   22,
+   4,
+   876,
    111,
    105
   ]
@@ -273,8 +273,8 @@
   "opis": "R04: ikona doku",
   "sha256": "4cadd69832984d4dd31de182d98cc9fdab9d202ef1b02872652cc18437003938",
   "rect": [
-   382,
-   24,
+   947,
+   798,
    99,
    103
   ]
@@ -293,8 +293,8 @@
   "opis": "R04: ikona doku",
   "sha256": "8cd84e65d2932470a300390524d15334da95c72d79334998857dce2fba86d29b",
   "rect": [
-   1363,
-   74,
+   135,
+   865,
    130,
    119
   ]
@@ -313,8 +313,8 @@
   "opis": "R04: ikona doku",
   "sha256": "e087a79d776449c1b402cfe41a181a3c14c57aac463235934c3f0ed99fc0cd3e",
   "rect": [
-   610,
-   30,
+   700,
+   773,
    105,
    97
   ]
@@ -333,8 +333,8 @@
   "opis": "Inbox (T06) ui-notepad_2x-98e6fc1bea20.png",
   "sha256": "a9efa5edb89d5eec9650102631b6a5012d540023f86c464dd1acfd5e1e7c5699",
   "rect": [
-   1587,
-   202,
+   1155,
+   1056,
    128,
    146
   ]
@@ -353,8 +353,8 @@
   "opis": "R04 panel 3: narzędzie z paska",
   "sha256": "2785215100b2afcd9b9b8dfaf84bcfc7d47790eb0e6ca0d7b311053e844a9f92",
   "rect": [
-   1501,
-   76,
+   523,
+   863,
    169,
    117
   ]
@@ -373,8 +373,8 @@
   "opis": "R04 panel 3: narzędzie z paska",
   "sha256": "99df86319997f53222e5ee7f805a3e8a7298ca4136c603592f52e85e135c7928",
   "rect": [
-   1846,
-   364,
+   1570,
+   1167,
    138,
    149
   ]
@@ -393,8 +393,8 @@
   "opis": "R04 panel 3: narzędzie z paska",
   "sha256": "7c6afbd65fa525f442a764b7cd33a982a108ce5ec9baa440ee94dc04e0ffce72",
   "rect": [
-   132,
-   132,
+   4,
+   989,
    123,
    141
   ]
@@ -413,8 +413,8 @@
   "opis": "R04 panel 3: narzędzie z paska",
   "sha256": "ff2039f1952cf413a543871ab7ce31e0f0ccf2f456df6c1d842ba748e3131a20",
   "rect": [
-   4,
-   280,
+   1716,
+   1168,
    120,
    148
   ]
@@ -433,8 +433,8 @@
   "opis": "R07 panel 2: domek „Mój Ogród”",
   "sha256": "cf6550191f177ac0a43e8f829a64b3d396e5e7976d4e1428f587d37713c63f7e",
   "rect": [
-   4,
-   33,
+   714,
+   878,
    113,
    105
   ]
@@ -453,8 +453,8 @@
   "opis": "paczka nasion bez kafla i ramki: Assets/ImportedEmber/seed-packet-daisy.png",
   "sha256": "e78024987c14497e5acad76c1e665e4619f31c5aa35eb67bdee986912d4134ff",
   "rect": [
-   263,
    135,
+   992,
    138,
    138
   ]
@@ -473,8 +473,8 @@
   "opis": "paczka nasion bez kafla i ramki: Assets/ImportedEmber/seed-packet-lavender.png",
   "sha256": "6b360b4f9dbfd7677830c42c9ec99dde259a013bf93a83f199e8de4573734478",
   "rect": [
-   409,
-   135,
+   281,
+   992,
    138,
    138
   ]
@@ -493,8 +493,8 @@
   "opis": "paczka nasion bez kafla i ramki: Assets/ImportedEmber/seed-packet-pansy.png",
   "sha256": "f58e9f6b1b172b56573406e71c22441caf5b14be43b9042eb7ea58bb5e2e7412",
   "rect": [
-   555,
-   135,
+   863,
+   909,
    138,
    138
   ]
@@ -513,8 +513,8 @@
   "opis": "paczka nasion bez kafla i ramki: Assets/ImportedEmber/seed-packet-rose.png",
   "sha256": "537b9b3c1196b360e23f0cad53ab1e693bcf54d854bf0a553cdbf9b945f84121",
   "rect": [
-   701,
-   135,
+   1443,
+   869,
    138,
    138
   ]
@@ -533,8 +533,8 @@
   "opis": "paczka nasion bez kafla i ramki: Assets/ImportedEmber/seed-packet-sunflower.png",
   "sha256": "9a78b617ae5ee552c34cb8ec34520b498561a5381974e8f39fcde04b61999480",
   "rect": [
-   847,
-   135,
+   1589,
+   869,
    138,
    138
   ]
@@ -553,16 +553,16 @@
   "opis": "paczka nasion bez kafla i ramki: Assets/ImportedEmber/seed-packet-tulip.png",
   "sha256": "202613bba34f6d0ef17f7f210971ed3232f08532499fc8a746134930717bce6d",
   "rect": [
-   1723,
-   63,
+   1735,
+   869,
    138,
    138
   ]
  },
  "paczka_radish": {
   "rozmiar": [
-   144,
-   144
+   138,
+   138
   ],
   "obramowanie": [
    0,
@@ -570,13 +570,13 @@
    0,
    0
   ],
-  "opis": "paczka nasion bez kafla i ramki: Assets/Art/UnityAiCandidates/RadishSeedPacketPilot.png",
-  "sha256": "26a739febca868a317234932d8bb40f330349ad3f7a0d81bc4b6f3b55d3c5a66",
+  "opis": "paczka nasion bez kafla i ramki: Assets/ImportedEmber/Inbox/Icons/seed-radish_2x-7349b5498bee.png",
+  "sha256": "99721b2803342429ac107733a1c85a1992a0c7ec718ec5f4432109f099deb9f7",
   "rect": [
-   1062,
-   196,
-   144,
-   144
+   1009,
+   909,
+   138,
+   138
   ]
  },
  "ikona_ustawienia": {
@@ -593,8 +593,8 @@
   "opis": "ikona ustawień narysowana w stylu ikon wzorca (brak we wzorcach)",
   "sha256": "458392f3d24991927ab8322f6bcb266317e49d3037459b59e45c2f786e56a2a7",
   "rect": [
-   1214,
-   77,
+   273,
+   870,
    114,
    114
   ]
@@ -610,11 +610,11 @@
    91,
    0
   ],
-  "opis": "R07 panel 1: przycisk „Odbierz wszystko” bez napisu (zielony)",
-  "sha256": "0adfff2aae18323cfbaaeb6767239dd0d295061aa8f225e97e0bb2781131e420",
+  "opis": "R07 panel 1: przycisk „Odbierz wszystko” bez napisu (zielony) · ciepła paleta 19.10",
+  "sha256": "f289dfa1bd6fbfb5959db0b8b1f28e0efc865d8e4de4d11d4d266ae4fae6559a",
   "rect": [
-   690,
-   281,
+   4,
+   1138,
    178,
    147
   ]
@@ -630,11 +630,11 @@
    91,
    0
   ],
-  "opis": "stan wciśnięty",
-  "sha256": "46ff02583f50d6475ccac7f10070fed902b8d32210d23819f1f4a2d7a5e90deb",
+  "opis": "stan wciśnięty · ciepła paleta 19.10",
+  "sha256": "b9699aff161e7cab1c44fce9e40b2c71004cc10a70cf01bcc85aa3ba7d012a66",
   "rect": [
-   876,
-   281,
+   190,
+   1138,
    178,
    147
   ]
@@ -650,11 +650,11 @@
    91,
    0
   ],
-  "opis": "R07 panel 1: przycisk „Odbierz wszystko” bez napisu (niebieski)",
-  "sha256": "b4fe3750f9d11a6977c2667b2b7d5fe8e0c310e5cf911988fedba520cfa6467e",
+  "opis": "R07 panel 1: przycisk „Odbierz wszystko” bez napisu (niebieski) · ciepła paleta 19.10",
+  "sha256": "0334a8a443111632599c751a5e12ea7ecbe385ab8603a0b7692648a1be77d50b",
   "rect": [
-   318,
-   281,
+   597,
+   1140,
    178,
    147
   ]
@@ -670,11 +670,11 @@
    91,
    0
   ],
-  "opis": "stan wciśnięty",
-  "sha256": "76633e5d89881867329f82270313f9ce2d6cd3790f6f68d8f9face7a0d43f7b5",
+  "opis": "stan wciśnięty · ciepła paleta 19.10",
+  "sha256": "ff6f7f2191cd8fb682531fe8f0314201033cc11d748d1f33af53b662fc11d4d8",
   "rect": [
-   504,
-   281,
+   783,
+   1140,
    178,
    147
   ]
@@ -690,11 +690,11 @@
    91,
    0
   ],
-  "opis": "R07 panel 1: przycisk „Odbierz wszystko” bez napisu (zloty)",
-  "sha256": "1971c666f641712a58ed4522d25b953d2ef84de2453ad0a1428e6b8d7affd220",
+  "opis": "R07 panel 1: przycisk „Odbierz wszystko” bez napisu (zloty) · ciepła paleta 19.10",
+  "sha256": "bf034e6e51f995c3b091e00bd8f2ee86dd8cc3974325a62847d0da5c1a5a7a1d",
   "rect": [
-   1846,
-   209,
+   376,
+   1138,
    178,
    147
   ]
@@ -710,11 +710,11 @@
    91,
    0
   ],
-  "opis": "stan wciśnięty",
-  "sha256": "8bfd3d92710dc0a79c034956a8b998d9b2b55e58d88e854d9e01f189381c37af",
+  "opis": "stan wciśnięty · ciepła paleta 19.10",
+  "sha256": "5245629cbdef5995ffb423c80c34bd60fd5ffc086d51142693126c38e9832e2f",
   "rect": [
-   1401,
-   201,
+   969,
+   1055,
    178,
    147
   ]
@@ -733,8 +733,8 @@
   "opis": "stan nieaktywny (wyblakły)",
   "sha256": "36bf840a4093c2400717c25c5965abe1251421a7c4301b8f6157ad0bdbf3507b",
   "rect": [
-   132,
-   281,
+   1844,
+   1169,
    178,
    147
   ]
@@ -750,11 +750,11 @@
    40,
    30
   ],
-  "opis": "R07: zakładka aktywna („Rośliny”) bez napisu",
-  "sha256": "4ea6290b89fe3d11f84d56875bd7726f31c85376592d13eb0eb4ee3f026efd3d",
+  "opis": "R07: zakładka aktywna („Rośliny”) bez napisu · ciepła paleta 19.10",
+  "sha256": "e99fc84292f85fb9360be23b04045d779c4e8e40ab3b1d221b6cd5636fef3d1a",
   "rect": [
-   4,
-   146,
+   427,
+   1004,
    104,
    126
   ]
@@ -770,11 +770,11 @@
    32,
    30
   ],
-  "opis": "R07: zakładka („Zwierzęta”) bez napisu",
-  "sha256": "a6b180596e0459f04137f1565597d3ec03933625dae22b563d1b568f4b65f67a",
+  "opis": "R07: zakładka („Zwierzęta”) bez napisu · ciepła paleta 19.10",
+  "sha256": "1b4eb55a2fbdd3ace33d1662dcadcd32ecb524e0f27aa0627671aabc93680fc1",
   "rect": [
-   1869,
-   81,
+   427,
+   876,
    88,
    120
   ]
@@ -793,19 +793,399 @@
   "opis": "R07: linia pod zakładkami",
   "sha256": "21071b879756bb785719f58c81d2f1c279da05710c45f36fa44aae379404b4b2",
   "rect": [
-   2032,
-   1013,
+   2030,
+   2037,
    8,
    7
+  ]
+ },
+ "rozeta_zielona": {
+  "rozmiar": [
+   124,
+   154
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "Inbox (T06): rozeta — medal Kroniki w pasku zadania (A1)",
+  "sha256": "3014c62a3c977abb1a6325a9b891bb26801ebd44849d118cf11af160ae0c9ac8",
+  "rect": [
+   1174,
+   1210,
+   124,
+   154
+  ]
+ },
+ "rozeta_niebieska": {
+  "rozmiar": [
+   124,
+   152
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "Inbox (T06): rozeta — medal Kroniki w pasku zadania (A1)",
+  "sha256": "7a2bb14287dcd5153e3740ff40c1c35011b0735609b7ac1aae209438ec79d990",
+  "rect": [
+   1306,
+   1164,
+   124,
+   152
+  ]
+ },
+ "rozeta_zlota": {
+  "rozmiar": [
+   124,
+   152
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "Inbox (T06): rozeta — medal Kroniki w pasku zadania (A1)",
+  "sha256": "5d75444322b5e3fadccbc11c252be0fd7f49ea28b2a1555fbeb03114e4534560",
+  "rect": [
+   1438,
+   1164,
+   124,
+   152
+  ]
+ },
+ "rozeta_fioletowa": {
+  "rozmiar": [
+   124,
+   154
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "Inbox (T06): rozeta — medal Kroniki w pasku zadania (A1)",
+  "sha256": "afaad999ee403d5847b94f7296f7807a2bc3687f73550ce879d18f3283bf81d8",
+  "rect": [
+   1042,
+   1210,
+   124,
+   154
+  ]
+ },
+ "wstega": {
+  "rozmiar": [
+   608,
+   186
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "Inbox (T06): wstęga Kroniki z liśćmi, końce neutralne — nagłówek okna (C)",
+  "sha256": "f195524fb8f1c2f0403acb41cedf44346b064bd270ebb3e6680a98a806196d86",
+  "rect": [
+   1401,
+   1518,
+   608,
+   186
+  ]
+ },
+ "wstega_konce": {
+  "rozmiar": [
+   608,
+   186
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "końce wstęgi na biało (kolor sprawy z Image.color), ten sam rozmiar co wstega",
+  "sha256": "2e49f4c929c44c5c26f077fc3d2e6804eb8dbcbd87ac9b045d492e91fee3a2e5",
+  "rect": [
+   1401,
+   1324,
+   608,
+   186
+  ]
+ },
+ "dymek": {
+  "rozmiar": [
+   376,
+   144
+  ],
+  "obramowanie": [
+   64,
+   40,
+   44,
+   40
+  ],
+  "opis": "Inbox (T06): dymek rozmowy rozjaśniony — słowa postaci (D2)",
+  "sha256": "40ab2bd1e513ccc4157080ec8e5d98e65aa7b228eea4d9676ceeecfaba8383ff",
+  "rect": [
+   1570,
+   1015,
+   376,
+   144
+  ]
+ },
+ "kolo": {
+  "rozmiar": [
+   72,
+   72
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "białe kółko z konturem — ikona komunikatu w kolorze sprawy (D1)",
+  "sha256": "8061d2b8b40c7d259308799446be610c11857adfceac4f872d58d680a8dd1cbd",
+  "rect": [
+   4,
+   796,
+   72,
+   72
+  ]
+ },
+ "pierscien_tor": {
+  "rozmiar": [
+   132,
+   132
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "tor pierścienia wzrostu (B1)",
+  "sha256": "ad07e202693aa81ccf71fd244a48b3c14d1a571e23ef054ab9d828b07fe68843",
+  "rect": [
+   1155,
+   872,
+   132,
+   132
+  ]
+ },
+ "pierscien": {
+  "rozmiar": [
+   132,
+   132
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "pierścień wzrostu do barwienia, wypełnienie radialne (B1)",
+  "sha256": "921da6e8eae7b7879ca86bd220c339b7b199ccd2c3628a09c1f5b0da828c2edc",
+  "rect": [
+   1881,
+   875,
+   132,
+   132
+  ]
+ },
+ "pasek_tor": {
+  "rozmiar": [
+   64,
+   24
+  ],
+  "obramowanie": [
+   14,
+   12,
+   14,
+   12
+  ],
+  "opis": "tor paska (postęp zadania, wilgotność, czas komunikatu)",
+  "sha256": "1a6213259d939aaceab9c1325dd7f6f7a7b42c616180c3e64a220e26449d2ea3",
+  "rect": [
+   1136,
+   840,
+   64,
+   24
+  ]
+ },
+ "pasek": {
+  "rozmiar": [
+   64,
+   24
+  ],
+  "obramowanie": [
+   14,
+   12,
+   14,
+   12
+  ],
+  "opis": "wypełnienie paska do barwienia (bez konturu, z połyskiem)",
+  "sha256": "e6598415c3ccbe747ca97dcee01afe88d635dee28568062051d619326a5149a3",
+  "rect": [
+   1953,
+   843,
+   64,
+   24
+  ]
+ },
+ "chip": {
+  "rozmiar": [
+   64,
+   40
+  ],
+  "obramowanie": [
+   22,
+   20,
+   22,
+   20
+  ],
+  "opis": "pigułka z konturem do barwienia — etykiety stanu, cena, imię postaci",
+  "sha256": "c9ea6b3113dfdd5374a97fbfcceaaf9d69e418b755b61848e1cada2dd30faa49",
+  "rect": [
+   1881,
+   827,
+   64,
+   40
+  ]
+ },
+ "portret_halina": {
+  "rozmiar": [
+   120,
+   120
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "okrągły portret Pani Haliny z R01 (D2)",
+  "sha256": "fa3adc9e405cea920982372816d994a123195696f5877d5928e68c0480ace715",
+  "rect": [
+   1295,
+   884,
+   120,
+   120
+  ]
+ },
+ "ikona_moneta": {
+  "rozmiar": [
+   74,
+   72
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "moneta gry (nagroda, cena)",
+  "sha256": "d956aa9b2fd109494dc7de9625d0aa7f6e57074c9ccfc0ecac9ddb9a0b230db4",
+  "rect": [
+   1054,
+   829,
+   74,
+   72
+  ]
+ },
+ "ikona_kropla": {
+  "rozmiar": [
+   55,
+   72
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "kropla gry (wilgotność)",
+  "sha256": "6e4d98e31c12a2ec9290953bbb7acaa5c1da7dd299707a0b7e32f772bd84b42f",
+  "rect": [
+   395,
+   796,
+   55,
+   72
+  ]
+ },
+ "strzalka": {
+  "rozmiar": [
+   44,
+   30
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "strzałka wskazówki samouczka (czubek w dół), biała do barwienia",
+  "sha256": "dc34cd22a5ed606a7eeedf6f9566a6524979958991e277129d85ac3c3e3b5488",
+  "rect": [
+   458,
+   838,
+   44,
+   30
+  ]
+ },
+ "kropka": {
+  "rozmiar": [
+   144,
+   144
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "złota kropka nad tabliczką dostępnego miejsca (mapa, MapaRoot: 0,4 j. w świecie)",
+  "sha256": "5e3eca34137e81a50f7703fbbab6ee8d15f61708132ba21a28ae6b65bf71dd21",
+  "rect": [
+   1291,
+   1012,
+   144,
+   144
+  ]
+ },
+ "znak_odblokowane": {
+  "rozmiar": [
+   144,
+   144
+  ],
+  "obramowanie": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "opis": "znak „Odblokowane” na pustej tabliczce kupionego miejsca (mapa, MapaRoot: 0,3 j. w świecie)",
+  "sha256": "a2857f6db3fe6bb496ec76838697a3e2bc6d392fcbe015a05f1a0e1aafae11fd",
+  "rect": [
+   562,
+   988,
+   144,
+   144
   ]
  },
  "_atlas": {
   "plik": "Assets/Art/Mapa/UI/ui_atlas.png",
   "rozmiar": [
    2048,
-   1024
+   2048
   ],
-  "sha256": "a62d432818b6e6516cfb83e319655e8ccd8cf0b79e5ebde0aba5045804daacbb"
+  "sha256": "4aa485fada1d99938ca2f5606aef805bd1e1fcdecfba20b5f5cd8363ea9c382d"
  },
  "_zrodla": {
   "r04": "ArtDirection/References/Gemini_Generated_Image_ulo2bqulo2bqulo2.jfif",

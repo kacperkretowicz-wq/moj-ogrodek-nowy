@@ -19,6 +19,7 @@ namespace Ember.Mapa
         RectTransform okno, oslona;
         Canvas kanwaOkna;
         CanvasGroup grupa;
+        MapaTloOkna tloOkna;
         Text napisDzwieku, napisWibracji;
         float postep;
         bool otwarte;
@@ -57,6 +58,7 @@ namespace Ember.Mapa
             kanwaOkna = oslona.gameObject.AddComponent<Canvas>();
             kanwaOkna.overrideSorting = true;
             oslona.gameObject.AddComponent<GraphicRaycaster>();
+            tloOkna = MapaTloOkna.Dodaj(Oslona, gra.kamera ? gra.kamera.GetComponent<Camera>() : null);
 
             okno = Obraz("Ustawienia · okno", oslona, gra.Ui("arkusz"), new Vector2(0, 40), new Vector2(420, 300)).rectTransform;
             okno.GetComponent<Image>().type = Image.Type.Sliced;
@@ -144,7 +146,8 @@ namespace Ember.Mapa
         void Stan(Button b, Text napis, string co, string stan, bool wl)
         {
             if (!b) return;
-            ((Image)b.targetGraphic).sprite = gra.Ui(wl ? "przycisk_zielony" : "przycisk_nieaktywny");
+            // Wyłączone = kremowy kafel z brązowym napisem (stan do zmiany), nie szara pigułka „nieaktywny przycisk”.
+            ((Image)b.targetGraphic).sprite = gra.Ui(wl ? "przycisk_zielony" : "kafel");
             napis.text = co + ": " + stan;
             napis.color = wl ? Color.white : Braz;
             if (napis.TryGetComponent(out Outline o)) o.enabled = wl;
@@ -183,8 +186,7 @@ namespace Ember.Mapa
             float odbicie = 1f + 2.70158f * u * u * u + 1.70158f * u * u;
             okno.localScale = Vector3.one * Mathf.LerpUnclamped(0.9f, 1f, otwarte ? odbicie : postep);
             grupa.alpha = Mathf.SmoothStep(0f, 1f, postep);
-            var tlo = oslona.GetComponent<Image>();
-            var k = tlo.color; k.a = 0.35f * postep; tlo.color = k;
+            if (tloOkna) tloOkna.Postep = postep;
             if (!otwarte && postep <= 0f) oslona.gameObject.SetActive(false);
         }
     }

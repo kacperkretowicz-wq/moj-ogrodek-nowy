@@ -84,8 +84,11 @@ namespace Ember.Mapa
             gra = GetComponent<MapaGra>();
             miejsca = GetComponentsInChildren<MapaMiejsce>(true);
             foreach (var m in miejsca) poId[m.id] = m;
-            kropka = ZrobKropke();
-            znak = ZrobZnak();
+            // Kropka i znak „Odblokowane” z atlasu UI (ui.py); rysunek 48 px w kodzie zostaje tylko bez zestawu UI.
+            kropka = ZeZestawu("kropka", 120f);
+            znak = ZeZestawu("znak_odblokowane", 160f);
+            if (!kropka) kropka = ZrobKropke();
+            if (!znak) znak = ZrobZnak();
             PoziomGracza = poziomPodgladu > 0 ? poziomPodgladu : CzytajPoziom();
             if (!czcionka) czcionka = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             ZbudujUi();
@@ -167,8 +170,10 @@ namespace Ember.Mapa
             if (naglowekTekst) naglowekTekst.text = $"Mój Ogródek · stopień {PoziomGracza}";
             if (miejsca == null) return;
             // Dwa przebiegi: wymagania miejsc zależą od stanu innych miejsc.
+            // Liczba rabat z NativeGarden: pary rabat kupuje się po kolei (B10.5).
+            int rabaty = g ? g.beds.Length : -1;
             for (int i = 0; i < 2; i++)
-                foreach (var m in miejsca) m.Ustaw(PoziomGracza, Kupione, MiejsceKupione, kropka, tabliczkaPusta, znak);
+                foreach (var m in miejsca) m.Ustaw(PoziomGracza, Kupione, MiejsceKupione, kropka, tabliczkaPusta, znak, rabaty);
             if (Wybrane) Pokaz(Wybrane);
         }
 
@@ -507,7 +512,19 @@ namespace Ember.Mapa
             return b;
         }
 
-        // Zielony znak odblokowania w kremowym kółku z brązowym konturem.
+        // Znak mapy z atlasu UI (Tools/Mapa/ui.py, rysunek w 3x). Atlas ma PPU 100 jak kanwa, a kropka i znak stoją
+        // w świecie (SpriteRenderer), więc kopia wycinka dostaje PPU dawnej tekstury 48 px przeliczone na szerokość
+        // wycinka: rozmiar w świecie zostaje 48/ppu48 j. (kropka 48/120 = 0,4 j., znak 48/160 = 0,3 j.).
+        Sprite ZeZestawu(string nazwa, float ppu48)
+        {
+            var s = gra ? gra.Ui(nazwa) : null;
+            if (!s || s.packed) return null;
+            var kopia = Sprite.Create(s.texture, s.rect, new Vector2(0.5f, 0.5f), ppu48 * s.rect.width / 48f, 0, SpriteMeshType.FullRect);
+            kopia.name = s.name;
+            return kopia;
+        }
+
+        // Zapas bez zestawu UI (np. scena bez MapaGra): zielony znak odblokowania w kremowym kółku z brązowym konturem.
         static Sprite ZrobZnak()
         {
             const int n = 48;
@@ -539,6 +556,7 @@ namespace Ember.Mapa
             return Vector2.Distance(p, a + ab * t);
         }
 
+        // Zapas bez zestawu UI: złota kropka z brązowym konturem.
         static Sprite ZrobKropke()
         {
             const int n = 48;

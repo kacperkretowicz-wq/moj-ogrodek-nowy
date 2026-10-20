@@ -1,0 +1,167 @@
+{
+ "meta": {
+  "commit": "34b42b7",
+  "uwaga": "zmiany drzewa roboczego innego procesu nie sa objete",
+  "raport": "RAPORT.md"
+ },
+ "problemy": [
+  {
+   "nr": 1,
+   "waga": "krytyczne",
+   "obszar": "audio",
+   "tytul": "plant/harvest/unlock.mp3 praktycznie ciche",
+   "sciezki": [
+    "Assets/Audio/Garden/plant.mp3",
+    "Assets/Audio/Garden/harvest.mp3",
+    "Assets/Audio/Garden/unlock.mp3",
+    "Assets/Scripts/GardenAudioFeedback.cs"
+   ],
+   "dowod": "szczyt/RMS dBFS: harvest -66.0/-97.8, plant -43.9/-76.4, unlock -42.2/-67.9 (water +1.0/-19.2); ~3 ms trzasku + cisza, 79-83% bajtow 0xAA/0x55",
+   "naprawa": "podmienic na zrodla Kenney dropLeather/cloth1/confirmation_004 z zachowaniem .meta",
+   "tryb": "decyzja (odsluch), podmiana mechaniczna"
+  },
+  {
+   "nr": 2,
+   "waga": "wysokie",
+   "obszar": "podpiecie/logika",
+   "tytul": "23 z 30 uprawnych gatunkow bez seedPacket - stragan sprzedaje 7",
+   "sciezki": [
+    "Assets/Data/GardenSpeciesCatalog.asset",
+    "Assets/Scripts/Mapa/MapaStragan.cs:411",
+    "Assets/Scripts/Mapa/MapaGra.cs:760",
+    "Tools/Mapa/ui.py:511"
+   ],
+   "dowod": "brak paczki: lettuce,carrot,cucumber,marigold,chamomile,mint,chives,basil,daffodil,strawberry,tomato,wildstrawberry,hydrangea,pumpkin,peony,iris,sage,dill,zinnia,dahlia,wild_rose,bellflower,carnation; Inbox ma seed-<id>_2x dla wszystkich",
+   "naprawa": "zaimportowac 23 paczki z Inbox, wpiac seedPacket, dopisac do PACZKI w ui.py, przegenerowac atlas",
+   "tryb": "mechaniczne (miejsce w atlasie)"
+  },
+  {
+   "nr": 3,
+   "waga": "wysokie",
+   "obszar": "jakosc/logika",
+   "tytul": "Zwiedle rosliny ~2x wieksze niz fazy (PPU 49 vs 100)",
+   "sciezki": [
+    "Assets/ImportedEmber/*-weak.png.meta (52)",
+    "Assets/Scripts/Mapa/MapaGra.cs:941"
+   ],
+   "dowod": "50x PPU 49.04 pivot y .125, 2x PPU 49.09 y .083; fazy PPU 100 y 0; zrzut 02-sucha-rabata vs 04/05 (weak_vs_normal.png)",
+   "naprawa": "(a) korekta localScale/pivot w MapaGra przy podmianie; (b) PPU 100 + pivot dol w .meta",
+   "tryb": "decyzja; (a) bezpieczne"
+  },
+  {
+   "nr": 4,
+   "waga": "srednie",
+   "obszar": "jakosc/styl",
+   "tytul": "paczka_radish z pilota AI ma dziure w etykiecie i inny styl",
+   "sciezki": [
+    "Assets/Art/UnityAiCandidates/RadishSeedPacketPilot.png",
+    "Tools/Mapa/ui.py:518",
+    "Assets/ImportedEmber/Inbox/Icons/seed-radish_2x-7349b5498bee.png"
+   ],
+   "dowod": "dziura 2362 px (11%) w sprite atlasu; 61353 px w zrodle 1024 px",
+   "naprawa": "uzyc oryginalu z Inbox w PACZKI i seedPacket",
+   "tryb": "mechaniczne"
+  },
+  {
+   "nr": 5,
+   "waga": "srednie",
+   "obszar": "import",
+   "tytul": "Pasy lasu 2823x840 przyciete do 2048 (-27%)",
+   "sciezki": [
+    "Assets/Art/Mapa/Las/las_dol.png",
+    "Assets/Art/Mapa/Las/las_gora.png",
+    "Tools/Mapa/unity.py:963"
+   ],
+   "dowod": "maxTextureSize 2048 w .meta; size=2048 w unity.py",
+   "naprawa": "size=4096 w unity.py:963, przegenerowac .meta",
+   "tryb": "bezpieczne, mechaniczne"
+  },
+  {
+   "nr": 6,
+   "waga": "srednie",
+   "obszar": "jakosc/pamiec",
+   "tytul": "Rosliny bez mipmap (zabki); 317 tekstur bez kompresji na Androidzie (43.8 MB)",
+   "sciezki": [
+    "Assets/ImportedEmber/*-{sprout,growing,bud,ready,weak}.png",
+    "Assets/ImportedEmber/golden-butterfly.png",
+    "Assets/ImportedEmber/HalinaR01.jpg",
+    "Assets/ImportedEmber/house-*.png"
+   ],
+   "dowod": "260 faz roslin 17.9 MB; motyl 6.29 MB; HalinaR01 4.23 MB (portret ~212 px); house-* 6.4 MB; rose_onscreen.png; lista nieskompresowane_android.json",
+   "naprawa": "Android ASTC override + mipmapy/zmniejszenie zrodel; wyciac portret",
+   "tryb": "mechaniczne + test na telefonie"
+  },
+  {
+   "nr": 7,
+   "waga": "srednie",
+   "obszar": "styl/zasady",
+   "tytul": "Znak 'Odblokowane' i kropka rysowane w kodzie (48 px, rozpikselowane); halo tabliczki 13",
+   "sciezki": [
+    "Assets/Scripts/Mapa/MapaRoot.cs:511",
+    "Assets/Scripts/Mapa/MapaRoot.cs:542",
+    "Docs/Evidence/UI-v9/play/13-polana-kupiona.png"
+   ],
+   "dowod": "tekstury proceduralne 48 px, PPU 160/120, powiekszenie 2-2.6x; polana_znak_zoom.png",
+   "naprawa": "sprite'y w atlasie UI; erozja alfy tabliczki 13",
+   "tryb": "mechaniczne (akceptacja grafiki)"
+  },
+  {
+   "nr": 8,
+   "waga": "srednie",
+   "obszar": "zasady D02/D03",
+   "tytul": "Awatar dziewczynki i HappyDrop z buzia nadal w buildzie",
+   "sciezki": [
+    "Assets/Art/Cozy/PlayerLayers/*.png",
+    "Assets/Art/Cozy/Player-Exact-Reference.png",
+    "Assets/Art/Cozy/VFX/HappyDrop.png",
+    "Assets/Art/Cozy/VFX/Heart.png",
+    "Assets/Art/Cozy/VFX/BasketBubble.png"
+   ],
+   "dowod": "referencje ze starej sceny/CozyPlayerWork.drop; na mapie niewidoczne (MapaGra.cs:190 cozyPlayerWork=null)",
+   "naprawa": "usunac w T03/T04; D03: Inbox Weather/weather-rain_2x",
+   "tryb": "poza audytem (scena T02 chroniona)"
+  },
+  {
+   "nr": 9,
+   "waga": "niskie",
+   "obszar": "styl D27",
+   "tytul": "Kontur ikon R04 #3d140e-#5c2311 zamiast #5c3d2e; zebatka rysowana w kodzie",
+   "sciezki": [
+    "Assets/Art/Mapa/UI/ui_atlas.png",
+    "Tools/Mapa/ui.py:568"
+   ],
+   "dowod": "ui_outline_colors.json: odchylenie do 42/kanal; kronika #693e23; paczki #5d3c24",
+   "naprawa": "przekolorowanie konturu w pipeline lub nowe ikony; zebatka jako asset",
+   "tryb": "decyzja artystyczna"
+  },
+  {
+   "nr": 10,
+   "waga": "niskie",
+   "obszar": "spojnosc",
+   "tytul": "Drobne: nieuzywane sprite'y atlasu, plecak=Spizarnia, ikony produktow, gatunki spoza katalogu, cien NPC 0.3, powieki",
+   "sciezki": [
+    "Assets/Scripts/Mapa/MapaWyglad.cs",
+    "Assets/Scripts/Mapa/MapaNpc.cs:159",
+    "Assets/Scripts/GardenBouquetFlowerCatalog.cs",
+    "Assets/Scripts/GardenProgressionSourceData.cs"
+   ],
+   "dowod": "ikona_album/ikona_worek/kafel_wybrany/przycisk_zloty_wcisniety nieuzywane; 4 kwiaty bukietu + 14 gatunkow odblokowan poza katalogiem",
+   "naprawa": "patrz RAPORT.md p.10",
+   "tryb": "mieszane"
+  },
+  {
+   "nr": 11,
+   "waga": "niskie",
+   "obszar": "higiena",
+   "tytul": "W2 88 MB, _Recovery, 165 nieuzywanych ImportedEmber (7.4 MB), 412 grup duplikatow (14.2 MB)",
+   "sciezki": [
+    "Assets/Scenes/W2",
+    "Assets/_Recovery/0.unity",
+    "Assets/ImportedEmber"
+   ],
+   "dowod": "poza buildem",
+   "naprawa": "przeniesc/usunac po decyzji",
+   "tryb": "decyzja, niepilne"
+  }
+ ]
+}

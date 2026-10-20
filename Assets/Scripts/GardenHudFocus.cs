@@ -16,6 +16,17 @@ public sealed class GardenHudFocus : MonoBehaviour
     [Min(1f)] public float messageSeconds = 3.8f;
     [Min(.01f)] public float fadeSeconds = .16f;
 
+    /// <summary>
+    /// Room on the left of the status text for an icon or a speaker portrait drawn by the map HUD.
+    /// Runtime only; zero keeps the original layout. Changing it refits the card to the current message.
+    /// </summary>
+    public float StatusInsetLeft
+    {
+        get => statusInsetLeft;
+        set { if (Mathf.Approximately(statusInsetLeft, value)) return; statusInsetLeft = value; FitStatusCard(); }
+    }
+    public float MessageVisibleSeconds => visibleSeconds;
+
     public bool IsStatusPersistent { get; private set; }
     public bool DrawerControlsSuppressed { get; private set; }
     public float StatusOpacity => statusVisibility ? statusVisibility.alpha : 1f;
@@ -32,7 +43,7 @@ public sealed class GardenHudFocus : MonoBehaviour
     UnityEngine.UI.Text waterText, harvestText;
     Transform drawerLayer, backdropLayer;
     string observedMessage;
-    float visibleSeconds;
+    float visibleSeconds, statusInsetLeft;
     Vector2 previousSafeSize;
     bool listening, initialized;
 
@@ -200,12 +211,14 @@ public sealed class GardenHudFocus : MonoBehaviour
     void FitStatusCard()
     {
         if (!statusCard || !garden || !garden.statusLabel) return;
-        float height = Mathf.Clamp(garden.statusLabel.preferredHeight + 12, 58, 112);
-        statusCard.sizeDelta = new Vector2(statusCard.sizeDelta.x, height);
         var rect = garden.statusLabel.rectTransform;
         rect.anchorMin = rect.anchorMax = Vector2.one * .5f;
         rect.pivot = Vector2.one * .5f;
-        rect.anchoredPosition = Vector2.zero;
+        // Width follows the card (LayoutNow: card - 22) minus the optional inset, before measuring the height.
+        rect.sizeDelta = new Vector2(statusCard.sizeDelta.x - 22 - statusInsetLeft, rect.sizeDelta.y);
+        float height = Mathf.Clamp(garden.statusLabel.preferredHeight + 12, 58, 112);
+        statusCard.sizeDelta = new Vector2(statusCard.sizeDelta.x, height);
+        rect.anchoredPosition = new Vector2(statusInsetLeft * .5f, 0);
         rect.sizeDelta = new Vector2(rect.sizeDelta.x, height - 8);
     }
 

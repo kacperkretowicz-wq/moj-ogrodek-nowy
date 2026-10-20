@@ -15,6 +15,7 @@ namespace Ember.Mapa
         RectTransform okno, oslona;
         CanvasGroup grupa;
         Canvas kanwaOkna;
+        MapaTloOkna tloOkna;
         System.Action akcja;
         float postep;
         bool otwarte;
@@ -36,6 +37,8 @@ namespace Ember.Mapa
             kanwaOkna = oslona.gameObject.AddComponent<Canvas>();
             kanwaOkna.overrideSorting = true;
             oslona.gameObject.AddComponent<GraphicRaycaster>();
+            // Pod oknem ciepło przyciemniony i lekko rozmyty ogród (C), dotyk w osłonę dalej zamyka.
+            tloOkna = MapaTloOkna.Dodaj(Oslona, gra.kamera ? gra.kamera.GetComponent<Camera>() : null);
 
             okno = Obraz("Okno", oslona, gra.Ui("arkusz"), new Vector2(0, 40), new Vector2(440, 340));
             var tlo = okno.GetComponent<Image>();
@@ -51,7 +54,9 @@ namespace Ember.Mapa
             tekst.SetParent(okno, false);
             tekst.anchorMin = tekst.anchorMax = tekst.pivot = new Vector2(0.5f, 0.5f);
             tekst.anchoredPosition = new Vector2(0, 24); tekst.sizeDelta = new Vector2(380, 110);
-            Napis(tekst, opis, 21, Braz).alignment = TextAnchor.MiddleCenter;
+            var opisTekst = Napis(tekst, opis, 21, Braz);
+            opisTekst.alignment = TextAnchor.MiddleCenter;
+            MapaCzcionki.JakoOpis(gra, opisTekst);
 
             var p = Obraz("Akcja", okno, gra.Ui("przycisk_zielony"), new Vector2(0, -98), new Vector2(320, 70));
             p.GetComponent<Image>().type = Image.Type.Sliced;
@@ -128,7 +133,7 @@ namespace Ember.Mapa
             float odbicie = 1f + 2.70158f * u * u * u + 1.70158f * u * u;
             okno.localScale = Vector3.one * Mathf.LerpUnclamped(0.9f, 1f, otwarte ? odbicie : postep);
             grupa.alpha = Mathf.SmoothStep(0f, 1f, postep);
-            var k = Oslona.color; k.a = 0.35f * postep; Oslona.color = k;
+            if (tloOkna) tloOkna.Postep = postep;
             if (!otwarte && postep <= 0f) oslona.gameObject.SetActive(false);
         }
     }

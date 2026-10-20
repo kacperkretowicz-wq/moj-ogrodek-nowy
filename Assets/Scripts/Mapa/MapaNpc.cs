@@ -61,6 +61,8 @@ namespace Ember.Mapa
         public bool Obraca => Mathf.Abs(zwrot) < 0.999f;
         SpriteRenderer cien;
         static Sprite cienSprite;
+        // Cień kontaktowy: alfa ≤ 0,28 (biblia r.8; Docs/Plan/PlanSceny/assety.json, cien_standard.alfa_max).
+        const float AlfaCienia = 0.28f;
 
         void Start()
         {
@@ -156,7 +158,7 @@ namespace Ember.Mapa
             go.transform.SetParent(transform, false);
             cien = go.AddComponent<SpriteRenderer>();
             cien.sprite = CienSprite();
-            cien.color = new Color(0.12f, 0.09f, 0.05f, 0.3f);
+            cien.color = new Color(0.12f, 0.09f, 0.05f, AlfaCienia);
             go.transform.localScale = new Vector3(wysokosc * 0.62f, wysokosc * 0.17f, 1f) * 100f / 64f;
             if (MapaWiatr.Instancja) MapaWiatr.Instancja.Tonuj(go);
         }
@@ -403,7 +405,8 @@ namespace Ember.Mapa
             {
                 cien.transform.position = poz + Vector3.up * 0.004f;
                 cien.sortingOrder = kol - 1;
-                cien.color = new Color(0.12f, 0.09f, 0.05f, 0.3f - podskok * 2f);
+                // W podskoku cień trochę jaśnieje (ten sam ułamek co dotąd, ~5% w najwyższym kroku).
+                cien.color = new Color(0.12f, 0.09f, 0.05f, AlfaCienia * (1f - podskok * 6.67f));
             }
         }
 

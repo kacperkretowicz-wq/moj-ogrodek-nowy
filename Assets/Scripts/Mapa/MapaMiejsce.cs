@@ -55,8 +55,9 @@ namespace Ember.Mapa
         public MapaObiekt[] Obiekty => obiekty ??= GetComponentsInChildren<MapaObiekt>(true);
 
         // Stan z gry: stopień gracza, kupione wpisy (para = liczba rabat) i miejsca.
+        // rabaty: obecna liczba rabat gracza (-1 = nieznana, mapa bez NativeGarden).
         public void Ustaw(int poziomGracza, Func<MapaOferta, bool> kupione, Func<string, bool> miejsceKupione, Sprite kropka,
-                          Sprite tabliczkaPusta = null, Sprite znakOdblokowane = null)
+                          Sprite tabliczkaPusta = null, Sprite znakOdblokowane = null, int rabaty = -1)
         {
             Nastepna = null;
             Powod = "";
@@ -75,6 +76,9 @@ namespace Ember.Mapa
                     foreach (var w in wymagaMiejsc)
                         if (!miejsceKupione(w)) { brak = w; break; }
                     if (poziomGracza < Nastepna.stopien) { Stan = MapaStan.Zablokowane; Powod = "Od stopnia " + Nastepna.stopien; }
+                    // Pary rabat idą po kolei, jak w MapaGra.Kup (B10.5): dalsza para czeka i podaje parę do kupienia teraz.
+                    else if (Nastepna.rodzaj == "para" && rabaty >= 0 && rabaty < Nastepna.rabatyPoZakupie - 2)
+                    { Stan = MapaStan.Zablokowane; Powod = $"Najpierw: Rabaty {rabaty + 1}–{rabaty + 2}"; }
                     else if (brak != null && Nastepna.rodzaj != "para") { Stan = MapaStan.Zablokowane; Powod = "Najpierw: " + brak; }
                     else Stan = MapaStan.DoKupienia;
                 }

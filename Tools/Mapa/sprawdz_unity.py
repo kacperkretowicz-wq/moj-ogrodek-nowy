@@ -159,7 +159,8 @@ def main():
             for v in obj:
                 yield from refs(v)
 
-    font_guid = 'abe5dd6e88c71484b946fcd91fbb5429'
+    # Czcionki (Font, fileID 12800000): stara Baloo 2 i każdy .ttf z Assets/Fonts (zestaw „Polecana”).
+    czcionki = {'abe5dd6e88c71484b946fcd91fbb5429'} | {guid_of(m) for m in (ROOT / 'Assets/Fonts').glob('*.ttf.meta')}
     for fid, (cls, d) in docs.items():
         if fid == 9223372036854775807:
             continue
@@ -179,7 +180,7 @@ def main():
                 if g not in scripts:
                     err(f'blok {fid}: nieznany skrypt {g}')
                 continue
-            if g == font_guid:
+            if g in czcionki and rf == 12800000:
                 continue
             if rf == 2100000 and r.get('type') == 2:
                 if g not in materialy:

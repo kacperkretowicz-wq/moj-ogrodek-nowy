@@ -40,6 +40,8 @@ namespace Ember.Mapa
         public MapaRabata[] rabaty = new MapaRabata[0];
         public MapaSlaba[] slabe = new MapaSlaba[0];
         public Font czcionka;
+        // Zestaw czcionek „Polecana” (19.10): tytuły i liczby, opisy, słowa Pani Haliny (MapaCzcionki).
+        public Font czcionkaTytul, czcionkaOpis, czcionkaHalina;
         // Zestaw UI wycięty z wzorców R04/R01 (Tools/Mapa/ui.py): stragan, karty, arkusz, kapsuły, ikony, przyciski.
         public MapaUiSprite[] wyglad = new MapaUiSprite[0];
         public Sprite Ui(string nazwa)
@@ -74,11 +76,18 @@ namespace Ember.Mapa
 
         // Dymek akcji nad wybraną rabatą.
         RectTransform dymek;
-        Image dymekIkona;
+        Image dymekIkona, dymekMoneta;
         Text dymekTekst;
         Button dymekPrzycisk;
         float dymekWiek;
         int dymekRabata = -1;
+        // Ostatni napis dymka (B10.3): akcja, cena paczki przy sadzeniu, brak monet albo zamknięty gatunek.
+        Rodzaj dymekRodzaj = Rodzaj.Brak;
+        int dymekCena;
+        bool dymekBrak;
+        ColorBlock dymekKolory, dymekKoloryBrak;
+        // B7: gatunek nasion kupionych na straganie — podpowiedź po zamknięciu straganu (Update).
+        string kupioneNasiona;
         float kolejnaAkcja;
         SpriteRenderer[] ikonyStanu;
         string[] celeRabat;
@@ -107,12 +116,30 @@ namespace Ember.Mapa
             Instancja = this;
             if (kamera) cam = kamera.GetComponent<Camera>();
             foreach (var r in rabaty) if (r) poIndeksie[r.indeks] = r;
-            foreach (var s in slabe) if (s != null && s.sprite && !string.IsNullOrEmpty(s.gatunek)) slabaPoGatunku[s.gatunek] = s.sprite;
+            foreach (var s in slabe) if (s != null && s.sprite && !string.IsNullOrEmpty(s.gatunek)) slabaPoGatunku[s.gatunek] = JakFaza(s.sprite);
+            // Zestaw „Polecana”: wszystkie napisy mapy w Baloo 2 ExtraBold (stragan, dymek, wskazówka, panele MapaRoot) —
+            // jedna tekstura czcionki zamiast dwóch. MapaRoot (ten sam obiekt) buduje UI w Start, więc po tym Awake.
+            if (czcionkaTytul)
+            {
+                czcionka = czcionkaTytul;
+                if (TryGetComponent(out MapaRoot korzen)) korzen.czcionka = czcionkaTytul;
+            }
             dotyk = GetComponent<MapaDotyk>();
             foreach (var m in GetComponentsInChildren<MapaMiejsce>(true)) miejscaPoId[m.id] = m;
             miejscaPoId.TryGetValue("m01", out pierwszaPara);
             // Rabaty poza grą (do czasu podpięcia) pokazują obrazek zdjęcia.
             foreach (var r in rabaty) if (r && r.ziemia) r.ziemia.enabled = false;
+        }
+
+        // Sprite'y „-weak” mają inny import (PPU 49, pivot 0,125) niż fazy wzrostu (PPU 100, pivot u dołu), więc sucha
+        // roślina rysowała się ok. 2× większa i wyglądała na wyrośniętą (audyt 19.10). Kopia w pamięci z importem faz
+        // (ten sam wycinek tekstury, ta sama nazwa); pliki .meta bez zmian.
+        static Sprite JakFaza(Sprite s)
+        {
+            if (!s || s.packed || Mathf.Abs(s.pixelsPerUnit - 100f) < 0.5f) return s;
+            var kopia = Sprite.Create(s.texture, s.rect, new Vector2(s.pivot.x / s.rect.width, 0f), 100f, 0, SpriteMeshType.FullRect);
+            kopia.name = s.name;
+            return kopia;
         }
 
         void OnDestroy()
@@ -195,6 +222,10 @@ namespace Ember.Mapa
 
             Skala = PoliczSkale(ogrod);
             UkryjStarySwiat(scena, ogrod);
+            // D02: postać gracza nie istnieje. Dawna dziewczynka sceny ogrodu (CozyPlayerRoutine) liczyła trasę co klatkę
+            // w ukrytym świecie — na mapie wyłączona (audyt logiki 19.10, B9); scena T02 bez zmian.
+            foreach (var postac in FindObjectsByType<CozyPlayerRoutine>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                if (postac.gameObject.scene == scena) postac.gameObject.SetActive(false);
             DopasujEfekty(ogrod);
             stareRabaty = new GardenBed[ogrod.beds.Length];
             for (int i = 0; i < stareRabaty.Length; i++) stareRabaty[i] = Kopia(ogrod.beds[i]);
@@ -446,14 +477,17 @@ namespace Ember.Mapa
                 int cena = pierwszaPara.Nastepna.monety, brak = cena - Ogrod.state.coins;
                 Ogrod.Status("Pierwsza sprzedaż: +" + paragon.total + " " + GardenStall.Monety(paragon.total) + "! Następny krok: " + pierwszaPara.Nastepna.nazwa + " za " + cena + " " + GardenStall.Monety(cena)
                     + (brak > 0 ? " — brakuje jeszcze " + brak + "." : " — dotknij tabliczki ze strzałką."));
+                kupioneNasiona = null;   // krok samouczka ważniejszy niż podpowiedź o nasionach (B7) — nie nadpisze go po zamknięciu
             }
             ZmianaStanu?.Invoke();
         }
 
-        // Zakup nasion na straganie (monety i zapis: NativeGarden.BuySeedsForSpecies).
-        public void ZaliczZakupNasion()
+        // Zakup nasion na straganie (monety i zapis: NativeGarden.BuySeedsForSpecies). Nasiona trafiają do Spiżarni,
+        // a dymek sadzi gatunek rabaty — po zamknięciu straganu Update podpowie, jak ich użyć (B7).
+        public void ZaliczZakupNasion(string gatunek)
         {
             WykonaneAkcje++;
+            kupioneNasiona = gatunek;
             ZmianaStanu?.Invoke();
         }
 
@@ -571,17 +605,28 @@ namespace Ember.Mapa
             var rule = g.beds[i].rule;
             if (rule == null) return float.MaxValue;
             var p = g.state.plants[i];
-            bool stac = g.CanGrowSpecies(p.species) && (g.SeedCount(p.species) > 0 || g.state.coins >= rule.seedPrice);
-            if (!stac) return float.MaxValue;
+            int cena = CenaSadzenia(i);
+            if (cena < 0 || g.state.coins < cena) return float.MaxValue;
             bool prezent = !g.state.tutorialGift && g.state.harvests == 0 && p.species == NativeGarden.TutorialGiftSpecies;
             return (float)GardenCultivationRules.GrowMinutes(rule.growMinutes, prezent);
+        }
+
+        // Sadzenie na rabacie i (te same warunki co NativeGarden.HarvestSelected): -1 — gatunek zamknięty,
+        // 0 — nasiona ze Spiżarni albo gratis, > 0 — „Posadź” kupi paczkę za tyle monet.
+        int CenaSadzenia(int i)
+        {
+            var g = Ogrod;
+            var p = g.state.plants[i];
+            var rule = g.beds[i].rule;
+            if (rule == null || !g.CanGrowSpecies(p.species)) return -1;
+            return g.SeedCount(p.species) > 0 ? 0 : rule.seedPrice;
         }
 
         void PomocPoBezczynnosci()
         {
             if (!PomocBezczynnosci || pomocPokazana || WskazanyCel == null || Ogrod.IsWorking) return;
             pomocPokazana = true;
-            string tekst = WskazanyCel == "koszyk" ? "Plony czekają w Koszyku — sprzedaj je Basi na straganie."
+            string tekst = WskazanyCel == "koszyk" ? "Plony czekają w Spiżarni — sprzedaj je Basi na straganie."
                 : WskazanyCel == "sprzedaj" ? "Dotknij „Na stragan”, aby sprzedać plony Basi."
                 : WskazanyCel == "stragan-wybierz" ? "Dotknij karty plonów, które chcesz sprzedać."
                 : WskazanyCel == "stragan-sprzedaj" ? "Sprawdź kwotę i dotknij „Sprzedaj”."
@@ -642,13 +687,22 @@ namespace Ember.Mapa
             var kanwaWskaznika = kanwa.GetComponent<Canvas>();
             var kamWskaznika = kanwaWskaznika.renderMode != RenderMode.ScreenSpaceOverlay ? kanwaWskaznika.worldCamera : null;
             // Etykieta nad przyciskiem, a gdy tam leży inny przycisk (Koszyk: „Ułóż bukiet” nad „Na stragan”) — pod nim.
-            // Nigdy nie zasłania innego celu dotyku; podskok ma zapas w odstępie od przycisku.
+            // Nigdy nie zasłania innego celu dotyku; podskok ma zapas w odstępie od przycisku. Nad plecakiem w górnym
+            // pasku nie ma miejsca na ekranie (etykieta stała dotąd poza kadrem, zrzut 06b): wtedy zawsze pod nim —
+            // widoczna wskazówka nad „Deszcz” jest lepsza niż niewidoczna, a przez etykietę dotyk przechodzi dalej.
             float skala = Mathf.Max(0.01f, kanwaWskaznika.scaleFactor);
             Vector2 rozmiar = wskaznikUi.sizeDelta * skala;
             float zapas = 8f * skala, ruch = 16f * skala;
             var nad = new Rect(cel.center.x - rozmiar.x * 0.5f, cel.yMax + zapas, rozmiar.x, rozmiar.y + ruch);
             var pod = new Rect(cel.center.x - rozmiar.x * 0.5f, cel.yMin - zapas - rozmiar.y - ruch, rozmiar.x, rozmiar.y + ruch);
-            bool spod = ZaslaniaPrzycisk(nad, CelWskaznikaUi) && !ZaslaniaPrzycisk(pod, CelWskaznikaUi) && pod.yMin >= 0f;
+            // Granice: safe area HUD w tych samych pikselach co cel (w scenariuszu kamera rysuje do tekstury 1080×2340).
+            var strefa = Ogrod ? Ogrod.safeArea : null;
+            var kanwaStrefy = strefa ? strefa.GetComponentInParent<Canvas>() : null;
+            var bezpieczny = strefa
+                ? EkranowyProstokat(strefa, kanwaStrefy && kanwaStrefy.renderMode != RenderMode.ScreenSpaceOverlay ? kanwaStrefy.worldCamera : null)
+                : kanwaWskaznika.pixelRect;
+            bool podNaEkranie = pod.yMin >= Mathf.Max(0f, bezpieczny.yMin);
+            bool spod = podNaEkranie && (nad.yMax > bezpieczny.yMax || ZaslaniaPrzycisk(nad, CelWskaznikaUi) && !ZaslaniaPrzycisk(pod, CelWskaznikaUi));
             wskaznikUi.pivot = new Vector2(0.5f, spod ? 1f : 0f);
             Vector2 kotwica = spod ? new Vector2(cel.center.x, cel.yMin) : new Vector2(cel.center.x, cel.yMax);
             RectTransformUtility.ScreenPointToLocalPointInRectangle(kanwa, kotwica, kamWskaznika, out var lok);
@@ -669,6 +723,18 @@ namespace Ember.Mapa
             var r = EkranowyProstokat(wskaznikUi, k.renderMode == RenderMode.ScreenSpaceOverlay ? null : k.worldCamera);
             r.yMin -= 16f * k.scaleFactor; r.yMax += 16f * k.scaleFactor;
             return ZaslaniaPrzycisk(r, CelWskaznikaUi);
+        }
+
+        // Kontrola scenariusza: etykieta (z pełnym podskokiem) mieści się w pionie w safe area HUD, a nie poza kadrem.
+        public bool WskaznikWKadrze()
+        {
+            if (!WskaznikUiWidoczny || !Ogrod || !Ogrod.safeArea) return false;
+            var k = wskaznikUi.GetComponentInParent<Canvas>();
+            var r = EkranowyProstokat(wskaznikUi, k.renderMode == RenderMode.ScreenSpaceOverlay ? null : k.worldCamera);
+            var ks = Ogrod.safeArea.GetComponentInParent<Canvas>();
+            var s = EkranowyProstokat(Ogrod.safeArea, ks && ks.renderMode != RenderMode.ScreenSpaceOverlay ? ks.worldCamera : null);
+            float ruch = 16f * k.scaleFactor;
+            return r.yMin - ruch >= s.yMin - 1f && r.yMax + ruch <= s.yMax + 1f;
         }
 
         Rect EkranowyProstokat(RectTransform rt, Camera kam)
@@ -721,6 +787,11 @@ namespace Ember.Mapa
             dymekPrzycisk = go.GetComponent<Button>();
             dymekPrzycisk.targetGraphic = tlo;
             dymekPrzycisk.onClick.AddListener(Akcja);
+            // Bez monet na nasiona albo przy zamkniętym gatunku tło jak wyłączonego przycisku („Rośnie”), ale dotyk
+            // zostaje: Akcja → NativeGarden.HarvestSelected wyjaśnia powód w komunikacie.
+            dymekKolory = dymekPrzycisk.colors;
+            dymekKoloryBrak = dymekKolory;
+            dymekKoloryBrak.normalColor = dymekKoloryBrak.highlightedColor = dymekKoloryBrak.selectedColor = dymekKolory.disabledColor;
             var ik = new GameObject("Ikona", typeof(RectTransform), typeof(Image));
             ik.transform.SetParent(dymek, false);
             var irt = (RectTransform)ik.transform;
@@ -744,6 +815,11 @@ namespace Ember.Mapa
             dymekTekst.alignment = TextAnchor.MiddleLeft;
             dymekTekst.color = new Color(0.36f, 0.24f, 0.18f, 1f);
             dymekTekst.raycastTarget = false;
+            dymekTekst.horizontalOverflow = HorizontalWrapMode.Overflow;   // szerokość dymka pod napis liczy OdswiezDymek
+            // Cena paczki przy „Posadź”: moneta z atlasu UI za liczbą (jak pigułka ceny na karcie rabatki).
+            dymekMoneta = MapaUi.Obraz("Moneta", dymek, Ui("ikona_moneta"), Color.white);
+            MapaUi.Miejsce(dymekMoneta.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(98f, 0f), new Vector2(44f, 44f));
+            dymekMoneta.enabled = false;
             // Cel dotyku ≥ 48 dp także przy 16:9 (audyt proporcji 18.10: 96 px ≈ 37 dp), bez powiększania dymka.
             MapaStrefaDotyku.Dodaj(dymek);
             dymek.gameObject.SetActive(false);
@@ -775,12 +851,34 @@ namespace Ember.Mapa
             }
         }
 
+        // Napis dymka (B10.3): sadzenie z zakupem nasion pokazuje cenę paczki („Posadź · 35”), a gdy się nie da —
+        // powód („Brak monet · 35”, „Niedostępne”), zamiast „Posadź”, które odmówi dopiero po dotknięciu.
+        static string NapisDymka(Rodzaj r, int cena, bool brak) =>
+            cena < 0 ? "Niedostępne" : (brak ? "Brak monet" : NapisAkcji(r)) + (cena > 0 ? " · " + cena : "");
+
+        // Napis dymka nad rabatą i, także gdy dymek jest ukryty (scenariusz).
+        public string NapisNadRabata(int i)
+        {
+            var rodzaj = Nastepna(i);
+            int cena = rodzaj == Rodzaj.Posadz ? CenaSadzenia(i) : 0;
+            return NapisDymka(rodzaj, cena, cena < 0 || (cena > 0 && Ogrod.state.coins < cena));
+        }
+
         void Update()
         {
             if (!Gotowa || !Ogrod) return;
             var g = Ogrod;
             if (Input.touchCount > 0 || Input.GetMouseButton(0) || Input.anyKeyDown || Input.mouseScrollDelta.sqrMagnitude > 0f) ZglosAktywnosc();
             else bezczynnosc += Time.unscaledDeltaTime;
+            // B7: nasiona innego gatunku niż wybrana rabata czekają w Spiżarni (dymek sadzi gatunek rabaty) — po powrocie
+            // ze straganu jedna podpowiedź, jak ich użyć. Gatunek rabaty wybiera „Zmień”; sadzenie bez zmian.
+            if (kupioneNasiona != null && !StraganOtwarty)
+            {
+                string gatunek = kupioneNasiona;
+                kupioneNasiona = null;
+                if (g.state?.plants != null && g.SelectedBed < g.state.plants.Length && g.state.plants[g.SelectedBed].species != gatunek)
+                    g.Status("Nasiona w Spiżarni: " + (g.RuleForSpecies(gatunek)?.name ?? gatunek) + ". Aby je posadzić, dotknij „Zmień” na pustej rabatce.");
+            }
             if (g.beds.Length != ostatniaLiczbaRabat)
             {
                 // Rabaty przybyły poza mapą (np. inny zapis) — ukryj stare i przepnij.
@@ -969,7 +1067,9 @@ namespace Ember.Mapa
                     var kamUi = kanwa.renderMode == RenderMode.ScreenSpaceOverlay ? null : kanwa.worldCamera;
                     RectTransformUtility.ScreenPointToLocalPointInRectangle(canvas, s, kamUi, out var lok);
                     var rect = canvas.rect;
-                    dymek.anchoredPosition = new Vector2(Mathf.Clamp(lok.x - rect.xMin, 140, rect.width - 140), lok.y - rect.yMin);
+                    // Margines 10 od brzegu także dla szerszego dymka z ceną (dawne 140 przy szerokości 260).
+                    float pol = dymek.sizeDelta.x * 0.5f + 10f;
+                    dymek.anchoredPosition = new Vector2(Mathf.Clamp(lok.x - rect.xMin, pol, rect.width - pol), lok.y - rect.yMin);
                 }
             }
             if (dymek.gameObject.activeSelf != widac) { dymek.gameObject.SetActive(widac); dymekWiek = 0f; }
@@ -978,8 +1078,21 @@ namespace Ember.Mapa
             float t = Mathf.Clamp01(dymekWiek / 0.35f);
             float pop = 1f - Mathf.Pow(1f - t, 3f) * Mathf.Cos(t * Mathf.PI * 2f);
             dymek.localScale = Vector3.one * Mathf.Lerp(0.6f, 1f, pop) * (1f + 0.025f * Mathf.Sin(Time.unscaledTime * 3f));
-            string napis = NapisAkcji(rodzaj);
-            if (dymekTekst.text != napis) dymekTekst.text = napis;
+            // B10.3: przy sadzeniu cena paczki, którą kupi „Posadź”; bez monet albo przy zamkniętym gatunku powód
+            // i tło wyłączonego przycisku. Napis i szerokość tylko przy zmianie (bez nowego tekstu co klatkę).
+            int cena = rodzaj == Rodzaj.Posadz ? CenaSadzenia(i) : 0;
+            bool brak = cena < 0 || (cena > 0 && g.state.coins < cena);
+            if (rodzaj != dymekRodzaj || cena != dymekCena || brak != dymekBrak)
+            {
+                dymekRodzaj = rodzaj; dymekCena = cena; dymekBrak = brak;
+                dymekTekst.text = NapisDymka(rodzaj, cena, brak);
+                float szer = dymekTekst.preferredWidth;
+                dymekMoneta.enabled = cena > 0 && dymekMoneta.sprite;
+                dymekMoneta.rectTransform.anchoredPosition = new Vector2(98f + szer + 6f, 0f);
+                dymek.sizeDelta = new Vector2(Mathf.Max(260f, 98f + szer + (dymekMoneta.enabled ? 64f : 14f)), dymek.sizeDelta.y);
+                dymekIkona.color = dymekMoneta.color = brak ? new Color(1f, 1f, 1f, 0.55f) : Color.white;
+                dymekPrzycisk.colors = brak ? dymekKoloryBrak : dymekKolory;
+            }
             var ikona = IkonaAkcji(rodzaj, i);
             if (dymekIkona.sprite != ikona) { dymekIkona.sprite = ikona; dymekIkona.enabled = ikona; }
             dymekPrzycisk.interactable = rodzaj != Rodzaj.Rosnie && Time.unscaledTime >= kolejnaAkcja;
