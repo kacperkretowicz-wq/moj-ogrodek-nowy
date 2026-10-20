@@ -78,13 +78,22 @@ namespace Ember.Mapa
             if (aktywny < 0) { AnimujPlony(); return; }
             var w = wejscia[aktywny];
             var rt = podklad.rectTransform;
-            rt.SetParent(w.parent, false);
-            rt.SetSiblingIndex(w.GetSiblingIndex());   // pod wejściem
+            UmiescPod(rt, w);
             MapaUi.Miejsce(rt, w.anchorMin, w.pivot, w.anchoredPosition + new Vector2(0f, 3f), w.sizeDelta + new Vector2(-4f, 6f));
             podklad.color = MapaPaleta.Jasny(sprawy[aktywny]);
             kreska.color = MapaPaleta.Glowny(sprawy[aktywny]);
             if (ikony[aktywny]) { ikony[aktywny].localScale = skale[aktywny] * 1.08f; ikony[aktywny].anchoredPosition += new Vector2(0f, 4f); }
             AnimujPlony();
+        }
+
+        static void UmiescPod(Transform podklad, Transform wejscie)
+        {
+            podklad.SetParent(wejscie.parent, false);
+            int indeks = wejscie.GetSiblingIndex();
+            // Przesunięcie wcześniejszego elementu usuwa go najpierw z listy.
+            // Bez korekty tło trafia nad ikonę przy powrocie do poprzedniej karty.
+            if (podklad.GetSiblingIndex() < indeks) indeks--;
+            podklad.SetSiblingIndex(indeks);
         }
 
         void AnimujPlony()
