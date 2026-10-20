@@ -1800,7 +1800,7 @@ namespace Ember.Mapa
                         g.state.plants[i].planted = i != 1;
                         g.state.plants[i].gift = false;
                         g.state.plants[i].growth = i == 2 ? 1f : .3f;
-                        g.state.plants[i].moisture = i == 0 ? 5f : 50f;
+                        g.state.plants[i].moisture = i == 0 ? Mathf.Max(0f, g.beds[i].rule.moistureMin - 10f) : 50f;
                     }
                     g.RefreshState();
                     if (ogrod) kam.UstawOgrod(true); else kam.UstawMape(true);
