@@ -85,29 +85,35 @@ namespace Ember.Mapa
 
         // Czyta natywne widoki danych Sprite: bez sprite.vertices/uv, ktore kopiuja
         // tablice przy kazdej zmianie. Afiniczne UV zachowuje atlasowy rect i obrot.
+        // Kolejne GetVertexAttribute na tym samym Sprite moze zwolnic uchwyt poprzedniego
+        // widoku (ObjectDisposedException w EditMode na ebdb82e), wiec pozycje sa w pelni
+        // odczytane przed pobraniem UV, a po nim czytamy juz tylko widok UV.
         static bool Odczytaj(Sprite s, out Wyglad wynik)
         {
             wynik = default;
             if (!s || !s.texture || s.packed && s.packingMode == SpritePackingMode.Tight) return false;
             var punkty = s.GetVertexAttribute<Vector3>(VertexAttribute.Position);
-            var uv = s.GetVertexAttribute<Vector2>(VertexAttribute.TexCoord0);
-            if (punkty.Length < 3 || uv.Length != punkty.Length) return false;
+            int liczba = punkty.Length;
+            if (liczba < 3) return false;
             Vector2 p0 = punkty[0], p1 = default, p2 = default;
             int j = -1, k = -1;
             Vector2 min = p0, max = p0;
-            for (int i = 1; i < punkty.Length; i++)
+            for (int i = 1; i < liczba; i++)
             {
                 Vector2 p = punkty[i]; min = Vector2.Min(min, p); max = Vector2.Max(max, p);
                 if (j < 0 && (p - p0).sqrMagnitude > 0.00000001f) { j = i; p1 = p; }
                 if (j >= 0 && Mathf.Abs((p1.x - p0.x) * (p.y - p0.y) - (p1.y - p0.y) * (p.x - p0.x)) > 0.00000001f) { k = i; p2 = p; }
             }
             if (j < 0 || k < 0 || max.x - min.x < 0.00001f || max.y - min.y < 0.00001f) return false;
+            var uv = s.GetVertexAttribute<Vector2>(VertexAttribute.TexCoord0);
+            if (uv.Length != liczba) return false;
+            Vector2 uv0 = uv[0], uvJ = uv[j], uvK = uv[k];
             var a = p1 - p0; var b = p2 - p0;
             float det = a.x * b.y - a.y * b.x;
-            var ua = uv[j] - uv[0]; var ub = uv[k] - uv[0];
+            var ua = uvJ - uv0; var ub = uvK - uv0;
             wynik.u = (ua * b.y - ub * a.y) / det;
             wynik.v = (ub * a.x - ua * b.x) / det;
-            wynik.poczatek = uv[0] - wynik.u * p0.x - wynik.v * p0.y;
+            wynik.poczatek = uv0 - wynik.u * p0.x - wynik.v * p0.y;
             wynik.granice = Rect.MinMaxRect(min.x, min.y, max.x, max.y);
             return true;
         }

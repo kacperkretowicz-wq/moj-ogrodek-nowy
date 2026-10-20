@@ -218,12 +218,19 @@ namespace Ember.Mapa
         static void Kopiuj(Powiazanie p)
         {
             // Nie kopiujemy delty jeszcze raz do renderer.transform: skin korzysta z jawnego bindpose.
-            p.kosc.position = p.zrodlo.TransformPoint(p.offsetZrodla); p.kosc.rotation = p.zrodlo.rotation;
-            Vector3 docelowa = p.zrodlo.lossyScale, rodzica = p.kosc.parent.lossyScale;
-            p.kosc.localScale = new Vector3(Iloraz(docelowa.x, rodzica.x), Iloraz(docelowa.y, rodzica.y), Iloraz(docelowa.z, rodzica.z));
+            // Lokalna macierz kosci = rodzic^-1 * zrodlo * T(offset). Gdy rodzic kosci odpowiada rodzicowi
+            // zrodla (Spine/UpperBody, Shoulder/arm, Head/head), wynik jest dokladnym TRS takze przy
+            // obrocie pod niejednorodnie skalowanym rodzicem. Dawny iloraz lossyScale gubil to scinanie
+            // (2,3e-5 w PozaAnimatoraJestKopiowanaRazBezPodwojnegoZgiecia).
+            var lokalna = p.kosc.parent.worldToLocalMatrix * p.zrodlo.localToWorldMatrix * Matrix4x4.Translate(p.offsetZrodla);
+            p.kosc.localPosition = lokalna.GetColumn(3);
+            Vector3 x = lokalna.GetColumn(0), y = lokalna.GetColumn(1), z = lokalna.GetColumn(2);
+            float sx = x.magnitude, sy = y.magnitude, sz = z.magnitude;
+            if (sx < .000001f || sy < .000001f || sz < .000001f) { p.kosc.localRotation = Quaternion.identity; p.kosc.localScale = Vector3.one; return; }
+            if (Vector3.Dot(Vector3.Cross(x, y), z) < 0f) { sx = -sx; x = -x; }
+            p.kosc.localRotation = Quaternion.LookRotation(z / sz, y / sy);
+            p.kosc.localScale = new Vector3(sx, sy, sz);
         }
-
-        static float Iloraz(float licznik, float mianownik) => Mathf.Abs(mianownik) > .000001f ? licznik / mianownik : 1f;
 
         // Odczyt diagnostyczny na żądanie odbioru; nie wykonuje się w pętli gry.
         // W pozie neutralnej wynik ma być bliski zeru: każdy wierzchołek trafia w ten sam punkt źródła.
