@@ -1,0 +1,167 @@
+using System;
+using System.Collections;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+using NUnit.Framework;
+using Unity.Profiling;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+
+// Temporary diagnostic only, installed solely in the operator's isolated snapshot.
+// Real actions and real rendering; this does not replace the full active-effects gate.
+public class P1EfektyAtrybucjaTests : MapaGraTests
+{
+    static Type Typ(string name) => AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType(name)).First(t => t != null);
+    static object Pole(object target, string name) => target.GetType().GetField(name).GetValue(target);
+    static void Pole(object target, string name, object value) => target.GetType().GetField(name).SetValue(target, value);
+    static object Prop(object target, string name) => target.GetType().GetProperty(name).GetValue(target);
+    static object Call(object target, string name, params object[] args) => target.GetType().GetMethod(name).Invoke(target, args);
+    static bool Bool(object target, string name) => (bool)Prop(target, name);
+
+    [UnityTest, Timeout(240000)]
+    public IEnumerator AtrybucjaAktywnychEfektow()
+    {
+        yield return SceneManager.LoadSceneAsync("MapaOgrodu", LoadSceneMode.Single);
+        var mapaTyp = Typ("Ember.Mapa.MapaGra");
+        Component gra = null;
+        float limit = Time.realtimeSinceStartup + 40;
+        while (Time.realtimeSinceStartup < limit)
+        {
+            gra = (Component)mapaTyp.GetProperty("Instancja").GetValue(null);
+            if (gra && Bool(gra,"Gotowa")) break;
+            yield return null;
+        }
+        Assert.That(gra && Bool(gra,"Gotowa"), Is.True, "Real map initialized");
+        var g = (Component)Prop(gra,"Ogrod");
+        var kam = (Component)Pole(gra,"kamera");
+        var cam = kam.GetComponent<Camera>();
+        var sadzenie = gra.GetComponent(Typ("Ember.Mapa.MapaSadzenie"));
+        var plon = (Component)Prop(g,"HarvestPresentation");
+        Assert.That(sadzenie && plon && cam, Is.True);
+
+        var state = Pole(g,"state");
+        Pole(state,"coins",1000);
+        Pole(state,"tutorialGift",true);
+        Call(g,"RefreshState");
+        // Match the eight beds present when the regular scenario reaches its budget gate.
+        var miejsce = UnityEngine.Object.FindObjectsByType(Typ("Ember.Mapa.MapaMiejsce"), FindObjectsSortMode.None)
+            .Cast<Component>().Single(c => (string)Pole(c,"id") == "m01");
+        object[] kup = { miejsce, "" };
+        Assert.That((bool)gra.GetType().GetMethod("Kup").Invoke(gra,kup), Is.True, (string)kup[1]);
+        yield return new WaitForSeconds(1.2f);
+        Assert.That(((Array)Pole(g,"beds")).Length, Is.EqualTo(8));
+        string zapis = JsonUtility.ToJson(Pole(g,"state"));
+        Type stanTyp = Pole(g,"state").GetType();
+        var rt = new RenderTexture(1080,2340,24,RenderTextureFormat.ARGB32);
+        var oldRt = cam.targetTexture;
+        int oldFps = Application.targetFrameRate, oldVsync = QualitySettings.vSyncCount;
+        cam.targetTexture = rt;
+        foreach (var canvas in UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None))
+        {
+            if (!canvas.isRootCanvas || canvas.renderMode != RenderMode.ScreenSpaceOverlay) continue;
+            canvas.renderMode = RenderMode.ScreenSpaceCamera; canvas.worldCamera = cam;
+            canvas.planeDistance = 1; canvas.sortingOrder = 32000 + Mathf.Clamp(canvas.sortingOrder,0,700);
+        }
+        var args = Environment.GetCommandLineArgs();
+        int argIndex = Array.IndexOf(args,"-mapaPlayDir");
+        string folder = args[argIndex+1];
+        Directory.CreateDirectory(folder);
+        var summary = new StringBuilder("camera,mask,minDraw,maxDraw,meanDraw,plantFrames,harvestFrames,revivalFrames,waterFrames\n");
+        var samples = new StringBuilder("camera,mask,frame,draw,plant,harvest,revival,water\n");
+        Application.targetFrameRate = -1; QualitySettings.vSyncCount = 0;
+        try
+        {
+            foreach (bool ogrod in new[] { true, false })
+            {
+                foreach (int mask in new[] { 0,1,2,4,3,5,6,7,0 })
+                {
+                    Call(plon,"Cancel");
+                    Pole(g,"state",JsonUtility.FromJson(zapis,stanTyp));
+                    state = Pole(g,"state");
+                    var plants = (Array)Pole(state,"plants");
+                    Pole(plants.GetValue(0),"species","radish");
+                    for (int i=0;i<3;i++)
+                    {
+                        object p = plants.GetValue(i);
+                        Pole(p,"planted",i!=1); Pole(p,"gift",false);
+                        Pole(p,"growth",i==2?1f:.3f); Pole(p,"moisture",50f);
+                    }
+                    // Remaining live beds match the regular pre-budget snapshot.
+                    string[] remainingSpecies = { "radish", "pansy", "daisy" };
+                    for (int i=3;i<6;i++)
+                    {
+                        object p=plants.GetValue(i);
+                        Pole(p,"species",remainingSpecies[i-3]);Pole(p,"planted",true);Pole(p,"gift",false);
+                        Pole(p,"growth",.68f);Pole(p,"moisture",i==4?24f:42f);
+                    }
+                    Call(g,"RefreshState");
+                    var beds = (Array)Pole(g,"beds");
+                    float minimum = (float)Pole(Pole(beds.GetValue(0),"rule"),"moistureMin");
+                    Pole(plants.GetValue(0),"moisture",minimum-10f);
+                    Call(g,"RefreshState");
+                    Call(kam,ogrod?"UstawOgrod":"UstawMape",true);
+                    Call(g,"SelectBed",0);
+                    for(int i=0;i<15;i++) yield return null;
+                    var r0 = (Component)Call(gra,"Rabata",0);
+                    using (var draw = ProfilerRecorder.StartNew(ProfilerCategory.Render,"Draw Calls Count"))
+                    {
+                        if ((mask&4)!=0) { Call(g,"SelectBed",0); Call(g,"WaterSelected"); }
+                        if ((mask&2)!=0) { Call(g,"SelectBed",2); Call(g,"HarvestSelected"); }
+                        if ((mask&1)!=0) { Call(g,"SelectBed",1); Call(g,"HarvestSelected"); }
+                        Call(g,"Status","Atrybucja P1");
+                        long min=long.MaxValue,max=0,sum=0;
+                        int plant=0,harvest=0,revival=0,water=0;
+                        string kadr=ogrod?"Ogrod":"Mapa";
+                        for(int i=0;i<180;i++)
+                        {
+                            yield return null;
+                            long value=draw.LastValue; min=Math.Min(min,value); max=Math.Max(max,value); sum+=value;
+                            bool a=Bool(sadzenie,"Trwa"), b=(int)Prop(g,"ActiveHarvestFlights")>0;
+                            bool c=Bool(r0,"OdzycieRoslinTrwa"), d=Bool(g,"IsWorking");
+                            if(a)plant++;if(b)harvest++;if(c)revival++;if(d)water++;
+                            samples.AppendLine($"{kadr},{mask},{i},{value},{(a?1:0)},{(b?1:0)},{(c?1:0)},{(d?1:0)}");
+                        }
+                        summary.AppendLine(FormattableString.Invariant($"{kadr},{mask},{min},{max},{sum/180d:0.000},{plant},{harvest},{revival},{water}"));
+                        Debug.Log($"ATTRIBUTION {kadr} mask={mask}: draw min={min} max={max} mean={sum/180d:F3}; plant={plant}, harvest={harvest}, revival={revival}, water={water}");
+                        Assert.That(min,Is.GreaterThan(0));
+                        if((mask&1)!=0)Assert.That(plant,Is.GreaterThan(0),"Real planting coverage");
+                        if((mask&2)!=0)Assert.That(harvest,Is.GreaterThan(0),"Real harvest coverage");
+                        if((mask&4)!=0)Assert.That(revival,Is.GreaterThan(0),"Real watering crosses species threshold");
+                    }
+                    File.WriteAllText(Path.Combine(folder,"attribution-summary.csv"),summary.ToString());
+                    File.WriteAllText(Path.Combine(folder,"attribution-frames.csv"),samples.ToString());
+                    limit=Time.realtimeSinceStartup+8;
+                    while(Bool(g,"IsWorking") && Time.realtimeSinceStartup<limit)yield return null;
+                    Assert.That(Bool(g,"IsWorking"),Is.False);
+                    yield return new WaitForSecondsRealtime(1.6f);
+                    using(var draw=ProfilerRecorder.StartNew(ProfilerCategory.Render,"Draw Calls Count"))
+                    {
+                        string kadr=(ogrod?"Ogrod":"Mapa")+"-settled";
+                        long min=long.MaxValue,max=0,sum=0;
+                        for(int i=0;i<180;i++)
+                        {
+                            yield return null;
+                            long value=draw.LastValue;min=Math.Min(min,value);max=Math.Max(max,value);sum+=value;
+                            samples.AppendLine($"{kadr},{mask},{i},{value},0,0,0,0");
+                        }
+                        summary.AppendLine(FormattableString.Invariant($"{kadr},{mask},{min},{max},{sum/180d:0.000},0,0,0,0"));
+                        Debug.Log($"ATTRIBUTION {kadr} mask={mask}: draw min={min} max={max} mean={sum/180d:F3}");
+                        Assert.That(min,Is.GreaterThan(0));
+                    }
+                    File.WriteAllText(Path.Combine(folder,"attribution-summary.csv"),summary.ToString());
+                    File.WriteAllText(Path.Combine(folder,"attribution-frames.csv"),samples.ToString());
+                }
+            }
+        }
+        finally
+        {
+            File.WriteAllText(Path.Combine(folder,"attribution-summary.csv"),summary.ToString());
+            File.WriteAllText(Path.Combine(folder,"attribution-frames.csv"),samples.ToString());
+            Application.targetFrameRate=oldFps;QualitySettings.vSyncCount=oldVsync;
+            cam.targetTexture=oldRt;rt.Release();UnityEngine.Object.Destroy(rt);
+        }
+    }
+}

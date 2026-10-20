@@ -1,0 +1,16 @@
+﻿{
+    "project":  "C:\\Users\\kretowicz_k\\Documents\\Codex\\2026-10-20\\pol-2\\work\\moj-ogrodek-baseline",
+    "mode":  "PlayMode",
+    "filter":  "",
+    "exitCode":  2,
+    "timedOut":  false,
+    "start":  "2026-10-20T12:09:12.0001984+02:00",
+    "end":  "2026-10-20T12:11:38.7657045+02:00",
+    "results":  "C:\\Users\\kretowicz_k\\Documents\\Codex\\2026-10-20\\pol-2\\work\\unity-validation\\p1-089e5d3-playmode\\results.xml",
+    "log":  "C:\\Users\\kretowicz_k\\Documents\\Codex\\2026-10-20\\pol-2\\work\\unity-validation\\p1-089e5d3-playmode\\unity.log",
+    "result":  "Failed(Child)",
+    "total":  "2",
+    "passed":  "1",
+    "failed":  "1",
+    "skipped":  "0"
+}

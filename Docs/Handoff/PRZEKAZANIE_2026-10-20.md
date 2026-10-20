@@ -1,5 +1,7 @@
 # Mój Ogródek — przekazanie 20.10.2026: konspekt projektu, co zrobione 19–20.10, co dokończyć
 
+> **Aktualizacja po pracy Codex:** P0 zakończone i zielone CI PR #4; P1 w toku. Najpierw czytaj [najnowsze przekazanie checkpointu](PRZEKAZANIE_CODEX_2026-10-20_P1_W_TOKU.md). Poniżej zachowano wcześniejszy raport, którego lista „niezaczęte” nie opisuje już bieżącego stanu.
+
 Dla następnego agenta (albo człowieka). Czytaj w tej kolejności: ten plik → `PLAN_DOPRACOWANIA_2026-10-20.md`
 (lista braków z priorytetami) → `PRZEKAZANIE_2026-10-19_wieczor.md` sekcja 4 (decyzje, które wdrażamy) →
 `Docs/STAN_PROJEKTU.md` (dziennik) → `AGENTS.md` i `INSTRUKCJA_DLA_NASTEPNEGO_AGENTA.md` (zasady).

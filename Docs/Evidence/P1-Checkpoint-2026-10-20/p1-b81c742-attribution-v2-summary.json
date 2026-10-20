@@ -1,0 +1,16 @@
+﻿{
+    "project":  "C:\\Users\\kretowicz_k\\Documents\\Codex\\2026-10-20\\pol-2\\work\\moj-ogrodek-baseline",
+    "mode":  "PlayMode",
+    "filter":  "P1EfektyAtrybucjaTests.AtrybucjaAktywnychEfektow",
+    "exitCode":  0,
+    "timedOut":  false,
+    "start":  "2026-10-20T12:23:01.8237156+02:00",
+    "end":  "2026-10-20T12:25:37.3319171+02:00",
+    "results":  "C:\\Users\\kretowicz_k\\Documents\\Codex\\2026-10-20\\pol-2\\work\\unity-validation\\p1-b81c742-attribution-v2\\results.xml",
+    "log":  "C:\\Users\\kretowicz_k\\Documents\\Codex\\2026-10-20\\pol-2\\work\\unity-validation\\p1-b81c742-attribution-v2\\unity.log",
+    "result":  "Passed",
+    "total":  "1",
+    "passed":  "1",
+    "failed":  "0",
+    "skipped":  "0"
+}

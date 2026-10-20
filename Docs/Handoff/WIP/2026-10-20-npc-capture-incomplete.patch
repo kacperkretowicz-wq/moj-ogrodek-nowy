@@ -1,0 +1,56 @@
+diff --git a/Assets/Scripts/Mapa/MapaScenariusz.cs b/Assets/Scripts/Mapa/MapaScenariusz.cs
+index f8da201..d68dbc1 100644
+--- a/Assets/Scripts/Mapa/MapaScenariusz.cs
++++ b/Assets/Scripts/Mapa/MapaScenariusz.cs
+@@ -37,7 +37,7 @@ sealed class FilmDane
+             public string commit, scena = "Assets/Scenes/Mapa/MapaOgrodu.unity", scenaSha256;
+             public bool niecommitowaneZmiany;
+             public string[] akcje;
+-            public int szerokosc, wysokosc, fps = 30, klatki, pierwszaKlatka, ostatniaKlatka;
++            public int szerokosc, wysokosc, fps = 30, klatki, doceloweKlatki, pierwszaKlatka, ostatniaKlatka;
+             public bool kolejneKlatki = true;
+             public float czasRzeczywisty, czasGry, unscaledDeltaMin = float.MaxValue, unscaledDeltaMax;
+             public double unscaledDeltaSuma, unscaledDeltaMean;
+@@ -47,11 +47,18 @@ sealed class FilmDane
+             public int zleconeReadbacki, zakonczoneReadbacki, gotoweKlatki, pendingReadbacki, peakPendingReadbacki, bledyReadbacku;
+             public string formatReadbacku = "RGBA32";
+             public bool supportsAsyncGPUReadback, graphicsUVStartsAtTop;
+-            public double[] czasyZlecenRealtime = new double[90];
+-            public int[] indeksyKlatekUnity = new int[90];
+-            public float[] unscaledDeltaKlatek = new float[90];
++            public double[] czasyZlecenRealtime;
++            public int[] indeksyKlatekUnity;
++            public float[] unscaledDeltaKlatek;
+             public bool tempoZgodne;
+             public string ocenaTempa;
++            public FilmDane(int liczbaKlatek)
++            {
++                doceloweKlatki = liczbaKlatek;
++                czasyZlecenRealtime = new double[liczbaKlatek];
++                indeksyKlatekUnity = new int[liczbaKlatek];
++                unscaledDeltaKlatek = new float[liczbaKlatek];
++            }
+         }
+         bool filmuje, zmienionoCzasFilmu;
+         int poprzednieCaptureFps;
+@@ -75,10 +82,16 @@ sealed class OdczytyFilmu
+         {
+             public readonly FilmDane dane;
+             public readonly byte[][] bufor;
+-            public readonly UnityEngine.Rendering.AsyncGPUReadbackRequest[] zadania = new UnityEngine.Rendering.AsyncGPUReadbackRequest[95];
+-            public readonly bool[] obsluzone = new bool[95];
+-            public readonly int[] indeksy = new int[95];
+-            public OdczytyFilmu(FilmDane dane, byte[][] bufor) { this.dane = dane; this.bufor = bufor; }
++            public readonly UnityEngine.Rendering.AsyncGPUReadbackRequest[] zadania;
++            public readonly bool[] obsluzone;
++            public readonly int[] indeksy;
++            public OdczytyFilmu(FilmDane dane, byte[][] bufor)
++            {
++                this.dane = dane; this.bufor = bufor;
++                int pojemnosc = checked(dane.doceloweKlatki + dane.rozgrzewka);
++                zadania = new UnityEngine.Rendering.AsyncGPUReadbackRequest[pojemnosc];
++                obsluzone = new bool[pojemnosc]; indeksy = new int[pojemnosc];
++            }
+         }
+         OdczytyFilmu odczytyFilmu;
+ 

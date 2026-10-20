@@ -1,5 +1,7 @@
 # Mój Ogródek — kontekst kontynuacji Codex, 20.10.2026
 
+> **Stan końcowy tej sesji:** źródła na `codex/p1-2026-10-20`; P0/PR #4 mają zielone CI, P1 jest niedokończone. Pełne aktualne przekazanie, błędy i kolejność: [PRZEKAZANIE_CODEX_2026-10-20_P1_W_TOKU.md](PRZEKAZANIE_CODEX_2026-10-20_P1_W_TOKU.md). Starsze akapity poniżej to historia przejęcia.
+
 ## Punkt startowy i kolejność
 
 - Repozytorium: `kacperkretowicz-wq/moj-ogrodek-nowy`.

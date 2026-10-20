@@ -1,5 +1,13 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 20.10.2026 — zapis checkpointu i przekazanie na polecenie właściciela
+
+- P0/PR #4: `dbc7d44`, CI `39404139758` SUCCESS, EM233PASS/0FAIL/83SKIP, PM2/2 i284kontrole PASS. Nie scalono.
+- P1 pozostaje robocze: szkielet 15kości/6SpriteSkin każdego NPC, A1–A7/audio i testy w źródłach. Target EM `ebdb82e`: **57PASS/6FAIL** — 5testów A3 z ObjectDisposedException w odczycie Sprite oraz1test neutralnej pozy riga (2,321381e-5 wobec progu1e-5). Prawdziwe scenowe rigi3/3 i nagrody15/15 PASS. PMszkieletu/nagród oraz nagrania nieuruchomione.
+- Aktywna woda nadal przekracza budżet; nie podnoszono limitów. Naprawa warstw tła doku `fde400f` ma4nowe przypadki regresji, jeszcze bez uruchomienia.
+- Nieukończoną generalizację capture zapisano jako patch w Docs/Handoff/WIP i wyłączono z aktywnych źródeł. T17 czeka na telefon. Brak deklaracji naturalnego ruchu lub ukończenia P1/P2.
+- **Najnowsze przekazanie:** `Docs/Handoff/PRZEKAZANIE_CODEX_2026-10-20_P1_W_TOKU.md`; surowe wyniki `Docs/Evidence/P1-Checkpoint-2026-10-20/`. Właściciel poprosił o zapis/push bieżącej pracy, dlatego publikacja P1 jako DRAFT z jawnymi brakami.
+
 ## 20.10.2026 — Codex: szkielety NPC i osobny odbiór ruchu przygotowane
 
 - Runtime kopie Basi, Haliny i Zdzisława dostały 15 kości i sześć SpriteSkin na istniejących głównych warstwach, bez zmian PNG/PPU/pivotów/sceny T02. Siatka zagęszcza wyłącznie oryginalne trójkąty; bindpose i znormalizowane wagi zachowują źródło. Animator jest źródłem pozy, nowe kości mają jednego właściciela.
