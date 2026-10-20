@@ -89,9 +89,9 @@ namespace Ember.Mapa
             string profil = npc.wzor.Contains("Halina") ? "halina" : npc.wzor.Contains("Basia") ? "basia"
                 : npc.wzor.Contains("Zdzis") ? "zdzislaw" : null;
             if (profil == null) return false;
-            var l = Znajdz("left-leg"), r = Znajdz("right-leg");
-            var a = Znajdz("left-arm"), b = Znajdz("right-arm");
-            var h = Znajdz("head"), t = Znajdz("UpperBody");
+            Transform l = Znajdz("left-leg"), r = Znajdz("right-leg");
+            Transform a = Znajdz("left-arm"), b = Znajdz("right-arm");
+            Transform h = Znajdz("head"), t = Znajdz("UpperBody");
             if (!t) t = Znajdz("torso");
             if (!MaGrafike(l) || !MaGrafike(r) || !MaGrafike(a) || !MaGrafike(b) || !MaGrafike(h) || !MaGrafike(t))
                 return false;
