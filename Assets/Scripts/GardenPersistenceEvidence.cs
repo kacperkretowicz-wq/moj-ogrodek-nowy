@@ -138,8 +138,9 @@ public static class GardenPersistenceEvidence
             unknownPlant.coins = 12; unknownPlant.plants[0].species = "unknown-grown-species";
             File.WriteAllText(savePath, JsonUtility.ToJson(unknownPlant));
             recovered = filteredRepository.Load();
-            Check(recovered != null && recovered.coins == 80 && recovered.plants[0].species == "daisy",
-                "An unavailable planted species rejects the primary and recovers known backup plants.");
+            Check(recovered != null && recovered.coins == 12 && recovered.plants[0].species == GardenSaveRepository.MigratedPlotSpecies &&
+                !recovered.plants[0].planted && recovered.plants[0].growth == 0 && filteredRepository.MigratedPlots == 1 && !filteredRepository.FoundUnreadable,
+                "An unavailable planted species migrates to an empty daisy bed instead of rejecting the primary save.");
             var compatibility = new GardenSaveRepository(savePath).Load();
             Check(compatibility != null && compatibility.coins == 12 && compatibility.plants[0].species == "unknown-grown-species",
                 "The optional catalog predicate preserves repository use without a species filter.");

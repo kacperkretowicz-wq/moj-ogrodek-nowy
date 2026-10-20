@@ -14,7 +14,8 @@ import math, sys, os, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from silnik import *
 
-SEED = 31051987   # UnityGardenSave.seed — stała, nigdy nie losowana (NativeGarden.cs:12)
+SEED = 31051987   # UnityGardenSave.seed stanu autorskiego. Od B8 nowy profil gracza losuje własny seed (NativeGarden.Awake),
+                  # stały 31051987 zostaje w profilu walidacyjnym (testy, MapaScenariusz, *Evidence) — tu jako powtarzalna próbka.
 
 class Gra:
     def __init__(self, strategia, reakcja=20):

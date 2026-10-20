@@ -89,7 +89,9 @@ public class NativeGarden : MonoBehaviour
         Application.targetFrameRate=60;halinaHome=halina.position;halinaScale=halina.localScale;navigation=GetComponent<GardenNavigation>();selection=GetComponent<GardenSelection>();counterPulse=coinsLabel.GetComponent<GardenCounterPulse>();waterImpact=GetComponent<GardenWaterImpact>();chronicle=sheet.GetComponent<GardenChronicle>();seedShop=sheet.GetComponent<GardenSeedShop>();
         expansion=GetComponent<GardenExpansion>();bouquetService=GetComponent<GardenBouquets>();cameraGesture=gardenCamera.GetComponent<GardenCameraGesture>();
         savePath=GardenSaveRepository.ResolvePath(Path.Combine(Application.persistentDataPath,"moj-ogrodek-unity-prototype-v1.json"));saveRepository=new GardenSaveRepository(savePath,id=>speciesCatalog&&speciesCatalog.Find(id)!=null);
-        var loaded=saveRepository.Load();LoadedProfile=loaded!=null;if(loaded!=null)state=loaded;
+        // An unusable save (even a newer schema) never stops the garden; its files are copied before the first write.
+        UnityGardenSave loaded=null;try{loaded=saveRepository.Load();}catch(Exception e){Debug.LogException(e);saveRepository.MarkUnreadable();}
+        LoadedProfile=loaded!=null;if(loaded!=null)state=loaded;
         if(state?.plants==null)ResetState();
         // Map startup creates its empty profile before the first disk write. Loaded gardens
         // and the authored protected scene retain their plants; NativeGarden owns the save.
@@ -97,6 +99,8 @@ public class NativeGarden : MonoBehaviour
         // so the first message is not "the garden waited for you" after 72 invented hours.
         if(!LoadedProfile && Ember.Mapa.MapaGra.Instancja)
             {foreach(var plant in state.plants){plant.planted=false;plant.growth=0f;}state.clock=null;}
+        // A new player profile gets its own crop and request seed; validation runs keep the authored 31051987.
+        if(!LoadedProfile&&!GardenSaveRepository.ValidationRun)state.seed=NewProfileSeed();
         if(!ReconcilePlotObjects(state.plants.Length))throw new InvalidOperationException("Cannot restore the saved garden layout.");
         EnsureStock();BindSavedSpecies();cameraGesture?.FitGarden(beds.Length);
         displayedCoins=state.coins;
@@ -113,10 +117,13 @@ public class NativeGarden : MonoBehaviour
         flowerScale=new Vector3[beds.Length]; for(int i=0;i<beds.Length;i++){flowerScale[i]=beds[i].flowers[0].transform.localScale;UpdateBed(i);}
         SetMobileSafeArea(); SelectBed(0); UpdateHud();
         var returnGrowth=SettleCultivation(false);Save();
-        if(returnGrowth.clockRepaired)Status("Zegar się przestawił. Ogród liczy czas od teraz i nic nie przepadło.");
+        if(saveRepository.FoundUnreadable)Status(saveRepository.PreservedCopy==null?"Nie udało się wczytać ogrodu. Zapis zostaje nietknięty.":LoadedProfile?"Wczytano zapasowy zapis ogrodu — kopia nieczytelnego zapisu zachowana.":"Nie udało się wczytać ogrodu — kopia zapisu zachowana.");
+        else if(saveRepository.MigratedPlots>0)Status(saveRepository.MigratedPlots==1?"Jednej rośliny z zapisu nie ma w tej wersji gry. Jej rabatka czeka pusta na stokrotki.":"Niektórych roślin z zapisu nie ma w tej wersji gry. Ich rabatki czekają puste na stokrotki.");
+        else if(returnGrowth.clockRepaired)Status("Zegar się przestawił. Ogród liczy czas od teraz i nic nie przepadło.");
         else if(returnGrowth.newlyReady>0)Status("Witaj z powrotem! Gotowe do zbioru: "+Beds(returnGrowth.newlyReady)+".");
         else if(returnGrowth.skippedMs>0)Status("Ogród spokojnie na Ciebie czekał. Rośliny są na swoich rabatkach.");
     }
+    static uint NewProfileSeed(){int seed=Guid.NewGuid().GetHashCode()&int.MaxValue;return (uint)(seed==0?1:seed);}
     public void ResetState()
     {
         progressionNotice=null;LastProgression=null;

@@ -136,6 +136,9 @@ namespace Ember.Mapa
             for (int i = 0; i < 6; i++) pustyStart &= !g.state.plants[i].planted;
             Sprawdz(pustyStart, "Nowy profil mapy zaczyna z szescioma pustymi rabatami");
             Sprawdz(!g.LoadedProfile, "Pierwszy start uzywa nowego, izolowanego profilu");
+            // B8: nowy profil gracza losuje seed plonów i próśb; profil walidacyjny testu zostaje przy stałym.
+            Sprawdz(GardenSaveRepository.ValidationRun && g.state.seed == 31051987u,
+                "Profil walidacyjny zachowuje stały seed 31051987 (nowy profil gracza losuje własny): " + g.state.seed);
             var pierwszyZapis = new GardenSaveRepository(g.SaveProfilePath).Load();
             bool pustyZapis = pierwszyZapis != null && pierwszyZapis.plants.Length == 6;
             if (pustyZapis) foreach (var roslina in pierwszyZapis.plants) pustyZapis &= !roslina.planted && roslina.growth == 0f;
@@ -1921,6 +1924,7 @@ namespace Ember.Mapa
             var a1 = w.PasekZadania;
             Sprawdz(a1 && a1.Naglowek.StartsWith("KRONIKA") && !string.IsNullOrEmpty(a1.Tresc) && a1.Rozeta && a1.Rozeta.sprite,
                 "A1: pasek zadania z rozetą: " + (a1 ? a1.Naglowek + " | " + a1.Tresc + " | " + a1.Licznik : "brak"));
+            yield return SprawdzKronikeWkrotce(g, a1);
             var b1 = w.KartaRabatki;
             Sprawdz(b1 && b1.Nazwa == g.beds[g.SelectedBed].rule.name && !string.IsNullOrEmpty(b1.Stan),
                 "B1: karta rabatki: " + (b1 ? b1.Nazwa + " | " + b1.Stan + $" | wilgotność {b1.Wilgotnosc:F2}" : "brak"));
@@ -1949,6 +1953,40 @@ namespace Ember.Mapa
             Kadr(cam, "17b-spizarnia-wstega");
             g.CloseSheet();
             yield return new WaitForSeconds(0.3f);
+        }
+
+        // B1: rozdział z zadaniem, którego ta wersja nie liczy (tu ozdoby z T26), pokazuje „ciąg dalszy wkrótce”
+        // w HUD i na karcie zadania, bez wyjątku i bez nagrody. Próba na kopii księgi; stan Kroniki wraca z kopii.
+        IEnumerator SprawdzKronikeWkrotce(NativeGarden g, MapaPasekZadania a1)
+        {
+            var ksiega = g.story ? g.story.book : null;
+            var rozdzial = g.story ? g.story.Current : null;
+            Sprawdz(rozdzial != null && !g.story.Waiting && System.Array.TrueForAll(ksiega.chapters, r => System.Array.TrueForAll(r.tasks, GardenStory.Supported)),
+                "B1: Kronika 1.0 liczy każde zadanie (" + (rozdzial != null ? rozdzial.title : "brak rozdziału") + ")");
+            if (rozdzial == null || !a1 || !g.journal || !g.journal.progressHint) yield break;
+            string stan = JsonUtility.ToJson(g.state.story);
+            int monety = g.state.coins;
+            // Nowe obiekty tylko dla bieżącego rozdziału: prawdziwa księga (asset) zostaje nietknięta.
+            var proba = ScriptableObject.CreateInstance<GardenStoryBook>();
+            proba.chapters = (GardenStoryChapter[])ksiega.chapters.Clone();
+            var zadania = (GardenStoryTask[])rozdzial.tasks.Clone();
+            zadania[0] = new GardenStoryTask { kind = "decor", icon = "decor", count = 2, stateCheck = true, text = "Postaw 2 ozdoby w ogrodzie" };
+            proba.chapters[g.state.story.chapter] = new GardenStoryChapter { id = rozdzial.id, title = rozdzial.title, teller = rozdzial.teller,
+                letter = rozdzial.letter, tasks = zadania, reward = rozdzial.reward };
+            g.story.book = proba;
+            g.story.Record("decor", 5);
+            g.journal.Refresh();
+            yield return null;
+            Sprawdz(g.story.Waiting && !g.story.CanClaim && !g.story.Claim() && g.state.coins == monety
+                && g.journal.progressHint.text == GardenStory.ComingSoonHint && a1.Tresc == "Ciąg dalszy wkrótce" && a1.Licznik == "",
+                "B1: zadanie spoza tej wersji → „" + g.journal.progressHint.text + "”, karta: " + a1.Tresc);
+            g.story.book = ksiega;
+            g.state.story = JsonUtility.FromJson<GardenStoryState>(stan);
+            Destroy(proba);
+            g.journal.Refresh();
+            yield return null;
+            Sprawdz(!g.story.Waiting && g.journal.progressHint.text != GardenStory.ComingSoonHint && a1.Tresc != "Ciąg dalszy wkrótce"
+                && JsonUtility.ToJson(g.state.story) == stan, "B1: po próbie wraca prawdziwa Kronika: " + a1.Tresc);
         }
 
         // Kapsuła Ustawień w pasku (19.10): otwiera okienko, przełączniki zmieniają i zapisują preferencje, X zamyka.
