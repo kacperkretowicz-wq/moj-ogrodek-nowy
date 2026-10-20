@@ -2,6 +2,8 @@
 
 **To najnowsze przekazanie tej sesji.** Użytkownik przerwał rozwój poleceniem: zapisać wykonaną pracę, wypchnąć na GitHub i dokładnie opisać dalsze kroki. To checkpoint, nie zakończenie P1. Najważniejsze nowe wymaganie właściciela: **postacie mają mieć rzeczywisty szkielet i poruszać się naturalnie**. Kod riga już istnieje, ale brak jeszcze odbioru ruchu na nagraniu.
 
+**Publikacja potwierdzona:** [DRAFT PR #5](https://github.com/kacperkretowicz-wq/moj-ogrodek-nowy/pull/5), gałąź `codex/p1-2026-10-20`. Kod i6obiektówLFS wypchnięto; checkpoint raportu/kompilacji `9bff676`. Później wyłącznie domknięcie dokumentacji. **Gotowy tekst do nowej rozmowy:** [PROMPT_DLA_NASTEPNEGO_AGENTA_2026-10-20.md](PROMPT_DLA_NASTEPNEGO_AGENTA_2026-10-20.md).
+
 ## 1. Właściwe repo i gałęzie
 
 - Repo: **https://github.com/kacperkretowicz-wq/moj-ogrodek-nowy.git**. To osobna gra Unity, nie webowe Ember Isles/Three.js i nie REA.
