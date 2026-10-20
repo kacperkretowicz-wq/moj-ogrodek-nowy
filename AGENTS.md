@@ -24,3 +24,15 @@ Właściciel pracuje na tym PC. Pełne zasady: `%USERPROFILE%\ember-agent-logs\A
 - Testy, buildy i nagrania PlayMode tylko w batchmode w osobnej kopii/worktree (`run-unity-batch.ps1`), nigdy `editor_play`/`run_tests` w żywym Editorze.
 - Przed git checkout/merge/pull w żywym projekcie: `Ember.EditorTools.AgentAutomation.AgentAutomation.PrepareForExternalChange()`, po: `RestoreAfterExternalChange()` (`Assets/Editor/AgentAutomation`, aktywne przy fladze `agent-mode.on` lub `EMBER_AGENT_MODE=1`).
 - Okien Unity nie klikaj sam (robi to watchdog koordynatora). Okien systemowych Windows (UAC itp.) nie automatyzuj nigdy.
+
+## Cursor Cloud specific instructions
+
+Maszyna Cloud Agent jest Linuxem bez GPU. Nie instaluj tu Editora Unity. Testy EditMode i PlayMode renderują kamerą i idą na runnerze Windows `bok016-ogrodek` (Unity 6000.6.5f1, `.github/workflows/ci.yml`).
+
+Instalacja środowiska (już w obrazie po zapisie konfiguracji):
+
+- Python 3.12 oraz pakiety z `Tools/Mapa/requirements.txt`.
+- Assety Git LFS. Powłoka agenta ustawia `GIT_LFS_SKIP_SMUDGE=1`, więc świeży checkout zostawia pliki-wskaźniki. Skrypt instalacji robi `git lfs pull`, potem `git add -u`. Jeśli `git status` pokazuje obrazki, a `git diff` jest pusty, uruchom `env -u GIT_LFS_SKIP_SMUDGE git add -u` i sprawdź, że `git diff --cached` jest pusty.
+- Kontrole offline: `PYTHONUTF8=1 python3 -m unittest discover -s Tools/Mapa -p "test_*.py"` oraz `PYTHONUTF8=1 python3 -m unittest discover -s Docs/Evidence/Mapa/qa/ai -p "test_maska.py"`, potem `PYTHONUTF8=1 python3 Tools/Mapa/sprawdz_unity.py` (oczekiwane `WYNIK: PASS`).
+- Nie uruchamiaj `Tools/Mapa/segmentuj.py`. Przebudowa grafiki tylko gdy zadanie ją zmienia: `PYTHONUTF8=1 python3 Tools/Mapa/wszystko.py`.
+- Makiety HTML (to nie jest gra): `Docs/Evidence/Banery-2026-10-19/prototyp-html/proto/`.
