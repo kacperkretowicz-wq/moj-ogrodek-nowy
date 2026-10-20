@@ -45,6 +45,6 @@ Odrzucona wersja 1: kontur dołożony pierścieniem na zewnątrz dawał jednolit
 - Ocena Kacpra na oko (`przed-po.jpg`, `zblizenie.jpg`). Za mocny lub za słaby kontur: `OBWODKA` w `postacie.py`.
 - Dłonie są małe (ok. 4 px źródła), więc kontur do środka mocno je przyciemnia. Przy przybliżeniu dłoń Zdzisława w ruchu
   wygląda ciemniej. Gdyby to raziło: mniejsza `OBWODKA` tylko dla dłoni (maska po punktach nadgarstków).
-- Arkusz zwiększa pamięć o ok. 2,4 MB (1920×1280, ASTC 4×4 na Androidzie, mipmapy). Telefon (T17) nie był dostępny.
+- Arkusz zwiększa pamięć o ok. 3,3 MB (1920×1280, ASTC 4×4 na Androidzie, z mipmapami). Telefon (T17) nie był dostępny.
 - Docelowo lepsze byłyby postacie narysowane od nowa w stylu zdjęcia i w większym płótnie. Ten arkusz poprawia
   istniejące A5 bez nowych grafik i bez kredytów.
