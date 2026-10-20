@@ -15,6 +15,7 @@ namespace Ember.Mapa
         UnityEngine.UI.Image lopatka, nasiono;
         MapaRabata rabata;
         long cykl;
+        int klatkaStartu = -1;
         float wiek = Czas;
         bool slucha;
 
@@ -105,6 +106,7 @@ namespace Ember.Mapa
             rabata = nowa;
             cykl = p.cycleId;
             wiek = 0f;
+            klatkaStartu = Time.frameCount;
             rabata.ZacznijSadzenie(KontaktNasiona);
             uklad.gameObject.SetActive(true);
             LiczbaSadzen++;
@@ -127,7 +129,10 @@ namespace Ember.Mapa
                 || ogrod.state?.plants == null || i < 0 || i >= ogrod.state.plants.Length
                 || !ogrod.state.plants[i].planted || ogrod.state.plants[i].cycleId != cykl)
             { Anuluj(); return; }
-            wiek = Mathf.Min(Czas, wiek + Time.deltaTime);
+            // deltaTime klatki startu mierzy klatkę sprzed sadzenia (np. 1/3 s po przycięciu
+            // przez maximumDeltaTime). Licznik kiełka w MapaRabata.Update też jej nie liczy,
+            // więc narzędzie i nasiono startują od 0 razem z nim.
+            if (Time.frameCount != klatkaStartu) wiek = Mathf.Min(Czas, wiek + Time.deltaTime);
             if (wiek >= Czas)
             {
                 // Kielek juz widac. Pop jest wlasnoscia rabaty i konczy sie w 0,92 s.

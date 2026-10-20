@@ -4,7 +4,7 @@
     "projectRoot": "/workspace/wt-tools-depth",
     "baselinePath": "/workspace/wt-tools-depth/Assets/Editor/Quality/DepthRule/depth-baseline.json",
     "summary": {
-        "codeCount": 68,
+        "codeCount": 74,
         "yamlCount": 319,
         "newViolationCount": 0
     },
@@ -370,6 +370,26 @@
             "key": "code|Assets/Scripts/GardenSelection.cs|sortingOrder=outline.sortingOrder-1"
         },
         {
+            "path": "Assets/Scripts/GardenWaterRingBatch.cs",
+            "line": 83,
+            "property": "sortingLayerID",
+            "assignmentOperator": "=",
+            "expression": "warstwa",
+            "normalizedExpression": "sortingLayerID=warstwa",
+            "classification": "Inne",
+            "key": "code|Assets/Scripts/GardenWaterRingBatch.cs|sortingLayerID=warstwa"
+        },
+        {
+            "path": "Assets/Scripts/GardenWaterRingBatch.cs",
+            "line": 83,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "order",
+            "normalizedExpression": "sortingOrder=order",
+            "classification": "Inne",
+            "key": "code|Assets/Scripts/GardenWaterRingBatch.cs|sortingOrder=order"
+        },
+        {
             "path": "Assets/Scripts/GardenWaterSplash.cs",
             "line": 10,
             "property": "sortingOrder",
@@ -500,6 +520,26 @@
             "key": "code|Assets/Scripts/Mapa/MapaMiejsce.cs|sortingOrder=tabliczka.sortingOrder+1"
         },
         {
+            "path": "Assets/Scripts/Mapa/MapaNagroda.cs",
+            "line": 178,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "order+1",
+            "normalizedExpression": "sortingOrder=order+1",
+            "classification": "Względne",
+            "key": "code|Assets/Scripts/Mapa/MapaNagroda.cs|sortingOrder=order+1"
+        },
+        {
+            "path": "Assets/Scripts/Mapa/MapaNagroda.cs",
+            "line": 178,
+            "property": "sortingLayerID",
+            "assignmentOperator": "=",
+            "expression": "ogrod.hud.sortingLayerID",
+            "normalizedExpression": "sortingLayerID=ogrod.hud.sortingLayerID",
+            "classification": "Inne",
+            "key": "code|Assets/Scripts/Mapa/MapaNagroda.cs|sortingLayerID=ogrod.hud.sortingLayerID"
+        },
+        {
             "path": "Assets/Scripts/Mapa/MapaNpc.cs",
             "line": 401,
             "property": "sortingOrder",
@@ -548,6 +588,26 @@
             "normalizedExpression": "sortingOrder=30",
             "classification": "Stała",
             "key": "code|Assets/Scripts/Mapa/MapaPowrot.cs|sortingOrder=30"
+        },
+        {
+            "path": "Assets/Scripts/Mapa/MapaPrzenikanie.cs",
+            "line": 147,
+            "property": "sortingLayerID",
+            "assignmentOperator": "=",
+            "expression": "warstwa",
+            "normalizedExpression": "sortingLayerID=warstwa",
+            "classification": "Inne",
+            "key": "code|Assets/Scripts/Mapa/MapaPrzenikanie.cs|sortingLayerID=warstwa"
+        },
+        {
+            "path": "Assets/Scripts/Mapa/MapaPrzenikanie.cs",
+            "line": 148,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "zrodla[kolejnosc[0]].sortingOrder",
+            "normalizedExpression": "sortingOrder=zrodla[kolejnosc[0]].sortingOrder",
+            "classification": "Inne",
+            "key": "code|Assets/Scripts/Mapa/MapaPrzenikanie.cs|sortingOrder=zrodla[kolejnosc[0]].sortingOrder"
         },
         {
             "path": "Assets/Scripts/Mapa/MapaRabata.cs",

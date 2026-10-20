@@ -96,7 +96,9 @@ public class GardenWaterRingBatchTests
             Assert.That((a - b).magnitude, Is.EqualTo(krag.startWidth).Within(1e-5f), "szerokość " + i);
             Assert.That(c[i * 2], Is.EqualTo(krag.startColor));
         }
-        Assert.That(c[0].a, Is.EqualTo(.5f * .65f).Within(1e-4f));
+        // Kolor wierzchołka (także w samym LineRenderer) jest 8-bitowy: 0,325 -> 83/255.
+        Assert.That(c[0].a, Is.EqualTo(krag.startColor.a));
+        Assert.That(c[0].a, Is.EqualTo(.5f * .65f).Within(1f / 255f));
     }
 
     [Test]

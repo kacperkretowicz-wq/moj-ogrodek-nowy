@@ -49,6 +49,19 @@ osobne ordery deszczu, oddanie rysowania po wygaszeniu i `Przywroc`.
   Kolejny push dopisuje do komunikatów pozycje, wiek animacji, deltaTime i alfę kiełka, żeby następny PM pokazał
   przyczynę zamiast samego FAIL.
 
+## Wyniki CI PR #6 (run 39417405824, `b241f5e`)
+
+- **EditMode: 379 / 294 PASS / 2 FAIL / 83 SKIP.** Dawne 6 FAIL oraz 4 `MapaDokWarstwyTests` przechodzą.
+  FAIL 1: DepthRule — 6 przypisań spoza baseline (2× `GardenWaterRingBatch`, 2× `MapaPrzenikanie`, 2× `MapaNagroda`).
+  Wszystkie kopiują warstwę/order istniejącego renderera albo kładą kanwę modalu nad HUD; dopisane do
+  `depth-baseline.json` po przeglądzie kodu (bez oględzin kadru; klucze i klasyfikacja jak w `DepthCodeScanner`).
+  FAIL 2: nowy test geometrii kręgów oczekiwał alfy 0,325 z dokładnością 1e-4, a kolor wierzchołka jest 8-bitowy
+  (83/255); test porównuje teraz z kolorem kręgu i dokładnością 1/255.
+- **PlayMode: budżety PASS** (spoczynek Ogród max 71, Mapa 138). Dwa FAIL sadzenia z wartościami: w chwili kontroli
+  `wiek` = 0,660 zamiast ~0,33. Przyczyna: `MapaSadzenie.LateUpdate` w klatce startu dodawał `deltaTime` klatki sprzed
+  sadzenia (po długiej klatce 1/3 s przez `maximumDeltaTime`), a licznik kiełka w `MapaRabata.Update` tej klatki
+  nie liczył — łopatka i nasiono wyprzedzały kiełek. Poprawka: animacja nie postępuje w klatce startu.
+
 ## Dalej (bez zmian względem raportu Codex)
 
 Po zielonym EM: 4 testy `MapaDokWarstwyTests`, PM `SzkieletIChodMieszkancow`, nagrania ruchu postaci, pełny PM
