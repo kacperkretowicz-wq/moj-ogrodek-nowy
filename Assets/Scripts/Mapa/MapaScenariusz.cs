@@ -1478,6 +1478,9 @@ namespace Ember.Mapa
             var npc = FindObjectsByType<MapaNpc>(FindObjectsSortMode.None);
             Sprawdz(npc.Length == 3, "Mapa ma trzy autonomiczne postacie");
             var kroki = new int[npc.Length];
+            var klatkiChodu = new int[npc.Length];
+            var poczatek = new Vector2[npc.Length];
+            for (int i = 0; i < npc.Length; i++) { poczatek[i] = npc[i].PozycjaPodstawy; raport.AppendLine("NPC przed chodem: " + npc[i].DiagnostykaRuchu()); }
             var minL = new float[npc.Length]; var maxL = new float[npc.Length];
             var minP = new float[npc.Length]; var maxP = new float[npc.Length];
             bool przeciwne = true;
@@ -1491,6 +1494,7 @@ namespace Ember.Mapa
                 for (int i = 0; i < npc.Length; i++)
                 {
                     var n = npc[i];
+                    if (n.Idzie) klatkiChodu[i]++;
                     if (n.Idzie && n.MaRuchNog)
                     {
                         float l = n.KatLewejNogi, p = n.KatPrawejNogi;
@@ -1506,6 +1510,7 @@ namespace Ember.Mapa
             for (int i = 0; i < npc.Length; i++)
             {
                 var n = npc[i];
+                raport.AppendLine($"NPC po chodzie: {n.DiagnostykaRuchu()}, klatki Idzie={klatkiChodu[i]}, przesunięcie={Vector2.Distance(poczatek[i], n.PozycjaPodstawy):F5}");
                 Sprawdz(n.Postac && n.MaRuchNog && kroki[i] >= 10 && maxL[i] - minL[i] > 1f && maxP[i] - minP[i] > 1f,
                     $"{n.wzor}: obie nogi pracuja podczas chodu ({kroki[i]} klatek, zakresy {maxL[i] - minL[i]:F2}/{maxP[i] - minP[i]:F2} stopni)");
                 n.Przywitaj(n.PozycjaPodstawy + Vector2.left);
@@ -1945,7 +1950,11 @@ namespace Ember.Mapa
                 var kam = FindAnyObjectByType<MapaKamera>();
                 kam.PokazPunkt(basia.Postac.position, 1.6f);
                 yield return new WaitForSeconds(0.5f);
-                bool trafiona = dotyk.Obsluz((Vector2)basia.Postac.position + Vector2.up * 0.1f);
+                var punktBasi = (Vector2)basia.Postac.position + Vector2.up * 0.1f;
+                foreach (var n in FindObjectsByType<MapaNpc>(FindObjectsSortMode.None))
+                    raport.AppendLine($"NPC przy dotyku Basi: {n.DiagnostykaRuchu()}, trafienie={n.Zawiera(punktBasi)}, punkt={punktBasi.ToString("F5")}");
+                Sprawdz(dotyk.TrafionaPostac(punktBasi) == basia, "Nakładający się dotyk wybiera Basię przy jej środku, niezależnie od kolejności NPC");
+                bool trafiona = dotyk.Obsluz(punktBasi);
                 yield return new WaitForSeconds(0.3f);
                 Sprawdz(trafiona && st.Otwarty && st.Klient == GardenStall.FirstCustomer, "Dotyk Basi na mapie otwiera jej stragan");
                 Kadr(cam, "06f-stragan-z-mapy");
@@ -1989,9 +1998,9 @@ namespace Ember.Mapa
             st.PrzyciskZamknij.onClick.Invoke();
             yield return null;
             Sprawdz(!st.Otwarty, "Koralowe X zamyka stragan");
-            // B7: nasiona innego gatunku niż wybrana rabata — po zamknięciu straganu podpowiedź o Spiżarni i „Zmień”.
+            // B7: nasiona innego gatunku niż wybrana rabata — „Posadź” użyje dozwolonego zapasu.
             if (regula != null && gat != g.state.plants[g.SelectedBed].species)
-                Sprawdz(g.statusLabel.text.Contains("Spiżarni") && g.statusLabel.text.Contains("Zmień"),
+                Sprawdz(g.statusLabel.text.Contains("Spiżarni") && g.statusLabel.text.Contains("Posadź"),
                     "Po zakupie nasion innego gatunku podpowiedz, jak ich uzyc: " + g.statusLabel.text);
             g.state.coins = Mathf.Max(g.state.coins, monetyZapas);
             gra.ZglosAktywnosc();

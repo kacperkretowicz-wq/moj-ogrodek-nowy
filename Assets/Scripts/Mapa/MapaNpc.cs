@@ -44,6 +44,9 @@ namespace Ember.Mapa
         float[] dlug = new float[0];
         float[] przystanki = new float[0];
         float s, v, zwrot = 1f, zwrotCel = 1f, fazaKroku;
+        float poczatkoweS, poczatkowyPostoj;
+        int poczatkowyKierunek;
+        bool poczatekZnany;
         MapaNpc[] sasiedzi = new MapaNpc[0];
         int priorytet;
         Vector2 kierunekTrasy = Vector2.right, odsuniecie;
@@ -55,6 +58,10 @@ namespace Ember.Mapa
         public float KatLewejNogi => lewaGrafika ? Mathf.DeltaAngle(0f, (Quaternion.Inverse(lewaRot) * lewaGrafika.localRotation).eulerAngles.z) : 0f;
         public float KatPrawejNogi => prawaGrafika ? Mathf.DeltaAngle(0f, (Quaternion.Inverse(prawaRot) * prawaGrafika.localRotation).eulerAngles.z) : 0f;
         public Vector2 PozycjaPodstawy => poz;
+        public Vector2 SrodekDotyku => (Vector2)poz + Vector2.up * wysokosc * 0.5f;
+        public int KolejnoscDotyku => grupa ? grupa.sortingOrder : MapaObiekt.Kolejnosc(poz.y, GoraMapy);
+        // Odległość względem wielkości postaci: większy prostokąt nie przejmuje sąsiada.
+        public float OdlegloscDotyku(Vector2 punkt) => (punkt - SrodekDotyku).sqrMagnitude / Mathf.Max(0.000001f, wysokosc * wysokosc);
         public int KierunekPatrzenia => Postac ? (Postac.localScale.x < 0f ? -1 : 1) : 0;
         // Szerokość względem bazowej (1 = bez obrotu) i czy postać jest w trakcie zwrotu.
         public float SzerokoscObrotu => szerokoscObrotu;
@@ -63,6 +70,43 @@ namespace Ember.Mapa
         static Sprite cienSprite;
         // Cień kontaktowy: alfa ≤ 0,28 (biblia r.8; Docs/Plan/PlanSceny/assety.json, cien_standard.alfa_max).
         const float AlfaCienia = 0.28f;
+
+        // Odczyt na żądanie scenariusza, bez zbierania próbek ani alokacji w Update.
+        // tempo i bok to bieżąca propozycja UnikajSasiadow, nie historia ostatniej klatki.
+        public readonly struct StanDiagnostyczny
+        {
+            public readonly string wzor, najblizszy;
+            public readonly bool aktywny, maPostac, postacAktywna, maNogi, idzie, poczatekZnany;
+            public readonly Vector2 poz, srodekDotyku, kierunekTrasy, odsuniecie, proponowanyBok;
+            public readonly float s, dlugosc, v, postoj, tempo, dystansSasiada, nastepnyPostoj, poczatkoweS, poczatkowyPostoj;
+            public readonly int kierunek, priorytet, kolejnosc, poczatkowyKierunek;
+
+            internal StanDiagnostyczny(MapaNpc n)
+            {
+                wzor = n.wzor; aktywny = n.isActiveAndEnabled; maPostac = n.Postac;
+                postacAktywna = n.Postac && n.Postac.gameObject.activeInHierarchy;
+                maNogi = n.MaRuchNog; idzie = n.Idzie;
+                poz = n.poz; srodekDotyku = n.SrodekDotyku; kierunekTrasy = n.kierunekTrasy; odsuniecie = n.odsuniecie;
+                s = n.s; dlugosc = n.dlug.Length > 0 ? n.dlug[n.dlug.Length - 1] : 0f;
+                v = n.v; postoj = n.postoj; kierunek = n.kierunek; priorytet = n.priorytet; kolejnosc = n.KolejnoscDotyku;
+                tempo = n.UnikajSasiadow(out var bok); proponowanyBok = bok;
+                nastepnyPostoj = n.przystanki.Length > 0 && n.dlug.Length > 0 ? n.NastepnyPostoj() : 0f;
+                poczatekZnany = n.poczatekZnany; poczatkoweS = n.poczatkoweS;
+                poczatkowyKierunek = n.poczatkowyKierunek; poczatkowyPostoj = n.poczatkowyPostoj;
+                najblizszy = null; dystansSasiada = float.PositiveInfinity;
+                foreach (var inny in n.sasiedzi)
+                {
+                    if (!inny || inny == n || !inny.Postac || !inny.isActiveAndEnabled) continue;
+                    float d = Vector2.Distance(n.poz, inny.poz);
+                    if (d < dystansSasiada) { dystansSasiada = d; najblizszy = inny.wzor; }
+                }
+            }
+
+            public override string ToString() => System.FormattableString.Invariant($"{wzor}: active={aktywny}, postac={maPostac}/{postacAktywna}, rig={maNogi}, idzie={idzie}, poz=({poz.x:F6},{poz.y:F6}), s={s:F6}/{dlugosc:F6}, v={v:F6}, postoj={postoj:F6}, kierunek={kierunek}, wektor=({kierunekTrasy.x:F6},{kierunekTrasy.y:F6}), bok=({odsuniecie.x:F6},{odsuniecie.y:F6}), tempo={tempo:F6}, propozycjaBoku=({proponowanyBok.x:F6},{proponowanyBok.y:F6}), stop={nastepnyPostoj:F6}, sasiad={najblizszy ?? "brak"}, dystans={dystansSasiada:F6}, priorytet={priorytet}, kolejnosc={kolejnosc}, startZnany={poczatekZnany}, startS={poczatkoweS:F6}, startKierunek={poczatkowyKierunek}, startPostoj={poczatkowyPostoj:F6}");
+        }
+
+        public StanDiagnostyczny Diagnoza() => new StanDiagnostyczny(this);
+        public string DiagnostykaRuchu() => Diagnoza().ToString();
 
         void Start()
         {
@@ -153,6 +197,7 @@ namespace Ember.Mapa
             kierunekTrasy = KierunekDrogi();
             Postac.position = poz;
             postoj = Random.Range(0.5f, 2f);
+            poczatkoweS = s; poczatkowyKierunek = kierunek; poczatkowyPostoj = postoj; poczatekZnany = true;
             // Miękki cień pod stopami (osobny obiekt: nie podskakuje z postacią).
             var go = new GameObject("Cień postaci");
             go.transform.SetParent(transform, false);
@@ -253,7 +298,7 @@ namespace Ember.Mapa
         public bool Zawiera(Vector2 p)
         {
             if (!Postac) return false;
-            var c = (Vector2)poz + Vector2.up * wysokosc * 0.5f;
+            var c = SrodekDotyku;
             return Mathf.Abs(p.x - c.x) < wysokosc * 0.45f && Mathf.Abs(p.y - c.y) < wysokosc * 0.6f;
         }
 

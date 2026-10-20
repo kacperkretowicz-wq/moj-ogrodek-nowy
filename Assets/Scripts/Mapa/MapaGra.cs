@@ -878,8 +878,7 @@ namespace Ember.Mapa
             var g = Ogrod;
             if (Input.touchCount > 0 || Input.GetMouseButton(0) || Input.anyKeyDown || Input.mouseScrollDelta.sqrMagnitude > 0f) ZglosAktywnosc();
             else bezczynnosc += Time.unscaledDeltaTime;
-            // B7: nasiona innego gatunku niż wybrana rabata czekają w Spiżarni (dymek sadzi gatunek rabaty) — po powrocie
-            // ze straganu jedna podpowiedź, jak ich użyć. Gatunek rabaty wybiera „Zmień”; sadzenie bez zmian.
+            // B7: po powrocie ze straganu przypomnij, że „Posadź” używa dozwolonych nasion ze Spiżarni.
             if (kupioneNasiona != null && !StraganOtwarty)
             {
                 string gatunek = kupioneNasiona;
