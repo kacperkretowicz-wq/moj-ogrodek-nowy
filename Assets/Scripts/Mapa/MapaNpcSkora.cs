@@ -152,11 +152,20 @@ namespace Ember.Mapa
         public static void Zagesc(Vector2[] v, Vector2[] uv, ushort[] tri, float maksymalnyBok,
                                   List<Vector3> wynik, List<Vector2> tekstura, List<ushort> indeksy)
         {
+            float najdluzszy = 0f;
             for (int k = 0; k < tri.Length; k += 3)
             {
                 int a = tri[k], b = tri[k + 1], c = tri[k + 2];
-                float bok = Mathf.Max(Vector2.Distance(v[a], v[b]), Mathf.Max(Vector2.Distance(v[a], v[c]), Vector2.Distance(v[b], v[c])));
-                int n = maksymalnyBok > 0f ? Mathf.Clamp(Mathf.CeilToInt(bok / maksymalnyBok), 1, 16) : 1;
+                najdluzszy = Mathf.Max(najdluzszy, Mathf.Max(Vector2.Distance(v[a], v[b]),
+                    Mathf.Max(Vector2.Distance(v[a], v[c]), Vector2.Distance(v[b], v[c]))));
+            }
+            // Jeden podział całej siatki eliminuje T-junctions między sąsiadami. Potęga2 daje
+            // identyczne próbki binarne również przy przeciwnym porządku końców wspólnej krawędzi.
+            int n = 1;
+            if (maksymalnyBok > 0f) while (n < 16 && najdluzszy / n > maksymalnyBok) n *= 2;
+            for (int k = 0; k < tri.Length; k += 3)
+            {
+                int a = tri[k], b = tri[k + 1], c = tri[k + 2];
                 int start = wynik.Count;
                 if (start + (n + 1) * (n + 2) / 2 > ushort.MaxValue)
                     throw new InvalidOperationException("NPC: siatka przekracza limit wierzchołków Sprite.");

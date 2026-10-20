@@ -16,12 +16,14 @@ namespace Ember.Mapa
         sealed class Powiazanie
         {
             public Transform zrodlo, kosc;
+            public Vector3 offsetZrodla;
         }
 
         sealed class Konczyna
         {
             public Transform gora, staw, koniec, zrodlo;
             public Vector3 stawSpoczynek, koniecSpoczynek, kontaktLokalny;
+            public Vector3 offsetZrodla;
             public Quaternion goraBaza;
             public Vector2 kotwica, startLotu, ostatniKoniec;
             public float fazaPoprzednia, lotWiek, bladKotwicy, przesuniecieFazy, skokStopy;
@@ -99,8 +101,10 @@ namespace Ember.Mapa
             {
                 szkielet = Wezel("Szkielet NPC · biodra i stawy", aktor, Vector3.zero);
                 miednica = Wezel("Pelvis", szkielet, szkielet.InverseTransformPoint((l.position + r.position) * .5f));
-                tulow = Powiaz("Spine", miednica, t);
-                glowa = Powiaz("Head", tulow, h);
+                tulow = Powiaz("Spine", miednica, t, Punkt(t.Find("art").GetComponent<SpriteRenderer>(),
+                    profil == "zdzislaw" ? new Vector2(80, 83) : new Vector2(80, 88)));
+                glowa = Powiaz("Head", tulow, h, Punkt(h.Find("art").GetComponent<SpriteRenderer>(),
+                    profil == "zdzislaw" ? new Vector2(76, 54) : new Vector2(81, 58)));
                 SkoraDla(t.Find("art").GetComponent<SpriteRenderer>(), new[] { tulow });
                 SkoraDla(h.Find("art").GetComponent<SpriteRenderer>(), new[] { glowa });
 
@@ -108,24 +112,24 @@ namespace Ember.Mapa
                 // Nie zmieniamy pivota ani PPU. Lokalne współrzędne przelicza prawdziwy Sprite.
                 if (profil == "halina")
                 {
-                    lewaNoga = Noga("L", l, new Vector2(75, 125), new Vector2(76, 136), new Vector2(77, 144));
-                    prawaNoga = Noga("R", r, new Vector2(91, 125), new Vector2(92, 135), new Vector2(92, 143));
-                    lewaReka = Reka("L", a, new Vector2(61, 85), new Vector2(60, 102));
-                    prawaReka = Reka("R", b, new Vector2(102, 83), new Vector2(107, 102));
+                    lewaNoga = Noga("L", l, new Vector2(75, 117), new Vector2(75, 125), new Vector2(76, 136), new Vector2(77, 144));
+                    prawaNoga = Noga("R", r, new Vector2(92, 117), new Vector2(91, 125), new Vector2(92, 135), new Vector2(92, 143));
+                    lewaReka = Reka("L", a, new Vector2(64, 68), new Vector2(61, 85), new Vector2(60, 102));
+                    prawaReka = Reka("R", b, new Vector2(97, 68), new Vector2(102, 83), new Vector2(107, 102));
                 }
                 else if (profil == "basia")
                 {
-                    lewaNoga = Noga("L", l, new Vector2(76, 124), new Vector2(76, 136), new Vector2(76, 144));
-                    prawaNoga = Noga("R", r, new Vector2(92, 124), new Vector2(95, 136), new Vector2(96, 143));
-                    lewaReka = Reka("L", a, new Vector2(64, 83), new Vector2(62, 99));
-                    prawaReka = Reka("R", b, new Vector2(105, 82), new Vector2(110, 98));
+                    lewaNoga = Noga("L", l, new Vector2(76, 110), new Vector2(76, 124), new Vector2(76, 136), new Vector2(76, 144));
+                    prawaNoga = Noga("R", r, new Vector2(93, 110), new Vector2(93, 124), new Vector2(95, 136), new Vector2(96, 143));
+                    lewaReka = Reka("L", a, new Vector2(65, 68), new Vector2(64, 83), new Vector2(62, 99));
+                    prawaReka = Reka("R", b, new Vector2(96, 68), new Vector2(105, 82), new Vector2(110, 98));
                 }
                 else
                 {
-                    lewaNoga = Noga("L", l, new Vector2(65, 122), new Vector2(61, 135), new Vector2(60, 142));
-                    prawaNoga = Noga("R", r, new Vector2(86, 122), new Vector2(86, 136), new Vector2(86, 144));
-                    lewaReka = Reka("L", a, new Vector2(51, 78), new Vector2(49, 94));
-                    prawaReka = Reka("R", b, new Vector2(100, 81), new Vector2(100, 95));
+                    lewaNoga = Noga("L", l, new Vector2(65, 104), new Vector2(65, 122), new Vector2(61, 135), new Vector2(60, 142));
+                    prawaNoga = Noga("R", r, new Vector2(86, 104), new Vector2(86, 122), new Vector2(86, 136), new Vector2(86, 144));
+                    lewaReka = Reka("L", a, new Vector2(56, 65), new Vector2(51, 78), new Vector2(49, 94));
+                    prawaReka = Reka("R", b, new Vector2(97, 66), new Vector2(100, 81), new Vector2(100, 95));
                 }
                 // Pełny cykl obu nóg wiąże się z dystansem, a nie liczbą Update ani deklarowaną prędkością.
                 float noga = Vector3.Distance(lewaNoga.gora.position, lewaNoga.koniec.position);
@@ -160,10 +164,10 @@ namespace Ember.Mapa
             return t;
         }
 
-        Transform Powiaz(string nazwa, Transform rodzic, Transform zrodlo)
+        Transform Powiaz(string nazwa, Transform rodzic, Transform zrodlo, Vector3 punktSwiata)
         {
-            var k = Wezel(nazwa, rodzic, rodzic.InverseTransformPoint(zrodlo.position));
-            var p = new Powiazanie { zrodlo = zrodlo, kosc = k };
+            var k = Wezel(nazwa, rodzic, rodzic.InverseTransformPoint(punktSwiata));
+            var p = new Powiazanie { zrodlo = zrodlo, kosc = k, offsetZrodla = zrodlo.InverseTransformPoint(punktSwiata) };
             powiazania.Add(p); Kopiuj(p); return k;
         }
 
@@ -174,24 +178,26 @@ namespace Ember.Mapa
                 (s.rect.height - piksel.y - s.pivot.y) / s.pixelsPerUnit, 0f));
         }
 
-        Konczyna Noga(string strona, Transform zrodlo, Vector2 kolano, Vector2 kostka, Vector2 kontakt)
+        Konczyna Noga(string strona, Transform zrodlo, Vector2 biodro, Vector2 kolano, Vector2 kostka, Vector2 kontakt)
         {
             return KonczynaDla("Hip" + strona, "Knee" + strona, "AnkleFoot" + strona, miednica,
-                zrodlo, kolano, kostka, kontakt);
+                zrodlo, biodro, kolano, kostka, kontakt);
         }
 
-        Konczyna Reka(string strona, Transform zrodlo, Vector2 lokiec, Vector2 nadgarstek)
+        Konczyna Reka(string strona, Transform zrodlo, Vector2 bark, Vector2 lokiec, Vector2 nadgarstek)
         {
             return KonczynaDla("Shoulder" + strona, "Elbow" + strona, "Hand" + strona, tulow,
-                zrodlo, lokiec, nadgarstek, nadgarstek);
+                zrodlo, bark, lokiec, nadgarstek, nadgarstek);
         }
 
         Konczyna KonczynaDla(string gora, string staw, string koniec, Transform rodzic,
-                            Transform zrodlo, Vector2 pixelStaw, Vector2 pixelKoniec, Vector2 pixelKontakt)
+                            Transform zrodlo, Vector2 pixelPoczatek, Vector2 pixelStaw, Vector2 pixelKoniec, Vector2 pixelKontakt)
         {
             var r = zrodlo.Find("art").GetComponent<SpriteRenderer>();
             var k = new Konczyna { zrodlo = zrodlo };
-            k.gora = Powiaz(gora, rodzic, zrodlo);
+            Vector3 poczatek = Punkt(r, pixelPoczatek);
+            k.gora = Powiaz(gora, rodzic, zrodlo, poczatek);
+            k.offsetZrodla = zrodlo.InverseTransformPoint(poczatek);
             Vector3 jointWorld = Punkt(r, pixelStaw), endWorld = Punkt(r, pixelKoniec), contactWorld = Punkt(r, pixelKontakt);
             k.staw = Wezel(staw, k.gora, k.gora.InverseTransformPoint(jointWorld));
             k.koniec = Wezel(koniec, k.staw, k.staw.InverseTransformPoint(endWorld));
@@ -212,7 +218,7 @@ namespace Ember.Mapa
         static void Kopiuj(Powiazanie p)
         {
             // Nie kopiujemy delty jeszcze raz do renderer.transform: skin korzysta z jawnego bindpose.
-            p.kosc.position = p.zrodlo.position; p.kosc.rotation = p.zrodlo.rotation;
+            p.kosc.position = p.zrodlo.TransformPoint(p.offsetZrodla); p.kosc.rotation = p.zrodlo.rotation;
             Vector3 docelowa = p.zrodlo.lossyScale, rodzica = p.kosc.parent.lossyScale;
             p.kosc.localScale = new Vector3(Iloraz(docelowa.x, rodzica.x), Iloraz(docelowa.y, rodzica.y), Iloraz(docelowa.z, rodzica.z));
         }
@@ -259,7 +265,8 @@ namespace Ember.Mapa
         void KopiujPoze()
         {
             miednica.localRotation = Quaternion.identity; miednica.localScale = Vector3.one;
-            miednica.position = (lewaNoga.zrodlo.position + prawaNoga.zrodlo.position) * .5f;
+            miednica.position = (lewaNoga.zrodlo.TransformPoint(lewaNoga.offsetZrodla)
+                + prawaNoga.zrodlo.TransformPoint(prawaNoga.offsetZrodla)) * .5f;
             foreach (var p in powiazania) Kopiuj(p);
             ResetujLancuch(lewaNoga); ResetujLancuch(prawaNoga); ResetujLancuch(lewaReka); ResetujLancuch(prawaReka);
         }

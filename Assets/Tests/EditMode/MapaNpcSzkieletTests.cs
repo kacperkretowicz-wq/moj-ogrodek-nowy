@@ -166,6 +166,32 @@ public class MapaNpcSzkieletTests
 
     static float Cross(Vector2 a, Vector2 b) => a.x * b.y - a.y * b.x;
 
+    [Test]
+    public void SasiednieRozneTrojkatyMajaIdentyczneProbkiWspolnejKrawedzi()
+    {
+        var v = new[] { Vector2.zero, new Vector2(.5f, 0f), new Vector2(-.6f, 1.2f), new Vector2(.2f, -.1f) };
+        var uv = new[] { new Vector2(.1f, .1f), new Vector2(.3f, .1f), new Vector2(.2f, .6f), new Vector2(.4f, .8f) };
+        var pozycje = new List<Vector3>(); var tekstura = new List<Vector2>(); var indeksy = new List<ushort>();
+        Statycznie("Zagesc", v, uv, new ushort[] { 0, 1, 2, 1, 0, 3 }, .09f, pozycje, tekstura, indeksy);
+        int polowa = pozycje.Count / 2;
+        var pierwsza = new Dictionary<Vector2, Vector2>(); var druga = new Dictionary<Vector2, Vector2>();
+        for (int i = 0; i < pozycje.Count; i++)
+        {
+            Vector2 p = pozycje[i];
+            if (p.y == 0f && p.x >= 0f && p.x <= .5f) (i < polowa ? pierwsza : druga)[p] = tekstura[i];
+        }
+        Assert.That(pierwsza.Count, Is.GreaterThan(4));
+        Assert.That(druga.Count, Is.EqualTo(pierwsza.Count));
+        foreach (var para in pierwsza)
+        {
+            Assert.That(druga.ContainsKey(para.Key), Is.True, "brak T-junction na wspólnej krawędzi");
+            Assert.That(druga[para.Key], Is.EqualTo(para.Value));
+            var a = (BoneWeight)Statycznie("Waga", para.Key.x, .2f, .4f, .03f);
+            var b = (BoneWeight)Statycznie("Waga", druga.Keys.Single(p => p == para.Key).x, .2f, .4f, .03f);
+            Assert.That(b.weight0, Is.EqualTo(a.weight0)); Assert.That(b.weight1, Is.EqualTo(a.weight1));
+        }
+    }
+
     [TestCase(30)]
     [TestCase(60)]
     public void ChodZginaKolanaIMaNieruchomePodparcieStopy(int fps)
