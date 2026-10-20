@@ -1,5 +1,11 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 20.10.2026 — środowisko Cloud Agent (pipeline offline, bez Unity)
+
+- Maszyna chmurowa jest Linuxem bez GPU, więc nie uruchamia Editora Unity. EditMode i PlayMode zostają na runnerze Windows `bok016-ogrodek` (Unity 6000.6.5f1), jak w `.github/workflows/ci.yml`.
+- Na tej maszynie działa pipeline offline: Python 3.12, `Tools/Mapa/requirements.txt`, `git lfs pull`. Sprawdzone tutaj: 42 testy `Tools/Mapa`, 7 testów maski, `sprawdz_unity.py` → `WYNIK: PASS`.
+- Zasady dla agentów w chmurze: sekcja `Cursor Cloud specific instructions` w `AGENTS.md`.
+
 ## 19.10.2026 (wieczór) — polecany zestaw w grze, cieplejsze kolory, audyt assetów i logiki (gałąź `claude/project-thread-2o3ezr`)
 
 - Decyzja właściciela: polecany zestaw A1 + B1 + C + D1 i D2, czcionki „Polecana”, odrobinę przytulniej i cieplej (kolory jak sprzedawca na straganie). W grze (HUD T02 przerabiany w `MapaWyglad`, scena T02 bez zmian):
