@@ -1,0 +1,35 @@
+id,nazwa,minuty,nasiona,plon_sredni,cena_dzis,zysk_cykl_dzis,cena_propozycja,zysk_cykl_propozycja,zysk_h_propozycja
+radish,Rzodkiewka,12,4,4.0,2,4.0,2,4.0,20.0
+daisy,Stokrotka,15,0,1.5,2,3.0,4,6.0,24.0
+chives,Szczypiorek,18,7,4.5,3,6.5,3,6.5,21.7
+cucumber,Ogórek Gruntowy,25,8,4.5,4,10.0,4,10.0,24.0
+basil,Bazylia Wołowa,26,9,3.5,5,8.5,5,8.5,19.6
+lettuce,Sałata,30,6,2.5,6,9.0,6,9.0,18.0
+chamomile,Rumianek,30,5,4.0,3,7.0,4,11.0,22.0
+tulip,Tulipan,30,8,3.0,5,7.0,6,10.0,20.0
+marigold,Aksamitka,36,6,3.0,4,6.0,6,12.0,20.0
+mint,Mięta Pieprzowa,60,12,4.5,5,10.5,6,15.0,15.0
+dill,Koper Ogrodowy,65,14,4.0,6,10.0,7,14.0,12.9
+pansy,Bratek,90,10,4.5,4,8.0,7,21.5,14.3
+zinnia,Cynia Wytworna,110,18,3.0,8,6.0,13,21.0,11.5
+daffodil,Żonkil,120,12,4.0,6,12.0,9,24.0,12.0
+bellflower,Dzwonek Karpacki,130,22,4.5,9,18.5,10,23.0,10.6
+carrot,Marchew,150,10,5.0,4,10.0,7,25.0,10.0
+strawberry,Truskawka,180,16,5.5,5,11.5,8,28.0,9.3
+dahlia,Dalia Kaktusowa,180,26,3.5,12,16.0,16,30.0,10.0
+wild_rose,Dzika Róża,180,20,4.0,14,36.0,13,32.0,10.7
+carnation,Goździk Ogrodowy,200,28,4.0,14,28.0,15,32.0,9.6
+sunflower,Słonecznik,240,18,1.5,22,15.0,36,36.0,9.0
+iris,Irys Syberyjski,260,30,4.0,9,6.0,17,38.0,8.8
+rose,Róża Angielska,300,35,3.0,16,13.0,25,40.0,8.0
+redcurrant,Porzeczka Czerwona,300,42,6.0,12,30.0,14,42.0,8.4
+sage,Szałwia Lekarska,320,28,4.0,11,16.0,18,44.0,8.2
+peony,Piwonia Chińska,340,38,3.0,15,7.0,28,46.0,8.1
+gooseberry,Agrest Cukrowy,340,46,5.5,15,36.5,16,42.0,7.4
+tomato,Pomidor,360,24,6.0,7,18.0,12,48.0,8.0
+hydrangea,Hortensja Bukietowa,360,40,2.5,18,5.0,34,45.0,7.5
+raspberry,Malina Polana,400,34,7.0,7,15.0,12,50.0,7.5
+pumpkin,Dynia Olbrzymia,420,32,1.5,35,20.5,55,50.5,7.2
+lavender,Lawenda,480,30,4.0,12,18.0,21,54.0,6.8
+blueberry,Borówka Amerykańska,480,45,6.0,10,15.0,17,57.0,7.1
+wildstrawberry,Poziomka,600,28,7.0,8,28.0,13,63.0,6.3
