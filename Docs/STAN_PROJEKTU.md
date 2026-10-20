@@ -1,5 +1,12 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 20.10.2026 — analiza gatunku (Hay Day, FarmVille, Township) i dwie poprawki z audytu (gałąź `claude/project-thread-28y3z2`)
+
+- Rozbiór gatunku metodą REA: cztery zegary pętli, 10 mechanizmów retencji w wersji „cozy”, porównanie systemów, ekonomia, skala i konwencje grafiki, braki z priorytetami P0–P2: `Docs/Analiza/ANALIZA_GATUNKU_2026-10-20.md`. Krzywa cen (zysk z cyklu rośnie z czasem wzrostu; dziś 14 spadków na 34 gatunki): `Docs/Analiza/krzywa_cen.py` → `krzywa_cen.csv` (propozycja, przed wdrożeniem przebieg `audyt-logiki/symulacja.py`).
+- B4: jedna darmowa wymiana prośby Haliny na 30 min (`GardenNeighborOrderState.lastSwapAtMs`, pole addytywne; przycisk wyłączony, w liście „za N min”).
+- B1 (łatka): rozdział z zadaniem, którego gra nie liczy, pokazuje „Ciąg dalszy Kroniki wkrótce” bez paska, licznika i nagrody (`GardenStory.IsSupported/AwaitsContent`, `MapaPasekZadania`, `GardenJournalView`). Przepisanie rozdz. 3+ (Krok 2 z 19.10) nadal do zrobienia.
+- Testy: EditMode `HalinaKronikaTests` (nowe); Unity niedostępne w chmurze — wynik na runnerze CI.
+
 ## 19.10.2026 (wieczór) — polecany zestaw w grze, cieplejsze kolory, audyt assetów i logiki (gałąź `claude/project-thread-2o3ezr`)
 
 - Decyzja właściciela: polecany zestaw A1 + B1 + C + D1 i D2, czcionki „Polecana”, odrobinę przytulniej i cieplej (kolory jak sprzedawca na straganie). W grze (HUD T02 przerabiany w `MapaWyglad`, scena T02 bez zmian):

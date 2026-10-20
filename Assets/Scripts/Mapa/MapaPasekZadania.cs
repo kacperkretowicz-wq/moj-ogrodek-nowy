@@ -119,24 +119,27 @@ namespace Ember.Mapa
             string tekst;
             if (rozdzial == null) { tekst = "Wszystkie rozdziały przeczytane"; Sprawa = MapaSprawa.Kronika; }
             else if (nastepne < 0) { tekst = "Odbierz nagrodę"; Sprawa = MapaSprawa.Plony; }
+            else if (story.AwaitsContent) { tekst = GardenStory.AwaitsContentText; Sprawa = MapaSprawa.Kronika; nastepne = -1; }
             else { tekst = story.TaskText(nastepne); Sprawa = MapaPaleta.ZadaniaSprawa(rodzaj); }
 
             naglowek.text = rozdzial == null ? "KRONIKA" : "KRONIKA  ·  ROZDZIAŁ " + nr;
             MapaUi.Zmiesc(tresc, tekst, 19, 14, szerTresci);
             bool zadanie = rozdzial != null && nastepne >= 0;
-            pasek.Korzen.gameObject.SetActive(rozdzial != null);
+            // Rozdział czekający na treść (B1): bez paska postępu, licznika i nagrody, ikona Kroniki.
+            bool czeka = tekst == GardenStory.AwaitsContentText;
+            pasek.Korzen.gameObject.SetActive(rozdzial != null && !czeka);
             pasek.Kolor = MapaPaleta.Glowny(Sprawa);
             pasek.Ustaw(zadanie ? (float)ma / Mathf.Max(1, ile) : 1f);
             licznik.text = zadanie ? ma + "/" + ile : "";
             licznik.color = MapaPaleta.Ciemny(Sprawa);
 
-            int monety = rozdzial?.reward != null ? rozdzial.reward.coins : 0;
+            int monety = rozdzial?.reward != null && !czeka ? rozdzial.reward.coins : 0;
             chipNagrody.gameObject.SetActive(monety > 0);
             if (monety > 0) { nagroda.text = "+" + monety; MapaUi.DopasujChip(chipNagrody, nagroda, 28f, true); }
 
             var s = gra.Ui(MapaPaleta.Rozeta(Sprawa));
             if (s && rozeta.sprite != s) rozeta.sprite = s;
-            var ik = gra.Ui(zadanie ? MapaPaleta.ZadaniaIkona(rodzaj) : nastepne < 0 && rozdzial != null ? "ikona_moneta" : "ikona_kronika");
+            var ik = gra.Ui(zadanie ? MapaPaleta.ZadaniaIkona(rodzaj) : nastepne < 0 && rozdzial != null && !czeka ? "ikona_moneta" : "ikona_kronika");
             if (ikona && ik && ikona.sprite != ik) ikona.sprite = ik;
         }
     }

@@ -86,6 +86,28 @@ public sealed class GardenStory : MonoBehaviour
         return Mathf.Clamp(actual, 0, task.count);
     }
 
+    // Rodzaje zadań, które ta wersja gry naprawdę liczy (Record) albo czyta ze stanu (TaskProgress).
+    // Rozdział z niedokończonym zadaniem innego rodzaju (np. decor, animals) czeka na treść i nie udaje celu (audyt B1).
+    static readonly string[] CountedKinds = { "plant", "water", "harvest", "sell", "serve", "observe", "order", "bouquet", "gift", "drain", "plots" };
+    static readonly string[] StateKinds = { "plots", "dew", "wisdom", "species" };
+
+    public static bool IsSupported(GardenStoryTask task) =>
+        task != null && Array.IndexOf(task.stateCheck ? StateKinds : CountedKinds, task.kind) >= 0;
+
+    public bool AwaitsContent
+    {
+        get
+        {
+            var chapter = Current;
+            if (chapter?.tasks == null) return false;
+            for (int i = 0; i < chapter.tasks.Length; i++)
+                if (TaskProgress(i) < chapter.tasks[i].count && !IsSupported(chapter.tasks[i])) return true;
+            return false;
+        }
+    }
+
+    public const string AwaitsContentText = "Ciąg dalszy Kroniki wkrótce";
+
     public string TaskText(int index)
     {
         var chapter = Current;
