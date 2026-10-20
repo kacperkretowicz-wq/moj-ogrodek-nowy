@@ -89,6 +89,36 @@ public class CzasIPodlewanieTests
     }
 
     [Test]
+    public void NaprawaZegaraZachowujePozostalyCzasWymianyHaliny()
+    {
+        const double blad=3600000, pozostalo=1200000;
+        var zapis=Zapis(Teraz+blad);
+        var prosby=Nowy("GardenNeighborOrderState",("nextSwapAtMs",Teraz+blad+pozostalo));
+        Pole(zapis,"neighborOrders",prosby);
+        var wynik=Statyczna("GardenCultivationClock","Advance",zapis,Reguly(),Teraz,null);
+        Assert.That(Pole(wynik,"clockRepaired"),Is.True);
+        Assert.That(Pole(prosby,"nextSwapAtMs"),Is.EqualTo(Teraz+pozostalo));
+        Assert.That(Statyczna("GardenNeighborOrders","SwapWaitMs",prosby,Teraz),Is.EqualTo(pozostalo));
+        Assert.That(Statyczna("GardenNeighborOrders","SwapWaitMs",prosby,Teraz+pozostalo-1),Is.EqualTo(1d));
+        Assert.That(Statyczna("GardenNeighborOrders","SwapWaitMs",prosby,Teraz+pozostalo),Is.EqualTo(0d));
+        Statyczna("GardenCultivationClock","Advance",zapis,Reguly(),Teraz,null);
+        Assert.That(Pole(prosby,"nextSwapAtMs"),Is.EqualTo(Teraz+pozostalo),"naprawa nie wydluza ani nie skraca terminu ponownie");
+    }
+
+    [Test]
+    public void DawnyZapisProsbyHalinyMaDarmowaPierwszaWymianeANowyZachowujeTermin()
+    {
+        var dawny=JsonUtility.FromJson("{\"seq\":3,\"done\":1,\"giftIds\":[]}",Typ("GardenNeighborOrderState"));
+        Assert.That(Pole(dawny,"nextSwapAtMs"),Is.EqualTo(0d));
+        Assert.That(Statyczna("GardenNeighborOrders","SwapWaitMs",dawny,Teraz),Is.EqualTo(0d));
+        Pole(dawny,"nextSwapAtMs",Teraz+1800000);
+        var nowy=JsonUtility.FromJson(JsonUtility.ToJson(dawny),Typ("GardenNeighborOrderState"));
+        Assert.That(Pole(nowy,"seq"),Is.EqualTo(3));Assert.That(Pole(nowy,"done"),Is.EqualTo(1));
+        Assert.That(Pole(nowy,"nextSwapAtMs"),Is.EqualTo(Teraz+1800000));
+        Assert.That(Statyczna("GardenNeighborOrders","SwapWaitMs",nowy,Teraz+1),Is.EqualTo(1799999d));
+    }
+
+    [Test]
     public void StareOknoKrolikaMigrujeRazKonserwatywnieIZostajeWJson()
     {
         const double okno = 7200000;

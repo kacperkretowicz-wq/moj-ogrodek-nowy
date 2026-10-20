@@ -84,6 +84,7 @@ namespace Ember.Mapa
         // Ostatni napis dymka (B10.3): akcja, cena paczki przy sadzeniu, brak monet albo zamknięty gatunek.
         Rodzaj dymekRodzaj = Rodzaj.Brak;
         int dymekCena;
+        string dymekGatunek;
         bool dymekBrak;
         ColorBlock dymekKolory, dymekKoloryBrak;
         // B7: gatunek nasion kupionych na straganie — podpowiedź po zamknięciu straganu (Update).
@@ -604,12 +605,12 @@ namespace Ember.Mapa
         float CzasDoZbioru(int i)
         {
             var g = Ogrod;
-            var rule = g.beds[i].rule;
+            string gatunek = g.PlantingSpecies(i);
+            var rule = gatunek != null ? g.RuleForSpecies(gatunek) : null;
             if (rule == null) return float.MaxValue;
-            var p = g.state.plants[i];
             int cena = CenaSadzenia(i);
             if (cena < 0 || g.state.coins < cena) return float.MaxValue;
-            bool prezent = !g.state.tutorialGift && g.state.harvests == 0 && p.species == NativeGarden.TutorialGiftSpecies;
+            bool prezent = !g.state.tutorialGift && g.state.harvests == 0 && gatunek == NativeGarden.TutorialGiftSpecies;
             return (float)GardenCultivationRules.GrowMinutes(rule.growMinutes, prezent);
         }
 
@@ -617,11 +618,7 @@ namespace Ember.Mapa
         // 0 — nasiona ze Spiżarni albo gratis, > 0 — „Posadź” kupi paczkę za tyle monet.
         int CenaSadzenia(int i)
         {
-            var g = Ogrod;
-            var p = g.state.plants[i];
-            var rule = g.beds[i].rule;
-            if (rule == null || !g.CanGrowSpecies(p.species)) return -1;
-            return g.SeedCount(p.species) > 0 ? 0 : rule.seedPrice;
+            return Ogrod ? Ogrod.PlantingCost(i) : -1;
         }
 
         void PomocPoBezczynnosci()
@@ -835,7 +832,7 @@ namespace Ember.Mapa
                 case Rodzaj.Podlej: return g.waterIcon ? g.waterIcon : g.dropSprite;
                 case Rodzaj.Odsacz: return g.drainIcon ? g.drainIcon : g.dropSprite;
                 case Rodzaj.Zbierz: return g.beds[i].phases != null && g.beds[i].phases.Length > 3 ? g.beds[i].phases[3] : null;
-                case Rodzaj.Posadz: return g.speciesCatalog ? g.speciesCatalog.Find(g.state.plants[i].species)?.seedPacket : null;
+                case Rodzaj.Posadz: return g.speciesCatalog ? g.speciesCatalog.Find(g.PlantingSpecies(i))?.seedPacket : null;
                 default: return g.beds[i].phases != null && g.beds[i].phases.Length > 1 ? g.beds[i].phases[1] : null;
             }
         }
@@ -855,15 +852,24 @@ namespace Ember.Mapa
 
         // Napis dymka (B10.3): sadzenie z zakupem nasion pokazuje cenę paczki („Posadź · 35”), a gdy się nie da —
         // powód („Brak monet · 35”, „Niedostępne”), zamiast „Posadź”, które odmówi dopiero po dotknięciu.
-        static string NapisDymka(Rodzaj r, int cena, bool brak) =>
-            cena < 0 ? "Niedostępne" : (brak ? "Brak monet" : NapisAkcji(r)) + (cena > 0 ? " · " + cena : "");
+        string NapisDymka(Rodzaj r, int cena, bool brak, int indeks)
+        {
+            if (cena < 0) return "Niedostępne";
+            string napis = brak ? "Brak monet" : NapisAkcji(r);
+            if (!brak && r == Rodzaj.Posadz)
+            {
+                string gatunek = Ogrod.PlantingSpecies(indeks);
+                napis += ": " + (Ogrod.RuleForSpecies(gatunek)?.name ?? gatunek);
+            }
+            return napis + (cena > 0 ? " · " + cena : "");
+        }
 
         // Napis dymka nad rabatą i, także gdy dymek jest ukryty (scenariusz).
         public string NapisNadRabata(int i)
         {
             var rodzaj = Nastepna(i);
             int cena = rodzaj == Rodzaj.Posadz ? CenaSadzenia(i) : 0;
-            return NapisDymka(rodzaj, cena, cena < 0 || (cena > 0 && Ogrod.state.coins < cena));
+            return NapisDymka(rodzaj, cena, cena < 0 || (cena > 0 && Ogrod.state.coins < cena), i);
         }
 
         void Update()
@@ -879,7 +885,7 @@ namespace Ember.Mapa
                 string gatunek = kupioneNasiona;
                 kupioneNasiona = null;
                 if (g.state?.plants != null && g.SelectedBed < g.state.plants.Length && g.state.plants[g.SelectedBed].species != gatunek)
-                    g.Status("Nasiona w Spiżarni: " + (g.RuleForSpecies(gatunek)?.name ?? gatunek) + ". Aby je posadzić, dotknij „Zmień” na pustej rabatce.");
+                    g.Status("Nasiona w Spiżarni: " + (g.RuleForSpecies(gatunek)?.name ?? gatunek) + ". „Posadź” na pustej rabatce najpierw wykorzysta zapas nasion.");
             }
             if (g.beds.Length != ostatniaLiczbaRabat)
             {
@@ -1084,10 +1090,12 @@ namespace Ember.Mapa
             // i tło wyłączonego przycisku. Napis i szerokość tylko przy zmianie (bez nowego tekstu co klatkę).
             int cena = rodzaj == Rodzaj.Posadz ? CenaSadzenia(i) : 0;
             bool brak = cena < 0 || (cena > 0 && g.state.coins < cena);
-            if (rodzaj != dymekRodzaj || cena != dymekCena || brak != dymekBrak)
+            string gatunekSadzenia = rodzaj == Rodzaj.Posadz ? g.PlantingSpecies(i) : null;
+            if (rodzaj != dymekRodzaj || cena != dymekCena || brak != dymekBrak || gatunekSadzenia != dymekGatunek)
             {
                 dymekRodzaj = rodzaj; dymekCena = cena; dymekBrak = brak;
-                dymekTekst.text = NapisDymka(rodzaj, cena, brak);
+                dymekGatunek = gatunekSadzenia;
+                dymekTekst.text = NapisDymka(rodzaj, cena, brak, i);
                 float szer = dymekTekst.preferredWidth;
                 dymekMoneta.enabled = cena > 0 && dymekMoneta.sprite;
                 dymekMoneta.rectTransform.anchoredPosition = new Vector2(98f + szer + 6f, 0f);

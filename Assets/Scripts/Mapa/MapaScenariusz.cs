@@ -136,6 +136,10 @@ namespace Ember.Mapa
             for (int i = 0; i < 6; i++) pustyStart &= !g.state.plants[i].planted;
             Sprawdz(pustyStart, "Nowy profil mapy zaczyna z szescioma pustymi rabatami");
             Sprawdz(!g.LoadedProfile, "Pierwszy start uzywa nowego, izolowanego profilu");
+            string[] szybkiStart = { "tulip", "daisy", "tulip", "radish", "pansy", "daisy" };
+            for (int i = 0; i < szybkiStart.Length; i++)
+                Sprawdz(g.state.plants[i].species == szybkiStart[i] && g.CanGrowSpecies(szybkiStart[i]),
+                    "Start mapy: pusta rabatka " + i + " ma dozwolony szybki gatunek " + szybkiStart[i]);
             // B8: nowy profil gracza losuje seed plonów i próśb; profil walidacyjny testu zostaje przy stałym.
             Sprawdz(GardenSaveRepository.ValidationRun && g.state.seed == 31051987u,
                 "Profil walidacyjny zachowuje stały seed 31051987 (nowy profil gracza losuje własny): " + g.state.seed);
@@ -306,19 +310,20 @@ namespace Ember.Mapa
             Sprawdz(gra.WskazanyCel == "koszyk", "Po pierwszym zbiorze, przed pierwsza sprzedaza, wskazanie prowadzi przez Koszyk na stragan: " + gra.WskazanyCel);
             yield return new WaitForSeconds(1.2f);
             yield return SprawdzStragan(gra, g, cam);
+            SprawdzSadzenieZapasu(gra, g);
 
             // Pusta rabata → „Posadź” (nasiona/monety jak w NativeGarden).
             if (!g.state.plants[0].planted)
             {
                 // B10.3: dymek pokazuje cenę paczki, którą kupi sadzenie, a bez monet powód zamiast „Posadź”.
-                string gat0 = g.state.plants[0].species;
-                int cena0 = g.SeedCount(gat0) > 0 ? 0 : g.beds[0].rule.seedPrice, zapasMonet = g.state.coins;
+                string gat0 = g.PlantingSpecies(0), nazwa0 = g.RuleForSpecies(gat0)?.name;
+                int cena0 = g.PlantingCost(0), zapasMonet = g.state.coins;
                 g.state.coins = Mathf.Max(0, cena0 - 1);
                 string bezMonet = gra.NapisNadRabata(0);
                 g.state.coins = Mathf.Max(zapasMonet, 200);
                 string zMonetami = gra.NapisNadRabata(0);
-                Sprawdz(!g.CanGrowSpecies(gat0) || (cena0 > 0 ? bezMonet == "Brak monet · " + cena0 && zMonetami == "Posadź · " + cena0
-                        : bezMonet == "Posadź" && zMonetami == "Posadź"),
+                Sprawdz(cena0 < 0 ? bezMonet == "Niedostępne" && zMonetami == "Niedostępne" : (cena0 > 0 ? bezMonet == "Brak monet · " + cena0 && zMonetami == "Posadź: " + nazwa0 + " · " + cena0
+                        : bezMonet == "Posadź: " + nazwa0 && zMonetami == "Posadź: " + nazwa0),
                     $"Dymek nad pustą rabatą: cena paczki albo powód ({bezMonet} / {zMonetami})");
                 gra.ObsluzDotyk(r0.Srodek);
                 Sprawdz(g.state.plants[0].planted && g.state.plants[0].growth == 0f, "Sadzenie na pustej rabacie");
@@ -421,6 +426,7 @@ namespace Ember.Mapa
                 var prosba = g.neighborOrders ? g.neighborOrders.Current : null;
                 Sprawdz(prosba != null && prosba.count > 0 && !string.IsNullOrWhiteSpace(prosba.itemId),
                     "Rozmowa Haliny pokazuje prawidlowa prosbe z niepustym gatunkiem");
+                SprawdzWymianeHaliny(g);
                 bool poprawneIdZasobow = true;
                 foreach (var zasob in g.state.stock) poprawneIdZasobow &= zasob != null && !string.IsNullOrWhiteSpace(zasob.species);
                 Sprawdz(poprawneIdZasobow, "Odczyt prosby Haliny nie dopisuje pustego gatunku do zasobow");
@@ -1689,6 +1695,64 @@ namespace Ember.Mapa
             }
             kam.UstawOgrod(true);
             yield return new WaitForSeconds(0.4f);
+        }
+
+        void SprawdzSadzenieZapasu(MapaGra gra, NativeGarden g)
+        {
+            string poprzedni = JsonUtility.ToJson(g.state);
+            int wybrana = g.SelectedBed;
+            try
+            {
+                foreach (var zapas in g.state.stock) zapas.seeds = 0;
+                g.state.plants[0].planted = false; g.state.plants[0].growth = 0;
+                g.state.coins = 0; g.RefreshState(); g.SelectBed(0);
+                Sprawdz(g.ChangeSelectedSpecies("tulip"), "Test zapasu wybiera tulipan na pustej rabacie");
+                g.AddSeeds("tulip", 1); g.AddSeeds("radish", 1); g.RefreshState();
+                Sprawdz(g.PlantingSpecies(0) == "tulip" && g.PlantingCost(0) == 0 && gra.NapisNadRabata(0).Contains(g.RuleForSpecies("tulip").name),
+                    "Posadz zapowiada gatunek rabaty z zapasu bez zakupu i bez monet");
+                g.HarvestSelected();
+                Sprawdz(g.state.plants[0].planted && g.state.plants[0].species == "tulip" && g.SeedCount("tulip") == 0 && g.SeedCount("radish") == 1 && g.state.coins == 0,
+                    "Posadz zuzywa najpierw tulipan rabaty i zachowuje inne kupione nasiona");
+                g.state.plants[0].planted = false; g.state.plants[0].growth = 0; g.RefreshState();
+                Sprawdz(g.PlantingSpecies(0) == "radish" && g.PlantingCost(0) == 0 && gra.NapisNadRabata(0).Contains(g.RuleForSpecies("radish").name),
+                    "Bez zapasu tulipana dymek zapowiada kupiona rzodkiewke");
+                g.HarvestSelected();
+                var zapis = new GardenSaveRepository(g.SaveProfilePath).Load();
+                Sprawdz(g.state.plants[0].planted && g.state.plants[0].species == "radish" && g.SeedCount("radish") == 0 && g.state.coins == 0
+                    && zapis != null && zapis.plants[0].planted && zapis.plants[0].species == "radish" && zapis.coins == 0,
+                    "Posadz sadzi inny zapas bez dodatkowej oplaty i zapisuje prawdziwy gatunek");
+            }
+            finally { g.state = JsonUtility.FromJson<UnityGardenSave>(poprzedni); g.RefreshState(); g.SelectBed(wybrana); }
+        }
+
+        void SprawdzWymianeHaliny(NativeGarden g)
+        {
+            var prosby = g.neighborOrders;
+            string poprzednie = JsonUtility.ToJson(prosby.Orders);
+            int monety = g.state.coins, punkty = g.TotalWisdomPoints;
+            try
+            {
+                g.state.neighborOrders.nextSwapAtMs = 0;
+                double teraz = System.DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+                var nowa = prosby.Swap(teraz);
+                double termin = g.state.neighborOrders.nextSwapAtMs;
+                int seq = g.state.neighborOrders.seq;
+                Sprawdz(nowa != null && termin == teraz + GardenNeighborOrders.SwapCooldownMs && g.state.coins == monety && g.TotalWisdomPoints == punkty,
+                    "Pierwsza wymiana Haliny jest bezplatna i zapisuje 30 minut oczekiwania");
+                Sprawdz(prosby.Swap(teraz + 1) == null && prosby.Swap(termin - 1) == null && g.state.neighborOrders.seq == seq && prosby.Current.id == nowa.id,
+                    "Bezposrednie ponowienie wymiany przed terminem nie losuje nowej prosby");
+                g.ShowTab(4); g.journal.Refresh();
+                Sprawdz(!g.journal.swapButton.interactable && g.journal.swapButton.GetComponentInChildren<UnityEngine.UI.Text>().text.Contains("Wymiana za"),
+                    "Panel Haliny pokazuje czas do nastepnej bezplatnej wymiany i blokuje przycisk");
+                var zapis = new GardenSaveRepository(g.SaveProfilePath).Load();
+                Sprawdz(zapis != null && zapis.neighborOrders.nextSwapAtMs == termin && zapis.neighborOrders.seq == seq,
+                    "Oczekiwanie na wymiane prosby Haliny przetrwa odczyt zapisu");
+                var kolejna = prosby.Swap(termin);
+                Sprawdz(kolejna != null && kolejna.id == seq + 1 && g.state.neighborOrders.nextSwapAtMs == termin + GardenNeighborOrders.SwapCooldownMs
+                    && g.state.coins == monety && g.TotalWisdomPoints == punkty,
+                    "Dokladnie po 30 minutach mozna wymienic jedna prosbe bez oplaty ani dodatkowych punktow");
+            }
+            finally { g.state.neighborOrders = JsonUtility.FromJson<GardenNeighborOrderState>(poprzednie); g.RefreshState(); g.CloseSheet(); }
         }
 
         // B1/B2: dla każdego gatunku podpowiedź „Podlej” od świeżego sadzenia nie przelewa ponad maksimum

@@ -587,6 +587,7 @@ namespace Ember.Mapa
                 if (rule != null)
                 {
                     opis.text = rule.name + " · paczka nasion · w koszyku " + g.SeedCount(wybranyGatunek)
+                        + (rule.id == "rose" || rule.id == "lavender" ? " · dobra na noc" : "")
                         + (g.state.coins < rule.seedPrice ? " · brakuje " + (rule.seedPrice - g.state.coins) + " " + GardenStall.Monety(rule.seedPrice - g.state.coins) : "");
                     glownyTekst.text = rule.seedPrice > 0 ? "Kup · " + rule.seedPrice : "Weź · gratis";
                 }

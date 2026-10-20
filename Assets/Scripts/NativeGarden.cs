@@ -71,6 +71,7 @@ public class NativeGarden : MonoBehaviour
         ProgressionChanged?.Invoke(changed);
     }
     GardenSaveRepository saveRepository;
+    Predicate<string> plantingAllowed;
     GardenCameraGesture cameraGesture;
     Vector3 halinaHome,halinaScale;
     GardenNavigation navigation;GardenSelection selection;GardenCounterPulse counterPulse;GardenWaterImpact waterImpact;GardenChronicle chronicle;GardenSeedShop seedShop;
@@ -99,7 +100,7 @@ public class NativeGarden : MonoBehaviour
         // The authored clock (0, 0) is not a real absence: a new map profile starts its clock now,
         // so the first message is not "the garden waited for you" after 72 invented hours.
         if(!LoadedProfile && Ember.Mapa.MapaGra.Instancja)
-            {foreach(var plant in state.plants){plant.planted=false;plant.growth=0f;}state.clock=null;}
+            GardenPlantingRules.PrepareMapStart(state);
         // A new player profile gets its own crop and request seed; validation runs keep the authored 31051987.
         if(!LoadedProfile&&!GardenSaveRepository.ValidationRun)state.seed=NewProfileSeed();
         if(!ReconcilePlotObjects(state.plants.Length))throw new InvalidOperationException("Cannot restore the saved garden layout.");
@@ -257,13 +258,19 @@ public class NativeGarden : MonoBehaviour
         if(index<0||index>=beds.Length)return false;return BuySeedsForSpecies(state.plants[index].species);
     }
     public bool BuySeedsForSpecies(string species){var rule=RuleForSpecies(species);if(rule==null||!CanGrowSpecies(species)||SeedCount(species)==int.MaxValue||state.coins<rule.seedPrice)return false;state.coins-=rule.seedPrice;displayedCoins=Mathf.Max(0,Mathf.Min(state.coins,displayedCoins-rule.seedPrice));AddSeeds(species,1);UpdateHud();Save();Status("Kupiono nasiona: "+rule.name+".");return true;}
+    public string PlantingSpecies(int index){if(state?.plants==null||index<0||index>=state.plants.Length)return null;if(state.stock==null||state.progression?.initialized!=true)EnsureStock();plantingAllowed??=CanGrowSpecies;return GardenPlantingRules.Species(state,state.plants[index].species,plantingAllowed);}
+    public int PlantingCost(int index){string species=PlantingSpecies(index);if(species==null)return -1;var rule=RuleForSpecies(species);return rule==null||state.nextPlantCycleId==long.MaxValue?-1:SeedCount(species)>0?0:rule.seedPrice;}
     public void HarvestSelected()
     {
         SettleBeforeAction();if(SelectedBed==WorkingBed)return;var p=state.plants[SelectedBed];
         if(!p.planted){
-            if(!CanGrowSpecies(p.species)){Status(SpeciesUnlockHint(p.species));return;}
+            string species=PlantingSpecies(SelectedBed);var visual=speciesCatalog?speciesCatalog.Find(species):null;
+            if(visual==null){Status(SpeciesUnlockHint(p.species));return;}
             if(state.nextPlantCycleId==long.MaxValue){Status("Nie można rozpocząć kolejnego cyklu uprawy.");return;}
-            if(!ConsumeSeed(p.species)){int cost=beds[SelectedBed].rule.seedPrice;if(state.coins<cost){Status("Brakuje monet na nasiona.");return;}state.coins-=cost;displayedCoins=Mathf.Max(0,Mathf.Min(state.coins,displayedCoins-cost));}
+            int cost=SeedCount(species)>0?0:visual.rule.seedPrice;
+            if(state.coins<cost){Status("Brakuje monet na nasiona.");return;}
+            if(!ConsumeSeed(species)){state.coins-=cost;displayedCoins=Mathf.Max(0,Mathf.Min(state.coins,displayedCoins-cost));}
+            p.species=species;beds[SelectedBed].rule=visual.rule;beds[SelectedBed].phases=visual.phases;
             GardenHarvestState.Begin(state,p,NowMs());p.planted=true;p.growth=0;p.moisture=(float)GardenCultivationRules.DefaultPlantMoisture;
             // T13: pierwsza stokrotka nowego profilu to jednorazowy prezent (25 s zamiast 15 min); flaga zapisana od razu.
             p.gift=!state.tutorialGift&&state.harvests==0&&p.species==TutorialGiftSpecies;if(p.gift)state.tutorialGift=true;
@@ -401,7 +408,24 @@ public class NativeGarden : MonoBehaviour
     // Polish plural for bed counts: 1 rabatka, 2–4 rabatki, 5+ (and 12–14) rabatek.
     static string Beds(int n){int t=n%10,h=n%100;return n+(n==1?" rabatka":t>=2&&t<=4&&(h<12||h>14)?" rabatki":" rabatek");}
     public void RefreshBedVisual(int index){if(index>=0&&index<beds.Length)UpdateBed(index);}
-    void UpdateHud(){if(!coinsLabel)return;coinsLabel.text=displayedCoins.ToString();waterLabel.text=WisdomLevel.ToString();if(dewLabel)dewLabel.text=state.dew.ToString();var p=state.plants[SelectedBed];int seeds=SeedCount(p.species);bedLabel.text=beds[SelectedBed].rule.name+"   ·   "+(p.planted?Mathf.RoundToInt(p.growth*100)+"%":"Pusta rabatka");string care=p.growth>=1?"Gotowa do zbioru":p.moisture<beds[SelectedBed].rule.moistureMin?"Sucha ziemia · podlej":p.moisture>beds[SelectedBed].rule.moistureMax?"Mokra ziemia · odsącz":"Rośnie · w sam raz";actionLabel.text="Wilgotność "+Mathf.RoundToInt(p.moisture)+"%  ·  "+(!p.planted?(seeds>0?"Nasiona w koszyku: "+seeds:"Nasiona: "+beds[SelectedBed].rule.seedPrice+" monet"):care);harvestButton.GetComponentInChildren<Text>().text=p.planted?"Zbierz":"Posadź";harvestButton.interactable=(p.planted?p.growth>=1:CanGrowSpecies(p.species)&&(seeds>0||state.coins>=beds[SelectedBed].rule.seedPrice))&&SelectedBed!=WorkingBed;waterButton.interactable=!busy&&p.planted&&p.growth<1;bool wet=p.planted&&p.moisture>beds[SelectedBed].rule.moistureMax;waterButton.GetComponentInChildren<Text>().text=wet?"Odsącz":"Podlej";foreach(var image in waterButton.GetComponentsInChildren<Image>())if(image.gameObject!=waterButton.gameObject&&image.sprite!=null)image.sprite=wet&&drainIcon?drainIcon:waterIcon?waterIcon:image.sprite;if(changeSpeciesButton)changeSpeciesButton.interactable=!p.planted&&SelectedBed!=WorkingBed;harvestButton.GetComponentInChildren<Text>().SetAllDirty();seedShop?.Refresh();journal?.Refresh();workshop?.Refresh();}
+    void UpdateHud()
+    {
+        if(!coinsLabel)return;
+        coinsLabel.text=displayedCoins.ToString();waterLabel.text=WisdomLevel.ToString();if(dewLabel)dewLabel.text=state.dew.ToString();
+        var p=state.plants[SelectedBed];string species=p.planted?p.species:PlantingSpecies(SelectedBed)??p.species;
+        var rule=RuleForSpecies(species)??beds[SelectedBed].rule;int seeds=SeedCount(species),cost=p.planted?0:PlantingCost(SelectedBed);
+        bedLabel.text=rule.name+"   ·   "+(p.planted?Mathf.RoundToInt(p.growth*100)+"%":"Pusta rabatka");
+        string care=p.growth>=1?"Gotowa do zbioru":p.moisture<rule.moistureMin?"Sucha ziemia · podlej":p.moisture>rule.moistureMax?"Mokra ziemia · odsącz":"Rośnie · w sam raz";
+        actionLabel.text="Wilgotność "+Mathf.RoundToInt(p.moisture)+"%  ·  "+(!p.planted?(cost<0?SpeciesUnlockHint(p.species):seeds>0?"Nasiona w Spiżarni: "+seeds:"Nasiona: "+cost+" monet"):care);
+        harvestButton.GetComponentInChildren<Text>().text=p.planted?"Zbierz":"Posadź";
+        harvestButton.interactable=(p.planted?p.growth>=1:cost>=0&&state.coins>=cost)&&SelectedBed!=WorkingBed;
+        waterButton.interactable=!busy&&p.planted&&p.growth<1;
+        bool wet=p.planted&&p.growth<1&&p.moisture>rule.moistureMax;
+        waterButton.GetComponentInChildren<Text>().text=wet?"Odsącz":"Podlej";
+        foreach(var image in waterButton.GetComponentsInChildren<Image>())if(image.gameObject!=waterButton.gameObject&&image.sprite!=null)image.sprite=wet&&drainIcon?drainIcon:waterIcon?waterIcon:image.sprite;
+        if(changeSpeciesButton)changeSpeciesButton.interactable=!p.planted&&SelectedBed!=WorkingBed;
+        harvestButton.GetComponentInChildren<Text>().SetAllDirty();seedShop?.Refresh();journal?.Refresh();workshop?.Refresh();
+    }
     public void Status(string message){statusLabel.text=message+(string.IsNullOrEmpty(progressionNotice)?"":"\n"+progressionNotice);progressionNotice=null;}
     public PlantRule RuleForSpecies(string species){var entry=speciesCatalog?speciesCatalog.Find(species):null;if(entry!=null)return entry.rule;foreach(var b in beds)if(b.rule.id==species)return b.rule;return null;}
     void EnsureStock()
@@ -465,7 +489,7 @@ public class NativeGarden : MonoBehaviour
         for(int i=0;i<2;i++){beds[before+i]=created[i];state.plants[before+i]=new GardenPlantState{species="daisy",planted=false,growth=0,moisture=(float)GardenCultivationRules.DefaultPlantMoisture};created[i].root.gameObject.AddComponent<GardenPlotArrival>();}
         RefreshWeatherSprites();cameraGesture?.FitGarden(beds.Length);return true;
     }
-    public bool IsSpeciesUnlocked(string species){EnsureStock();return Array.IndexOf(state.unlockedSpecies,species)>=0;}
+    public bool IsSpeciesUnlocked(string species){if(state==null)return false;GardenProgressionRules.Ensure(state);return Array.IndexOf(state.unlockedSpecies,species)>=0;}
     public bool CanGrowSpecies(string species){var rule=GardenProgressionRules.Species(species);return rule!=null&&rule.supportedGround&&speciesCatalog&&speciesCatalog.Find(species)!=null&&IsSpeciesUnlocked(species);}
     public bool IsBouquetSpecies(string species)=>GardenProgressionRules.Species(species)?.group=="flower";
     public string SpeciesName(string species)=>GardenProgressionRules.Species(species)?.name??species??"Nieznany gatunek";

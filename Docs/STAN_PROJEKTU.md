@@ -1,5 +1,13 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 20.10.2026 — Codex: P0 grupa 4, start, własne nasiona i termin wymiany Haliny
+
+- Nowy profil mapy startuje z szybkimi gatunkami i jedną stokrotką-prezentem. Róża i lawenda zostają dostępne, opisane na straganie jako dobre na noc. Stare profile i chroniona scena T02 bez zmian. Uwzględniono pustą listę odblokowań serializowaną w scenie.
+- „Posadź” i wszystkie podglądy używają tej samej reguły: nasiona gatunku rabaty, inny dozwolony zapas, następnie zakup. Brak pobrania monet przy użyciu zapasu lub odrzuconej akcji.
+- Halina: jedna darmowa wymiana co 30 minut; addytywny termin w zapisie, odliczanie i wyłączony przycisk. Spełnienie prośby nie usuwa limitu; naprawa cofniętego zegara zachowuje pozostały czas.
+- Kompilacja 0 błędów / 82 wcześniejsze ostrzeżenia, czyste NUnit 21/21 PASS poza silnikiem, kontrole modelu PASS. Raport przed/po i ograniczenia: `Docs/Evidence/Zestaw-2026-10-19/audyt-logiki/P0_2026-10-20.md`.
+- Rzeczywisty baseline Unity: EditMode 187 PASS / 0 FAIL / 83 SKIP; PlayMode T01 PASS, mapa z trzema wcześniejszymi błędami NPC. Budżet baseline w limicie (ogród 73, mapa 130 draw calls). Kontrola grup P0 w silniku i naprawa NPC w toku; brak deklaracji końcowego odbioru. Telefon T17 nadal niedostępny.
+
 ## 20.10.2026 — Codex: P0 grupa 3, działające zakupy, prezenty i stopień 7
 
 - Miejsca bez funkcji pokazują „Wkrótce”; także bezpośrednie wywołanie zakupu nie pobiera monet. Pary rabat w tych miejscach nadal działają, również para-16 przy przyszłej szklarni w m15. Starsze `mapUnlocks` pozostają w zapisie.

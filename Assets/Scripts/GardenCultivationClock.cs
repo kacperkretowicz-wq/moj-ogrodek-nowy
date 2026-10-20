@@ -88,6 +88,8 @@ public static class GardenCultivationClock
                 save.wellReadyAtMs = Math.Max(nowMs, save.wellReadyAtMs - plan.aheadMs);
             if (save.lastGuestAtMs > 0 && Finite(save.lastGuestAtMs))
                 save.lastGuestAtMs = Math.Max(0, save.lastGuestAtMs - plan.aheadMs);
+            if (save.neighborOrders != null && save.neighborOrders.nextSwapAtMs > nowMs && Finite(save.neighborOrders.nextSwapAtMs))
+                save.neighborOrders.nextSwapAtMs = Math.Max(nowMs, save.neighborOrders.nextSwapAtMs - plan.aheadMs);
             foreach (var plant in save.plants)
                 if (plant.plantedAtMs > nowMs && Finite(plant.plantedAtMs)) plant.plantedAtMs = Math.Max(nowMs, plant.plantedAtMs - plan.aheadMs);
             // These local observations belong to the erroneous future; they must not
