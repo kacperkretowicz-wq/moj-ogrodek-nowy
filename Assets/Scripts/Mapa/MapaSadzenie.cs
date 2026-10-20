@@ -22,8 +22,14 @@ namespace Ember.Mapa
         public bool Trwa => rabata && wiek < Czas;
         public bool LopatkaWidoczna => lopatka && lopatka.enabled && uklad.gameObject.activeInHierarchy;
         public bool NasionoWidoczne => nasiono && nasiono.enabled && uklad.gameObject.activeInHierarchy;
-        public Vector2 PozycjaLopatki => lopatka ? (Vector2)lopatka.rectTransform.position : Vector2.zero;
-        public Vector2 PozycjaNasiona => nasiono ? (Vector2)nasiono.rectTransform.position : Vector2.zero;
+        public Vector2 PozycjaLopatki => NaEkranie(lopatka);
+        public Vector2 PozycjaNasiona => NaEkranie(nasiono);
+
+        Vector2 NaEkranie(UnityEngine.UI.Image obraz)
+        {
+            if (!obraz || !ogrod || !ogrod.hud) return Vector2.zero;
+            return RectTransformUtility.WorldToScreenPoint(ogrod.hud.renderMode == RenderMode.ScreenSpaceOverlay ? null : ogrod.hud.worldCamera, obraz.rectTransform.position);
+        }
 
         public void Podlacz(MapaGra mapa)
         {
