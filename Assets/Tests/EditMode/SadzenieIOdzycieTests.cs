@@ -18,6 +18,12 @@ public class SadzenieIOdzycieTests
     void Wywolaj(string nazwa, params object[] argumenty) => Typ.GetMethod(nazwa).Invoke(rabata, argumenty);
     void Stan(bool posadzona, float wilgoc, bool podczasWody = false) => Wywolaj("UstawStan", posadzona, wilgoc, 30f, podczasWody);
     int Odzycia => (int)Wlasciwosc("LiczbaOdzycRoslin");
+    void Wylacz()
+    {
+        root.SetActive(false);
+        // Jawna symulacja lifecycle w EditMode; prawdziwe wyłączenie sprawdza osobny PlayMode.
+        Typ.GetMethod("OnDisable",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).Invoke(rabata,null);
+    }
 
     [SetUp]
     public void Przygotuj()
@@ -80,7 +86,7 @@ public class SadzenieIOdzycieTests
         Stan(true, 8f);
         Stan(true, 38f, true);
         Assert.That(Odzycia, Is.EqualTo(1));
-        root.SetActive(false);
+        Wylacz();
         Assert.That(Wlasciwosc("OdzycieRoslinTrwa"), Is.False);
         Assert.That(Quaternion.Angle(roslina.localRotation, obrotBazowy), Is.LessThan(0.001f));
         Assert.That(Vector3.Distance(roslina.localScale, skalaBazowa), Is.LessThan(0.001f));
@@ -91,7 +97,7 @@ public class SadzenieIOdzycieTests
         Wywolaj("ZacznijSadzenie", 0.48f);
         Assert.That(Wlasciwosc("KielekUkryty"), Is.True);
         Assert.That(obraz.color.a, Is.Zero);
-        root.SetActive(false);
+        Wylacz();
         Assert.That(Wlasciwosc("KielekUkryty"), Is.False);
         Assert.That(obraz.color.a, Is.EqualTo(1f));
         Assert.That(Wlasciwosc("PopRoslinTrwa"), Is.False);

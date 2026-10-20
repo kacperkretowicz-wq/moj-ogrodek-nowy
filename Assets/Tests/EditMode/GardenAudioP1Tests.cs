@@ -100,6 +100,8 @@ public sealed class GardenAudioP1PreferencesTests
     {
         owner = new GameObject("P1 audio preferences fixture");
         feedback = owner.AddComponent(type);
+        // Zwykły MonoBehaviour nie wykonuje Awake automatycznie w EditMode.
+        type.GetMethod("Awake",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).Invoke(feedback,null);
     }
 
     [TearDown]
