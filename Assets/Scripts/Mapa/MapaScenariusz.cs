@@ -604,6 +604,16 @@ namespace Ember.Mapa
             Sprawdz(poleBukietow && poleBukietow.stopien == 7 && poleBukietow.Nastepna != null && poleBukietow.Nastepna.stopien == 7
                 && poleBukietow.tabliczka.sprite == poleBukietow.tabliczkaBezLiczby && liczba7 && liczba7.text == "7" && liczba7.gameObject.activeSelf,
                 "Rabaty 11–12: bramka 7, własna pusta tabliczka i widoczny napis 7 zamiast rastra 10");
+            if (poleBukietow && poleBukietow.tabliczka)
+            {
+                kam.PokazPunkt(poleBukietow.tabliczka.bounds.center, 1.6f);
+                yield return new WaitForSeconds(0.6f);
+                var obraz7 = liczba7 ? liczba7.GetComponent<Renderer>() : null;
+                Sprawdz(obraz7 && obraz7.enabled && obraz7.bounds.size.y > 0f
+                    && obraz7.bounds.size.y < poleBukietow.tabliczka.bounds.size.y,
+                    "Cyfra 7 ma rzeczywistą geometrię mniejszą od tabliczki i włączony renderer");
+                Kadr(cam, "12a-tabliczka-stopien-7");
+            }
             miejsca.TryGetValue("m15", out var oranzeria);
             Sprawdz(oranzeria && oranzeria.Nastepna != null && oranzeria.Nastepna.id == "para-16" && oranzeria.Stan != MapaStan.Wkrotce,
                 "Oranżeria zachowuje działającą ofertę Rabat 15–16 bez kupowanych szklarni");
@@ -647,6 +657,12 @@ namespace Ember.Mapa
                 Sprawdz(poleBukietow && poleBukietow.Stan == MapaStan.Odblokowane && liczba7 && !liczba7.gameObject.activeSelf
                     && poleBukietow.tabliczka.sprite == poleBukietow.tabliczkaBezLiczby && poleBukietow.tabliczka.transform.Find("Odblokowane"),
                     "Zakup Rabat 11–12 zastępuje napis 7 odznaką Odblokowane");
+                if (poleBukietow && poleBukietow.tabliczka)
+                {
+                    kam.PokazPunkt(poleBukietow.tabliczka.bounds.center, 1.6f);
+                    yield return new WaitForSeconds(0.6f);
+                    Kadr(cam, "12b-tabliczka-odblokowana");
+                }
                 // Kropka (już ukryta) i znak „Odblokowane” z atlasu UI, w świecie tej wielkości co dawne tekstury 48 px.
                 var kropkaM13 = m13.transform.Find("Znacznik dostępności");
                 var znakM13 = m13.tabliczka.transform.Find("Odblokowane");
