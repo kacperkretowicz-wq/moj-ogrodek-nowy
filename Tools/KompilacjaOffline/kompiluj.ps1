@@ -4,7 +4,8 @@ param(
   [string]$UnityData = 'C:\Program Files\Unity\Hub\Editor\6000.6.5f1\Editor\Data',
   [string]$Cache,
   [string]$Project = (Join-Path $PSScriptRoot 'testy\Testy.csproj'),
-  [string]$UnityTemplateAssemblies
+  [string]$UnityTemplateAssemblies,
+  [string]$UnityProjectAssemblies
 )
 $ErrorActionPreference = 'Stop'
 if (-not $Cache) { $Cache = Join-Path ([IO.Path]::GetTempPath()) 'ogrodek-kompilacja' }
@@ -25,10 +26,16 @@ foreach ($dll in @('UnityEngine.UI.dll','UnityEngine.TestRunner.dll','UnityEdito
   if (-not (Test-Path -LiteralPath (Join-Path $UnityTemplateAssemblies $dll))) { throw "Brak referencji: $dll" }
 }
 $Repo = (Resolve-Path -LiteralPath $Repo).Path
+if (-not $UnityProjectAssemblies) { $UnityProjectAssemblies = Join-Path $Repo 'Library\ScriptAssemblies' }
+foreach ($dll in @('Unity.Collections.dll','Unity.2D.Animation.Runtime.dll')) {
+  if (-not (Test-Path -LiteralPath (Join-Path $UnityProjectAssemblies $dll))) {
+    throw "Brak referencji pakietu $dll. Podaj -UnityProjectAssemblies z Library/ScriptAssemblies zaimportowanej kopii projektu."
+  }
+}
 $Cache = [IO.Path]::GetFullPath($Cache)
 $env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
 $env:DOTNET_NOLOGO = '1'
-& $dotnet build $Project "-p:Repo=$Repo" "-p:Cache=$Cache" "-p:UnityData=$UnityData" "-p:UnityTemplateAssemblies=$UnityTemplateAssemblies" -v minimal -nologo
+& $dotnet build $Project "-p:Repo=$Repo" "-p:Cache=$Cache" "-p:UnityData=$UnityData" "-p:UnityTemplateAssemblies=$UnityTemplateAssemblies" "-p:UnityProjectAssemblies=$UnityProjectAssemblies" -v minimal -nologo
 $code = $LASTEXITCODE
 if ($code -ne 0) { Write-Error "KOMPILACJA NIEUDANA (exit=$code)" -ErrorAction Continue; exit $code }
 Write-Output 'KOMPILACJA OK (runtime + testy; prawdziwe DLL Unity, bez uruchamiania Editora)'

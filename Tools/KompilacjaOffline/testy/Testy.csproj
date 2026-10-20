@@ -26,6 +26,8 @@
     <Reference Include="UnityEngine.UI"><HintPath>$(UnityTemplateAssemblies)/UnityEngine.UI.dll</HintPath></Reference>
     <Reference Include="UnityEngine.TestRunner"><HintPath>$(UnityTemplateAssemblies)/UnityEngine.TestRunner.dll</HintPath></Reference>
     <Reference Include="UnityEditor.TestRunner"><HintPath>$(UnityTemplateAssemblies)/UnityEditor.TestRunner.dll</HintPath></Reference>
+    <Reference Include="Unity.Collections"><HintPath>$(UnityProjectAssemblies)/Unity.Collections.dll</HintPath></Reference>
+    <Reference Include="Unity.2D.Animation.Runtime"><HintPath>$(UnityProjectAssemblies)/Unity.2D.Animation.Runtime.dll</HintPath></Reference>
     <Reference Include="nunit.framework"><HintPath>$(UnityData)/Resources/PackageManager/BuiltInPackages/com.unity.ext.nunit/net472/unity-custom/nunit.framework.dll</HintPath></Reference>
   </ItemGroup>
   <Target Name="ValidateReferences" BeforeTargets="ResolveReferences">
@@ -33,5 +35,7 @@
     <Error Condition="'$(UnityData)' == '' And !Exists('$(Cache)/unity3d.sdk/lib/UnityEditor.dll')" Text="Brak referencji UnityEditor. Uruchom przygotuj.sh." />
     <Error Condition="'$(UnityData)' != '' And !Exists('$(UnityData)/Managed/UnityEngine/UnityEngine.CoreModule.dll')" Text="Niepoprawny katalog UnityData." />
     <Error Condition="'$(UnityData)' != '' And !Exists('$(UnityTemplateAssemblies)/UnityEngine.UI.dll')" Text="Brak prawdziwych referencji uGUI i TestRunner z instalacji Unity." />
+    <Error Condition="'$(UnityData)' != '' And !Exists('$(UnityProjectAssemblies)/Unity.Collections.dll')" Text="Brak referencji Unity.Collections; podaj UnityProjectAssemblies." />
+    <Error Condition="'$(UnityData)' != '' And !Exists('$(UnityProjectAssemblies)/Unity.2D.Animation.Runtime.dll')" Text="Brak referencji 2D Animation; podaj UnityProjectAssemblies." />
   </Target>
 </Project>

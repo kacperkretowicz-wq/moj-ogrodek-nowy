@@ -22,6 +22,14 @@ pakietu. Ścieżkę do tych DLL można podać przez `-UnityTemplateAssemblies`.
 W tym wariancie istniejące stuby nie są kompilowane. `-Repo` pozwala sprawdzić
 osobny checkout; `-Cache` ustawia katalog wyników poza repo.
 
+Szkielety P1 i natywne dane Sprite wymagają również prawdziwych
+`Unity.2D.Animation.Runtime.dll` oraz `Unity.Collections.dll` z zaimportowanego
+projektu o tych samych wersjach pakietów. Domyślnie skrypt szuka ich w
+`<Repo>/Library/ScriptAssemblies`; osobną ciepłą kopię można wskazać przez
+`-UnityProjectAssemblies '<snapshot>/Library/ScriptAssemblies'`.
+Brak tych plików zgłasza błąd. Skrypt nie uruchamia Unity ani nie wytwarza
+zastępczych definicji `SpriteSkin`.
+
 Oba skrypty wypisują `KOMPILACJA OK` dopiero po kodzie zakończenia 0 z `dotnet build`.
 Brak projektu, SDK albo referencji kończy uruchomienie błędem. Pełny log kompilatora
 pozostaje widoczny, także dla błędów MSBuild i przywracania zależności.
