@@ -13,7 +13,7 @@
 - PR #4 opublikowany za zgodą właściciela. CI `39399886456` na `a97ca18`: EditMode 225 PASS / 0 FAIL / 83 SKIP, PlayMode 1 PASS / 1 FAIL. Lokalny wcześniejszy PASS nie potwierdził stabilności mijania postaci.
 - Telemetria ujawniła Halinę i Basię zatrzymane przy granicy minimalnego odstępu. Prostopadłe odsunięcia obu tras nie dawały wolnego kierunku dalszego ruchu.
 - Identyczny nowy fixture na `7ab6858`: 6 FAIL / 2 PASS; po poprawce `eaacda5`: 8/8 PASS w Unity. Obejmuje dokładny stan z CI, obie kolejności aktualizacji, 30/60 FPS, pełne patrole 300 s i spotkanie na prostej.
-- Poprawka 19 linii wybiera odsunięcie od najbliższego sąsiada. Limity odległości, szybkość odsuwania, trasy i postoje zachowane. Pełne EditMode/PlayMode oraz nowe CI wymagają oddzielnego wyniku; na tym checkpointcie są w toku.
+- Poprawka 19 linii wybiera odsunięcie od najbliższego sąsiada. Limity odległości, szybkość odsuwania, trasy i postoje zachowane. Pełne EditMode na `eaacda5`: 233 PASS / 0 FAIL / 83 SKIP; PlayMode: 2/2 PASS i 284/284 kontrole scenariusza. Budżety PC PASS: ogród max 73 draw / 10,913 ms, mapa max 136 draw / 9,449 ms. Dowody: `Docs/Evidence/P0-NPC-2026-10-20/`. Nowe CI nadal wymaga oddzielnego wyniku.
 - Nowe wymaganie właściciela: szkielet i naturalny ruch postaci. To kolejny zakres P1; same liczniki nóg nie są odbiorem naturalności. T17 nadal oczekuje na fizyczny telefon.
 
 ## 20.10.2026 — Codex: P0 grupy 2–4, recenzje i lokalny odbiór PASS
