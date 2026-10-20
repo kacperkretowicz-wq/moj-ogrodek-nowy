@@ -1,5 +1,14 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 20.10.2026 — Codex: P0 grupy 2–4, recenzje i lokalny odbiór PASS
+
+- Końcowy sprawdzony kod: `2e45b6d`. Rzeczywiste Unity 6000.6.5f1, ukryty batchmode z GPU, osobny worktree i izolowany profil.
+- EditMode: 308 przypadków = 225 PASS, 0 FAIL, 83 SKIP (81 wycofanych r16 i 2 smoke innego runnera). PlayMode: oba testy PASS, pełny scenariusz mapy PASS w 71,32 s. Chroniona scena T02 zachowała SHA256 `a8d5597e5ae990a94c66ad2f3083ee182b2f64e3306d1950dd9f9950af8dfc50`.
+- Budżet PC: ogród max 73 draw / 6,339 ms, mapa 132 draw / 10,040 ms; wszystkie cztery bramki PASS. Telefon nie był dostępny, więc nie jest to odbiór Androida/T17.
+- Trzy niezależne recenzje, poprawiona pusta lista odblokowań, stara podpowiedź w teście i oczekiwanie na istniejący strażnik straganu. Dotyk NPC wybiera najbliższą postać zamiast pierwszej w hierarchii; 5 testów overlap PASS. Nie zmieniano niepotwierdzonego mechanizmu unikania.
+- Cyfra 7 i odznaka sprawdzone rzeczywistymi kadrami. Dwa wpisy sortowania podpisu dopisane do baseline po audycie i oględzinach, bez wyłączenia guarda. Dowody: `Docs/Evidence/P0-2026-10-20/`; szczegóły modelu i recenzji w `Docs/Evidence/Zestaw-2026-10-19/audyt-logiki/P0_2026-10-20.md`.
+- Użytkownik wyraził zgodę na publikację PR po testach. Scalenie nadal wymaga zielonego aktualnego CI i zgody właściciela. Następny etap lokalny: P1 animacje i dźwięk, potem P2; T17 pozostaje oczekujący.
+
 ## 20.10.2026 — Codex: P0 grupa 4, start, własne nasiona i termin wymiany Haliny
 
 - Nowy profil mapy startuje z szybkimi gatunkami i jedną stokrotką-prezentem. Róża i lawenda zostają dostępne, opisane na straganie jako dobre na noc. Stare profile i chroniona scena T02 bez zmian. Uwzględniono pustą listę odblokowań serializowaną w scenie.
