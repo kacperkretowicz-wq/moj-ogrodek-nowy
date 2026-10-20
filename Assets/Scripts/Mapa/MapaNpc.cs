@@ -51,12 +51,16 @@ namespace Ember.Mapa
         int priorytet;
         Vector2 kierunekTrasy = Vector2.right, odsuniecie;
         Transform lewaGrafika, prawaGrafika;
+        MapaNpcSzkielet szkielet;
         Vector3 lewaPoz, prawaPoz;
         Quaternion lewaRot, prawaRot;
         float ruchNog, stopaLokalna, szerokoscObrotu = 1f;
-        public bool MaRuchNog => lewaGrafika && prawaGrafika;
-        public float KatLewejNogi => lewaGrafika ? Mathf.DeltaAngle(0f, (Quaternion.Inverse(lewaRot) * lewaGrafika.localRotation).eulerAngles.z) : 0f;
-        public float KatPrawejNogi => prawaGrafika ? Mathf.DeltaAngle(0f, (Quaternion.Inverse(prawaRot) * prawaGrafika.localRotation).eulerAngles.z) : 0f;
+        public MapaNpcSzkielet Szkielet => szkielet;
+        public bool MaRuchNog => szkielet && szkielet.Gotowy || lewaGrafika && prawaGrafika;
+        public float KatLewejNogi => szkielet && szkielet.Gotowy ? szkielet.KatLewejNogi
+            : lewaGrafika ? Mathf.DeltaAngle(0f, (Quaternion.Inverse(lewaRot) * lewaGrafika.localRotation).eulerAngles.z) : 0f;
+        public float KatPrawejNogi => szkielet && szkielet.Gotowy ? szkielet.KatPrawejNogi
+            : prawaGrafika ? Mathf.DeltaAngle(0f, (Quaternion.Inverse(prawaRot) * prawaGrafika.localRotation).eulerAngles.z) : 0f;
         public Vector2 PozycjaPodstawy => poz;
         public Vector2 SrodekDotyku => (Vector2)poz + Vector2.up * wysokosc * 0.5f;
         public int KolejnoscDotyku => grupa ? grupa.sortingOrder : MapaObiekt.Kolejnosc(poz.y, GoraMapy);
@@ -206,6 +210,9 @@ namespace Ember.Mapa
             cien.color = new Color(0.12f, 0.09f, 0.05f, AlfaCienia);
             go.transform.localScale = new Vector3(wysokosc * 0.62f, wysokosc * 0.17f, 1f) * 100f / 64f;
             if (MapaWiatr.Instancja) MapaWiatr.Instancja.Tonuj(go);
+            // Dopiero po usunięciu skryptów starego świata: SpriteSkin też jest MonoBehaviour.
+            szkielet = gameObject.AddComponent<MapaNpcSzkielet>();
+            szkielet.Podlacz(this);
         }
 
         // Chaikin x3 na trasie z A* (zachowuje końce), potem długości łuku i postoje rzutowane na trasę.
@@ -465,6 +472,16 @@ namespace Ember.Mapa
             Postac.position = poz + Vector3.up * (podskok + stopaLokalna * (skala.y - skalaY));
             Postac.localScale = new Vector3(Mathf.Abs(skala.x) * znak * szerokoscObrotu * (2f - sp), skalaY, skala.z);
             Postac.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(fazaKroku) * 1.4f * k);
+            if (szkielet && szkielet.Gotowy)
+            {
+                // Root jest punktem gruntu. Ruch bioder/kolan/stóp należy do kości, nie całej wycinanki.
+                szerokoscObrotu = Mathf.Lerp(.9f, 1f, gladko);
+                Postac.localScale = new Vector3(Mathf.Abs(skala.x) * znak * szerokoscObrotu, skala.y, skala.z);
+                Postac.localRotation = Quaternion.identity;
+                // A5 ma przezroczysty margines pod butami. Stopy, nie brzeg canvasa, stają przy cieniu.
+                Postac.position = poz - szkielet.OdsuniecieStop;
+                podskok = 0f;
+            }
             int kol = MapaObiekt.Kolejnosc(poz.y, GoraMapy);
             if (grupa) grupa.sortingOrder = kol;
             if (cien)
@@ -478,6 +495,7 @@ namespace Ember.Mapa
 
         void LateUpdate()
         {
+            if (szkielet && szkielet.Gotowy) return;
             if (!MaRuchNog) return;
             float kat = Mathf.Sin(fazaKroku) * 4.5f * ruchNog;
             var lewy = Quaternion.Euler(0, 0, kat);
