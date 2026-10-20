@@ -556,8 +556,8 @@ namespace Ember.Mapa
             var p = g.state.plants[i];
             var rule = g.beds[i].rule;
             if (!p.planted) return Rodzaj.Posadz;
-            if (rule != null && p.moisture > rule.moistureMax) return Rodzaj.Odsacz;
             if (p.growth >= 1f) return Rodzaj.Zbierz;
+            if (rule != null && p.moisture > rule.moistureMax) return Rodzaj.Odsacz;
             // Ta sama reguła co punkty Mądrości: bez podpowiedzi, która przelewa (B1) ani pętli Podlej↔Odsącz (B2).
             if (NativeGarden.NeedsWater(p.moisture, rule)) return Rodzaj.Podlej;
             return Rodzaj.Rosnie;

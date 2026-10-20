@@ -106,9 +106,9 @@ namespace Ember.Mapa
             MapaSprawa sprawa;
             string napis;
             if (!p.planted) { napis = "Pusta rabatka"; sprawa = MapaSprawa.Ogrod; }
+            else if (p.growth >= 1f) { napis = "Do zbioru"; sprawa = MapaSprawa.Plony; }
             else if (p.moisture < rule.moistureMin) { napis = "Sucho · podlej"; sprawa = MapaSprawa.Handel; }
             else if (p.moisture > rule.moistureMax) { napis = "Mokro · odsącz"; sprawa = MapaSprawa.Woda; }
-            else if (p.growth >= 1f) { napis = "Do zbioru"; sprawa = MapaSprawa.Plony; }
             else { napis = "Rośnie · " + Mathf.RoundToInt(p.growth * 100f) + "%"; sprawa = MapaSprawa.Ogrod; }
             stan.text = napis;
             chipStanu.color = p.planted ? MapaPaleta.Jasny(sprawa) : MapaPaleta.Tor;

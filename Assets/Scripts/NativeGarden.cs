@@ -9,7 +9,7 @@ using UnityEngine.UI;
 [Serializable] public class PlantRule { public string id,name,product,sun,family,rarity,group; public float growMinutes,dryRate,moistureMin,moistureMax,tolerance; public int seedPrice,productPrice,yieldMin,yieldMax,unlockHarvests,reqLevel=1,dewPrice; public bool needsGreenhouse,storyOnly; }
 [Serializable] public class RuleCollection { public PlantRule[] rules; }
 [Serializable] public class GardenPlantState { public string species; public bool planted=true; public float growth=1,moisture=40; public int inventory,cycles,seeds,watered; public long cycleId; public double plantedAtMs,stress,stressTotal,rainMm; public string stressKind,color; public bool careTracked,weak,nibbled,hardened,gift; }
-[Serializable] public class UnityGardenSave { public int schema=5,coins=120,water=24,harvests,wellTotalDrawn,carePoints,wisdom,dew; public uint seed=31051987; public long rainRewardWindow=-1,nextPlantCycleId=1; public double wellReadyAtMs; public bool halinaRoseWatered,tutorialGift; public GardenPlantState[] plants; public GardenStock[] stock; public string[] unlockedSpecies; public GardenStoryState story; public GardenNeighborOrderState neighborOrders; public GardenBouquetState bouquets; public GardenClockState clock; public GardenWeatherHistory weatherHistory; public GardenProgressionState progression; public string[] mapUnlocks; public GardenStallState stall; }
+[Serializable] public class UnityGardenSave { public int schema=5,coins=120,water=24,harvests,wellTotalDrawn,carePoints,wisdom,dew; public uint seed=31051987; public long rainRewardWindow=-1,nextPlantCycleId=1; public double wellReadyAtMs,lastGuestAtMs; public bool halinaRoseWatered,tutorialGift; public GardenPlantState[] plants; public GardenStock[] stock; public string[] unlockedSpecies; public GardenStoryState story; public GardenNeighborOrderState neighborOrders; public GardenBouquetState bouquets; public GardenClockState clock; public GardenWeatherHistory weatherHistory; public GardenProgressionState progression; public string[] mapUnlocks; public GardenStallState stall; }
 [Serializable] public class GardenBed { public Transform root; public SpriteRenderer soil; public SpriteRenderer[] flowers; public Sprite[] phases; public PlantRule rule; }
 
 public class NativeGarden : MonoBehaviour
@@ -83,6 +83,7 @@ public class NativeGarden : MonoBehaviour
     UnityGardenSave observedSave;
     double observedAtMs;
     bool cultivationSuspended;
+    GardenStallVisit stallVisit;
 
     void Awake()
     {
@@ -126,7 +127,7 @@ public class NativeGarden : MonoBehaviour
     static uint NewProfileSeed(){int seed=Guid.NewGuid().GetHashCode()&int.MaxValue;return (uint)(seed==0?1:seed);}
     public void ResetState()
     {
-        progressionNotice=null;LastProgression=null;
+        progressionNotice=null;LastProgression=null;stallVisit=null;
         state=new UnityGardenSave{plants=new GardenPlantState[beds.Length]};
         for(int i=0;i<beds.Length;i++) state.plants[i]=new GardenPlantState{species=beds[i].rule.id,planted=i<6,growth=i<3?1:i<6?.68f:0,moisture=i%2==0?24:42};
         EnsureStock();
@@ -150,7 +151,7 @@ public class NativeGarden : MonoBehaviour
         // A rendered/captured frame is not elapsed garden time. The saved wall clock
         // settles the same whole steps during play, after suspension and after reload.
         tick+=Time.unscaledDeltaTime;
-        if(tick>=5&&!cultivationSuspended){tick%=5;SettleCultivation(true);Save();}
+        if(tick>=5&&!cultivationSuspended){tick%=5;SettleCultivation(true);RefreshGuest();Save();}
         if(Input.GetMouseButtonUp(0)&&!(cameraGesture&&cameraGesture.SuppressWorldTap)&&!(EventSystem.current&&EventSystem.current.IsPointerOverGameObject())){
             var pos=gardenCamera.ScreenToWorldPoint(Input.mousePosition);var hits=Physics2D.OverlapPointAll(pos);
             if(visitor.gameObject.activeSelf&&Array.Exists(hits,h=>h.transform.IsChildOf(visitor))){ClaimGuest();return;}
@@ -205,8 +206,9 @@ public class NativeGarden : MonoBehaviour
     bool AcceptHudCare(){if(busy||Time.unscaledTime<nextHudCare)return false;nextHudCare=Time.unscaledTime+.18f;return true;}
     void WaterFromHud(){if(AcceptHudCare())WaterSelected();}
     void HarvestFromHud(){if(AcceptHudCare())HarvestSelected();}
-    public void WaterSelected(){SettleBeforeAction();if(busy||!state.plants[SelectedBed].planted)return;if(state.plants[SelectedBed].moisture>beds[SelectedBed].rule.moistureMax){DrainSelected();return;}StartCoroutine(Water(SelectedBed));}
-    public void DrainSelected(){SettleBeforeAction();if(busy||!state.plants[SelectedBed].planted)return;var p=state.plants[SelectedBed];var rule=beds[SelectedBed].rule;if(p.moisture<=rule.moistureMax)return;p.moisture=rule.moistureMax-5;p.stress=0;story?.Record("drain",1);CompletedActions++;UpdateBed(SelectedBed);UpdateHud();Save();Status("Odsączono mokrą ziemię. Wilgotność wróciła do bezpiecznego zakresu.");Drained?.Invoke(SelectedBed);}
+    public void WaterSelected(){SettleBeforeAction();if(busy||!state.plants[SelectedBed].planted)return;if(state.plants[SelectedBed].growth>=1){Status(MatureWaterStatus);return;}if(state.plants[SelectedBed].moisture>beds[SelectedBed].rule.moistureMax){DrainSelected();return;}StartCoroutine(Water(SelectedBed));}
+    const string MatureWaterStatus="Roślina jest gotowa do zbioru — zbierz ją.";
+    public void DrainSelected(){SettleBeforeAction();if(busy||!state.plants[SelectedBed].planted)return;var p=state.plants[SelectedBed];if(p.growth>=1){Status(MatureWaterStatus);return;}var rule=beds[SelectedBed].rule;if(p.moisture<=rule.moistureMax)return;p.moisture=rule.moistureMax-5;p.stress=0;story?.Record("drain",1);CompletedActions++;UpdateBed(SelectedBed);UpdateHud();Save();Status("Odsączono mokrą ziemię. Wilgotność wróciła do bezpiecznego zakresu.");Drained?.Invoke(SelectedBed);}
     public Vector3 WateringPosition(int index)=>GardenNavigation.World(GardenNavigation.Ground(beds[index].root.position)+new Vector2(-1.64f,-.27f));
     Animator NeighbourAnimator(Collider2D[] hits)
     {
@@ -233,8 +235,11 @@ public class NativeGarden : MonoBehaviour
     }
     IEnumerator Water(int index)
     {
+        if(!state.plants[index].planted||state.plants[index].growth>=1){Status(MatureWaterStatus);yield break;}
         busy=true;WorkingBed=index;
         if(cozyPlayerWork){Status("Idziesz podlać: "+beds[index].rule.name+".");yield return cozyPlayerWork.Water(index);if(!cozyPlayerWork.Succeeded){busy=false;WorkingBed=-1;Status("Nie można dojść do rabatki.");yield break;}}
+        SettleBeforeAction();
+        if(!state.plants[index].planted||state.plants[index].growth>=1){busy=false;WorkingBed=-1;Status(MatureWaterStatus);UpdateHud();yield break;}
         float before=state.plants[index].moisture;
         state.plants[index].moisture=Mathf.Min(100,state.plants[index].moisture+30);
         state.plants[index].watered++;
@@ -315,12 +320,15 @@ public class NativeGarden : MonoBehaviour
     // oferta zużywa plony i płaci dokładnie raz (GardenStall), potem zapis. flightSource==null: monety
     // pokazuje wywołujący panel (licznik od razu zgodny ze stanem).
     public event Action<GardenStallReceipt> Sold;
+    // A panel visit belongs to NativeGarden, never to the saved economy or a UI transaction.
+    public void BeginStallVisit(string customer=GardenStall.FirstCustomer){stallVisit??=new GardenStallVisit(customer);}
+    public void EndStallVisit(){stallVisit=null;}
     public GardenStallOffer StallOffer(GardenCropSelection selection,int count,string customer=GardenStall.FirstCustomer){EnsureStock();return GardenStall.Quote(state,RuleForSpecies,selection,count,customer);}
     public bool SellAtStall(GardenStallOffer offer,Vector3? flightSource,out GardenStallReceipt receipt)
     {
         EnsureStock();
-        if(!GardenStall.Sell(state,RuleForSpecies,offer,out receipt)){Status(receipt.message);return false;}
-        int total=(int)receipt.total;story?.Record("sell",total);story?.Record("serve",1);CompletedActions++;Save();
+        if(!GardenStall.Sell(state,RuleForSpecies,offer,out receipt,stallVisit)){Status(receipt.message);return false;}
+        int total=(int)receipt.total;story?.Record("sell",total);if(receipt.servedCustomer)story?.Record("serve",1);CompletedActions++;Save();
         if(flightSource is Vector3 from)PlayRewardFlights(from,total);
         else{if(ActiveRewardFlights==0)displayedCoins=state.coins;else displayedCoins=Mathf.Min(displayedCoins,state.coins);counterPulse?.Arrive();}
         Status(receipt.message);UpdateHud();Sold?.Invoke(receipt);return true;
@@ -375,10 +383,10 @@ public class NativeGarden : MonoBehaviour
         for(float t=0;t<.65f;t+=Time.deltaTime){float k=Mathf.Clamp01(t/.65f);Vector2 end=canvasRect.InverseTransformPoint(waterLabel.transform.position);Vector2 bend=(start+end)*.5f+Vector2.up*80;rect.anchoredPosition=(1-k)*(1-k)*start+2*(1-k)*k*bend+k*k*end;rect.localScale=Vector3.one*Mathf.Lerp(1,.5f,k);yield return null;}
         waterLabel.GetComponent<GardenCounterPulse>()?.Arrive();Destroy(o);
     }
-    static long VisitorWindow()=>DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()/7200000; // source VISITOR_WINDOW_MS: 2 hours
-    public void ToggleWeather(){SettleBeforeAction();IsRaining=!IsRaining;if(IsRaining){rain.Play();guestTime=0;visitorClaimed=state.rainRewardWindow==VisitorWindow();visitorLeaving=false;visitor.position=visitorOrigin;visitor.gameObject.SetActive(!visitorClaimed);Status(visitorClaimed?"Deszcz podlewa ogród. Gość odebrał już swój prezent.":"Pada. Do ogrodu wskoczył królik — dotknij go!");}else{rain.Stop();visitor.gameObject.SetActive(false);Status("Chmury odpływają. Kwiaty wciąż się kołyszą.");}UpdateHud();Save();}
-    public void ClaimGuest(){if(!IsRaining||visitorClaimed||!visitor.gameObject.activeSelf||state.rainRewardWindow==VisitorWindow())return;visitorClaimed=true;state.rainRewardWindow=VisitorWindow();story?.Record("observe",1);Reward(visitor.position,12);CompletedActions++;Status("Królik zostawił prezent: 12 monet.");StartCoroutine(GuestLeave());}
-    IEnumerator GuestLeave(){visitorLeaving=true;Vector3 p=visitor.position;var layout=GetComponent<CozyWorldLayout>();float distance=1.8f*(layout?layout.sourceToWorldScale:1);for(float t=0;t<.7f;t+=Time.deltaTime){float k=t/.7f;visitor.position=p+new Vector3(k*distance,cozyVisitor?0:Mathf.Sin(k*Mathf.PI)*.8f,0);yield return null;}visitor.gameObject.SetActive(false);}
+    public void ToggleWeather(){SettleBeforeAction();IsRaining=!IsRaining;if(IsRaining){rain.Play();guestTime=0;visitorClaimed=!GardenCultivationRules.GuestAvailable(state.lastGuestAtMs,NowMs());visitorLeaving=false;visitor.position=visitorOrigin;visitor.gameObject.SetActive(!visitorClaimed);Status(visitorClaimed?"Deszcz podlewa ogród. Gość odebrał już swój prezent.":"Pada. Do ogrodu wskoczył królik — dotknij go!");}else{rain.Stop();visitor.gameObject.SetActive(false);Status("Chmury odpływają. Kwiaty wciąż się kołyszą.");}UpdateHud();Save();}
+    public void ClaimGuest(){SettleBeforeAction();double now=NowMs();if(!IsRaining||visitorClaimed||!visitor.gameObject.activeSelf||!GardenCultivationRules.GuestAvailable(state.lastGuestAtMs,now)||state.coins>int.MaxValue-12)return;visitorClaimed=true;state.lastGuestAtMs=now;story?.Record("observe",1);Reward(visitor.position,12);CompletedActions++;Status("Królik zostawił prezent: 12 monet.");StartCoroutine(GuestLeave());}
+    void RefreshGuest(){if(!IsRaining||!visitorClaimed||visitorLeaving||!GardenCultivationRules.GuestAvailable(state.lastGuestAtMs,NowMs()))return;visitorClaimed=false;guestTime=0;visitor.position=visitorOrigin;visitor.gameObject.SetActive(true);}
+    IEnumerator GuestLeave(){visitorLeaving=true;Vector3 p=visitor.position;var layout=GetComponent<CozyWorldLayout>();float distance=1.8f*(layout?layout.sourceToWorldScale:1);for(float t=0;t<.7f;t+=Time.deltaTime){float k=t/.7f;visitor.position=p+new Vector3(k*distance,cozyVisitor?0:Mathf.Sin(k*Mathf.PI)*.8f,0);yield return null;}visitor.gameObject.SetActive(false);visitorLeaving=false;}
     public void ShowTab(int tab){sheet.SetActive(true);sheetPortrait.enabled=tab==4;
         if(tab==4)dialogue.text="Pani Halina\n\nDzień dobry, sąsiadzie!\nOgród kwitnie w oczach.\nCzy możesz podlać róże?";
         else if(tab==1){EnsureStock();string text="Koszyk\n\n";bool any=false;foreach(var stock in state.stock){if(stock.inventory==0&&stock.seeds==0)continue;any=true;var rule=RuleForSpecies(stock.species);text+=(rule?.name??stock.species)+": "+GardenCropInventory.Summary(stock)+(stock.seeds>0?" · nasiona ×"+stock.seeds:"")+"\n";}long total=InventoryValue();dialogue.text=text+(!any?"Koszyk jest pusty.":total==0?"\nNie ma plonów do sprzedaży.":"\nPlony: "+total+" monet\nSprzedaj opróżni koszyk plonów.");}
@@ -393,7 +401,7 @@ public class NativeGarden : MonoBehaviour
     // Polish plural for bed counts: 1 rabatka, 2–4 rabatki, 5+ (and 12–14) rabatek.
     static string Beds(int n){int t=n%10,h=n%100;return n+(n==1?" rabatka":t>=2&&t<=4&&(h<12||h>14)?" rabatki":" rabatek");}
     public void RefreshBedVisual(int index){if(index>=0&&index<beds.Length)UpdateBed(index);}
-    void UpdateHud(){if(!coinsLabel)return;coinsLabel.text=displayedCoins.ToString();waterLabel.text=WisdomLevel.ToString();if(dewLabel)dewLabel.text=state.dew.ToString();var p=state.plants[SelectedBed];int seeds=SeedCount(p.species);bedLabel.text=beds[SelectedBed].rule.name+"   ·   "+(p.planted?Mathf.RoundToInt(p.growth*100)+"%":"Pusta rabatka");string care=p.moisture<beds[SelectedBed].rule.moistureMin?"Sucha ziemia · podlej":p.moisture>beds[SelectedBed].rule.moistureMax?"Mokra ziemia · odsącz":p.growth>=1?"Gotowa do zbioru":"Rośnie · w sam raz";actionLabel.text="Wilgotność "+Mathf.RoundToInt(p.moisture)+"%  ·  "+(!p.planted?(seeds>0?"Nasiona w koszyku: "+seeds:"Nasiona: "+beds[SelectedBed].rule.seedPrice+" monet"):care);harvestButton.GetComponentInChildren<Text>().text=p.planted?"Zbierz":"Posadź";harvestButton.interactable=(p.planted?p.growth>=1:CanGrowSpecies(p.species)&&(seeds>0||state.coins>=beds[SelectedBed].rule.seedPrice))&&SelectedBed!=WorkingBed;waterButton.interactable=!busy&&p.planted;bool wet=p.planted&&p.moisture>beds[SelectedBed].rule.moistureMax;waterButton.GetComponentInChildren<Text>().text=wet?"Odsącz":"Podlej";foreach(var image in waterButton.GetComponentsInChildren<Image>())if(image.gameObject!=waterButton.gameObject&&image.sprite!=null)image.sprite=wet&&drainIcon?drainIcon:waterIcon?waterIcon:image.sprite;if(changeSpeciesButton)changeSpeciesButton.interactable=!p.planted&&SelectedBed!=WorkingBed;harvestButton.GetComponentInChildren<Text>().SetAllDirty();seedShop?.Refresh();journal?.Refresh();workshop?.Refresh();}
+    void UpdateHud(){if(!coinsLabel)return;coinsLabel.text=displayedCoins.ToString();waterLabel.text=WisdomLevel.ToString();if(dewLabel)dewLabel.text=state.dew.ToString();var p=state.plants[SelectedBed];int seeds=SeedCount(p.species);bedLabel.text=beds[SelectedBed].rule.name+"   ·   "+(p.planted?Mathf.RoundToInt(p.growth*100)+"%":"Pusta rabatka");string care=p.growth>=1?"Gotowa do zbioru":p.moisture<beds[SelectedBed].rule.moistureMin?"Sucha ziemia · podlej":p.moisture>beds[SelectedBed].rule.moistureMax?"Mokra ziemia · odsącz":"Rośnie · w sam raz";actionLabel.text="Wilgotność "+Mathf.RoundToInt(p.moisture)+"%  ·  "+(!p.planted?(seeds>0?"Nasiona w koszyku: "+seeds:"Nasiona: "+beds[SelectedBed].rule.seedPrice+" monet"):care);harvestButton.GetComponentInChildren<Text>().text=p.planted?"Zbierz":"Posadź";harvestButton.interactable=(p.planted?p.growth>=1:CanGrowSpecies(p.species)&&(seeds>0||state.coins>=beds[SelectedBed].rule.seedPrice))&&SelectedBed!=WorkingBed;waterButton.interactable=!busy&&p.planted&&p.growth<1;bool wet=p.planted&&p.moisture>beds[SelectedBed].rule.moistureMax;waterButton.GetComponentInChildren<Text>().text=wet?"Odsącz":"Podlej";foreach(var image in waterButton.GetComponentsInChildren<Image>())if(image.gameObject!=waterButton.gameObject&&image.sprite!=null)image.sprite=wet&&drainIcon?drainIcon:waterIcon?waterIcon:image.sprite;if(changeSpeciesButton)changeSpeciesButton.interactable=!p.planted&&SelectedBed!=WorkingBed;harvestButton.GetComponentInChildren<Text>().SetAllDirty();seedShop?.Refresh();journal?.Refresh();workshop?.Refresh();}
     public void Status(string message){statusLabel.text=message+(string.IsNullOrEmpty(progressionNotice)?"":"\n"+progressionNotice);progressionNotice=null;}
     public PlantRule RuleForSpecies(string species){var entry=speciesCatalog?speciesCatalog.Find(species):null;if(entry!=null)return entry.rule;foreach(var b in beds)if(b.rule.id==species)return b.rule;return null;}
     void EnsureStock()

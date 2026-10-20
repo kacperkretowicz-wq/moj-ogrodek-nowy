@@ -97,14 +97,15 @@ public static class GardenClockEvidence
                 "Returning from vacation settles only new time and never replays the skipped hour.");
 
             var backwards = Fixture(); GardenCultivationClock.Ensure(backwards, Start); var backwardPlants = Copy(backwards);
-            var rollback = GardenCultivationClock.Advance(backwards, Rule, Start - 7 * 86400000.0, DayHour);
+            var rollback = GardenCultivationClock.Advance(backwards, Rule, Start - 600000, DayHour);
             Check(rollback.steps == 0 && !rollback.clockRepaired && SamePlants(backwards, backwardPlants) && backwards.clock.lastSimAtMs == Start,
-                "A clock rollback of exactly seven days waits with no negative growth or replay.");
-            var future = Fixture(); GardenCultivationClock.Ensure(future, Start + 10 * 86400000.0); future.wellReadyAtMs = future.clock.lastSimAtMs + 60000;
+                "A clock rollback of exactly ten minutes waits with no negative growth or replay.");
+            var future = Fixture(); GardenCultivationClock.Ensure(future, Start + 600001); future.wellReadyAtMs = future.clock.lastSimAtMs + 60000;
+            future.lastGuestAtMs = future.clock.lastSimAtMs - 60000;
             GardenCultivationClock.Observe(future, future.clock.lastSimAtMs, future.clock.lastSimAtMs + 10000, rain);
             var repair = GardenCultivationClock.Advance(future, Rule, Start, DayHour);
-            Check(repair.clockRepaired && repair.steps == 0 && future.clock.lastSimAtMs == Start && future.wellReadyAtMs == Start + 60000 && future.weatherHistory.intervals.Length == 0,
-                "A rollback over seven days repairs the anchor and well deadline without retaining erroneous future weather.");
+            Check(repair.clockRepaired && repair.steps == 0 && future.clock.lastSimAtMs == Start && future.wellReadyAtMs == Start + 60000 && future.lastGuestAtMs == Start - 60000 && future.weatherHistory.intervals.Length == 0,
+                "A rollback over ten minutes repairs the anchor, well and rabbit cooldown without retaining erroneous future weather.");
 
             var readiness = Fixture(); GardenCultivationClock.Ensure(readiness, Start);
             readiness.plants[0].growth = .99999f; readiness.plants[1].planted = false; float emptyMoisture = readiness.plants[1].moisture;

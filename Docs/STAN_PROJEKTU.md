@@ -1,5 +1,14 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 20.10.2026 — Codex: P0 grupa 2, czas, podlewanie, królik i wizyty na straganie
+
+- Cofnięcie zegara o ponad 10 minut naprawia kotwicę bez przyznawania wzrostu; terminy studni i królika są przesuwane razem z zegarem. Starszy zapis nagrody z siatki UTC migruje bez możliwości dwóch nagród na granicy okna, także przy jednoczesnym cofnięciu zegara o 1 lub 3 godziny.
+- Królik wraca po pełnych 2 godzinach od odbioru; nagroda i zapis należą do `NativeGarden`. Dłuższy deszcz pozwala wrócić królikowi bez ponownego przełączania pogody.
+- Dojrzałej rośliny nie można podlewać ani odsączać. Polecenie, coroutine, HUD, karta rabatki i dymek prowadzą do zbioru; zablokowana pielęgnacja nie nalicza punktów ani zadania `water`.
+- Kilka sprzedaży w jednym otwartym panelu daje jednego obsłużonego klienta; wszystkie transakcje płacą pełną kwotę. Samo otwarcie lub przełączanie zakładek nie nalicza klienta. Nowa sprzedaż po zamknięciu i otwarciu panelu rozpoczyna nową wizytę.
+- Rozszerzone testy `CzasIPodlewanieTests`, `MapaStraganTests`, rzeczywisty `MapaScenariusz`, historyczne Evidence i port ekonomii. Sceny bez zmian.
+- Nowe sprawdzenia: pełna kompilacja C# 0 błędów / 82 wcześniejsze ostrzeżenia; 11/11 czystych metod NUnit wykonanych na .NET z prawdziwymi bibliotekami Unity (bez uruchamiania silnika); kontrole portu Python i `git diff --check` PASS. UI, JSON i coroutine czekają na końcowy przebieg Unity po wszystkich grupach P0. Dowody lokalne: `work/p0-group2-compile.log`, `work/pure-tests/results-group2-final.json`.
+
 ## 20.10.2026 — Codex: przejęcie dzisiejszego PR #3 i naprawa kompilacji offline
 
 - Aktualna baza: `ffb82c4` z `claude/project-thread-572om5`; kontynuacja w osobnym worktree `codex/continue-2026-10-20`. Stara kopia na pulpicie i jej zmiany zachowane. Kontekst: `Docs/Handoff/KONTEKST_CODEX_2026-10-20.md`.

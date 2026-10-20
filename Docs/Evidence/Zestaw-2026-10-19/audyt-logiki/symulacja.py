@@ -128,9 +128,11 @@ class Gra:
         self.add_care(2); self.record('plant')
         return True
     def water(self, b):
+        if not b['planted'] or b['growth'] >= 1: return False
         before = b['moisture']; b['moisture'] = min(100, b['moisture'] + 30)
         if needs_water(before, RULES[b['species']]): self.add_care(2)
         self.record('water')
+        return True
     def harvest(self, b):
         r = RULES[b['species']]
         n, q = roll_harvest(SEED, b['cycle'], r['yieldMin'], r['yieldMax'], r['tolerance'], b['stressTotal'])
@@ -144,13 +146,16 @@ class Gra:
             b.update(planted=False, growth=0., gift=False)
         return n, q
     def sell_all(self):
+        served_visit = False
         for (sp, q), c in list(self.lots.items()):
             if c <= 0: continue
             if self.s.endswith('+halina') and self.order and self.order['item'] == sp: continue
             total = unit_price(RULES[sp]['productPrice'], q) * c
             self.coins += total; self.lots[(sp, q)] = 0
-            self.served += 1; self.sold += total
-            self.record('sell', total); self.record('serve', 1)
+            self.sold += total; served_visit = True
+            self.record('sell', total)
+        if served_visit:
+            self.served += 1; self.record('serve', 1)
     def halina(self):
         # Wymiana prośby jest darmowa i natychmiastowa (GardenNeighborOrders.Swap) — gracz losuje do skutku.
         if not self.order: return

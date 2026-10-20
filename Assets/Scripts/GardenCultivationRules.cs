@@ -15,7 +15,11 @@ public static class GardenCultivationRules
     public const double GiftGrowMinutes = .42;
     public const double DefaultPlantMoisture = 20;
     public const int StepMs = 5000, MaxCatchupHours = 72, TutorialProtectedHarvests = 3;
-    public const double ClockAheadLimitMs = 7 * 86400000.0;
+    public const double ClockAheadLimitMs = 10 * 60000.0, GuestCooldownMs = 2 * 3600000.0;
+
+    public static bool GuestAvailable(double lastGuestAtMs, double nowMs) =>
+        Finite(nowMs) && nowMs >= 0 && Finite(lastGuestAtMs) && lastGuestAtMs >= 0 &&
+        (lastGuestAtMs == 0 || nowMs - lastGuestAtMs >= GuestCooldownMs);
 
     public readonly struct Weather
     {

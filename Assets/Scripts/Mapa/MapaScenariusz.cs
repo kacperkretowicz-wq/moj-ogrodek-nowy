@@ -149,6 +149,7 @@ namespace Ember.Mapa
             Sprawdz(g.state.plants[1].species == NativeGarden.TutorialGiftSpecies && gra.WskazanyCel == "rabata-1",
                 "Kronika wskazuje najpierw stokrotke (prezent 25 s), nie roze 5 h: " + gra.WskazanyCel);
             SprawdzRegulePodlewania(g);
+            SprawdzNapraweCzasuIKrolika(g);
 
             // Sprawdzamy dane faktycznie wyslane do GPU, takze po przygaszeniu miejsc.
             var koloryKep = new Dictionary<string, Color32>();
@@ -270,7 +271,21 @@ namespace Ember.Mapa
             Sprawdz(g.state.plants[0].moisture <= rule.moistureMax, $"Odsączanie po przelaniu: wilgotność {g.state.plants[0].moisture:F0} ≤ {rule.moistureMax}");
 
             // Dojrzała roślina → „Zbierz” (lot plonu i monet przez NativeGarden).
-            g.state.plants[0].growth = 1f; g.state.plants[0].moisture = 50f;
+            g.state.plants[0].growth = 1f; g.state.plants[0].moisture = 8f;
+            g.SelectBed(0);
+            int podlaniaGotowej = g.state.plants[0].watered, punktyGotowej = g.TotalWisdomPoints, akcjeGotowej = g.CompletedActions;
+            int kronikaWoda = g.story.TaskProgress(1);
+            Sprawdz(!g.waterButton.interactable && g.harvestButton.interactable && gra.NapisNadRabata(0) == "Zbierz",
+                "Dojrzala sucha roslina: HUD blokuje Podlej, dymek proponuje Zbierz");
+            g.WaterSelected();
+            g.waterButton.onClick.Invoke();
+            Sprawdz(!g.IsWorking && g.state.plants[0].watered == podlaniaGotowej && g.TotalWisdomPoints == punktyGotowej
+                && g.CompletedActions == akcjeGotowej && g.story.TaskProgress(1) == kronikaWoda
+                && g.statusLabel.text.Contains("Roślina jest gotowa do zbioru"),
+                "Zablokowane podlewanie dojrzalej rosliny nie zmienia punktow, Kroniki ani licznika akcji");
+            g.state.plants[0].moisture = 100f;
+            Sprawdz(gra.NapisNadRabata(0) == "Zbierz", "Zbierz ma priorytet rowniez przed Odsacz na dojrzalej mokrej rabacie");
+            g.state.plants[0].moisture = 50f;
             g.RefreshBedVisual(0);
             yield return new WaitForSeconds(0.1f);
             Sprawdz(r0.SkalaPopuRosliny(0) > 1.02f, "Zmiana fazy wzrostu daje widoczny pop rosliny");
@@ -427,6 +442,22 @@ namespace Ember.Mapa
                 bool krolik = zycie && zycie.Krolik && zycie.Krolik.gameObject.activeSelf && gra.ObsluzDotyk(zycie.Krolik.position + Vector3.up * 0.06f);
                 yield return new WaitForSeconds(1.2f);
                 Sprawdz(krolik && g.state.coins == monety + 12, $"Królik z deszczu na mapie: dotyk daje prezent (+{g.state.coins - monety})");
+                double odebrano = g.state.lastGuestAtMs;
+                int obserwacje = g.CompletedActions;
+                g.ClaimGuest();
+                g.ToggleWeather(); g.ToggleWeather();
+                Sprawdz(g.state.coins == monety + 12 && g.CompletedActions == obserwacje && !g.visitor.gameObject.activeSelf,
+                    "Powtorny dotyk i przelaczanie deszczu nie daja drugiego prezentu krolika");
+                var zapisKrolika = new GardenSaveRepository(g.SaveProfilePath).Load();
+                Sprawdz(odebrano > 0 && zapisKrolika != null && zapisKrolika.lastGuestAtMs == odebrano,
+                    "Czas odebrania krolika zostaje w zapisie zamiast siatki UTC");
+                // Przesuwamy tylko kontrolowany czas odbioru; deszcz trwa bez przelaczania.
+                g.state.lastGuestAtMs = System.DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() - GardenCultivationRules.GuestCooldownMs;
+                yield return new WaitForSeconds(5.2f);
+                Sprawdz(g.IsRaining && g.visitor.gameObject.activeSelf && zycie.Krolik.gameObject.activeSelf,
+                    "Krolik wraca po pelnych dwoch godzinach odbioru podczas trwajacego deszczu");
+                // Dalszy scenariusz zachowuje prawdziwy czas pierwszego odbioru.
+                g.state.lastGuestAtMs = odebrano;
             }
             g.ToggleWeather();
 
@@ -1652,6 +1683,45 @@ namespace Ember.Mapa
             Sprawdz(gatunki >= 20 && zle.Count == 0, $"Regula podlewania: {gatunki} gatunkow bez przelania z podpowiedzi i bez petli ({string.Join(", ", zle)})");
         }
 
+        void SprawdzNapraweCzasuIKrolika(NativeGarden g)
+        {
+            double teraz = System.DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            var maly = GardenCultivationRules.PlanAdvance(teraz + 600000, teraz);
+            var duzy = GardenCultivationRules.PlanAdvance(teraz + 600001, teraz);
+            Sprawdz(!maly.repairFutureClock && maly.steps == 0 && duzy.repairFutureClock && duzy.steps == 0,
+                "Zegar: dokladnie 10 minut czeka, ponad 10 minut naprawia bez nagrody wzrostu");
+            var proba = JsonUtility.FromJson<UnityGardenSave>(JsonUtility.ToJson(g.state));
+            double przyszlosc = teraz + 660000;
+            proba.clock.lastSimAtMs = proba.clock.lastSeenAtMs = przyszlosc;
+            proba.wellReadyAtMs = przyszlosc + 60000;
+            proba.lastGuestAtMs = przyszlosc - 60000;
+            proba.weatherHistory = new GardenWeatherHistory();
+            proba.plants[0].planted = true; proba.plants[0].growth = .4f; proba.plants[0].moisture = 40f;
+            proba.plants[0].plantedAtMs = przyszlosc;
+            GardenCultivationClock.Observe(proba, przyszlosc, przyszlosc + 10000, GardenCultivationClock.FallbackWeather);
+            var naprawa = GardenCultivationClock.Advance(proba, g.RuleForSpecies, teraz);
+            Sprawdz(naprawa.clockRepaired && naprawa.steps == 0 && proba.clock.lastSimAtMs == teraz
+                && proba.plants[0].growth == .4f && proba.plants[0].moisture == 40f && proba.plants[0].plantedAtMs == teraz
+                && proba.wellReadyAtMs == teraz + 60000 && proba.lastGuestAtMs == teraz - 60000
+                && proba.weatherHistory.intervals.Length == 0,
+                "Naprawa zegara przesuwa studnie, odbior krolika i date sadzenia bez wzrostu ani przyszlej pogody");
+            var dalej = GardenCultivationClock.Advance(proba, g.RuleForSpecies, teraz + 5000);
+            Sprawdz(dalej.steps == 1 && proba.plants[0].growth > .4f, "Po naprawie ogrod rosnie od nastepnego kroku 5 s");
+            double granica = System.Math.Floor(teraz / GardenCultivationRules.GuestCooldownMs) * GardenCultivationRules.GuestCooldownMs;
+            double odbior = granica - 60000;
+            Sprawdz(GardenCultivationRules.GuestAvailable(0, teraz) && !GardenCultivationRules.GuestAvailable(odbior, granica)
+                && !GardenCultivationRules.GuestAvailable(odbior, odbior + GardenCultivationRules.GuestCooldownMs - 1)
+                && GardenCultivationRules.GuestAvailable(odbior, odbior + GardenCultivationRules.GuestCooldownMs),
+                "Krolik: nowy profil od razu, kolejne nagrody po pelnych 2 h (11:59/12:00 zablokowane)");
+            proba.lastGuestAtMs = 0; proba.rainRewardWindow = (long)(granica / GardenCultivationRules.GuestCooldownMs) - 1;
+            GardenCultivationClock.Ensure(proba, granica + 60000);
+            GardenCultivationClock.Ensure(proba, granica + 120000);
+            var odczyt = JsonUtility.FromJson<UnityGardenSave>(JsonUtility.ToJson(proba));
+            Sprawdz(odczyt.lastGuestAtMs == granica && odczyt.rainRewardWindow == -1
+                && !GardenCultivationRules.GuestAvailable(odczyt.lastGuestAtMs, granica + 60000),
+                "Stary zapis okna krolika migruje raz konserwatywnie i zachowuje nowy czas w JSON");
+        }
+
         // Etap 4 T13 + T14: pierwsza sprzedaz odbywa sie na straganie Basi, nie bezimiennym „sprzedaj wszystko”.
         // Koszyk -> „Na stragan” -> wybrana partia, liczba i kwota przed potwierdzeniem -> Sprzedaj (NativeGarden.SellAtStall:
         // jedna oplata, zapis). Anuluj nic nie sprzedaje, podwojne dotkniecie i nieaktualna oferta nie placa drugi raz.
@@ -1733,6 +1803,12 @@ namespace Ember.Mapa
             Sprawdz(!st.MaWybor, "Po sprzedazy wybor partii znika - kolejna sprzedaz wymaga nowego wyboru");
             yield return new WaitForSeconds(0.25f);
             Kadr(cam, "06e-stragan-po-sprzedazy");
+            // Kontrolowany dodatkowy plon zapewnia druga transakcje takze po minimalnym zbiorze.
+            g.AddProducts(oferta.selection.species, 2);
+            gra.OtworzStragan(); // to samo otwarte okno nie rozpoczyna nowej wizyty
+            st.PokazZakladke(false);
+            st.PokazZakladke(true);
+            Sprawdz(g.state.stall.served == 1, "Samo otwarcie i przelaczanie Kup/Sprzedaj nie nalicza klientow");
             if (st.LiczbaKart > 0)
             {
                 yield return new WaitForSeconds(0.3f);
@@ -1741,9 +1817,20 @@ namespace Ember.Mapa
                 int m2 = g.state.coins;
                 st.PrzyciskSprzedaj.onClick.Invoke();
                 yield return null;
-                Sprawdz(druga.Valid && g.state.coins == m2 + druga.total && st.OstatniaUdana && !st.OstatniaPierwsza && g.state.stall.served == 2,
-                    $"Druga sprzedaz: zwykla transakcja +{druga.total} monet, bez drugiej nagrody pierwszej sprzedazy");
+                Sprawdz(druga.Valid && g.state.coins == m2 + druga.total && st.OstatniaUdana && !st.OstatniaPierwsza && g.state.stall.served == 1,
+                    $"Druga sprzedaz w tej samej wizycie: +{druga.total} monet, jedna klientka i jedna pierwsza sprzedaz");
             }
+            else Sprawdz(false, "Druga partia jest dostepna w tej samej wizycie");
+            st.Zamknij();
+            g.AddProducts(oferta.selection.species, 1);
+            gra.OtworzStragan();
+            yield return new WaitForSeconds(0.3f);
+            if (st.LiczbaKart > 0) st.Karta(0).onClick.Invoke();
+            var trzecia = st.Oferta;
+            int monetyTrzeciej = g.state.coins;
+            st.PrzyciskSprzedaj.onClick.Invoke();
+            Sprawdz(trzecia.Valid && g.state.coins == monetyTrzeciej + trzecia.total && g.state.stall.served == 2 && !st.OstatniaPierwsza,
+                "Zamkniecie i nowe otwarcie straganu: kolejna udana sprzedaz liczy nowa klientke i placi pelna kwote");
             st.Zamknij();
             yield return null;
             yield return null;
