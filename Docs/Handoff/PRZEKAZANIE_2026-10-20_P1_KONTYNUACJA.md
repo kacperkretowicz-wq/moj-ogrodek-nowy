@@ -62,6 +62,17 @@ osobne ordery deszczu, oddanie rysowania po wygaszeniu i `Przywroc`.
   sadzenia (po długiej klatce 1/3 s przez `maximumDeltaTime`), a licznik kiełka w `MapaRabata.Update` tej klatki
   nie liczył — łopatka i nasiono wyprzedzały kiełek. Poprawka: animacja nie postępuje w klatce startu.
 
+## Wyniki CI PR #6 (run 39420713213, `5ae2c94`)
+
+- **EditMode: zielony** (pierwszy pełny zielony EM P1).
+- PlayMode próba 1: scenariusz mapy PASS (sadzenie naprawione); FAIL tylko scenariusz nagród na dwóch kontrolach czasu
+  (30,3 ms/klatkę ogród przy limicie 17,3; okno spokoju 1 s liczone `unscaledDeltaTime` vs czas rzeczywisty) —
+  zależne od obciążenia stacji roboczej z runnerem. Próba 2 (ponowienie): nagrody PASS, ale scenariusz mapy FAIL
+  „Budżet aktywnych efektów Ogród: max 80” (wcześniej 70 i 77). Pomiar obejmuje odżycie po prawdziwym podlewaniu,
+  więc ~8 odprysków × 2 krople (osobne SpriteRenderery) jest nadal aktywne, a pełna animacja sadzenia (po poprawce)
+  trwa dłużej i nakłada się na nie. Poprawka: `GardenWaterRingBatch` łączy też krople (te same wierzchołki/UV Sprite,
+  kolor, order+1, materiał z teksturą sprite'a) — oczekiwany zysk do ~15 draw calls przy podlewaniu; do pomiaru.
+
 ## Dalej (bez zmian względem raportu Codex)
 
 Po zielonym EM: 4 testy `MapaDokWarstwyTests`, PM `SzkieletIChodMieszkancow`, nagrania ruchu postaci, pełny PM

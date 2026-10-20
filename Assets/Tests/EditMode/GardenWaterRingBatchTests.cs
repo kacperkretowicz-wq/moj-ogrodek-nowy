@@ -78,6 +78,50 @@ public class GardenWaterRingBatchTests
     }
 
     [Test]
+    public void KropleTegoSamegoOrderSaDrugaSiatkaNadKregami()
+    {
+        var tekstura = new Texture2D(8, 8, TextureFormat.RGBA32, false);
+        var sprite = Sprite.Create(tekstura, new Rect(0, 0, 8, 8), new Vector2(.5f, .5f), 16, 0, SpriteMeshType.FullRect);
+        try
+        {
+            for (int i = 0; i < 12; i++) foreach (var k in Krople(i)) { k.sprite = sprite; k.sharedMaterial = material; }
+            for (int i = 0; i < 8; i++) Zagraj(i, new Vector3(i * .3f, 0f, 0f), 17);
+            var render = splashTyp.GetMethod("RenderSplash", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            render.Invoke(Odprysk(0), new object[] { .5f });
+            Zbierz();
+            Assert.That(Czytaj("AktywneGrupy"), Is.EqualTo(2));
+            Assert.That(Czytaj("ZlaczoneKrople"), Is.EqualTo(16));
+            var grupy = Enumerable.Range(0, 8).Select(Grupa).Where(g => g && g.enabled).OrderBy(g => g.sortingOrder).ToArray();
+            Assert.That(grupy.Select(g => g.sortingOrder), Is.EqualTo(new[] { 17, 18 }));
+            var krople = grupy[1];
+            Assert.That(krople.sharedMaterial.mainTexture, Is.SameAs(tekstura));
+            Assert.That(krople.sharedMaterial.shader, Is.SameAs(material.shader));
+            var siatka = krople.GetComponent<MeshFilter>().sharedMesh;
+            Assert.That(siatka.vertexCount, Is.EqualTo(16 * sprite.vertices.Length));
+            for (int i = 0; i < 8; i++) Assert.That(Krople(i).All(k => k.forceRenderingOff && k.sortingOrder == 18), Is.True);
+            // Pierwsza kropla odprysku 0 w k=0,5: te same wierzchołki świata i kolor co SpriteRenderer.
+            var k0 = Krople(0)[0];
+            var v = siatka.vertices; var c = siatka.colors; var uv = siatka.uv;
+            var doSwiata = krople.transform.localToWorldMatrix;
+            for (int i = 0; i < sprite.vertices.Length; i++)
+            {
+                Assert.That((doSwiata.MultiplyPoint3x4(v[i]) - k0.transform.TransformPoint(sprite.vertices[i])).magnitude, Is.LessThan(1e-5f));
+                Assert.That(uv[i], Is.EqualTo(sprite.uv[i]));
+                Assert.That(c[i].a, Is.EqualTo(k0.color.a).Within(1f / 255f));
+            }
+            Odprysk(0).gameObject.SetActive(false);
+            Zbierz();
+            Assert.That(Krople(0).All(k => !k.forceRenderingOff), Is.True);
+            Assert.That(Czytaj("ZlaczoneKrople"), Is.EqualTo(14));
+        }
+        finally
+        {
+            batchTyp.GetMethod("Przywroc").Invoke(batch, new object[] { pula });
+            UnityEngine.Object.DestroyImmediate(sprite); UnityEngine.Object.DestroyImmediate(tekstura);
+        }
+    }
+
+    [Test]
     public void GeometriaOdpowiadaPunktomSzerokosciIKolorowiKregu()
     {
         Zagraj(0, new Vector3(.4f, -.2f, 0f), 9);
@@ -107,7 +151,7 @@ public class GardenWaterRingBatchTests
         Zagraj(0, Vector3.zero, 7); Zagraj(1, Vector3.right, 27); Zagraj(2, Vector3.left, 7);
         Zbierz();
         Assert.That(Czytaj("AktywneGrupy"), Is.EqualTo(2));
-        var ordery = Enumerable.Range(0, 4).Select(Grupa).Where(g => g && g.enabled).Select(g => g.sortingOrder).OrderBy(o => o).ToArray();
+        var ordery = Enumerable.Range(0, 8).Select(Grupa).Where(g => g && g.enabled).Select(g => g.sortingOrder).OrderBy(o => o).ToArray();
         Assert.That(ordery, Is.EqualTo(new[] { 7, 27 }));
     }
 
