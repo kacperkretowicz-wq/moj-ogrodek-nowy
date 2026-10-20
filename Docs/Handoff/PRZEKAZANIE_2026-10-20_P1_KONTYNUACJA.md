@@ -73,6 +73,12 @@ osobne ordery deszczu, oddanie rysowania po wygaszeniu i `Przywroc`.
   trwa dłużej i nakłada się na nie. Poprawka: `GardenWaterRingBatch` łączy też krople (te same wierzchołki/UV Sprite,
   kolor, order+1, materiał z teksturą sprite'a) — oczekiwany zysk do ~15 draw calls przy podlewaniu; do pomiaru.
 
+## Wynik końcowy PR #6 (run 39423453795, `308364f`) — ZIELONY
+
+- **EditMode: 380 / 297 PASS / 0 FAIL / 83 SKIP.**
+- **PlayMode: 6 / 6 PASS** (scenariusz mapy z budżetami aktywnych efektów, sadzenie, nagrody na osobnym profilu).
+- To CI z runnera `bok016-ogrodek` (Editor, batchmode z GPU), nie odbiór na telefonie (T17) ani oględziny ruchu postaci.
+
 ## Dalej (bez zmian względem raportu Codex)
 
 Po zielonym EM: 4 testy `MapaDokWarstwyTests`, PM `SzkieletIChodMieszkancow`, nagrania ruchu postaci, pełny PM
