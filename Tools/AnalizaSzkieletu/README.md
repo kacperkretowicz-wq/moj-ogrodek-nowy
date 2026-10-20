@@ -10,4 +10,4 @@ Skrypty bez Unity, tylko do odczytu. Czytają chronioną scenę `Assets/Scenes/M
 | `scene_npc.py`, `controllers.py`, `anim_dump.py`, `clips.py`, `unityyaml.py` | Zrzut NPC ze sceny, kontrolerów Animatora i krzywych klipów (`dane/scene_npc.txt`, `dane/controllers.txt`, `dane/clips.txt`). |
 | `cozy_proc.py`, `alfa.py`, `render_bouquet.py` | Pomocnicze: parametry CozyProceduralAnimator, alfa w punkcie, klatki bukietu Basi. |
 
-Uruchamiaj z `python3 -I <skrypt>` z katalogu repo.
+Uruchamiaj z `python3 -I Tools/AnalizaSzkieletu/<skrypt>` z katalogu repo. Potrzebne pakiety Pythona: Pillow, numpy, PyYAML.
