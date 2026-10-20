@@ -65,6 +65,8 @@ namespace Ember.Mapa
         public MapaWyglad Wyglad { get; private set; }
         public bool PierwszaSprzedaz => Ogrod && Ogrod.state?.stall != null && Ogrod.state.stall.firstSale;
         public bool StraganOtwarty => Stragan && Stragan.Otwarty;
+        public MapaNagroda Nagroda { get; set; }
+        public bool NagrodaOtwarta => Nagroda && Nagroda.BlokujeDotyk;
 
         readonly Dictionary<int, MapaRabata> poIndeksie = new Dictionary<int, MapaRabata>();
         readonly Dictionary<string, Sprite> slabaPoGatunku = new Dictionary<string, Sprite>();
@@ -525,6 +527,7 @@ namespace Ember.Mapa
         // Read-only arbitration: repeated care/object taps take priority over background zoom.
         public bool CzyPriorytetDotyku(Vector2 p)
         {
+            if (NagrodaOtwarta) return true;
             var r = RabataW(p);
             return (Gotowa && Ogrod && r && r.Aktywna && r.indeks < Ogrod.beds.Length)
                 || (dotyk && dotyk.CzyTrafia(p));
@@ -533,6 +536,7 @@ namespace Ember.Mapa
         // true = dotyk obsłużony (rabata, drzewo, postać); false = panel miejsca.
         public bool ObsluzDotyk(Vector2 p)
         {
+            if (NagrodaOtwarta) return true;
             var r = RabataW(p);
             var g = Ogrod;
             if (r && Gotowa && r.indeks < g.beds.Length)
@@ -946,7 +950,7 @@ namespace Ember.Mapa
             if (!cam || ikonyStanu == null) return;
             var g = Ogrod;
             bool stragan = StraganOtwarty;
-            bool arkusz = g.sheet && g.sheet.activeSelf || stragan;
+            bool arkusz = g.sheet && g.sheet.activeSelf || stragan || NagrodaOtwarta;
             WidoczneIkonyStanu = 0;
             for (int i = 0; i < ikonyStanu.Length; i++)
             {
@@ -1009,7 +1013,7 @@ namespace Ember.Mapa
             }
             bool naStraganie = WskazanyCel == "stragan-sprzedaj" || WskazanyCel == "stragan-wybierz" || WskazanyCel == "stragan-zakladka";
             bool naUi = WskazanyCel == "koszyk" || WskazanyCel == "sprzedaj" || naStraganie;
-            OdswiezWskaznikUi(naUi && !naStraganie ? (WskazanyCel == "koszyk" && g.journal ? g.journal.basketButton : g.sellButton) : null);
+            OdswiezWskaznikUi(naUi && !naStraganie && !NagrodaOtwarta ? (WskazanyCel == "koszyk" && g.journal ? g.journal.basketButton : g.sellButton) : null);
             if (Stragan)
             {
                 var celStraganu = WskazanyCel == "stragan-sprzedaj" ? Stragan.PrzyciskSprzedaj : WskazanyCel == "stragan-wybierz" ? Stragan.Karta(0)
@@ -1063,7 +1067,7 @@ namespace Ember.Mapa
             int i = g.SelectedBed;
             var r = Rabata(i);
             var rodzaj = Nastepna(i);
-            bool widac = r && r.Aktywna && dymekRabata == i && rodzaj != Rodzaj.Brak && !(g.sheet && g.sheet.activeSelf) && !StraganOtwarty && !g.IsWorking && cam
+            bool widac = r && r.Aktywna && dymekRabata == i && rodzaj != Rodzaj.Brak && !(g.sheet && g.sheet.activeSelf) && !StraganOtwarty && !NagrodaOtwarta && !g.IsWorking && cam
                          && cam.orthographicSize < 6f;
             if (widac)
             {

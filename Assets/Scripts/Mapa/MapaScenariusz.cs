@@ -12,12 +12,13 @@ namespace Ember.Mapa
     // Wykonuje akcje przez te same ścieżki co dotyk (MapaGra.ObsluzDotyk / Akcja / Kup),
     // zapisuje kadry z HUD i wynik JSON. Nie dotyka zapisu gracza: test ustawia profil walidacyjny.
     [DefaultExecutionOrder(1000)]
-    public sealed class MapaScenariusz : MonoBehaviour
+    public sealed partial class MapaScenariusz : MonoBehaviour
     {
         public string katalog = "Docs/Evidence/Mapa/play";
         public int szerokosc = 1080, wysokosc = 2340;
 
         public bool Gotowe { get; private set; }
+        public bool TylkoNagrody { get; set; }
         public bool Sukces { get; private set; }
         public string Raport => raport.ToString();
         readonly StringBuilder raport = new StringBuilder();
@@ -92,6 +93,7 @@ namespace Ember.Mapa
             // -mapaPlayDir: nowy katalog kadrów, bez nadpisywania wcześniejszych dowodów.
             var argumentyKatalogu = System.Environment.GetCommandLineArgs();
             for (int i = 0; i + 1 < argumentyKatalogu.Length; i++) if (argumentyKatalogu[i] == "-mapaPlayDir") katalog = argumentyKatalogu[i + 1];
+            if (TylkoNagrody) katalog = Path.Combine(katalog, "nagrody");
             Directory.CreateDirectory(katalog);
             float limit = Time.realtimeSinceStartup + 40f;
             while ((!MapaGra.Instancja || !MapaGra.Instancja.Gotowa) && Time.realtimeSinceStartup < limit) yield return null;
@@ -114,6 +116,12 @@ namespace Ember.Mapa
                 c.sortingOrder = 32000 + Mathf.Clamp(c.sortingOrder, 0, 700);
             }
             kam.UstawOgrod(true);
+            if (TylkoNagrody)
+            {
+                yield return SprawdzNagrodyP1(gra, g, cam);
+                Koniec();
+                yield break;
+            }
             raport.AppendLine($"skala {gra.Skala:F3}, rabaty {g.beds.Length}, monety {g.state.coins}, stopień {g.WisdomLevel}");
             Sprawdz(gra.Wyglad && gra.Wyglad.Podmienione >= 12 && gra.Ui("stragan") && gra.Ui("arkusz"),
                 "Wyglad R04/R01: zestaw UI podpiety, podmienione grafiki HUD i paneli: " + (gra.Wyglad ? gra.Wyglad.Podmienione : 0)

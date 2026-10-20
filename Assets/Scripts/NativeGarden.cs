@@ -264,22 +264,34 @@ public class NativeGarden : MonoBehaviour
     public bool BuySeedsForSpecies(string species){var rule=RuleForSpecies(species);if(rule==null||!CanGrowSpecies(species)||SeedCount(species)==int.MaxValue||state.coins<rule.seedPrice)return false;state.coins-=rule.seedPrice;displayedCoins=Mathf.Max(0,Mathf.Min(state.coins,displayedCoins-rule.seedPrice));AddSeeds(species,1);UpdateHud();Save();Status("Kupiono nasiona: "+rule.name+".");return true;}
     public string PlantingSpecies(int index){if(state?.plants==null||index<0||index>=state.plants.Length)return null;if(state.stock==null||state.progression?.initialized!=true)EnsureStock();plantingAllowed??=CanGrowSpecies;return GardenPlantingRules.Species(state,state.plants[index].species,plantingAllowed);}
     public int PlantingCost(int index){string species=PlantingSpecies(index);if(species==null)return -1;var rule=RuleForSpecies(species);return rule==null||state.nextPlantCycleId==long.MaxValue?-1:SeedCount(species)>0?0:rule.seedPrice;}
+    // Jawne polecenie dla otrzymanych nasion. Nigdy nie kupuje paczki, nawet gdy zapas zniknie.
+    public bool PlantOwnedSeed(int index,string species)
+    {
+        if(state?.plants==null||beds==null)return false;SettleBeforeAction();
+        if(busy||state?.plants==null||index<0||index>=state.plants.Length||index>=beds.Length||state.plants[index]==null||beds[index]==null||state.plants[index].planted||index==WorkingBed||OwnedSeedCount(species)<=0||!CanGrowSpecies(species))return false;
+        SelectBed(index);return PlantSelectedSpecies(species,true);
+    }
+    bool PlantSelectedSpecies(string species,bool ownedOnly)
+    {
+        if(state?.plants==null||beds==null||SelectedBed<0||SelectedBed>=state.plants.Length||SelectedBed>=beds.Length)return false;
+        var p=state.plants[SelectedBed];if(p==null||p.planted||SelectedBed==WorkingBed)return false;
+        var visual=speciesCatalog?speciesCatalog.Find(species):null;
+        if(visual==null||!CanGrowSpecies(species)){Status(SpeciesUnlockHint(p.species));return false;}
+        if(state.nextPlantCycleId==long.MaxValue){Status("Nie można rozpocząć kolejnego cyklu uprawy.");return false;}
+        int cost=SeedCount(species)>0?0:visual.rule.seedPrice;
+        if(ownedOnly&&SeedCount(species)<=0)return false;
+        if(state.coins<cost){Status("Brakuje monet na nasiona.");return false;}
+        if(!ConsumeSeed(species)){if(ownedOnly)return false;state.coins-=cost;displayedCoins=Mathf.Max(0,Mathf.Min(state.coins,displayedCoins-cost));}
+        p.species=species;beds[SelectedBed].rule=visual.rule;beds[SelectedBed].phases=visual.phases;
+        GardenHarvestState.Begin(state,p,NowMs());p.planted=true;p.growth=0;p.moisture=(float)GardenCultivationRules.DefaultPlantMoisture;
+        // T13: pierwsza stokrotka nowego profilu to jednorazowy prezent (25 s zamiast 15 min); flaga zapisana od razu.
+        p.gift=!state.tutorialGift&&state.harvests==0&&p.species==TutorialGiftSpecies;if(p.gift)state.tutorialGift=true;
+        AddCarePoints(2);story?.Record("plant",1);UpdateBed(SelectedBed);UpdateHud();Save();Status(p.gift?"Posadzono: "+beds[SelectedBed].rule.name+" — prezent od Haliny, zakwitnie za chwilę. Podlej ją!":"Posadzono: "+beds[SelectedBed].rule.name+".");Planted?.Invoke(SelectedBed);return true;
+    }
     public void HarvestSelected()
     {
         SettleBeforeAction();if(SelectedBed==WorkingBed)return;var p=state.plants[SelectedBed];
-        if(!p.planted){
-            string species=PlantingSpecies(SelectedBed);var visual=speciesCatalog?speciesCatalog.Find(species):null;
-            if(visual==null){Status(SpeciesUnlockHint(p.species));return;}
-            if(state.nextPlantCycleId==long.MaxValue){Status("Nie można rozpocząć kolejnego cyklu uprawy.");return;}
-            int cost=SeedCount(species)>0?0:visual.rule.seedPrice;
-            if(state.coins<cost){Status("Brakuje monet na nasiona.");return;}
-            if(!ConsumeSeed(species)){state.coins-=cost;displayedCoins=Mathf.Max(0,Mathf.Min(state.coins,displayedCoins-cost));}
-            p.species=species;beds[SelectedBed].rule=visual.rule;beds[SelectedBed].phases=visual.phases;
-            GardenHarvestState.Begin(state,p,NowMs());p.planted=true;p.growth=0;p.moisture=(float)GardenCultivationRules.DefaultPlantMoisture;
-            // T13: pierwsza stokrotka nowego profilu to jednorazowy prezent (25 s zamiast 15 min); flaga zapisana od razu.
-            p.gift=!state.tutorialGift&&state.harvests==0&&p.species==TutorialGiftSpecies;if(p.gift)state.tutorialGift=true;
-            AddCarePoints(2);story?.Record("plant",1);UpdateBed(SelectedBed);UpdateHud();Save();Status(p.gift?"Posadzono: "+beds[SelectedBed].rule.name+" — prezent od Haliny, zakwitnie za chwilę. Podlej ją!":"Posadzono: "+beds[SelectedBed].rule.name+".");Planted?.Invoke(SelectedBed);return;
-        }
+        if(!p.planted){PlantSelectedSpecies(PlantingSpecies(SelectedBed),false);return;}
         if(p.growth<1){Status("Ta roślina jeszcze rośnie. Podlej ją i wróć później.");return;}
         var rule=beds[SelectedBed].rule;
         if(rule.tolerance<=0){Status("Brakuje reguł pielęgnacji tego gatunku.");return;}
@@ -423,6 +435,8 @@ public class NativeGarden : MonoBehaviour
     }
     public int InventoryCount(string species)=>StockFor(species).inventory;
     public int SeedCount(string species)=>StockFor(species).seeds;
+    // Presentation queries must not create empty stock entries while showing an unlocked crop.
+    public int OwnedSeedCount(string species){foreach(var stock in state?.stock??Array.Empty<GardenStock>())if(stock!=null&&stock.species==species)return Math.Max(0,stock.seeds);return 0;}
     public void AddProducts(string species,int count){if(!GardenCropInventory.Add(StockFor(species),count))throw new InvalidOperationException("Crop stock is full.");}
     public bool AddProducts(string species,int count,string quality,string color=null,double harvestedAtMs=-1)=>GardenCropInventory.Add(StockFor(species),count,quality,color,harvestedAtMs);
     public string InventoryQualitySummary(string species)=>GardenCropInventory.Summary(StockFor(species));

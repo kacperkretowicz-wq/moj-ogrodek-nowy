@@ -1,5 +1,13 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 20.10.2026 — Codex: robocze nagrody A6/A7
+
+- Jeden pokaz przyznanego awansu/odkrycia/prezentu i zakończenia rozdziału, z kolejką oraz kopią wyniku. `Claimed` pojawia się po transakcji i zapisie; UI nie nalicza nagrody ponownie.
+- „Posadź teraz” jest jednym poleceniem `NativeGarden.PlantOwnedSeed`, bez zakupów zastępczych, ze sprawdzeniem zapasu po zamknięciu. Pełne rabaty prowadzą do „Do ogrodu”.
+- Osłona blokuje cały ekran, treść reaguje na safe area i rozmiar kanwy, HUD/kamera wracają po przerwaniu. `GardenHudFocus` otrzymuje czasową flagę modalu, zachowując aktywne dzieci potrzebne istniejącym aktualizacjom HUD.
+- Przygotowano 15 przypadków EditMode oraz osobny rzeczywisty scenariusz PlayMode nagród, przerwań, safe area i aktywnego budżetu. **Nie uruchamiano jeszcze kompilacji ani tych testów, brak odbioru wizualnego A6/A7.** Dwa zamierzone przypisania kolejności kanwy wymagają rzeczywistego audytu DepthRule; baseline nie zmieniono. Szczegóły: `Docs/Evidence/P1-Nagrody-2026-10-20.md`.
+- T02 zachowuje SHA256 `a8d5597e5ae990a94c66ad2f3083ee182b2f64e3306d1950dd9f9950af8dfc50`.
+
 ## 20.10.2026 — Codex: A3 przygotowane do walidacji
 
 - Źródła `a6f7a95`: przenikanie faz 0,34 s z wzrostem do 4%, subtelny skłon i blik gotowej rośliny. Jedna rozgrzana siatka na rabatę zastępuje jej źródłowe renderery tylko w czasie efektu; przerwanie przywraca ich stan. Shader korzysta z istniejącego tonu mapy.

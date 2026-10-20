@@ -19,6 +19,7 @@ public sealed class GardenStory : MonoBehaviour
     public NativeGarden garden;
     public GardenStoryBook book;
     public event Action Changed;
+    public event Action<GardenStoryClaimReceipt> Claimed;
 
     public GardenStoryChapter Current
     {
@@ -145,14 +146,19 @@ public sealed class GardenStory : MonoBehaviour
         state.progress = Array.Empty<int>();
         Ensure();
         var reward = chapter.reward;
+        int oldCoins=garden.state.coins,oldWisdom=garden.state.wisdom,oldDew=garden.state.dew;
         if (reward != null)
         {
             garden.state.wisdom = (int)Math.Min(int.MaxValue, (long)garden.state.wisdom + Math.Max(0, reward.wisdom));
             garden.state.dew = (int)Math.Min(int.MaxValue, (long)garden.state.dew + Math.Max(0, reward.dew));
             if (reward.coins > 0) garden.Reward(garden.halina ? garden.halina.position : garden.transform.position, reward.coins);
         }
+        // Copy the actual credited amounts before RefreshState can add a separate level reward.
+        var receipt = new GardenStoryClaimReceipt(chapter.id,chapter.title,
+            garden.state.coins-oldCoins,garden.state.wisdom-oldWisdom,garden.state.dew-oldDew);
         garden.RefreshState();
         Changed?.Invoke();
+        Claimed?.Invoke(receipt);   // dopiero po zaksięgowaniu, postępie i zapisie
         return true;
     }
 }
