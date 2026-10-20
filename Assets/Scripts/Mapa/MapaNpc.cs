@@ -18,8 +18,8 @@ namespace Ember.Mapa
         public string wzor;
         public Vector2[] trasa = new Vector2[0];
         public Vector2[] postoje = new Vector2[0];
-        // Wysokość postaci w świecie (drzwi domu na zdjęciu mają ~0,2 j.).
-        public float wysokosc = 0.26f;
+        // Wysokość postaci w świecie: dorosły ≈ MapaSkala.WzrostDoroslego (drzwi domów na zdjęciu 0,28–0,40 j.).
+        public float wysokosc = 0.33f;
         public float predkosc = 0.22f;
         // Szkielet chodzi z naturalną kadencją: krótkie nogi chibi nie nadążą za 0,22 j/s bez podskoku,
         // więc postać idzie nie szybciej niż długość cyklu × kadencja / 2 (krok 3 planu szkieletu).
@@ -352,6 +352,9 @@ namespace Ember.Mapa
             t.gameObject.layer = w;
             foreach (Transform c in t) UstawWarstwe(c, w);
         }
+
+        // Wzrost postaci w świecie z granic jej sprite'ów (kontrola skali w MapaScenariusz).
+        public float ZmierzonaWysokosc => Postac ? Granice(Postac).size.y : 0f;
 
         static Bounds Granice(Transform t)
         {

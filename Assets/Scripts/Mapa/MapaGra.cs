@@ -324,8 +324,10 @@ namespace Ember.Mapa
             if (reakcje) reakcje.skala = Skala;
             foreach (var m in FindObjectsByType<GardenButterfly>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
+                // Trasa lotu w skali rabat (jak w ogrodzie), a sam motyl w skali postaci mapy (MapaSkala).
                 m.skala = Skala;
                 m.transform.localScale *= Skala;
+                MapaSkala.DopasujSzerokosc(m.transform, m.parts, MapaSkala.RozpietoscMotyla);
                 foreach (var p in m.parts) if (p) p.sortingOrder = 5000 + p.sortingOrder % 100;
             }
         }

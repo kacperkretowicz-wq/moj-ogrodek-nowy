@@ -63,3 +63,5 @@ Docs/Evidence/P1-Checkpoint-2026-10-20/*.xml -text whitespace=-blank-at-eol
 Docs/Handoff/WIP/*.patch -text whitespace=-blank-at-eol,-blank-at-eof
 # Nakładki punktów szkieletu NPC (analiza 20.10, Tools/AnalizaSzkieletu/overlay.py)
 Docs/Evidence/Szkielet-2026-10-20/*.png -filter binary
+# Dowody skali 21.10.2026: małe JPG poza LFS (agenci w chmurze nie mają dostępu do lfs.github.com).
+Docs/Evidence/Skala-2026-10-21/*.jpg -filter binary

@@ -140,6 +140,7 @@ namespace Ember.Mapa
             for (int i = 0; i < 6; i++) Sprawdz(gra.Rabata(i).ziemia.enabled && gra.Rabata(i).ziemia.sprite, $"rabata {i}: ziemia z assetów gry ({gra.Rabata(i).ziemia.sprite?.name})");
             yield return new WaitForSeconds(1.5f);
             Kadr(cam, "01-start");
+            SprawdzSkaleSwiata();
             ZapiszHierarchieHud(g);
             // -mapaSzybkiUi: krótki przebieg do pracy nad wyglądem (kadry arkuszy i audyt proporcji), bez reszty scenariusza.
             if (System.Array.IndexOf(argumentyKatalogu, "-mapaSzybkiUi") >= 0)
@@ -1590,6 +1591,38 @@ namespace Ember.Mapa
                     "Po sekundzie sadzenie kończy narzędzie i pop, bez pozostawionej grafiki");
             }
             finally { Time.captureFramerate = poprzedniFps; }
+        }
+
+        // Skala świata (MapaSkala): postacie w skali drzwi i płotów zdjęcia, motyle ok. 1/3 wzrostu postaci.
+        // Wcześniej kopie motyla miały skalę rabat ogrodu T02 (~0,26 j., tyle co człowiek), a postacie 0,25–0,28 j.
+        void SprawdzSkaleSwiata()
+        {
+            float najnizsza = float.MaxValue;
+            foreach (var n in FindObjectsByType<MapaNpc>(FindObjectsSortMode.None))
+            {
+                if (!n.Postac) continue;
+                float h = n.ZmierzonaWysokosc;
+                najnizsza = Mathf.Min(najnizsza, h);
+                raport.AppendLine($"Skala: {n.wzor} wysokość {h:F3} j. ({h * MapaSkala.MetrowNaJednostke:F2} m), docelowo {n.wysokosc:F2}");
+                Sprawdz(Mathf.Abs(h - n.wysokosc) <= n.wysokosc * 0.12f && n.wysokosc >= MapaSkala.WzrostDoroslego * 0.85f && n.wysokosc <= MapaSkala.WzrostDoroslego * 1.15f,
+                    $"Skala: {n.wzor} ma wzrost dorosłego w skali drzwi zdjęcia ({h:F3} j., wzorzec {MapaSkala.WzrostDoroslego:F3} ±15%)");
+            }
+            var motyle = new List<(string nazwa, Transform t, SpriteRenderer[] czesci)>();
+            foreach (var m in FindObjectsByType<GardenButterfly>(FindObjectsSortMode.None)) motyle.Add(("motyl ogrodu", m.transform, m.parts));
+            var zycie = FindAnyObjectByType<MapaZycie>();
+            for (int i = 0; zycie && i < zycie.LiczbaMotyli; i++)
+            {
+                var t = zycie.MotylNaPolu(i);
+                if (t) motyle.Add(("motyl nad polem " + i, t, t.GetComponentsInChildren<SpriteRenderer>(true)));
+            }
+            Sprawdz(motyle.Count > 0, "Skala: na mapie są motyle do pomiaru (" + motyle.Count + ")");
+            foreach (var (nazwa, t, czesci) in motyle)
+            {
+                float w = MapaSkala.SzerokoscSpoczynku(t, czesci);
+                raport.AppendLine($"Skala: {nazwa} rozpiętość {w:F3} j. ({w * MapaSkala.MetrowNaJednostke:F2} m)");
+                Sprawdz(Mathf.Abs(w - MapaSkala.RozpietoscMotyla) <= MapaSkala.RozpietoscMotyla * 0.05f && w <= najnizsza * 0.4f,
+                    $"Skala: {nazwa} ma rozpiętość {w:F3} j. (wzorzec {MapaSkala.RozpietoscMotyla:F2} ±5%, najwyżej 0,4 wzrostu najniższej postaci {najnizsza:F3})");
+            }
         }
 
         IEnumerator SprawdzNogiNpc(Camera cam)
