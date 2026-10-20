@@ -39,10 +39,10 @@ Uruchamiaj `PYTHONUTF8=1 python <skrypt>`. Wynik „przed → po” wpisz do rap
 
 Wiele kontroli `*Evidence` potwierdza zgodność portu ze źródłem JS. Po zmianie cen przestaną się zgadzać.
 Zmień je na nowe wartości z komentarzem, skąd pochodzą:
-- `GardenConceptEvidence.cs`: trzecia prośba „rose ×2, reward 53” (=`floor(16×2×1,6+0,5)+2`);
-- `GardenProgressionRuntimeEvidence.cs`: realizacja prośby za 53;
-- `GardenQualityEvidence.cs`: `rose.productPrice == 16`, tolerancja 14, rzadkość `rare`;
-- `GardenWorkshopEvidence.cs`: wartość bukietu z dwóch róż = 53;
+- `GardenConceptEvidence.cs`: trzecia prośba „rose ×2” (`floor(cena×2×1,6+0,5)+2`; od 21.10 = 82, w JS 53);
+- `GardenProgressionRuntimeEvidence.cs`: realizacja ręcznie ustawionej prośby za 53 (nie zależy od cen);
+- `GardenQualityEvidence.cs`: cena róży w katalogu (od 21.10 = 25, w JS 16), tolerancja 14, rzadkość `rare`;
+- `GardenWorkshopEvidence.cs`: wartość bukietu z dwóch róż (od 21.10 = 82, w JS 53); ceny kwiatów bukietów są w `GardenBouquetFlowerCatalog` i muszą być równe `productPrice`;
 - `MapaScenariusz.cs`: salda po sprzedaży i zakupach (np. „saldo 45/45”), cena paczki w dymku („Posadź · 18”);
 - chroniona scena T02 korzysta z tego samego katalogu. Jej SHA256 się nie zmienia, ale zmienia się rozgrywka.
 
