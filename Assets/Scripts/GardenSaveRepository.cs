@@ -30,9 +30,26 @@ public sealed class GardenSaveRepository
         UnityEditor.SessionState.EraseString(ValidationSavePathKey);
 #endif
     }
+    // Editor validation profile (PlayMode tests, MapaScenariusz, *Evidence) or a batch run: deterministic fixtures.
+    public static bool ValidationRun
+    {
+        get
+        {
+#if UNITY_EDITOR
+            if (!string.IsNullOrWhiteSpace(UnityEditor.SessionState.GetString(ValidationSavePathKey, ""))) return true;
+#endif
+            return Application.isBatchMode;
+        }
+    }
+    public const string MigratedPlotSpecies = "daisy";
     readonly string path;
     readonly Predicate<string> knownPlantSpecies;
-    bool recoveredFromBackup;
+    bool recoveredFromBackup,skipRotation;
+    // Files that existed but could not be read. Each is copied once before the first overwrite.
+    readonly List<string> unreadable = new List<string>();
+    public bool FoundUnreadable {get;private set;}
+    public string PreservedCopy {get;private set;}
+    public int MigratedPlots {get;private set;}
     public GardenSaveRepository(string filePath, Predicate<string> knownSpecies = null)
     {
         path = filePath;
@@ -40,6 +57,7 @@ public sealed class GardenSaveRepository
     }
     public UnityGardenSave Load()
     {
+        unreadable.Clear();FoundUnreadable=false;MigratedPlots=0;
         foreach(string candidate in new[]{path,path+".bak"}){
             if(!File.Exists(candidate))continue;
             try{string json=File.ReadAllText(candidate);var version=JsonUtility.FromJson<VersionProbe>(json);var data=JsonUtility.FromJson<UnityGardenSave>(json);
@@ -51,18 +69,48 @@ public sealed class GardenSaveRepository
                 // legacy domain before strict validation; future saves are never migrated.
                 if(data!=null&&data.schema<4)GardenCropInventory.Ensure(data);
                 if(data!=null&&data.schema<5)GardenProgressionRules.Ensure(data);
-                Validate(data);recoveredFromBackup=candidate!=path;return data;}
-            catch(Exception e) when(e is ArgumentException||e is IOException||e is FormatException){Debug.LogWarning("Nie można odczytać zapisu Unity: "+e.Message);}
+                int migrated=MigrateUnknownPlants(data);Validate(data);recoveredFromBackup=candidate!=path;MigratedPlots=migrated;return data;}
+            // Future schema stays an explicit rejection; any other failure leaves this file for the preserved copy.
+            catch(Exception e) when(!(e is NotSupportedException)){unreadable.Add(candidate);FoundUnreadable=true;Debug.LogWarning("Nie można odczytać zapisu Unity: "+e.Message);}
         }
         return null;
+    }
+    /// <summary>A caller that cannot use the existing files (e.g. a newer schema) keeps copies of both before writing.</summary>
+    public void MarkUnreadable()
+    {
+        foreach(string candidate in new[]{path,path+".bak"})if(File.Exists(candidate)&&!unreadable.Contains(candidate))unreadable.Add(candidate);
+        FoundUnreadable|=unreadable.Count>0;
     }
     public void Write(UnityGardenSave state)
     {
         if(state==null)throw new ArgumentNullException(nameof(state));
+        if(!PreserveUnreadable())return;
         GardenCultivationClock.Ensure(state,DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
         string temporary=path+".tmp";
         File.WriteAllText(temporary,JsonUtility.ToJson(state,true));
-        if(File.Exists(path))File.Replace(temporary,path,recoveredFromBackup?null:path+".bak");else File.Move(temporary,path);recoveredFromBackup=false;
+        // An unreadable primary is never rotated into .bak; its copy is already preserved.
+        bool rotate=!recoveredFromBackup&&!skipRotation;
+        if(File.Exists(path))File.Replace(temporary,path,rotate?path+".bak":null);else File.Move(temporary,path);recoveredFromBackup=false;skipRotation=false;
+    }
+    // Copies each unreadable file once to "<path>.nieczytelny-<unixMs>" (".bak" suffix for the backup).
+    // A failed copy skips the write, so the unreadable file is never overwritten without its copy.
+    bool PreserveUnreadable()
+    {
+        if(unreadable.Count==0)return true;
+        string copy=path+".nieczytelny-"+DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        try{foreach(string file in unreadable.ToArray()){if(File.Exists(file)){File.Copy(file,file==path?copy:copy+".bak");PreservedCopy=copy;}if(file==path)skipRotation=true;unreadable.Remove(file);}}
+        catch(Exception e) when(e is IOException||e is UnauthorizedAccessException){Debug.LogWarning("Nie można zachować kopii nieczytelnego zapisu: "+e.Message);return false;}
+        return true;
+    }
+    // An unknown species on a bed becomes an empty daisy bed instead of rejecting the whole save.
+    // Unknown stock stays owned (Validate); unknown unlocked or harvested ids are inert and never rejected.
+    int MigrateUnknownPlants(UnityGardenSave data)
+    {
+        if(knownPlantSpecies==null||data?.plants==null||!knownPlantSpecies(MigratedPlotSpecies))return 0;
+        int migrated=0;
+        for(int i=0;i<data.plants.Length;i++){var plant=data.plants[i];if(plant==null||string.IsNullOrWhiteSpace(plant.species)||knownPlantSpecies(plant.species))continue;
+            data.plants[i]=new GardenPlantState{species=MigratedPlotSpecies,planted=false,growth=0,moisture=(float)GardenCultivationRules.DefaultPlantMoisture};migrated++;}
+        return migrated;
     }
     void Validate(UnityGardenSave data)
     {
@@ -72,6 +120,8 @@ public sealed class GardenSaveRepository
         // fall back to an older backup and later overwrite a newer-format profile.
         if (data.schema > GardenCultivationClock.SaveSchema) throw new NotSupportedException("Save was created by a newer Unity prototype.");
         if(data.wisdom<0||data.carePoints<0||data.harvests<0)throw new FormatException("Invalid wisdom or harvest counters.");
+        if(!GardenCultivationClock.ValidTimestamp(data.lastGuestAtMs))throw new FormatException("Invalid guest reward timestamp.");
+        if(data.neighborOrders!=null&&!GardenCultivationClock.ValidTimestamp(data.neighborOrders.nextSwapAtMs))throw new FormatException("Invalid neighbor order swap deadline.");
         if(data.schema>=5)
         {
             if(data.progression==null||!data.progression.initialized||data.progression.celebrated<1||data.progression.celebrated>100||data.progression.harvestedSpecies==null)

@@ -32,6 +32,37 @@ public sealed class GardenStory : MonoBehaviour
 
     bool Ready => garden != null && garden.state != null && book != null && book.chapters != null;
 
+    // Kinds this version can count: Record callers (NativeGarden, GardenExpansion, GardenNeighborOrders,
+    // GardenBouquets) and state mapped in TaskProgress. A chapter with any other task waits for its system.
+    static readonly string[] RecordedKinds = { "plant", "water", "harvest", "sell", "serve", "observe", "order", "bouquet", "gift", "drain", "plots" };
+    static readonly string[] StateKinds = { "plots", "dew", "wisdom", "species" };
+    public const string ComingSoonHint = "Kronika: ciąg dalszy wkrótce";
+    public static bool Supported(GardenStoryTask task) => task != null && Array.IndexOf(task.stateCheck ? StateKinds : RecordedKinds, task.kind) >= 0;
+
+    /// <summary>An unfinished task of the current chapter cannot be counted yet; it is shown as "coming soon".</summary>
+    public bool Waiting
+    {
+        get
+        {
+            var chapter = Current;
+            if (chapter?.tasks == null) return false;
+            for (int i = 0; i < chapter.tasks.Length; i++) if (!Supported(chapter.tasks[i]) && (chapter.tasks[i] == null || TaskProgress(i) < chapter.tasks[i].count)) return true;
+            return false;
+        }
+    }
+
+    public string ProgressHint
+    {
+        get
+        {
+            var chapter = Current;
+            if (chapter?.tasks == null) return string.Empty;
+            if (Waiting) return ComingSoonHint;
+            for (int i = 0; i < chapter.tasks.Length; i++) if (TaskProgress(i) < chapter.tasks[i].count) return "Kronika: " + TaskText(i) + " · " + TaskProgress(i) + "/" + chapter.tasks[i].count;
+            return "Kronika: odbierz nagrodę";
+        }
+    }
+
     public void Ensure()
     {
         if (!Ready) return;

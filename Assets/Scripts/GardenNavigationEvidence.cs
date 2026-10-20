@@ -20,7 +20,7 @@ public class GardenNavigationEvidence : MonoBehaviour
             Vector3 previous=home;
             foreach(var point in path){Check(navigation.IsClear(previous,point),"bed "+index+": segment avoids inflated bed footprints");previous=point;}
             Check(navigation.IsWalkable(target),"bed "+index+": work station has foot clearance");
-            garden.SelectBed(index);int water=garden.state.water;float moisture=garden.state.plants[index].moisture;
+            garden.state.plants[index].growth=.5f;garden.SelectBed(index);int water=garden.state.water;float moisture=garden.state.plants[index].moisture;
             garden.WaterSelected();bool observedWater=false,captured=false;float deadline=Time.time+30;
             while(garden.IsWorking&&Time.time<deadline){
                 Check(navigation.IsWalkable(garden.halina.position),"bed "+index+": moving feet stay outside bed footprints");
@@ -31,7 +31,7 @@ public class GardenNavigationEvidence : MonoBehaviour
             }
             Check(!garden.IsWorking,"bed "+index+": work cycle completes");
             Check(observedWater,"bed "+index+": Water animator state observed");
-            Check(garden.state.water==water-1,"bed "+index+": one water consumed");
+            Check(garden.state.water==water,"bed "+index+": source watering remains free");
             Check(Mathf.Abs(garden.state.plants[index].moisture-moisture-30)<.3f,"bed "+index+": original moisture reward");
             Check(Vector3.Distance(home,garden.halina.position)<.01f,"bed "+index+": returns home");
         }

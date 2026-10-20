@@ -97,14 +97,15 @@ public static class GardenClockEvidence
                 "Returning from vacation settles only new time and never replays the skipped hour.");
 
             var backwards = Fixture(); GardenCultivationClock.Ensure(backwards, Start); var backwardPlants = Copy(backwards);
-            var rollback = GardenCultivationClock.Advance(backwards, Rule, Start - 7 * 86400000.0, DayHour);
+            var rollback = GardenCultivationClock.Advance(backwards, Rule, Start - 600000, DayHour);
             Check(rollback.steps == 0 && !rollback.clockRepaired && SamePlants(backwards, backwardPlants) && backwards.clock.lastSimAtMs == Start,
-                "A clock rollback of exactly seven days waits with no negative growth or replay.");
-            var future = Fixture(); GardenCultivationClock.Ensure(future, Start + 10 * 86400000.0); future.wellReadyAtMs = future.clock.lastSimAtMs + 60000;
+                "A clock rollback of exactly ten minutes waits with no negative growth or replay.");
+            var future = Fixture(); GardenCultivationClock.Ensure(future, Start + 600001); future.wellReadyAtMs = future.clock.lastSimAtMs + 60000;
+            future.lastGuestAtMs = future.clock.lastSimAtMs - 60000;
             GardenCultivationClock.Observe(future, future.clock.lastSimAtMs, future.clock.lastSimAtMs + 10000, rain);
             var repair = GardenCultivationClock.Advance(future, Rule, Start, DayHour);
-            Check(repair.clockRepaired && repair.steps == 0 && future.clock.lastSimAtMs == Start && future.wellReadyAtMs == Start + 60000 && future.weatherHistory.intervals.Length == 0,
-                "A rollback over seven days repairs the anchor and well deadline without retaining erroneous future weather.");
+            Check(repair.clockRepaired && repair.steps == 0 && future.clock.lastSimAtMs == Start && future.wellReadyAtMs == Start + 60000 && future.lastGuestAtMs == Start - 60000 && future.weatherHistory.intervals.Length == 0,
+                "A rollback over ten minutes repairs the anchor, well and rabbit cooldown without retaining erroneous future weather.");
 
             var readiness = Fixture(); GardenCultivationClock.Ensure(readiness, Start);
             readiness.plants[0].growth = .99999f; readiness.plants[1].planted = false; float emptyMoisture = readiness.plants[1].moisture;
@@ -123,7 +124,10 @@ public static class GardenClockEvidence
             var recovered = repository.Load();
             Check(recovered != null && recovered.clock.lastSimAtMs == offline.clock.lastSimAtMs && SamePlants(recovered, offline),
                 "An invalid clock recovers the valid atomic backup without losing crops.");
-            repository.Write(offline); damaged = Copy(offline);
+            repository.Write(offline);
+            Check(repository.PreservedCopy != null && Directory.GetFiles(directory, "fixture.json.nieczytelny-*").Length == 1 && File.Exists(repository.PreservedCopy),
+                "The rejected primary is copied once before the recovered backup overwrites it.");
+            damaged = Copy(offline);
             damaged.weatherHistory.intervals[1].fromMs = damaged.weatherHistory.intervals[0].fromMs;
             repository.Write(damaged); recovered = repository.Load();
             Check(recovered != null && JsonUtility.ToJson(recovered.weatherHistory) == JsonUtility.ToJson(offline.weatherHistory),
@@ -155,7 +159,8 @@ public static class GardenClockEvidence
             else UnityEditor.SessionState.SetString(GardenSaveRepository.ValidationSavePathKey, previousValidationPath);
 #endif
             if (path != null) foreach (string suffix in new[] { "", ".bak", ".tmp" }) if (File.Exists(path + suffix)) File.Delete(path + suffix);
-            if (directory != null && Directory.Exists(directory)) Directory.Delete(directory, false);
+            // The isolated fixture folder also holds preserved copies of rejected files.
+            if (directory != null && Directory.Exists(directory)) { foreach (string file in Directory.GetFiles(directory, "fixture.json.nieczytelny-*")) File.Delete(file); Directory.Delete(directory, false); }
         }
         return JsonUtility.ToJson(new Result { passed = errors.Count == 0, checks = checks, evidence = evidence.ToArray(), errors = errors.ToArray() }, true);
     }

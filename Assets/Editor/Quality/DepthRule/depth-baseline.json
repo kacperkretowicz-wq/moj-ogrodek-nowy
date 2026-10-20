@@ -1,10 +1,10 @@
 {
     "schema": 1,
-    "generatedUtc": "2026-10-16T04:50:46.0451460Z",
+    "generatedUtc": "2026-10-20T09:11:02.406585+00:00",
     "projectRoot": "/workspace/wt-tools-depth",
     "baselinePath": "/workspace/wt-tools-depth/Assets/Editor/Quality/DepthRule/depth-baseline.json",
     "summary": {
-        "codeCount": 66,
+        "codeCount": 68,
         "yamlCount": 319,
         "newViolationCount": 0
     },
@@ -472,6 +472,26 @@
         {
             "path": "Assets/Scripts/Mapa/MapaMiejsce.cs",
             "line": 112,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "tabliczka.sortingOrder + 1",
+            "normalizedExpression": "sortingOrder=tabliczka.sortingOrder+1",
+            "classification": "Względne",
+            "key": "code|Assets/Scripts/Mapa/MapaMiejsce.cs|sortingOrder=tabliczka.sortingOrder+1"
+        },
+        {
+            "path": "Assets/Scripts/Mapa/MapaMiejsce.cs",
+            "line": 172,
+            "property": "sortingLayerID",
+            "assignmentOperator": "=",
+            "expression": "tabliczka.sortingLayerID",
+            "normalizedExpression": "sortingLayerID=tabliczka.sortingLayerID",
+            "classification": "Inne",
+            "key": "code|Assets/Scripts/Mapa/MapaMiejsce.cs|sortingLayerID=tabliczka.sortingLayerID"
+        },
+        {
+            "path": "Assets/Scripts/Mapa/MapaMiejsce.cs",
+            "line": 173,
             "property": "sortingOrder",
             "assignmentOperator": "=",
             "expression": "tabliczka.sortingOrder + 1",

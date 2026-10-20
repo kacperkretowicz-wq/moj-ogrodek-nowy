@@ -92,11 +92,35 @@ namespace Ember.Mapa
             kepy = grupy.ToArray();
         }
 
+        // Nakładające się obszary wybierają najbliższy środek postaci, potem przód.
+        // Kolejność obiektów w hierarchii nie rozstrzyga, czy dotyk otworzy Halinę czy Basię.
+        public MapaNpc TrafionaPostac(Vector2 p)
+        {
+            if (!isActiveAndEnabled) return null;
+            npc ??= GetComponentsInChildren<MapaNpc>(true);
+            MapaNpc najlepsza = null;
+            float dystans = float.PositiveInfinity;
+            foreach (var n in npc)
+            {
+                if (!n || !n.Zawiera(p)) continue;
+                float d = n.OdlegloscDotyku(p);
+                bool remis = najlepsza && Mathf.Abs(d - dystans) <= 0.000001f;
+                if (!najlepsza || d < dystans - 0.000001f || remis &&
+                    (n.KolejnoscDotyku > najlepsza.KolejnoscDotyku || n.KolejnoscDotyku == najlepsza.KolejnoscDotyku &&
+                        (string.CompareOrdinal(n.wzor, najlepsza.wzor) < 0 || n.wzor == najlepsza.wzor && n.transform.GetSiblingIndex() < najlepsza.transform.GetSiblingIndex())))
+                {
+                    najlepsza = n;
+                    dystans = d;
+                }
+            }
+            return najlepsza;
+        }
+
         // Hit query has no animation, reward or dialogue side effects.
         public bool CzyTrafia(Vector2 p)
         {
             if (!isActiveAndEnabled) return false;
-            if (npc != null) foreach (var n in npc) if (n && n.Zawiera(p)) return true;
+            if (TrafionaPostac(p)) return true;
             if (zycie && zycie.Krolik && zycie.Krolik.gameObject.activeSelf &&
                 (p - (Vector2)zycie.Krolik.position - Vector2.up * 0.08f).sqrMagnitude <= 0.0256f) return true;
             return Trafiony(p) || TrafionaKonstrukcja(p) || NaWodzie(p);
@@ -110,10 +134,9 @@ namespace Ember.Mapa
             zycie ??= GetComponent<MapaZycie>();
             if (zycie && zycie.KrolikTrafiony(p)) { MapaGra.Instancja?.Dzwieki?.Touch(); return true; }
             // Postacie: przywitanie (animacja Greet) i rozmowa z istniejącego HUD ogrodu.
-            npc ??= GetComponentsInChildren<MapaNpc>(true);
-            foreach (var n in npc)
+            var n = TrafionaPostac(p);
+            if (n)
             {
-                if (!n.Zawiera(p)) continue;
                 n.Przywitaj(p);
                 var g = MapaGra.Instancja;
                 g?.Dzwieki?.Touch();

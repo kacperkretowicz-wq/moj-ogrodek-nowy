@@ -1,5 +1,62 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 20.10.2026 — Codex: regresja mijania NPC wykryta w CI
+
+- PR #4 opublikowany za zgodą właściciela. CI `39399886456` na `a97ca18`: EditMode 225 PASS / 0 FAIL / 83 SKIP, PlayMode 1 PASS / 1 FAIL. Lokalny wcześniejszy PASS nie potwierdził stabilności mijania postaci.
+- Telemetria ujawniła Halinę i Basię zatrzymane przy granicy minimalnego odstępu. Prostopadłe odsunięcia obu tras nie dawały wolnego kierunku dalszego ruchu.
+- Identyczny nowy fixture na `7ab6858`: 6 FAIL / 2 PASS; po poprawce `eaacda5`: 8/8 PASS w Unity. Obejmuje dokładny stan z CI, obie kolejności aktualizacji, 30/60 FPS, pełne patrole 300 s i spotkanie na prostej.
+- Poprawka 19 linii wybiera odsunięcie od najbliższego sąsiada. Limity odległości, szybkość odsuwania, trasy i postoje zachowane. Pełne EditMode na `eaacda5`: 233 PASS / 0 FAIL / 83 SKIP; PlayMode: 2/2 PASS i 284/284 kontrole scenariusza. Budżety PC PASS: ogród max 73 draw / 10,913 ms, mapa max 136 draw / 9,449 ms. Dowody: `Docs/Evidence/P0-NPC-2026-10-20/`. Nowe CI nadal wymaga oddzielnego wyniku.
+- Nowe wymaganie właściciela: szkielet i naturalny ruch postaci. To kolejny zakres P1; same liczniki nóg nie są odbiorem naturalności. T17 nadal oczekuje na fizyczny telefon.
+
+## 20.10.2026 — Codex: P0 grupy 2–4, recenzje i lokalny odbiór PASS
+
+- Końcowy sprawdzony kod: `2e45b6d`. Rzeczywiste Unity 6000.6.5f1, ukryty batchmode z GPU, osobny worktree i izolowany profil.
+- EditMode: 308 przypadków = 225 PASS, 0 FAIL, 83 SKIP (81 wycofanych r16 i 2 smoke innego runnera). PlayMode: oba testy PASS, pełny scenariusz mapy PASS w 71,32 s. Chroniona scena T02 zachowała SHA256 `a8d5597e5ae990a94c66ad2f3083ee182b2f64e3306d1950dd9f9950af8dfc50`.
+- Budżet PC: ogród max 73 draw / 6,339 ms, mapa 132 draw / 10,040 ms; wszystkie cztery bramki PASS. Telefon nie był dostępny, więc nie jest to odbiór Androida/T17.
+- Trzy niezależne recenzje, poprawiona pusta lista odblokowań, stara podpowiedź w teście i oczekiwanie na istniejący strażnik straganu. Dotyk NPC wybiera najbliższą postać zamiast pierwszej w hierarchii; 5 testów overlap PASS. Nie zmieniano niepotwierdzonego mechanizmu unikania.
+- Cyfra 7 i odznaka sprawdzone rzeczywistymi kadrami. Dwa wpisy sortowania podpisu dopisane do baseline po audycie i oględzinach, bez wyłączenia guarda. Dowody: `Docs/Evidence/P0-2026-10-20/`; szczegóły modelu i recenzji w `Docs/Evidence/Zestaw-2026-10-19/audyt-logiki/P0_2026-10-20.md`.
+- Użytkownik wyraził zgodę na publikację PR po testach. Scalenie nadal wymaga zielonego aktualnego CI i zgody właściciela. Następny etap lokalny: P1 animacje i dźwięk, potem P2; T17 pozostaje oczekujący.
+
+## 20.10.2026 — Codex: P0 grupa 4, start, własne nasiona i termin wymiany Haliny
+
+- Nowy profil mapy startuje z szybkimi gatunkami i jedną stokrotką-prezentem. Róża i lawenda zostają dostępne, opisane na straganie jako dobre na noc. Stare profile i chroniona scena T02 bez zmian. Uwzględniono pustą listę odblokowań serializowaną w scenie.
+- „Posadź” i wszystkie podglądy używają tej samej reguły: nasiona gatunku rabaty, inny dozwolony zapas, następnie zakup. Brak pobrania monet przy użyciu zapasu lub odrzuconej akcji.
+- Halina: jedna darmowa wymiana co 30 minut; addytywny termin w zapisie, odliczanie i wyłączony przycisk. Spełnienie prośby nie usuwa limitu; naprawa cofniętego zegara zachowuje pozostały czas.
+- Kompilacja 0 błędów / 82 wcześniejsze ostrzeżenia, czyste NUnit 21/21 PASS poza silnikiem, kontrole modelu PASS. Raport przed/po i ograniczenia: `Docs/Evidence/Zestaw-2026-10-19/audyt-logiki/P0_2026-10-20.md`.
+- Rzeczywisty baseline Unity: EditMode 187 PASS / 0 FAIL / 83 SKIP; PlayMode T01 PASS, mapa z trzema wcześniejszymi błędami NPC. Budżet baseline w limicie (ogród 73, mapa 130 draw calls). Kontrola grup P0 w silniku i naprawa NPC w toku; brak deklaracji końcowego odbioru. Telefon T17 nadal niedostępny.
+
+## 20.10.2026 — Codex: P0 grupa 3, działające zakupy, prezenty i stopień 7
+
+- Miejsca bez funkcji pokazują „Wkrótce”; także bezpośrednie wywołanie zakupu nie pobiera monet. Pary rabat w tych miejscach nadal działają, również para-16 przy przyszłej szklarni w m15. Starsze `mapUnlocks` pozostają w zapisie.
+- Rabaty 11–12 są dostępne od stopnia 7, po poprzedniej parze. Zmieniono oba skalary mapy, `Tools/Mapa/obiekty.json`, katalog r8 i jego tekst tabliczki. Istniejący pusty wariant tabliczki dostaje cyfrę 7 z czcionki gry; nie zmienia geometrii sprite'a. Numer i odznaka po zakupie wymagają oględzin kadru Unity.
+- Nowe prezenty za awans są zastępowane gatunkiem odblokowanym i rzeczywiście sadzalnym w bieżącym katalogu. Sprawdzany jest łączny przyrost nasion przy awansie o kilka stopni; przepełniona nagroda czeka na wolne miejsce. Zachowany podpis `Advance(save)` oraz stare zasoby gracza.
+- Nowe `MapaPostepTests`, poprawione oczekiwania scenariusza, Evidence i portu ekonomii. Scenariusz kupuje działającą parę zamiast pustego miejsca. Szczegóły i model przed/po: `Docs/Evidence/Zestaw-2026-10-19/audyt-logiki/P0_2026-10-20.md`.
+- Kompilacja całego runtime i testów: 0 błędów, 82 wcześniejsze ostrzeżenia; czyste przypadki NUnit dotyczące prezentów i źródeł generatora PASS poza Unity. `git diff --check` PASS. Testy komponentów, PlayMode i wygląd czekają na końcowy przebieg Unity; nie deklarujemy odbioru tabliczki na podstawie kompilacji.
+
+## 20.10.2026 — Codex: P0 grupa 2, czas, podlewanie, królik i wizyty na straganie
+
+- Cofnięcie zegara o ponad 10 minut naprawia kotwicę bez przyznawania wzrostu; terminy studni i królika są przesuwane razem z zegarem. Starszy zapis nagrody z siatki UTC migruje bez możliwości dwóch nagród na granicy okna, także przy jednoczesnym cofnięciu zegara o 1 lub 3 godziny.
+- Królik wraca po pełnych 2 godzinach od odbioru; nagroda i zapis należą do `NativeGarden`. Dłuższy deszcz pozwala wrócić królikowi bez ponownego przełączania pogody.
+- Dojrzałej rośliny nie można podlewać ani odsączać. Polecenie, coroutine, HUD, karta rabatki i dymek prowadzą do zbioru; zablokowana pielęgnacja nie nalicza punktów ani zadania `water`.
+- Kilka sprzedaży w jednym otwartym panelu daje jednego obsłużonego klienta; wszystkie transakcje płacą pełną kwotę. Samo otwarcie lub przełączanie zakładek nie nalicza klienta. Nowa sprzedaż po zamknięciu i otwarciu panelu rozpoczyna nową wizytę.
+- Rozszerzone testy `CzasIPodlewanieTests`, `MapaStraganTests`, rzeczywisty `MapaScenariusz`, historyczne Evidence i port ekonomii. Sceny bez zmian.
+- Nowe sprawdzenia: pełna kompilacja C# 0 błędów / 82 wcześniejsze ostrzeżenia; 11/11 czystych metod NUnit wykonanych na .NET z prawdziwymi bibliotekami Unity (bez uruchamiania silnika); kontrole portu Python i `git diff --check` PASS. UI, JSON i coroutine czekają na końcowy przebieg Unity po wszystkich grupach P0. Dowody lokalne: `work/p0-group2-compile.log`, `work/pure-tests/results-group2-final.json`.
+
+## 20.10.2026 — Codex: przejęcie dzisiejszego PR #3 i naprawa kompilacji offline
+
+- Aktualna baza: `ffb82c4` z `claude/project-thread-572om5`; kontynuacja w osobnym worktree `codex/continue-2026-10-20`. Stara kopia na pulpicie i jej zmiany zachowane. Kontekst: `Docs/Handoff/KONTEKST_CODEX_2026-10-20.md`.
+- W `Tools/KompilacjaOffline` brakowało śledzonego `Testy.csproj`; `kompiluj.sh` filtrował komunikaty i mógł zgłosić sukces po błędzie samego procesu. Projekt został dołączony, a kod wyjścia procesu jest sprawdzany. Wariant Windows `kompiluj.ps1` korzysta z prawdziwych bibliotek z zainstalowanej Unity 6000.6.5f1.
+- Nowa walidacja kompilacji baseline `ffb82c4`: 0 błędów, 82 ostrzeżenia. Negatywne przypadki brakującego projektu/referencji zwracają błąd i nie wypisują „KOMPILACJA OK”. To kontrola typów C#, nie wykonanie testów ani potwierdzenie obrazu gry. Starszy wariant referencji chmurowych ma opisane w README ograniczenia API.
+- Uruchomiony osobny baseline Unity batchmode z GPU; wynik zostanie dopisany po zakończeniu. Użytkownik potwierdził brak dostępnego telefonu: T17 na fizycznym Androidzie oczekuje.
+
+## 20.10.2026 — plan dopracowania, PR #2 scalony, P0 grupa 1 (Kronika, zapis, seed), kompilacja offline (gałąź `claude/project-thread-572om5`)
+
+- Przegląd i plan braków (P0 logika, P1 animacje i dźwięk, P2 treść): `Docs/Handoff/PLAN_DOPRACOWANIA_2026-10-20.md`.
+- PR #2 scalony do `main` 20.10 (squash `b2e6072`) na prośbę właściciela, bez czekania na CI. Pierwszy przebieg PlayMode na CI: `MapaGraTests` PASS, `T01SceneIntegrityTests` FAIL przez wyciek sceny ogrodu z 14 rabatami — naprawione w `MapaGraTests.TearDown`.
+- P0 grupa 1: Kronika bez niewykonalnych zadań (łatka „ciąg dalszy wkrótce” + rozdziały 3–14 przepisane na liczone rodzaje), bezpieczny zapis (kopia `.nieczytelny-*`, migracja nieznanego gatunku do pustej rabatki stokrotek), losowy seed nowego profilu (walidacja przy 31051987). Testy EditMode `KronikaIZapisTests`, kontrole w `MapaScenariusz`, symulacja `audyt-logiki/kronika.py`.
+- Nowe narzędzie `Tools/KompilacjaOffline/` — sprawdzanie kompilacji C# (runtime + testy) bez Unity: KOMPILACJA OK.
+- Nie uruchomione: Unity (EditMode/PlayMode) — czeka na CI w biurze. Pozostałe grupy P0 (2–4), recenzje i dalsze etapy: `Docs/Handoff/PRZEKAZANIE_2026-10-20.md`.
+
 ## 19.10.2026 (wieczór) — polecany zestaw w grze, cieplejsze kolory, audyt assetów i logiki (gałąź `claude/project-thread-2o3ezr`)
 
 - Decyzja właściciela: polecany zestaw A1 + B1 + C + D1 i D2, czcionki „Polecana”, odrobinę przytulniej i cieplej (kolory jak sprzedawca na straganie). W grze (HUD T02 przerabiany w `MapaWyglad`, scena T02 bez zmian):
