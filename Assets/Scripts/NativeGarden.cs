@@ -85,10 +85,13 @@ public class NativeGarden : MonoBehaviour
     double observedAtMs;
     bool cultivationSuspended;
     GardenStallVisit stallVisit;
+    GardenHarvestPresentation harvestPresentation;
+    public GardenHarvestPresentation HarvestPresentation=>harvestPresentation;
+    public int ActiveHarvestFlights=>harvestPresentation?harvestPresentation.ActiveCount:0;
 
     void Awake()
     {
-        Application.targetFrameRate=60;halinaHome=halina.position;halinaScale=halina.localScale;navigation=GetComponent<GardenNavigation>();selection=GetComponent<GardenSelection>();counterPulse=coinsLabel.GetComponent<GardenCounterPulse>();waterImpact=GetComponent<GardenWaterImpact>();chronicle=sheet.GetComponent<GardenChronicle>();seedShop=sheet.GetComponent<GardenSeedShop>();
+        GardenPresentationSettings.ApplyFrameRate();halinaHome=halina.position;halinaScale=halina.localScale;navigation=GetComponent<GardenNavigation>();selection=GetComponent<GardenSelection>();counterPulse=coinsLabel.GetComponent<GardenCounterPulse>();waterImpact=GetComponent<GardenWaterImpact>();chronicle=sheet.GetComponent<GardenChronicle>();seedShop=sheet.GetComponent<GardenSeedShop>();
         expansion=GetComponent<GardenExpansion>();bouquetService=GetComponent<GardenBouquets>();cameraGesture=gardenCamera.GetComponent<GardenCameraGesture>();
         savePath=GardenSaveRepository.ResolvePath(Path.Combine(Application.persistentDataPath,"moj-ogrodek-unity-prototype-v1.json"));saveRepository=new GardenSaveRepository(savePath,id=>speciesCatalog&&speciesCatalog.Find(id)!=null);
         // An unusable save (even a newer schema) never stops the garden; its files are copied before the first write.
@@ -106,6 +109,7 @@ public class NativeGarden : MonoBehaviour
         if(!ReconcilePlotObjects(state.plants.Length))throw new InvalidOperationException("Cannot restore the saved garden layout.");
         EnsureStock();BindSavedSpecies();cameraGesture?.FitGarden(beds.Length);
         displayedCoins=state.coins;
+        harvestPresentation=GetComponent<GardenHarvestPresentation>();if(!harvestPresentation)harvestPresentation=gameObject.AddComponent<GardenHarvestPresentation>();harvestPresentation.Configure(this);
         CheckProgression(false);
         RefreshWeatherSprites();
         story=GetComponent<GardenStory>();neighborOrders=GetComponent<GardenNeighborOrders>();story?.Ensure();neighborOrders?.Ensure();
@@ -291,30 +295,7 @@ public class NativeGarden : MonoBehaviour
         state.harvests++;GardenProgressionRules.RecordHarvest(state,p.species);AddCarePoints(GardenProgressionRules.HarvestPoints(rule.rarity));CompletedActions++;story?.Record("harvest",1);UpdateBed(SelectedBed);
         int unit=(int)GardenCultivationRules.ItemUnitPrice(rule.productPrice,crop.quality);
         Status("Zebrano: "+rule.name+" ×"+crop.count+" · "+GardenCropInventory.QualityName(crop.quality)+" plon · "+unit+" monet/szt.");
-        StartCoroutine(HarvestFlight(SelectedBed,crop.count));UpdateHud();Save();Harvested?.Invoke(SelectedBed,crop.count);
-    }
-    IEnumerator HarvestFlight(int index,int amount)
-    {
-        // Separate reward sprites remain visible after the crop has been harvested.
-        var sprite=beds[index].phases[3];
-        for(int i=0;i<Mathf.Min(amount,5);i++){
-            StartCoroutine(HarvestItem(sprite,beds[index].root.position+Vector3.up*.6f,i));
-            yield return new WaitForSeconds(.085f);
-        }
-    }
-    IEnumerator HarvestItem(Sprite sprite,Vector3 source,int index)
-    {
-        var o=new GameObject("Plon do koszyka",typeof(RectTransform),typeof(Image));
-        o.transform.SetParent(hud.transform,false);var rect=(RectTransform)o.transform;
-        var image=o.GetComponent<Image>();image.sprite=sprite;image.preserveAspect=true;image.raycastTarget=false;
-        rect.sizeDelta=new Vector2(64,76);
-        RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)hud.transform,gardenCamera.WorldToScreenPoint(source),hud.worldCamera,out var start);
-        Vector2 end=((RectTransform)hud.transform).InverseTransformPoint(journal?journal.basketButton.transform.position:tabs[0].transform.position);
-        var spread=new Vector2((index-1)*32,64+index*8);
-        for(float t=0;t<.28f;t+=Time.deltaTime){float k=Mathf.Clamp01(t/.28f);rect.anchoredPosition=start+spread*Mathf.Sin(k*Mathf.PI*.5f);rect.localScale=Vector3.one*Mathf.Lerp(.35f,1,k);yield return null;}
-        var lifted=start+spread;var control=(lifted+end)*.5f+Vector2.right*70;
-        for(float t=0;t<.65f;t+=Time.deltaTime){float k=Mathf.Clamp01(t/.65f);float e=k*k;rect.anchoredPosition=(1-e)*(1-e)*lifted+2*(1-e)*e*control+e*e*end;rect.localScale=Vector3.one*Mathf.Lerp(1,.3f,e);rect.localRotation=Quaternion.Euler(0,0,Mathf.Sin(k*Mathf.PI)*12);yield return null;}
-        Destroy(o);
+        UpdateHud();Save();Harvested?.Invoke(SelectedBed,crop.count);
     }
     public long InventoryValue(string species=null)
     {

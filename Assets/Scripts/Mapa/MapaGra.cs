@@ -238,6 +238,9 @@ namespace Ember.Mapa
             // Wygląd HUD i paneli w stylu R04/R01 (sprite'y zestawu UI; scena T02 bez zmian).
             Wyglad = gameObject.AddComponent<MapaWyglad>();
             Wyglad.Zastosuj(this, ogrod);
+            var sadzenie = GetComponent<MapaSadzenie>();
+            if (!sadzenie) sadzenie = gameObject.AddComponent<MapaSadzenie>();
+            sadzenie.Podlacz(this);
 
             Gotowa = true;
             Podlaczono?.Invoke();
@@ -906,7 +909,7 @@ namespace Ember.Mapa
                 if (!r || !r.Aktywna || r.indeks >= g.beds.Length || g.state?.plants == null || r.indeks >= g.state.plants.Length) continue;
                 var p = g.state.plants[r.indeks];
                 var rule = g.beds[r.indeks].rule;
-                r.UstawStan(p.planted, p.moisture, rule != null ? rule.moistureMin : 30f);
+                r.UstawStan(p.planted, p.moisture, rule != null ? rule.moistureMin : 30f, g.IsWorking && g.WorkingBed == r.indeks);
                 r.Wybierz(r.indeks == wybrana);
             }
         }

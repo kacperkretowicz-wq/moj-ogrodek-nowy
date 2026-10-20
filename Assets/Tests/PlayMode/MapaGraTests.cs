@@ -17,6 +17,10 @@ public class MapaGraTests
     const string AudioPref = "MojOgrodek.Validation.AudioEnabled", HapticPref = "MojOgrodek.Validation.HapticsEnabled";
     bool byloAudio, bylaHaptyka;
     int stareAudio, staraHaptyka;
+    const string MusicPref = "MojOgrodek.Validation.MusicVolume", AmbientPref = "MojOgrodek.Validation.AmbientVolume", BatteryPref = "MojOgrodek.Validation.BatterySaver";
+    bool bylaMuzyka, byloTlo, bylaBateria;
+    float staraMuzyka, stareTlo;
+    int staraBateria, staryFrameRate;
 
     [SetUp]
     public void SetUp()
@@ -25,6 +29,9 @@ public class MapaGraTests
         poprzedni = UnityEditor.SessionState.GetString(Klucz, "");
         byloAudio = PlayerPrefs.HasKey(AudioPref); bylaHaptyka = PlayerPrefs.HasKey(HapticPref);
         stareAudio = PlayerPrefs.GetInt(AudioPref); staraHaptyka = PlayerPrefs.GetInt(HapticPref);
+        bylaMuzyka = PlayerPrefs.HasKey(MusicPref); byloTlo = PlayerPrefs.HasKey(AmbientPref); bylaBateria = PlayerPrefs.HasKey(BatteryPref);
+        staraMuzyka = PlayerPrefs.GetFloat(MusicPref); stareTlo = PlayerPrefs.GetFloat(AmbientPref); staraBateria = PlayerPrefs.GetInt(BatteryPref); staryFrameRate = Application.targetFrameRate;
+        PlayerPrefs.DeleteKey(MusicPref); PlayerPrefs.DeleteKey(AmbientPref); PlayerPrefs.DeleteKey(BatteryPref);
         katalog = Path.Combine(Path.GetTempPath(), "Ogrodek-Mapa-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(katalog);
         UnityEditor.SessionState.SetString(Klucz, Path.Combine(katalog, "save.json"));
@@ -49,6 +56,10 @@ public class MapaGraTests
         UnityEditor.SessionState.SetString(Klucz, poprzedni ?? "");
         if (byloAudio) PlayerPrefs.SetInt(AudioPref, stareAudio); else PlayerPrefs.DeleteKey(AudioPref);
         if (bylaHaptyka) PlayerPrefs.SetInt(HapticPref, staraHaptyka); else PlayerPrefs.DeleteKey(HapticPref);
+        if (bylaMuzyka) PlayerPrefs.SetFloat(MusicPref, staraMuzyka); else PlayerPrefs.DeleteKey(MusicPref);
+        if (byloTlo) PlayerPrefs.SetFloat(AmbientPref, stareTlo); else PlayerPrefs.DeleteKey(AmbientPref);
+        if (bylaBateria) PlayerPrefs.SetInt(BatteryPref, staraBateria); else PlayerPrefs.DeleteKey(BatteryPref);
+        Application.targetFrameRate = staryFrameRate;
         PlayerPrefs.Save();
 #endif
     }

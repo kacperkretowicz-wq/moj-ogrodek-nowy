@@ -1,5 +1,13 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 20.10.2026 — Codex: roboczy checkpoint P1 A1/A2/A4/A5 i audio
+
+- Dodano trwały wybór 60/30 FPS, osobne suwaki muzyki i tła, trzy pętle CC0 oraz zastąpiono trzy niemal nieme SFX źródłami Kenney CC0 z zachowaniem GUID. Źródła i ustawienia: `Docs/Evidence/P1-Audio-2026-10-20.md`.
+- Sadzenie: jedna ogrzana para łopatka/nasiono na HUD, ukrycie kiełka do kontaktu i jeden pop. Podlewanie znanej suchej rośliny prostuje ją ze sprężyną; pierwszy odczyt, deszcz i odrzucona akcja nie uruchamiają odżycia.
+- Jeden reprezentatywny plon leci do faktycznej ikony Spiżarni; szybka seria sumuje +n bez ponownego naliczania zapasu. Wyłączenie lotu/doku anuluje prezentację i odłącza callback.
+- Rozszerzono kontrolę prawdziwych akcji w PlayMode, przerwań i szybkich serii, celu lotu w czterech proporcjach, aktywnych efektów przy dotychczasowych progach oraz PCM/audio/ustawień. Testy EditMode: 15 audio i 5 sadzenie/odżycie.
+- To checkpoint źródeł do walidacji, **bez wyniku Unity i odbioru wizualnego P1**. Kompilator offline ostatniego przebiegu: 0 błędów / 84 ostrzeżenia. A3, nagrody A6/A7 oraz szkielety/czynności A8 są kolejnymi etapami. T02 zachowuje oryginalny SHA256.
+
 ## 20.10.2026 — Codex: regresja mijania NPC wykryta w CI
 
 - PR #4 opublikowany za zgodą właściciela. CI `39399886456` na `a97ca18`: EditMode 225 PASS / 0 FAIL / 83 SKIP, PlayMode 1 PASS / 1 FAIL. Lokalny wcześniejszy PASS nie potwierdził stabilności mijania postaci.
