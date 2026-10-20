@@ -1,5 +1,20 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 21.10.2026 (noc) — Claude: skala postaci i motyli, import lasu, analiza gatunku na P1, skille projektu
+
+- Gałąź `claude/logika-skala` (od PR #10, zawiera #9 i #10), PR do `codex/p1-2026-10-20`. Nie scalono.
+- **Skala w świecie** (`MapaSkala`, pomiary zdjęcia x4: drzwi 0,28–0,40 j., płot 0,21 j., mediana 4,95 m/j.):
+  postacie ×1,25 (Halina 0,34, Basia 0,31, Zdzisław 0,35; było 0,25–0,28 przy błędnym „drzwi ~0,2 j.”), motyle
+  0,11 j. rozpiętości (były ~0,26 j., w skali rabat T02, tyle co człowiek). Kontrola w PlayMode `SprawdzSkaleSwiata`.
+- **Import:** pasy lasu w 4096 zamiast 2048 (było −27% rozdzielczości). Offline `Tools/Mapa/audyt_skali.py`: mapa 0 uwag.
+- **PR #11 (main)** dubluje B4/B1, które P1 ma od PR #4, i zderzy się z nim. Na P1 przeniesiono tylko
+  `Docs/Analiza/ANALIZA_GATUNKU_2026-10-20.md` (z notą o stanie P1) i krzywą cen. Nowa symulacja
+  `Docs/Analiza/krzywa_cen_symulacja.py`: aktywny gracz ten sam stopień i rabaty, monety +1…+36%; wizyty co 8 h +72%.
+  **Ceny w grze bez zmian**: czeka na decyzję właściciela (zmienia źródłowe ceny JS, nagrody Haliny i bukietów).
+- **Skille projektu** w `.claude/skills/`: `ogrodek-unity-batch`, `ogrodek-skala-assetow`, `ogrodek-ekonomia`, `ogrodek-github`.
+- Lokalnie: EditMode 409/326/0/83, PlayMode 6/6 PASS (powtórka nagród po zmianie motyla PASS), budżety Ogród ≤ 73 z 79, Mapa ≤ 137 z 139. CI offline.
+  Szczegóły: `Docs/Evidence/Skala-2026-10-21/README.md`.
+
 ## 20.10.2026 (noc) — Claude: naturalny chód NPC (krok 3 planu szkieletu)
 
 - Gałąź `claude/szkielet-chod` (od PR #9), PR do `codex/p1-2026-10-20`. Nie scalono.
