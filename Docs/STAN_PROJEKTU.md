@@ -1,5 +1,11 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 20.10.2026 — Codex: A3 przygotowane do walidacji
+
+- Źródła `a6f7a95`: przenikanie faz 0,34 s z wzrostem do 4%, subtelny skłon i blik gotowej rośliny. Jedna rozgrzana siatka na rabatę zastępuje jej źródłowe renderery tylko w czasie efektu; przerwanie przywraca ich stan. Shader korzysta z istniejącego tonu mapy.
+- Przygotowano 5 EditMode: cały katalog faz bez fallbacku, UV i pikselowy render przenikania, sort/flip, blik i przerwania. Scenariusz PlayMode ma pomiar rzeczywistego przejścia i pełnego cyklu gotowości. Bez wyniku Unity A3; sortowanie i budżety 79/139 wymagają odbioru.
+- Kompilacja offline P1 korzysta też z prawdziwych DLL 2D Animation i Collections zaimportowanej kopii. Brak tych referencji jest błędem, bez zastępczego SpriteSkin. CI P0 i lokalne Unity nie są uruchamiane jednocześnie.
+
 ## 20.10.2026 — Codex: roboczy checkpoint P1 A1/A2/A4/A5 i audio
 
 - Dodano trwały wybór 60/30 FPS, osobne suwaki muzyki i tła, trzy pętle CC0 oraz zastąpiono trzy niemal nieme SFX źródłami Kenney CC0 z zachowaniem GUID. Źródła i ustawienia: `Docs/Evidence/P1-Audio-2026-10-20.md`.

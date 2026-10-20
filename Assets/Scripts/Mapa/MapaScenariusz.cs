@@ -281,6 +281,7 @@ namespace Ember.Mapa
             Sprawdz(g.state.plants[0].moisture <= rule.moistureMax, $"Odsączanie po przelaniu: wilgotność {g.state.plants[0].moisture:F0} ≤ {rule.moistureMax}");
 
             // Dojrzała roślina → „Zbierz” (lot plonu i monet przez NativeGarden).
+            int przenikaniaPrzed = r0.LiczbaPrzenikanFaz, odmowyPrzed = r0.LiczbaPominietychPrzenikan;
             g.state.plants[0].growth = 1f; g.state.plants[0].moisture = 8f;
             g.SelectBed(0);
             int podlaniaGotowej = g.state.plants[0].watered, punktyGotowej = g.TotalWisdomPoints, akcjeGotowej = g.CompletedActions;
@@ -298,11 +299,33 @@ namespace Ember.Mapa
             g.state.plants[0].moisture = 50f;
             g.RefreshBedVisual(0);
             yield return new WaitForSeconds(0.1f);
-            Sprawdz(r0.SkalaPopuRosliny(0) > 1.02f, "Zmiana fazy wzrostu daje widoczny pop rosliny");
+            bool ukryteFazy = true;
+            foreach (var obrazFazy in r0.rosliny) if (obrazFazy && !obrazFazy.forceRenderingOff) ukryteFazy = false;
+            Sprawdz(r0.PrzenikanieFazTrwa && r0.PostepPrzenikania > 0f && r0.PostepPrzenikania < 1f
+                && r0.ObrazPrzenikania && r0.ObrazPrzenikania.enabled && ukryteFazy
+                && r0.LiczbaPrzenikanFaz == przenikaniaPrzed + 1 && r0.LiczbaPominietychPrzenikan == odmowyPrzed,
+                "Zmiana fazy używa faktycznego przenikania bez fallbacku: " + r0.PowodPominieciaPrzenikania);
+            Sprawdz(r0.SkalaPopuRosliny(0) > 1.02f && r0.SkalaPopuRosliny(0) <= 1.041f, "Przenikaniu towarzyszy lekki wzrost do 4 procent");
             Kadr(cam, "05a-pop-fazy");
             yield return new WaitForSeconds(0.5f);
-            Sprawdz(Mathf.Abs(r0.SkalaPopuRosliny(0) - 1f) < 0.001f, "Pop wraca do skali bazowej");
+            Sprawdz(!r0.PrzenikanieFazTrwa && Mathf.Abs(r0.SkalaPopuRosliny(0) - 1f) < 0.001f, "Przenikanie kończy się poniżej sekundy i wraca do skali bazowej");
             Kadr(cam, "05-dojrzala");
+            float gotowoscDo = Time.time + 6.2f, sklonMaks = 0f, blikMaks = 0f;
+            bool neutralnaGotowosc = false;
+            while (Time.time < gotowoscDo)
+            {
+                sklonMaks = Mathf.Max(sklonMaks, Mathf.Abs(r0.SklonGotowosci));
+                blikMaks = Mathf.Max(blikMaks, r0.SilaBlikuGotowosci);
+                if (!r0.PrzenikanieFazTrwa && r0.SilaBlikuGotowosci == 0f)
+                {
+                    bool widoczne = true;
+                    foreach (var roslinaGotowa in r0.rosliny) if (roslinaGotowa && roslinaGotowa.forceRenderingOff) widoczne = false;
+                    neutralnaGotowosc |= widoczne;
+                }
+                yield return null;
+            }
+            Sprawdz(sklonMaks > .8f && sklonMaks <= 1.201f && blikMaks > .6f && blikMaks <= 1f && neutralnaGotowosc,
+                "Dojrzała roślina delikatnie kiwa i błyska, a między sygnałami przywraca źródłowe renderery");
             int zbiory = g.state.harvests;
             int akcjePrzedZbiorem = gra.WykonaneAkcje;
             var lotPlonu = g.HarvestPresentation;
