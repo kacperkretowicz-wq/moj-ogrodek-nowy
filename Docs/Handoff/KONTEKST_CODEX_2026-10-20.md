@@ -34,6 +34,7 @@ Wyniki zakończonych grup i testów dopisywać w `Docs/STAN_PROJEKTU.md` i dowod
 ## Checkpoint po P0
 
 - Grupy 2–4 i trzy recenzje zakończone; kod `2e45b6d` ma rzeczywisty EditMode 225 PASS / 0 FAIL / 83 SKIP oraz PlayMode 2/2 PASS. Zapisane wyniki i kadry: `Docs/Evidence/P0-2026-10-20/`.
-- Naprawiono wybór NPC przy overlap. Dawne zerowe klatki nóg nie powtórzyły się w kolejnych przebiegach; algorytm unikania pozostał bez zmian. Nie wdrażać odrzuconych modeli cofania/odwracania ze scratch.
+- Naprawiono wybór NPC przy overlap. Późniejsze CI `39399886456` powtórzyło blokowanie Haliny/Basi przy mijaniu: lokalny PASS nie dowodził stabilności. Fixture `7ab6858` odtwarza błąd (6 FAIL / 2 PASS), poprawka `eaacda5` daje 8/8 PASS. Pełny odbiór i następne CI wymagają osobnych wyników. Nie wdrażać odrzuconych modeli cofania/odwracania ze scratch.
 - Użytkownik zgodził się na publikację PR po testach, bez zgody na scalenie. Runner `bok016-ogrodek` to ten sam komputer BOK-016: nie mierzyć równocześnie lokalnego PlayMode i CI.
 - Kolejno P1 A1–A6, A7–A9 i P2. Wstępne materiały audio i kod prezentacji w `work/` to przygotowanie; nie uznawać ich za wdrożenie ani wynik Unity.
+- Właściciel doprecyzował wymaganie szkieletu i naturalnego ruchu NPC. Bieżące mapowe postacie są wycinankami z ruchem całych nóg; samo podpięcie pustych klipów Haliny nie spełnia tego wymagania. P1 ma obejmować realne kości z deformacją i oględziny rzeczywistych nagrań chodu/zwrotu/czynności.

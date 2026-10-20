@@ -1,5 +1,13 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 20.10.2026 — Codex: regresja mijania NPC wykryta w CI
+
+- PR #4 opublikowany za zgodą właściciela. CI `39399886456` na `a97ca18`: EditMode 225 PASS / 0 FAIL / 83 SKIP, PlayMode 1 PASS / 1 FAIL. Lokalny wcześniejszy PASS nie potwierdził stabilności mijania postaci.
+- Telemetria ujawniła Halinę i Basię zatrzymane przy granicy minimalnego odstępu. Prostopadłe odsunięcia obu tras nie dawały wolnego kierunku dalszego ruchu.
+- Identyczny nowy fixture na `7ab6858`: 6 FAIL / 2 PASS; po poprawce `eaacda5`: 8/8 PASS w Unity. Obejmuje dokładny stan z CI, obie kolejności aktualizacji, 30/60 FPS, pełne patrole 300 s i spotkanie na prostej.
+- Poprawka 19 linii wybiera odsunięcie od najbliższego sąsiada. Limity odległości, szybkość odsuwania, trasy i postoje zachowane. Pełne EditMode/PlayMode oraz nowe CI wymagają oddzielnego wyniku; na tym checkpointcie są w toku.
+- Nowe wymaganie właściciela: szkielet i naturalny ruch postaci. To kolejny zakres P1; same liczniki nóg nie są odbiorem naturalności. T17 nadal oczekuje na fizyczny telefon.
+
 ## 20.10.2026 — Codex: P0 grupy 2–4, recenzje i lokalny odbiór PASS
 
 - Końcowy sprawdzony kod: `2e45b6d`. Rzeczywiste Unity 6000.6.5f1, ukryty batchmode z GPU, osobny worktree i izolowany profil.
