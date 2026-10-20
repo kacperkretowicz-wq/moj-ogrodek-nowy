@@ -36,6 +36,15 @@ public class MapaGraTests
     {
         if (scenariusz) UnityEngine.Object.Destroy(scenariusz);
         yield return null;
+        // Mapa wczytuje ogród addytywnie (MapaGra.Start). Bez sprzątania kolejny test widzi drugą scenę
+        // MojOgrodekSprite z rabatami kupionymi w scenariuszu (T01: GetSceneByName zwraca ją, 14 zamiast 6).
+        var pusta = SceneManager.CreateScene("Po scenariuszu mapy");
+        SceneManager.SetActiveScene(pusta);
+        for (int i = SceneManager.sceneCount - 1; i >= 0; i--)
+        {
+            var s = SceneManager.GetSceneAt(i);
+            if (s != pusta && s.isLoaded) yield return SceneManager.UnloadSceneAsync(s);
+        }
 #if UNITY_EDITOR
         UnityEditor.SessionState.SetString(Klucz, poprzedni ?? "");
         if (byloAudio) PlayerPrefs.SetInt(AudioPref, stareAudio); else PlayerPrefs.DeleteKey(AudioPref);
