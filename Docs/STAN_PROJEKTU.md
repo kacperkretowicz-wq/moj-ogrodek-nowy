@@ -1,5 +1,15 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 21.10.2026 (noc) — Claude: postacie w stylu mapy (Basia, Halina, Zdzisław)
+
+- Gałąź `claude/postacie-styl` (od PR #12), PR do `codex/p1-2026-10-20`. Nie scalono, czeka na ocenę Kacpra.
+- Diagnoza: A5 160×160, części bez zakładki (szwy w spoczynku, dziury w ruchu), kontur 0,0065 j. przy 0,010–0,015 j. obiektów mapy.
+- `Tools/Mapa/postacie.py` → `Assets/Resources/MapaPostacie/postacie_mapy.png`: ESRGAN jak mapa, kontur #5c3d2e do środka,
+  ciepłe biele, światło z lewej u góry, zakładka i dopełnienie pod częściami z przodu. `MapaNpc` podmienia sprite'y tylko na
+  kopii mapy (`MapaPostacieMapy`), a stawy i siatka skóry liczone są w pikselach płótna A5. A5 i T02 bez zmian.
+- Lokalnie: EditMode 409/326/0/83, PlayMode 6/6 (A/B skóry 0 różnic, `Styl:` PASS), budżety Ogród 76 ≤ 79, Mapa 137 ≤ 139.
+  Dowody: `Docs/Evidence/Postacie-2026-10-21/`.
+
 ## 21.10.2026 — Claude: krzywa cen długich upraw wdrożona (decyzja właściciela)
 
 - `productPrice` 29 gatunków (25 w katalogu gry) wg `Docs/Analiza/krzywa_cen.csv` (zysk z cyklu `1,2·T^0,62`):

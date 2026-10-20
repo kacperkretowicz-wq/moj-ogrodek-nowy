@@ -33,6 +33,8 @@ namespace Ember.Mapa
         public bool otwieraStragan;
 
         public Transform Postac { get; private set; }
+        // Liczba rendererów kopii z grafiką w stylu mapy (MapaPostacieMapy); kontrola w MapaScenariusz.
+        public int GrafikMapy { get; private set; }
         public bool Idzie { get; private set; }
         Animator anim;
         SortingGroup grupa;
@@ -157,6 +159,8 @@ namespace Ember.Mapa
             magazyn.SetActive(false);
             var kopia = Instantiate(zrodlo.gameObject, magazyn.transform);
             kopia.name = wzor + " · na mapie";
+            // Grafiki w stylu mapy (kontur, światło, stawy bez szwów) przed skalą i szkieletem; T02 bez zmian.
+            GrafikMapy = MapaPostacieMapy.Podmien(kopia.transform);
             UstawSpoczynekWizualu(kopia.transform);
             foreach (var mb in kopia.GetComponentsInChildren<MonoBehaviour>(true)) DestroyImmediate(mb);
             foreach (var c in kopia.GetComponentsInChildren<Collider2D>(true)) DestroyImmediate(c);

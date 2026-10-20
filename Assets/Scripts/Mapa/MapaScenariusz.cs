@@ -1606,6 +1606,16 @@ namespace Ember.Mapa
                 raport.AppendLine($"Skala: {n.wzor} wysokość {h:F3} j. ({h * MapaSkala.MetrowNaJednostke:F2} m), docelowo {n.wysokosc:F2}");
                 Sprawdz(Mathf.Abs(h - n.wysokosc) <= n.wysokosc * 0.12f && n.wysokosc >= MapaSkala.WzrostDoroslego * 0.85f && n.wysokosc <= MapaSkala.WzrostDoroslego * 1.15f,
                     $"Skala: {n.wzor} ma wzrost dorosłego w skali drzwi zdjęcia ({h:F3} j., wzorzec {MapaSkala.WzrostDoroslego:F3} ±15%)");
+                // Styl mapy: 6 części ciała i powieki z arkusza MapaPostacieMapy (kontur i stawy jak na mapie).
+                int zArkusza = 0, wszystkie = 0;
+                foreach (var r in n.Postac.GetComponentsInChildren<SpriteRenderer>(true))
+                {
+                    if (!r.sprite || !r.sprite.name.StartsWith("a5-")) continue;
+                    wszystkie++;
+                    if (r.sprite.texture && r.sprite.texture.name == "postacie_mapy") zArkusza++;
+                }
+                Sprawdz(n.GrafikMapy >= 7 && zArkusza == wszystkie,
+                    $"Styl: {n.wzor} ma grafiki postaci w stylu mapy ({n.GrafikMapy} podmienionych, {zArkusza}/{wszystkie} z arkusza)");
             }
             var motyle = new List<(string nazwa, Transform t, SpriteRenderer[] czesci)>();
             foreach (var m in FindObjectsByType<GardenButterfly>(FindObjectsSortMode.None)) motyle.Add(("motyl ogrodu", m.transform, m.parts));

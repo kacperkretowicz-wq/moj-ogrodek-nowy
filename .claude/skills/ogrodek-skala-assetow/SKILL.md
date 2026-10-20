@@ -1,6 +1,6 @@
 ---
 name: ogrodek-skala-assetow
-description: Sprawdza i poprawia skalę assetów gry „Mój Ogródek” — rozmiar postaci, zwierząt, owadów, narzędzi i roślin na mapie wg zdjęcia oraz rozdzielczość importu tekstur (przycięcie przez maxTextureSize, PPU rodzin sprite'ów). Użyj, gdy coś na mapie wygląda za duże lub za małe, przy dodawaniu nowego obiektu, postaci lub zwierzęcia na mapę, przy zmianie .meta tekstur oraz przy pytaniach o „skalę”, „proporcje” albo „rozmycie” grafik.
+description: Sprawdza i poprawia skalę i jakość assetów gry „Mój Ogródek” — rozmiar postaci, zwierząt, owadów, narzędzi i roślin na mapie wg zdjęcia, rozdzielczość importu tekstur (przycięcie przez maxTextureSize, PPU rodzin sprite'ów) oraz grafikę postaci w stylu mapy (kontur, szwy, stawy). Użyj, gdy coś na mapie wygląda za duże lub za małe albo „z innej bajki”, przy dodawaniu nowego obiektu, postaci lub zwierzęcia na mapę, przy zmianie .meta tekstur oraz przy pytaniach o „skalę”, „proporcje” albo „rozmycie” grafik.
 ---
 
 # Skala assetów na mapie (MapaOgrodu)
@@ -54,3 +54,18 @@ description: Sprawdza i poprawia skalę assetów gry „Mój Ogródek” — roz
   `SYLWETKA = (15, 27)` px zdjęcia, czyli 0,26 j. Przy przebudowie tras ustaw ją na nowy wzrost.
 - Każdą poprawkę skali potwierdź kadrem z gry obok zdjęcia i zapisz w `Docs/STAN_PROJEKTU.md`.
   Pomiary trzymaj w `Docs/Evidence/Skala-<data>/`.
+
+## Grafika postaci w stylu mapy (od 21.10.2026)
+
+- Źródła A5 (`Assets/ImportedEmber/a5-{basia,halina,zdzislaw}-*.png`, 160×160, PPU 100) zostają nietknięte. Używa ich
+  chroniona scena T02. Na mapie `MapaNpc.Zbuduj` podmienia je na kopii postaci na sprite'y z arkusza
+  `Assets/Resources/MapaPostacie/postacie_mapy.png` (te same nazwy, płótno 2×, PPU 200; `MapaPostacieMapy`).
+- Arkusz robi `Tools/Mapa/postacie.py` (potrzebny `MAPA_REALESRGAN`, ok. 30 s). Robi ESRGAN x4plus-anime jak mapa,
+  pogrubia kontur #5c3d2e do środka (kształt i szczeliny bez zmian), ociepla biele i dodaje światło z lewej u góry.
+  Części mają zakładkę na stawach i dopełnienie pod częściami z przodu (kolejność T02: nogi < tułów < ręce < głowa).
+  Części A5 dzielą postać bez zakładki, więc stare grafiki mają jasne szwy w spoczynku i dziury w ruchu.
+- Dźwignie: `OBWODKA`, `NA_ZEWNATRZ`, `ZAKLADKA`, `DOMKNIECIE`, `DOPELNIENIE`, `KREM`, światło w `styl()`.
+  Pierścień konturu na zewnątrz robi z postaci „naklejkę” i zalewa szczeliny przy rękach (wersja 1 odrzucona).
+- Stawy w `MapaNpcSzkielet` są w pikselach płótna 160 (`Punkt` skaluje je przez `rect.width / 160`), a progi siatki
+  w `MapaNpcSkora` liczy `MapaPostacieMapy.PikselA5`. Nowa grafika musi mieć to samo płótno (dowolne N×160) i pivot dół-środek.
+- Kontrola w grze: linie `Styl:` w `wynik.txt` (części z arkusza), A/B źródło/skóra w scenariuszu szkieletów.

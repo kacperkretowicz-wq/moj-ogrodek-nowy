@@ -224,6 +224,8 @@ namespace Ember.Mapa
         static Vector3 Punkt(SpriteRenderer r, Vector2 piksel)
         {
             var s = r.sprite;
+            // Piksele płótna A5; arkusz mapy (MapaPostacieMapy) ma to samo płótno w wyższej rozdzielczości.
+            piksel *= s.rect.width / MapaPostacieMapy.PlotnoA5;
             return r.transform.TransformPoint(new Vector3((piksel.x - s.pivot.x) / s.pixelsPerUnit,
                 (s.rect.height - piksel.y - s.pivot.y) / s.pixelsPerUnit, 0f));
         }

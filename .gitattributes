@@ -65,3 +65,6 @@ Docs/Handoff/WIP/*.patch -text whitespace=-blank-at-eol,-blank-at-eof
 Docs/Evidence/Szkielet-2026-10-20/*.png -filter binary
 # Dowody skali 21.10.2026: małe JPG poza LFS (agenci w chmurze nie mają dostępu do lfs.github.com).
 Docs/Evidence/Skala-2026-10-21/*.jpg -filter binary
+# Arkusz postaci w stylu mapy (Tools/Mapa/postacie.py, 21.10.2026) i jego dowody: poza LFS jak atlas UI.
+Assets/Resources/MapaPostacie/*.png -filter binary
+Docs/Evidence/Postacie-2026-10-21/*.jpg -filter binary

@@ -81,12 +81,14 @@ namespace Ember.Mapa
             Vector2 p2 = kosci.Length > 2 ? (Vector2)obraz.transform.InverseTransformPoint(kosci[2].position) : p1 + Vector2.down;
             Vector2 os = (p2 - p0).normalized;
             float d1 = Vector2.Dot(p1 - p0, os), d2 = Vector2.Dot(p2 - p0, os);
-            float pas = Mathf.Max(1.4f / zrodlo.pixelsPerUnit, Mathf.Min(d1, d2 - d1) * .18f);
+            // Progi w pikselach płótna A5 (ta sama siatka dla A5 i arkusza mapy w 2×).
+            float piksel = MapaPostacieMapy.PikselA5(zrodlo);
+            float pas = Mathf.Max(1.4f * piksel, Mathf.Min(d1, d2 - d1) * .18f);
 
             // Dzielimy wyłącznie rzeczywiste trójkąty źródła. Rect Sprite może zawierać wycięty
             // margines atlasu; ekstrapolacja do jego narożników pokazałaby sąsiadujące grafiki.
             var punkty = new List<Vector3>(); var uvs = new List<Vector2>(); var trojkaty = new List<ushort>();
-            Zagesc(stare, uv, zrodlo.triangles, kosci.Length == 1 ? 0f : 6f / zrodlo.pixelsPerUnit, punkty, uvs, trojkaty);
+            Zagesc(stare, uv, zrodlo.triangles, kosci.Length == 1 ? 0f : 6f * piksel, punkty, uvs, trojkaty);
             int n = punkty.Count;
             var pozycje = new NativeArray<Vector3>(punkty.ToArray(), Allocator.Temp);
             var tekstura = new NativeArray<Vector2>(uvs.ToArray(), Allocator.Temp);
