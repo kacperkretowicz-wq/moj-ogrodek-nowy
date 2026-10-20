@@ -8,6 +8,8 @@ namespace Ember.Mapa
     // Ta klasa dokłada tylko wygląd zależny od stanu: przyciemnienie mokrej ziemi, suchą roślinę,
     // „bujnięcie” po dotyku i obrys wybranej rabaty.
     [DisallowMultipleComponent]
+    // Stan i wariant -weak z MapaGra sa rozstrzygniete przed prezentacja/kamera.
+    [DefaultExecutionOrder(20)]
     public sealed class MapaRabata : MonoBehaviour
     {
         // Indeks w NativeGarden.beds (= kolejność w zapisie gracza).
@@ -36,6 +38,10 @@ namespace Ember.Mapa
         Quaternion[] bazoweRotacje = new Quaternion[0];
         Vector3[] bazoweSkale = new Vector3[0];
         Sprite[] poprzednieSprite = new Sprite[0];
+        Color[] bazoweKolory = new Color[0];
+        MapaPrzenikanie przenikanie;
+        bool dojrzala, popFazy;
+        float sklonGotowosci, blikGotowosci, pozycjaBliku;
         bool posadzona, poprzednioPosadzona, stanAnimacjiZnany, silnaSusza;
         float popWiek = 1f;
         const float CzasPopu = 0.44f;
@@ -49,6 +55,14 @@ namespace Ember.Mapa
         public bool KielekUkryty => oczekujeNaKielek;
         public int LiczbaOdzycRoslin { get; private set; }
         public bool OdzycieRoslinTrwa => odzycieWiek < 1f;
+        public bool PrzenikanieFazTrwa => przenikanie != null && przenikanie.WzrostTrwa;
+        public float PostepPrzenikania => przenikanie != null ? przenikanie.Przejscie : 1f;
+        public int LiczbaPrzenikanFaz => przenikanie != null ? przenikanie.LiczbaPrzejsc : 0;
+        public int LiczbaPominietychPrzenikan => przenikanie != null ? przenikanie.LiczbaOdmow : 0;
+        public string PowodPominieciaPrzenikania => przenikanie != null ? przenikanie.PowodOdmowy : "";
+        public MeshRenderer ObrazPrzenikania => przenikanie != null ? przenikanie.Obraz : null;
+        public float SklonGotowosci => sklonGotowosci;
+        public float SilaBlikuGotowosci => przenikanie != null ? przenikanie.SilaBliku : 0f;
         static Material materialObrysu;
         static readonly Color ZiemiaSucha = new Color(0.86f, 0.78f, 0.7f, 1f);
         static readonly Color ZiemiaMokra = new Color(0.42f, 0.33f, 0.28f, 1f);
@@ -83,6 +97,8 @@ namespace Ember.Mapa
         public void ZacznijSadzenie(float kontakt)
         {
             if (!Aktywna || !isActiveAndEnabled) return;
+            przenikanie?.Anuluj();
+            popFazy = false;
             posadzona = true; // zdarzenie Planted moze przyjsc po Update warstwy MapaGra
             oczekujeNaKielek = true;
             popSadzenia = false;
@@ -161,7 +177,7 @@ namespace Ember.Mapa
         }
 
         // Stan z NativeGarden: wilgotność 0–100 i próg suszy gatunku.
-        public void UstawStan(bool posadzona, float wilgotnosc, float minimum, bool podlewanie = false)
+        public void UstawStan(bool posadzona, float wilgotnosc, float minimum, bool podlewanie = false, bool dojrzala = false)
         {
             bool sucha = posadzona && wilgotnosc < minimum;
             // WorkingBed jest ustawione jedynie w zaakceptowanej korutynie Water.
@@ -175,6 +191,7 @@ namespace Ember.Mapa
             poprzedniaSusza = sucha;
             stanWilgociZnany = true;
             this.posadzona = posadzona;
+            this.dojrzala = posadzona && dojrzala;
             bool nowaSilnaSusza = posadzona && wilgotnosc < minimum * 0.5f;
             // MapaGra oddaje sprite fazy w LateUpdate. Dwie kolejki Update obejmuja
             // wyjscie z -weak bez udawania dodatkowego wzrostu/pop po podlaniu.
@@ -192,6 +209,12 @@ namespace Ember.Mapa
                 bazoweSkale = new Vector3[miejscaRoslin.Length];
             }
             if (poprzednieSprite.Length != rosliny.Length) poprzednieSprite = new Sprite[rosliny.Length];
+            if (bazoweKolory.Length != rosliny.Length)
+            {
+                bazoweKolory = new Color[rosliny.Length];
+                for (int i = 0; i < rosliny.Length; i++) bazoweKolory[i] = rosliny[i] ? rosliny[i].color : Color.white;
+            }
+            if (przenikanie == null) przenikanie = new MapaPrzenikanie(transform, rosliny);
             for (int i = 0; i < miejscaRoslin.Length; i++)
             {
                 var t = miejscaRoslin[i];
@@ -209,6 +232,9 @@ namespace Ember.Mapa
         void ZerujAnimacjeRoslin()
         {
             AnulujSadzenie();
+            przenikanie?.Anuluj();
+            popFazy = dojrzala = false;
+            sklonGotowosci = blikGotowosci = 0f;
             popWiek = 1f;
             odzycieWiek = 1f;
             stanAnimacjiZnany = false;
@@ -221,23 +247,33 @@ namespace Ember.Mapa
                 t.localRotation = bazoweRotacje[i];
                 t.localScale = bazoweSkale[i];
             }
+            for (int i = 0; i < rosliny.Length && i < bazoweKolory.Length; i++)
+                if (rosliny[i]) rosliny[i].color = bazoweKolory[i];
         }
 
         void OnDisable() => ZerujAnimacjeRoslin();
+        void OnDestroy() { przenikanie?.Dispose(); przenikanie = null; }
+
+        // Po MapaGra.LateUpdate sprite moze zostac zastapiony wariantem -weak.
+        // Helper anuluje wtedy siatke i oddaje oryginalny renderer przed kamera.
+        void LateUpdate() { if (Aktywna) przenikanie?.Krok(Time.deltaTime); }
 
         void AktualizujPop(float dt)
         {
             bool zmianaPosadzenia = stanAnimacjiZnany && posadzona != poprzednioPosadzona;
             bool zmianaFazy = false;
+            Sprite staraFaza = null, nowaFaza = null;
             for (int i = 0; i < rosliny.Length && i < poprzednieSprite.Length; i++)
             {
                 var r = rosliny[i];
                 var s = r ? r.sprite : null;
                 // Silna susza podmienia fazy na -weak w LateUpdate. Nie traktujemy tego
                 // jako nowego wzrostu przy kazdym odswiezeniu zegara NativeGarden.
-                if (stanAnimacjiZnany && posadzona && !silnaSusza && pomijajFazePoSuszy == 0 && r && r.enabled && s && poprzednieSprite[i] && s != poprzednieSprite[i]) zmianaFazy = true;
+                if (stanAnimacjiZnany && posadzona && !silnaSusza && pomijajFazePoSuszy == 0 && r && r.enabled && s && poprzednieSprite[i] && s != poprzednieSprite[i])
+                { zmianaFazy = true; staraFaza = poprzednieSprite[i]; nowaFaza = s; }
                 poprzednieSprite[i] = s;
             }
+            if (!posadzona || silnaSusza || pomijajFazePoSuszy > 0) { przenikanie?.Anuluj(); popFazy = false; }
             if (zmianaPosadzenia && !posadzona)
             {
                 // Plon leci do koszyka w NativeGarden. Pusta rabata dostaje reakcje ramy,
@@ -249,6 +285,7 @@ namespace Ember.Mapa
             {
                 popWiek = 0f;
                 LiczbaPopowRoslin++;
+                popFazy = zmianaFazy && !zmianaPosadzenia && przenikanie != null && przenikanie.Zacznij(staraFaza, nowaFaza);
             }
             poprzednioPosadzona = posadzona;
             stanAnimacjiZnany = true;
@@ -319,6 +356,19 @@ namespace Ember.Mapa
             // Krotki sinus ze slabnacym odbiciem, konczacy sie dokladnie skala bazowa.
             float wygaszenie = 1f - popWiek;
             float pop = 1f + 0.22f * Mathf.Sin(popWiek * Mathf.PI * 2f) * wygaszenie * wygaszenie;
+            if (popFazy)
+            {
+                pop = PrzenikanieFazTrwa ? 1f + 0.04f * Mathf.Sin(PostepPrzenikania * Mathf.PI) : 1f;
+                if (!PrzenikanieFazTrwa) { popFazy = false; popWiek = 1f; }
+            }
+            // Raz na kilka sekund krotki, spokojny sklon i cieply blik. Susza,
+            // sadzenie i odzycie maja pierwszenstwo, bez podmieniania koloru konturu.
+            float fazaGotowosci = Mathf.Repeat(Time.time + indeks * 0.61f, 5.4f);
+            bool gotowa = dojrzala && posadzona && susza < 0.01f && !silnaSusza && !oczekujeNaKielek && !PopRoslinTrwa && !OdzycieRoslinTrwa;
+            sklonGotowosci = gotowa && fazaGotowosci < 1.2f ? Mathf.Sin(fazaGotowosci / 1.2f * Mathf.PI * 2f) * 1.2f : 0f;
+            float blikT = (fazaGotowosci - 0.25f) / 0.55f;
+            blikGotowosci = gotowa && blikT > 0f && blikT < 1f ? Mathf.Sin(blikT * Mathf.PI) : 0f;
+            pozycjaBliku = Mathf.Lerp(-0.2f, 1.5f, Mathf.Clamp01(blikT));
             // Po podlaniu ziemia ciemnieje, potem z wysychaniem jaśnieje.
             var pogoda = MapaWiatr.Instancja ? MapaWiatr.Instancja.KolorPogody : Color.white;
             if (ziemia) ziemia.color = Color.Lerp(ZiemiaSucha, ZiemiaMokra, Mathf.SmoothStep(0f, 1f, wilgoc)) * pogoda;
@@ -341,10 +391,11 @@ namespace Ember.Mapa
                     // Wiatr jest lagodny i ma stala faze na rosline; susza ogranicza ruch.
                     float kat = Mathf.Sin(Time.time * 1.6f + indeks * 0.73f + i * 1.91f) * 2f * (1f - 0.7f * susza);
                     float strona = (i % 2 == 0) ? 1f : -1f;
-                    t.localRotation = bazoweRotacje[i] * Quaternion.Euler(0, 0, -7f * suszaPozy * strona + kat + 2.2f * sprezyna * strona);
+                    t.localRotation = bazoweRotacje[i] * Quaternion.Euler(0, 0, -7f * suszaPozy * strona + kat + sklonGotowosci + 2.2f * sprezyna * strona);
                     t.localScale = Vector3.Scale(bazoweSkale[i], new Vector3(pop * (1f - 0.02f * sprezyna), (1f - 0.08f * suszaPozy) * pop * (1f + 0.055f * sprezyna), 1f));
                 }
             }
+            if (przenikanie != null) przenikanie.PokazBlik(rosliny.Length > 0 && rosliny[0] ? rosliny[0].sprite : null, blikGotowosci, pozycjaBliku);
             wybor = Mathf.MoveTowards(wybor, wybrana ? 1f : 0f, dt / 0.18f);
             if (obrys)
             {

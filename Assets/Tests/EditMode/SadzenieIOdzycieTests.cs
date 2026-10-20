@@ -16,7 +16,7 @@ public class SadzenieIOdzycieTests
     static Type Typ => AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("Ember.Mapa.MapaRabata")).First(t => t != null);
     object Wlasciwosc(string nazwa) => Typ.GetProperty(nazwa).GetValue(rabata);
     void Wywolaj(string nazwa, params object[] argumenty) => Typ.GetMethod(nazwa).Invoke(rabata, argumenty);
-    void Stan(bool posadzona, float wilgoc, bool podczasWody = false) => Wywolaj("UstawStan", posadzona, wilgoc, 30f, podczasWody);
+    void Stan(bool posadzona, float wilgoc, bool podczasWody = false) => Wywolaj("UstawStan", posadzona, wilgoc, 30f, podczasWody, false);
     int Odzycia => (int)Wlasciwosc("LiczbaOdzycRoslin");
 
     [SetUp]

@@ -909,7 +909,7 @@ namespace Ember.Mapa
                 if (!r || !r.Aktywna || r.indeks >= g.beds.Length || g.state?.plants == null || r.indeks >= g.state.plants.Length) continue;
                 var p = g.state.plants[r.indeks];
                 var rule = g.beds[r.indeks].rule;
-                r.UstawStan(p.planted, p.moisture, rule != null ? rule.moistureMin : 30f, g.IsWorking && g.WorkingBed == r.indeks);
+                r.UstawStan(p.planted, p.moisture, rule != null ? rule.moistureMin : 30f, g.IsWorking && g.WorkingBed == r.indeks, p.growth >= 1f);
                 r.Wybierz(r.indeks == wybrana);
             }
         }
