@@ -1,5 +1,13 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 20.10.2026 — Codex: szkielety NPC i osobny odbiór ruchu przygotowane
+
+- Runtime kopie Basi, Haliny i Zdzisława dostały 15 kości i sześć SpriteSkin na istniejących głównych warstwach, bez zmian PNG/PPU/pivotów/sceny T02. Siatka zagęszcza wyłącznie oryginalne trójkąty; bindpose i znormalizowane wagi zachowują źródło. Animator jest źródłem pozy, nowe kości mają jednego właściciela.
+- Chód zależy od przebytej drogi, używa IK kolan, stałych długości nóg, kotwicy podpartej stopy i przeciwnego ruchu ramion/tułowia. Poprawiono wyłączenie samego kontrolera NPC. To źródła bez wyniku Unity; nie ogłaszamy naturalności ruchu.
+- Osobny PlayMode `SzkieletIChodMieszkancow`: prawdziwe kości/kolana/kontakt/długości oraz stabilny GPU A/B źródło–skóra każdego NPC. Główny scenariusz zachowuje limit 12 s i mierzy naprzemienne podpory nowego riga zamiast równości dwóch dawnych sinusów.
+- Kolejne kroki: rzeczywiste testy, nagranie chodu/zwrotu/czynności wszystkich trzech NPC i ocena obrazu. A8 z rekwizytami jest rozwijane osobno. Ochrona T02 pozostaje aktywna.
+- P0: CI `39404139758` na `dbc7d44` SUCCESS; XML potwierdzają EM 233 PASS / 0 FAIL / 83 SKIP, PM 2/2 PASS (284 kontrole). P1 poprawione fixture: EM 20/20 PASS i prawdziwy lifecycle PM 2/2 PASS. Aktywny budżet P1 wymaga naprawy (80 draw przy limicie 79); próg zachowany.
+
 ## 20.10.2026 — Codex: robocze nagrody A6/A7
 
 - Jeden pokaz przyznanego awansu/odkrycia/prezentu i zakończenia rozdziału, z kolejką oraz kopią wyniku. `Claimed` pojawia się po transakcji i zapisie; UI nie nalicza nagrody ponownie.

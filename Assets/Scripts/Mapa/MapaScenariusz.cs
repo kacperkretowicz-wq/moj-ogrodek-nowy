@@ -19,6 +19,7 @@ namespace Ember.Mapa
 
         public bool Gotowe { get; private set; }
         public bool TylkoNagrody { get; set; }
+        public bool TylkoNpc { get; set; }
         public bool Sukces { get; private set; }
         public string Raport => raport.ToString();
         readonly StringBuilder raport = new StringBuilder();
@@ -94,6 +95,7 @@ namespace Ember.Mapa
             var argumentyKatalogu = System.Environment.GetCommandLineArgs();
             for (int i = 0; i + 1 < argumentyKatalogu.Length; i++) if (argumentyKatalogu[i] == "-mapaPlayDir") katalog = argumentyKatalogu[i + 1];
             if (TylkoNagrody) katalog = Path.Combine(katalog, "nagrody");
+            if (TylkoNpc) katalog = Path.Combine(katalog, "szkielety-npc");
             Directory.CreateDirectory(katalog);
             float limit = Time.realtimeSinceStartup + 40f;
             while ((!MapaGra.Instancja || !MapaGra.Instancja.Gotowa) && Time.realtimeSinceStartup < limit) yield return null;
@@ -116,6 +118,12 @@ namespace Ember.Mapa
                 c.sortingOrder = 32000 + Mathf.Clamp(c.sortingOrder, 0, 700);
             }
             kam.UstawOgrod(true);
+            if (TylkoNpc)
+            {
+                yield return SprawdzSzkieletyNpc(kam, cam);
+                Koniec();
+                yield break;
+            }
             if (TylkoNagrody)
             {
                 yield return SprawdzNagrodyP1(gra, g, cam);
@@ -1591,6 +1599,7 @@ namespace Ember.Mapa
             for (int i = 0; i < npc.Length; i++) { poczatek[i] = npc[i].PozycjaPodstawy; raport.AppendLine("NPC przed chodem: " + npc[i].DiagnostykaRuchu()); }
             var minL = new float[npc.Length]; var maxL = new float[npc.Length];
             var minP = new float[npc.Length]; var maxP = new float[npc.Length];
+            var podpora = new int[npc.Length]; var zmianyPodpory = new int[npc.Length];
             bool przeciwne = true;
             float poczatekGry = Time.time, poczatekRzeczywisty = Time.realtimeSinceStartup, sumaDelta = 0f;
             while (Time.realtimeSinceStartup - poczatekRzeczywisty < 12f)
@@ -1609,10 +1618,22 @@ namespace Ember.Mapa
                         float l = n.KatLewejNogi, p = n.KatPrawejNogi;
                         minL[i] = Mathf.Min(minL[i], l); maxL[i] = Mathf.Max(maxL[i], l);
                         minP[i] = Mathf.Min(minP[i], p); maxP[i] = Mathf.Max(maxP[i], p);
-                        przeciwne &= Mathf.Abs(l + p) < 0.05f;
+                        if (n.Szkielet && n.Szkielet.Gotowy)
+                        {
+                            var s = n.Szkielet;
+                            int teraz = s.UdzialChodu > .98f && !n.Obraca
+                                ? s.LewaStopaPodparta && !s.PrawaStopaPodparta ? 1 : s.PrawaStopaPodparta && !s.LewaStopaPodparta ? -1 : 0 : 0;
+                            if (teraz != 0)
+                            {
+                                if (podpora[i] != 0 && podpora[i] != teraz) zmianyPodpory[i]++;
+                                podpora[i] = teraz;
+                            }
+                        }
+                        else przeciwne &= Mathf.Abs(l + p) < 0.05f;
                         kroki[i]++;
                     }
                     gotowe &= kroki[i] >= 10 && maxL[i] - minL[i] > 1f && maxP[i] - minP[i] > 1f;
+                    if (n.Szkielet && n.Szkielet.Gotowy) gotowe &= zmianyPodpory[i] >= 2;
                 }
                 if (gotowe) break;
             }
@@ -1623,9 +1644,11 @@ namespace Ember.Mapa
                 raport.AppendLine($"NPC po chodzie: {n.DiagnostykaRuchu()}, klatki Idzie={klatkiChodu[i]}, przesunięcie={Vector2.Distance(poczatek[i], n.PozycjaPodstawy):F5}");
                 Sprawdz(n.Postac && n.MaRuchNog && kroki[i] >= 10 && maxL[i] - minL[i] > 1f && maxP[i] - minP[i] > 1f,
                     $"{n.wzor}: obie nogi pracuja podczas chodu ({kroki[i]} klatek, zakresy {maxL[i] - minL[i]:F2}/{maxP[i] - minP[i]:F2} stopni)");
+                if (n.Szkielet && n.Szkielet.Gotowy)
+                    Sprawdz(zmianyPodpory[i] >= 2, n.wzor + ": szkielet co najmniej dwukrotnie naprzemiennie przenosi podparcie między stopami");
                 n.Przywitaj(n.PozycjaPodstawy + Vector2.left);
             }
-            Sprawdz(przeciwne, "Nogi NPC poruszaja sie w przeciwfazie");
+            Sprawdz(przeciwne, "Stare rigi bez SpriteSkin zachowują przeciwfazę kątów nóg");
             yield return new WaitForSeconds(0.3f);
             foreach (var n in npc)
             {

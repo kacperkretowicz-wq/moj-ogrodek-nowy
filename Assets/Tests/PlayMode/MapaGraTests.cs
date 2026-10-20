@@ -104,4 +104,20 @@ public class MapaGraTests
         Assert.That((bool)gotowe.GetValue(sc), Is.True, "Nagrody nie skończyły się w czasie\n" + raport);
         Assert.That((bool)typ.GetProperty("Sukces").GetValue(sc), Is.True, raport);
     }
+
+    [UnityTest]
+    [Timeout(180000)]
+    public IEnumerator SzkieletIChodMieszkancow()
+    {
+        yield return SceneManager.LoadSceneAsync("MapaOgrodu", LoadSceneMode.Single);
+        var typ=AppDomain.CurrentDomain.GetAssemblies().Select(a=>a.GetType("Ember.Mapa.MapaScenariusz")).First(t=>t!=null);
+        scenariusz=new GameObject("Scenariusz szkieletów NPC");
+        var sc=(MonoBehaviour)scenariusz.AddComponent(typ);
+        typ.GetProperty("TylkoNpc").SetValue(sc,true);
+        var gotowe=typ.GetProperty("Gotowe");float limit=Time.realtimeSinceStartup+150f;
+        while(!(bool)gotowe.GetValue(sc)&&Time.realtimeSinceStartup<limit)yield return null;
+        string raport=(string)typ.GetProperty("Raport").GetValue(sc);Debug.Log("Mapa: szkielety\n"+raport);
+        Assert.That((bool)gotowe.GetValue(sc),Is.True,"Odbiór szkieletów nie skończył się w czasie\n"+raport);
+        Assert.That((bool)typ.GetProperty("Sukces").GetValue(sc),Is.True,raport);
+    }
 }
