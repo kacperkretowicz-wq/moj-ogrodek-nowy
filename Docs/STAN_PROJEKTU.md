@@ -1,5 +1,12 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 20.10.2026 (wieczór) — Claude: szybkie poprawki szkieletu NPC (krok 2 planu szkieletu)
+
+- Gałąź `claude/szkielet-poprawki` (od PR #7), PR do `codex/p1-2026-10-20`. Nie scalono.
+- Basia kończy gest bukietu przed ruszeniem (postój = klip + przejścia, przed ruszeniem powrót do Idle). Motyl Zdzisława pominięty na mapie do czasu kopii klipów (A8). Kopia NPC dostaje spoczynek `Visuals` (bez zamrożonego oddechu). Głowa i barki Haliny pod Pelvis z wymachem wokół Spine (bez ścinania: było 4,28e-5 w Greeting, próg 1e-5 bez zmian). A/B GPU w scenariuszu porównuje pozę Idle.
+- Lokalnie (Unity 6000.6.6f1 batchmode): EditMode 394/311 PASS/0 FAIL/83 SKIP, PlayMode 6/6 PASS. Dowód RED nowych testów na starej logice: 4 FAIL. CI czeka na runner `bok016-ogrodek` (offline).
+- Szczegóły i dalsze kroki (naturalny chód, kontakt stóp z alfy, wydajność skór): `Docs/Handoff/PRZEKAZANIE_2026-10-20_SZKIELET_POPRAWKI.md`.
+
 ## 20.10.2026 — zapis checkpointu i przekazanie na polecenie właściciela
 
 - P0/PR #4: `dbc7d44`, CI `39404139758` SUCCESS, EM233PASS/0FAIL/83SKIP, PM2/2 i284kontrole PASS. Nie scalono.

@@ -69,6 +69,8 @@ namespace Ember.Mapa
             var s=npc.Szkielet;var obrazy=npc.Postac.GetComponentsInChildren<SpriteRenderer>(true);
             var warstwy=new int[obrazy.Length];for(int i=0;i<obrazy.Length;i++)warstwy[i]=obrazy[i].gameObject.layer;
             var anim=npc.Postac.GetComponent<Animator>();
+            int stan=0;float czasStanu=0f;
+            if(anim){var info=anim.GetCurrentAnimatorStateInfo(0);stan=info.fullPathHash;czasStanu=info.normalizedTime;}
             bool npcWl=npc.enabled,rigWl=s.enabled,kameraWl=kam.enabled;
             float czas=Time.timeScale,tempo=anim?anim.speed:1f,rozmiar=cam.orthographicSize;
             Vector3 pozycja=cam.transform.position;int maska=cam.cullingMask;
@@ -79,7 +81,14 @@ namespace Ember.Mapa
                 yield return null;
                 Sprawdz(!npc.Idzie&&s.UdzialChodu<.001f,npc.wzor+": wyłączenie kontrolera zatrzymuje i neutralizuje szkielet");
                 s.enabled=false;kam.enabled=false;
-                if(anim)anim.speed=0f;
+                // A/B porównuje pozę Idle: gest (np. bukiet Basi) wyłącza skórowaną rękę i nie byłaby porównana.
+                // Idle kluczuje m_Enabled rąk, a Wstrzymaj kopiuje jego pozę do kości.
+                if(anim)
+                {
+                    foreach(var p in anim.parameters)if(p.type==AnimatorControllerParameterType.Trigger)anim.ResetTrigger(p.nameHash);
+                    anim.Play("Idle",0,0f);anim.Update(0f);anim.speed=0f;
+                }
+                s.Wstrzymaj();
                 Time.timeScale=0f;
                 Bounds bounds=obrazy[0].bounds;
                 foreach(var r in obrazy)if(r&&r.enabled&&r.sprite)bounds.Encapsulate(r.bounds);
@@ -111,7 +120,8 @@ namespace Ember.Mapa
                 for(int i=0;i<obrazy.Length;i++)if(obrazy[i])obrazy[i].gameObject.layer=warstwy[i];
                 cam.cullingMask=maska;cam.clearFlags=clear;cam.backgroundColor=tlo;
                 cam.orthographicSize=rozmiar;cam.transform.position=pozycja;
-                Time.timeScale=czas;if(anim)anim.speed=tempo;
+                Time.timeScale=czas;
+                if(anim){anim.speed=tempo;anim.Play(stan,0,czasStanu);anim.Update(0f);}
                 s.enabled=rigWl;npc.enabled=npcWl;kam.enabled=kameraWl;
             }
         }

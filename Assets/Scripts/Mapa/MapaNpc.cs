@@ -38,6 +38,15 @@ namespace Ember.Mapa
         Vector3 skala, poz;
         bool maChod, maPowitanie;
         string czynnosc;
+        // Czas całego gestu (klip + przejścia) i powitania: postój trwa co najmniej tyle, więc postać
+        // nie rusza w środku gestu (Basia szła ze sztywną ręką bukietu; plan szkieletu 20.10, pkt 1).
+        float czasCzynnosci, czasPowitania;
+        const float PrzejsciaGestu = .25f;
+        static readonly int StanIdle = Animator.StringToHash("Idle");
+        // BlendTree motyla Zdzisława (ZdzislawActivities) wskazuje SourceResidentCutout/… bez Visuals/,
+        // więc na kopii nic się nie rusza, a postać zamiera na ~4,6 s (plan szkieletu, pkt 2).
+        // Do czasu kopii klipów dla mapy ten wyzwalacz nie jest czynnością postoju.
+        static readonly string[] CzynnosciBezRuchu = { "ObserveButterfly" };
         const float GoraMapy = 8.36f;
         // Wygładzona trasa, długości łuku do kolejnych punktów i miejsca postojów (na łuku).
         Vector2[] droga = new Vector2[0];
@@ -145,6 +154,7 @@ namespace Ember.Mapa
             magazyn.SetActive(false);
             var kopia = Instantiate(zrodlo.gameObject, magazyn.transform);
             kopia.name = wzor + " · na mapie";
+            UstawSpoczynekWizualu(kopia.transform);
             foreach (var mb in kopia.GetComponentsInChildren<MonoBehaviour>(true)) DestroyImmediate(mb);
             foreach (var c in kopia.GetComponentsInChildren<Collider2D>(true)) DestroyImmediate(c);
             kopia.SetActive(true);
@@ -154,18 +164,7 @@ namespace Ember.Mapa
             UstawWarstwe(kopia.transform, 0);
             Postac = kopia.transform;
             Postac.localRotation = Quaternion.identity;
-            anim = kopia.GetComponent<Animator>();
-            if (anim)
-            {
-                anim.cullingMode = AnimatorCullingMode.CullCompletely;
-                // Oryginalne kontrolery mają „Greet” i własne czynności; chód bywa tylko proceduralny.
-                foreach (var par in anim.parameters)
-                {
-                    if (par.name == "Walking") maChod = true;
-                    else if (par.name == "Greet") maPowitanie = true;
-                    else if (par.type == AnimatorControllerParameterType.Trigger && czynnosc == null) czynnosc = par.name;
-                }
-            }
+            PrzygotujAnimator(kopia.GetComponent<Animator>());
             // Skala do wysokości docelowej (z granic sprite'ów).
             Postac.localScale = Vector3.one;
             var b = Granice(Postac);
@@ -213,6 +212,64 @@ namespace Ember.Mapa
             // Dopiero po usunięciu skryptów starego świata: SpriteSkin też jest MonoBehaviour.
             szkielet = gameObject.AddComponent<MapaNpcSzkielet>();
             szkielet.Podlacz(this);
+        }
+
+        // Oddech i podskok CozyProceduralAnimator źródła (skala Visuals do 0,8%) nie mogą zostać zamrożone
+        // w kopii: trafiłyby do kości Hip/Spine i zmieniały długości w świecie w każdej sesji (pkt 5).
+        // Spoczynek Visuals w scenie ogrodu to pozycja 0, brak obrotu i skala 1 dla wszystkich trzech postaci.
+        public static void UstawSpoczynekWizualu(Transform postac)
+        {
+            var wizual = postac ? postac.Find("Visuals") : null;
+            if (!wizual) return;
+            wizual.localPosition = Vector3.zero;
+            wizual.localRotation = Quaternion.identity;
+            wizual.localScale = Vector3.one;
+        }
+
+        // Najdłuższy klip kontrolera, którego nazwa zawiera nazwę wyzwalacza (np. Greet → *_Greeting).
+        public static float DlugoscKlipu(Animator a, string nazwa)
+        {
+            float dl = 0f;
+            var kontroler = a ? a.runtimeAnimatorController : null;
+            if (kontroler)
+                foreach (var k in kontroler.animationClips)
+                    if (k && k.name.Contains(nazwa)) dl = Mathf.Max(dl, k.length);
+            return dl;
+        }
+
+        void PrzygotujAnimator(Animator a)
+        {
+            anim = a;
+            if (!anim) return;
+            anim.cullingMode = AnimatorCullingMode.CullCompletely;
+            // Oryginalne kontrolery mają „Greet” i własne czynności; chód bywa tylko proceduralny.
+            foreach (var par in anim.parameters)
+            {
+                if (par.name == "Walking") maChod = true;
+                else if (par.name == "Greet") maPowitanie = true;
+                else if (par.type == AnimatorControllerParameterType.Trigger && czynnosc == null
+                    && System.Array.IndexOf(CzynnosciBezRuchu, par.name) < 0) czynnosc = par.name;
+            }
+            czasCzynnosci = czynnosc != null ? DlugoscKlipu(anim, czynnosc) + PrzejsciaGestu : 0f;
+            czasPowitania = maPowitanie ? DlugoscKlipu(anim, "Greet") + PrzejsciaGestu : 0f;
+        }
+
+        void ZacznijCzynnosc()
+        {
+            anim.SetTrigger(czynnosc);
+            postoj = Mathf.Max(postoj, czasCzynnosci);
+        }
+
+        // Przed ruszeniem Animator ma być w Idle (wzór: GardenResidentActivity, zniknięcie bukietu).
+        // Idle i Greeting Basi same kluczują m_Enabled rąk, więc przerwany gest nie zostawia ukrytej ręki.
+        void WrocDoIdle()
+        {
+            if (!anim || !anim.isActiveAndEnabled || !anim.HasState(0, StanIdle)) return;
+            if (czynnosc != null) anim.ResetTrigger(czynnosc);
+            if (maPowitanie) anim.ResetTrigger("Greet");
+            bool idle = anim.IsInTransition(0) ? anim.GetNextAnimatorStateInfo(0).shortNameHash == StanIdle
+                : anim.GetCurrentAnimatorStateInfo(0).shortNameHash == StanIdle;
+            if (!idle) anim.CrossFadeInFixedTime(StanIdle, .22f, 0);
         }
 
         // Chaikin x3 na trasie z A* (zachowuje końce), potem długości łuku i postoje rzutowane na trasę.
@@ -322,7 +379,7 @@ namespace Ember.Mapa
             if (!Postac) return;
             Idzie = false;
             v = 0f;
-            postoj = 2.5f;
+            postoj = Mathf.Max(2.5f, czasPowitania);
             float dx = punktGracza.x - poz.x;
             if (Mathf.Abs(dx) > 0.01f) zwrotCel = Mathf.Sign(dx);
             if (anim && maChod) anim.SetBool("Walking", false);
@@ -412,6 +469,7 @@ namespace Ember.Mapa
             {
                 postoj -= dt;
                 v = 0f;
+                if (postoj <= 0f) WrocDoIdle();
             }
             else
             {
@@ -428,7 +486,7 @@ namespace Ember.Mapa
                     bool koniec = cel <= 0f || cel >= dlug[dlug.Length - 1];
                     postoj = koniec ? Random.Range(3f, 7f) : Random.Range(1.5f, 4f);
                     if (koniec) kierunek = -kierunek;
-                    if (anim && czynnosc != null && Random.value < 0.6f) anim.SetTrigger(czynnosc);
+                    if (anim && czynnosc != null && Random.value < 0.6f) ZacznijCzynnosc();
                 }
                 else s += kierunek * krok;
             }

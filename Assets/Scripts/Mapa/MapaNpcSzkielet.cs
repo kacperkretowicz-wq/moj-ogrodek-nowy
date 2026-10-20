@@ -40,6 +40,11 @@ namespace Ember.Mapa
 
         MapaNpc npc;
         Transform aktor, szkielet, miednica, tulow, glowa;
+        // Rodzic kości Head i Shoulder: Spine, gdy w źródle głowa jest dzieckiem tułowia (Basia, Zdzisław),
+        // albo Pelvis, gdy jest jego rodzeństwem (Halina: Visuals/head, Visuals/*-arm obok Visuals/torso).
+        // Pod Spine z animowaną skalą Y torso obrót głowy dawał ścinanie, którego TRS nie odtwarza
+        // (~2e-5 świata w Greeting; plan szkieletu 20.10, pkt 6). Wymach tułowia dostaje wtedy obrót wokół Spine.
+        Transform gornaCzesc;
         readonly List<Powiazanie> powiazania = new List<Powiazanie>(8);
         readonly List<Skora> skory = new List<Skora>(6);
         Konczyna lewaNoga, prawaNoga, lewaReka, prawaReka;
@@ -103,7 +108,8 @@ namespace Ember.Mapa
                 miednica = Wezel("Pelvis", szkielet, szkielet.InverseTransformPoint((l.position + r.position) * .5f));
                 tulow = Powiaz("Spine", miednica, t, Punkt(t.Find("art").GetComponent<SpriteRenderer>(),
                     profil == "zdzislaw" ? new Vector2(80, 83) : new Vector2(80, 88)));
-                glowa = Powiaz("Head", tulow, h, Punkt(h.Find("art").GetComponent<SpriteRenderer>(),
+                gornaCzesc = h.parent == t ? tulow : miednica;
+                glowa = Powiaz("Head", gornaCzesc, h, Punkt(h.Find("art").GetComponent<SpriteRenderer>(),
                     profil == "zdzislaw" ? new Vector2(76, 54) : new Vector2(81, 58)));
                 SkoraDla(t.Find("art").GetComponent<SpriteRenderer>(), new[] { tulow });
                 SkoraDla(h.Find("art").GetComponent<SpriteRenderer>(), new[] { glowa });
@@ -186,7 +192,7 @@ namespace Ember.Mapa
 
         Konczyna Reka(string strona, Transform zrodlo, Vector2 bark, Vector2 lokiec, Vector2 nadgarstek)
         {
-            return KonczynaDla("Shoulder" + strona, "Elbow" + strona, "Hand" + strona, tulow,
+            return KonczynaDla("Shoulder" + strona, "Elbow" + strona, "Hand" + strona, gornaCzesc,
                 zrodlo, bark, lokiec, nadgarstek, nadgarstek);
         }
 
@@ -322,13 +328,26 @@ namespace Ember.Mapa
             float odbicie = Mathf.Sin(faza * Mathf.PI * 4f);
             miednica.position += Vector3.up * (wzrostSwiata * (-.013f + .004f * odbicie) * udzial);
             miednica.localRotation *= Quaternion.Euler(0f, 0f, rytm * .8f * udzial);
-            tulow.localRotation *= Quaternion.Euler(0f, 0f, -rytm * 1.1f * udzial);
+            var wymach = Quaternion.Euler(0f, 0f, -rytm * 1.1f * udzial);
+            tulow.localRotation *= wymach;
+            if (gornaCzesc != tulow)
+            {
+                ObrocZTulowiem(glowa, wymach); ObrocZTulowiem(lewaReka.gora, wymach); ObrocZTulowiem(prawaReka.gora, wymach);
+            }
             glowa.localRotation *= Quaternion.Euler(0f, 0f, rytm * .3f * udzial);
 
             RekaWKroku(lewaReka, rytm, 1f);
             RekaWKroku(prawaReka, -rytm, -1f);
             StopaWKroku(lewaNoga, faza, dt);
             StopaWKroku(prawaNoga, Mathf.Repeat(faza + .5f, 1f), dt);
+        }
+
+        // Kość pod Pelvis obraca się wokół Spine tak, jak dziecko tułowia (w przestrzeni miednicy, więc lustro działa).
+        void ObrocZTulowiem(Transform k, Quaternion obrot)
+        {
+            Vector3 os = tulow.localPosition;
+            k.localPosition = os + obrot * (k.localPosition - os);
+            k.localRotation = obrot * k.localRotation;
         }
 
         void RekaWKroku(Konczyna r, float rytm, float strona)
