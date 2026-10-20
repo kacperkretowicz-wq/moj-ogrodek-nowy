@@ -24,7 +24,8 @@ namespace Ember.Mapa
             public Vector3 stawSpoczynek, koniecSpoczynek, kontaktLokalny;
             public Quaternion goraBaza;
             public Vector2 kotwica, startLotu, ostatniKoniec;
-            public float fazaPoprzednia, lotWiek, bladKotwicy;
+            public float fazaPoprzednia, lotWiek, bladKotwicy, przesuniecieFazy, skokStopy;
+            public Vector2 poprzedniKontakt;
             public bool podparcie, znana, wczesnyLot;
         }
 
@@ -63,9 +64,22 @@ namespace Ember.Mapa
         public Vector2 PrawaStopa => Kontakt(prawaNoga);
         public float BladLewejKotwicy => lewaNoga != null ? lewaNoga.bladKotwicy : 0f;
         public float BladPrawejKotwicy => prawaNoga != null ? prawaNoga.bladKotwicy : 0f;
+        public float RozciagniecieLewegoUda => ProporcjaDlugosci(lewaNoga, true);
+        public float RozciagniecieLewegoPodudzia => ProporcjaDlugosci(lewaNoga, false);
+        public float RozciagnieciePrawegoUda => ProporcjaDlugosci(prawaNoga, true);
+        public float RozciagnieciePrawegoPodudzia => ProporcjaDlugosci(prawaNoga, false);
+        public float ZgiecieLewegoKolana => ZgiecieKolana(lewaNoga);
+        public float ZgieciePrawegoKolana => ZgiecieKolana(prawaNoga);
+        public float PrzesuniecieLewejStopy => lewaNoga != null ? lewaNoga.skokStopy : 0f;
+        public float PrzesunieciePrawejStopy => prawaNoga != null ? prawaNoga.skokStopy : 0f;
 
         static float Kat(Konczyna k) => k != null ? Mathf.DeltaAngle(0f, (Quaternion.Inverse(k.goraBaza) * k.gora.localRotation).eulerAngles.z) : 0f;
         static Vector2 Kontakt(Konczyna k) => k != null ? (Vector2)k.koniec.TransformPoint(k.kontaktLokalny) : Vector2.zero;
+        static float ProporcjaDlugosci(Konczyna k, bool gora) => k == null ? 1f
+            : gora ? k.staw.localPosition.magnitude / Mathf.Max(.000001f, k.stawSpoczynek.magnitude)
+            : k.koniec.localPosition.magnitude / Mathf.Max(.000001f, k.koniecSpoczynek.magnitude);
+        static float ZgiecieKolana(Konczyna k) => k == null ? 0f
+            : Vector2.Angle(k.staw.position - k.gora.position, k.koniec.position - k.staw.position);
 
         public bool Podlacz(MapaNpc wlasciciel)
         {
@@ -310,6 +324,7 @@ namespace Ember.Mapa
 
         void StopaWKroku(Konczyna n, float p, float dt)
         {
+            p = Mathf.Repeat(p + n.przesuniecieFazy, 1f);
             Vector2 spoczynek = n.koniec.position;
             Quaternion stopaRot = n.koniec.rotation;
             Vector2 kontaktOffset = n.koniec.TransformVector(n.kontaktLokalny);
@@ -320,17 +335,21 @@ namespace Ember.Mapa
             {
                 n.znana = true; n.kotwica = spoczynek + kontaktOffset;
                 n.startLotu = spoczynek; n.ostatniKoniec = spoczynek;
+                n.poprzedniKontakt = n.kotwica;
             }
             if (podparcie && !n.podparcie) n.kotwica = n.ostatniKoniec + kontaktOffset;
             Vector2 cel = podparcie ? n.kotwica - kontaktOffset : spoczynek;
             Vector2 lokalny = n.gora.InverseTransformPoint(cel);
             float dlugosc = n.stawSpoczynek.magnitude + n.koniecSpoczynek.magnitude;
+            float minDystans = Mathf.Sqrt(n.stawSpoczynek.sqrMagnitude + n.koniecSpoczynek.sqrMagnitude
+                + 2f * n.stawSpoczynek.magnitude * n.koniecSpoczynek.magnitude * Mathf.Cos(115f * Mathf.Deg2Rad));
             // W projekcji z góry stopa kończy podparcie przy granicy zasięgu. Nigdy nie ciągniemy jej po ziemi.
-            if (podparcie && lokalny.magnitude > dlugosc * 1.08f)
+            if (podparcie && (lokalny.magnitude > dlugosc * .995f || lokalny.magnitude < minDystans))
             {
                 n.wczesnyLot = true; podparcie = false; n.lotWiek = 0f;
             }
             float zgiecieStopy = 0f;
+            bool ladowanieWczesne = false;
             if (!podparcie)
             {
                 if (n.podparcie) { n.startLotu = n.ostatniKoniec; n.lotWiek = 0f; }
@@ -340,26 +359,40 @@ namespace Ember.Mapa
                 cel = Vector2.Lerp(n.startLotu, ladowanie, Mathf.SmoothStep(0f, 1f, u));
                 cel += Vector2.up * (Mathf.Sin(u * Mathf.PI) * wzrostSwiata * .032f);
                 zgiecieStopy = Mathf.Sin(u * Mathf.PI) * 7f * udzial;
+                ladowanieWczesne = n.wczesnyLot && u >= 1f;
             }
             lokalny = n.gora.InverseTransformPoint(cel);
+            // Rzeczywiste długości obu segmentów są stałe. Ograniczamy cel, zamiast przesuwać kostkę
+            // po rozwiązaniu IK i pozornie zaliczać nieruchomą stopę kosztem rozciągnięcia podudzia.
+            float zasieg = Mathf.Clamp(lokalny.magnitude, minDystans, dlugosc * .999f);
+            lokalny = lokalny.sqrMagnitude > .000000001f ? lokalny.normalized * zasieg : Vector2.down * minDystans;
             Vector2 staw = MapaNpcSkora.Kolano(Vector2.zero, lokalny, n.stawSpoczynek.magnitude,
                 n.koniecSpoczynek.magnitude, 1f);
             float a = Vector2.SignedAngle(n.stawSpoczynek, staw);
             float b = Vector2.SignedAngle(n.koniecSpoczynek, lokalny - staw) - a;
             n.gora.localRotation *= Quaternion.Euler(0f, 0f, a * udzial);
             n.staw.localRotation = Quaternion.Euler(0f, 0f, b * udzial);
-            // Jawny koniec łańcucha utrzymuje punkt kontaktu również podczas małej zmiany projekcji długości.
-            n.koniec.position = Vector2.Lerp(spoczynek, cel, udzial);
             n.koniec.rotation = stopaRot * Quaternion.Euler(0f, 0f, zgiecieStopy);
             n.ostatniKoniec = n.koniec.position;
+            if (ladowanieWczesne)
+            {
+                // Krótszy krok po osiągnięciu granicy zasięgu: natychmiast nowe podparcie,
+                // nie przeciąganie opuszczonego buta do odległego końca globalnego cyklu.
+                n.przesuniecieFazy = Mathf.Repeat(n.przesuniecieFazy - p, 1f);
+                p = 0f; n.wczesnyLot = false; podparcie = true;
+                n.kotwica = Kontakt(n);
+            }
             n.podparcie = podparcie; n.fazaPoprzednia = p;
             n.bladKotwicy = podparcie ? Vector2.Distance(Kontakt(n), n.kotwica) : 0f;
+            Vector2 kontakt = Kontakt(n);
+            n.skokStopy = Vector2.Distance(kontakt, n.poprzedniKontakt);
+            n.poprzedniKontakt = kontakt;
         }
 
         void WyzerujStopy()
         {
-            if (lewaNoga != null) { lewaNoga.znana = lewaNoga.podparcie = lewaNoga.wczesnyLot = false; lewaNoga.bladKotwicy = 0f; }
-            if (prawaNoga != null) { prawaNoga.znana = prawaNoga.podparcie = prawaNoga.wczesnyLot = false; prawaNoga.bladKotwicy = 0f; }
+            if (lewaNoga != null) { lewaNoga.znana = lewaNoga.podparcie = lewaNoga.wczesnyLot = false; lewaNoga.bladKotwicy = 0f; lewaNoga.przesuniecieFazy = 0f; }
+            if (prawaNoga != null) { prawaNoga.znana = prawaNoga.podparcie = prawaNoga.wczesnyLot = false; prawaNoga.bladKotwicy = 0f; prawaNoga.przesuniecieFazy = 0f; }
         }
 
         void OnDisable()

@@ -64,7 +64,7 @@ namespace Ember.Mapa
             Vector2[] stare = zrodlo.vertices, uv = zrodlo.uv;
             if (stare.Length < 3 || stare.Length != uv.Length)
                 throw new InvalidOperationException("NPC: źródłowy Sprite nie ma poprawnej siatki/UV.");
-            int a = 1, b = 2;
+            int a = 1;
             for (int i = 1; i < stare.Length; i++)
                 if ((stare[i] - stare[0]).sqrMagnitude > (stare[a] - stare[0]).sqrMagnitude) a = i;
             float pole = 0f;
@@ -72,7 +72,7 @@ namespace Ember.Mapa
             {
                 Vector2 x = stare[a] - stare[0], y = stare[i] - stare[0];
                 float p = Mathf.Abs(x.x * y.y - x.y * y.x);
-                if (p > pole) { pole = p; b = i; }
+                if (p > pole) pole = p;
             }
             if (pole < .00000001f) throw new InvalidOperationException("NPC: źródłowa siatka nie ma powierzchni.");
 
@@ -83,47 +83,24 @@ namespace Ember.Mapa
             float d1 = Vector2.Dot(p1 - p0, os), d2 = Vector2.Dot(p2 - p0, os);
             float pas = Mathf.Max(1.4f / zrodlo.pixelsPerUnit, Mathf.Min(d1, d2 - d1) * .18f);
 
-            // Siatka z dodatkowymi wierszami dokładnie przy stawach, nie tylko cztery narożniki.
-            var xs = new List<float>(); var ys = new List<float>();
-            Vector2 min = -zrodlo.pivot / zrodlo.pixelsPerUnit;
-            Vector2 max = (zrodlo.rect.size - zrodlo.pivot) / zrodlo.pixelsPerUnit;
-            for (int i = 0; i <= 8; i++)
-            {
-                xs.Add(Mathf.Lerp(min.x, max.x, i / 8f));
-                ys.Add(Mathf.Lerp(min.y, max.y, i / 8f));
-            }
-            foreach (var p in new[] { p0, p1, p2 })
-            {
-                xs.Add(Mathf.Clamp(p.x, min.x, max.x));
-                ys.Add(Mathf.Clamp(p.y, min.y, max.y));
-                ys.Add(Mathf.Clamp(p.y - pas, min.y, max.y));
-                ys.Add(Mathf.Clamp(p.y + pas, min.y, max.y));
-            }
-            Porzadkuj(xs); Porzadkuj(ys);
-            int n = xs.Count * ys.Count;
-            var pozycje = new NativeArray<Vector3>(n, Allocator.Temp);
-            var tekstura = new NativeArray<Vector2>(n, Allocator.Temp);
+            // Dzielimy wyłącznie rzeczywiste trójkąty źródła. Rect Sprite może zawierać wycięty
+            // margines atlasu; ekstrapolacja do jego narożników pokazałaby sąsiadujące grafiki.
+            var punkty = new List<Vector3>(); var uvs = new List<Vector2>(); var trojkaty = new List<ushort>();
+            Zagesc(stare, uv, zrodlo.triangles, kosci.Length == 1 ? 0f : 6f / zrodlo.pixelsPerUnit, punkty, uvs, trojkaty);
+            int n = punkty.Count;
+            var pozycje = new NativeArray<Vector3>(punkty.ToArray(), Allocator.Temp);
+            var tekstura = new NativeArray<Vector2>(uvs.ToArray(), Allocator.Temp);
             var wagi = new NativeArray<BoneWeight>(n, Allocator.Temp);
-            var indeksy = new NativeArray<ushort>((xs.Count - 1) * (ys.Count - 1) * 6, Allocator.Temp);
+            var indeksy = new NativeArray<ushort>(trojkaty.ToArray(), Allocator.Temp);
             var bind = new NativeArray<Matrix4x4>(kosci.Length, Allocator.Temp);
             Sprite wynik = null;
             try
             {
-                for (int y = 0; y < ys.Count; y++) for (int x = 0; x < xs.Count; x++)
+                for (int i = 0; i < n; i++)
                 {
-                    int i = y * xs.Count + x;
-                    Vector2 p = new Vector2(xs[x], ys[y]);
-                    pozycje[i] = p;
-                    tekstura[i] = Uv(p, stare[0], stare[a], stare[b], uv[0], uv[a], uv[b]);
+                    Vector2 p = pozycje[i];
                     wagi[i] = kosci.Length == 1 ? new BoneWeight { boneIndex0 = 0, weight0 = 1f }
                         : Waga(Vector2.Dot(p - p0, os), d1, d2, pas);
-                }
-                int j = 0;
-                for (int y = 0; y < ys.Count - 1; y++) for (int x = 0; x < xs.Count - 1; x++)
-                {
-                    ushort i = (ushort)(y * xs.Count + x), r = (ushort)(i + 1), u = (ushort)(i + xs.Count), ur = (ushort)(u + 1);
-                    indeksy[j++] = i; indeksy[j++] = u; indeksy[j++] = r;
-                    indeksy[j++] = r; indeksy[j++] = u; indeksy[j++] = ur;
                 }
                 var opis = new SpriteBone[kosci.Length];
                 for (int i = 0; i < kosci.Length; i++)
@@ -171,11 +148,36 @@ namespace Ember.Mapa
             finally { pozycje.Dispose(); tekstura.Dispose(); wagi.Dispose(); indeksy.Dispose(); bind.Dispose(); }
         }
 
-        static void Porzadkuj(List<float> lista)
+        // Zagęszczenie zachowuje obrys, orientację i barycentryczne UV każdego źródłowego trójkąta.
+        public static void Zagesc(Vector2[] v, Vector2[] uv, ushort[] tri, float maksymalnyBok,
+                                  List<Vector3> wynik, List<Vector2> tekstura, List<ushort> indeksy)
         {
-            lista.Sort();
-            for (int i = lista.Count - 1; i > 0; i--)
-                if (Mathf.Abs(lista[i] - lista[i - 1]) < .00001f) lista.RemoveAt(i);
+            for (int k = 0; k < tri.Length; k += 3)
+            {
+                int a = tri[k], b = tri[k + 1], c = tri[k + 2];
+                float bok = Mathf.Max(Vector2.Distance(v[a], v[b]), Mathf.Max(Vector2.Distance(v[a], v[c]), Vector2.Distance(v[b], v[c])));
+                int n = maksymalnyBok > 0f ? Mathf.Clamp(Mathf.CeilToInt(bok / maksymalnyBok), 1, 16) : 1;
+                int start = wynik.Count;
+                if (start + (n + 1) * (n + 2) / 2 > ushort.MaxValue)
+                    throw new InvalidOperationException("NPC: siatka przekracza limit wierzchołków Sprite.");
+                for (int i = 0; i <= n; i++) for (int j = 0; j <= n - i; j++)
+                {
+                    float x = i / (float)n, y = j / (float)n, z = 1f - x - y;
+                    wynik.Add(v[a] * z + v[b] * x + v[c] * y);
+                    tekstura.Add(uv[a] * z + uv[b] * x + uv[c] * y);
+                }
+                for (int i = 0; i < n; i++) for (int j = 0; j < n - i; j++)
+                {
+                    ushort p = Indeks(start, i, j, n), q = Indeks(start, i + 1, j, n), r = Indeks(start, i, j + 1, n);
+                    indeksy.Add(p); indeksy.Add(q); indeksy.Add(r);
+                    if (j < n - i - 1)
+                    {
+                        indeksy.Add(r); indeksy.Add(q); indeksy.Add(Indeks(start, i + 1, j + 1, n));
+                    }
+                }
+            }
         }
+
+        static ushort Indeks(int start, int i, int j, int n) => (ushort)(start + i * (n + 1) - i * (i - 1) / 2 + j);
     }
 }

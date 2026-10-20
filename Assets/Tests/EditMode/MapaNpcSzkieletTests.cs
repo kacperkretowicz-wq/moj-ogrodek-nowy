@@ -139,6 +139,33 @@ public class MapaNpcSzkieletTests
         Assert.That(wynik.y, Is.EqualTo(.25f).Within(.000001f));
     }
 
+    [Test]
+    public void ZageszczenieNieWychodziPozaZrodloPrzycieteWAtlasie()
+    {
+        var v = new[] { new Vector2(.2f, .3f), new Vector2(.4f, .7f), new Vector2(.9f, .4f) };
+        var uv = new[] { new Vector2(.82f, .61f), new Vector2(.8f, .65f), new Vector2(.75f, .62f) };
+        var pozycje = new List<Vector3>(); var tekstura = new List<Vector2>(); var indeksy = new List<ushort>();
+        Statycznie("Zagesc", v, uv, new ushort[] { 0, 1, 2 }, .12f, pozycje, tekstura, indeksy);
+        Assert.That(pozycje.Count, Is.GreaterThan(3));
+        float pole = 0f;
+        for (int i = 0; i < pozycje.Count; i++)
+        {
+            Vector2 p = pozycje[i];
+            float abc = Cross(v[1] - v[0], v[2] - v[0]);
+            float a = Cross(v[1] - p, v[2] - p) / abc;
+            float b = Cross(v[2] - p, v[0] - p) / abc;
+            float c = Cross(v[0] - p, v[1] - p) / abc;
+            Assert.That(Mathf.Min(a, Mathf.Min(b, c)), Is.GreaterThanOrEqualTo(-.00001f));
+            Vector2 celUv = uv[0] * a + uv[1] * b + uv[2] * c;
+            Assert.That(Vector2.Distance(tekstura[i], celUv), Is.LessThan(.00001f));
+        }
+        for (int i = 0; i < indeksy.Count; i += 3)
+            pole += Mathf.Abs(Cross(pozycje[indeksy[i + 1]] - pozycje[indeksy[i]], pozycje[indeksy[i + 2]] - pozycje[indeksy[i]])) * .5f;
+        Assert.That(pole, Is.EqualTo(Mathf.Abs(Cross(v[1] - v[0], v[2] - v[0])) * .5f).Within(.00001f));
+    }
+
+    static float Cross(Vector2 a, Vector2 b) => a.x * b.y - a.y * b.x;
+
     [TestCase(30)]
     [TestCase(60)]
     public void ChodZginaKolanaIMaNieruchomePodparcieStopy(int fps)
@@ -157,6 +184,11 @@ public class MapaNpcSzkieletTests
             minK = Mathf.Min(minK, k); maxK = Mathf.Max(maxK, k);
             minH = Mathf.Min(minH, h); maxH = Mathf.Max(maxH, h);
             Assert.That(float.IsNaN(k) || float.IsInfinity(k), Is.False);
+            foreach (var nazwa in new[] { "RozciagniecieLewegoUda", "RozciagniecieLewegoPodudzia", "RozciagnieciePrawegoUda", "RozciagnieciePrawegoPodudzia" })
+                Assert.That((float)Czytaj(szkielet, nazwa), Is.EqualTo(1f).Within(.00001f), nazwa);
+            Assert.That((float)Czytaj(szkielet, "ZgiecieLewegoKolana"), Is.LessThanOrEqualTo(115.1f));
+            Assert.That((float)Czytaj(szkielet, "ZgieciePrawegoKolana"), Is.LessThanOrEqualTo(115.1f));
+            Assert.That((float)Czytaj(szkielet, "PrzesuniecieLewejStopy"), Is.LessThan(.25f * 3.5f / fps));
             bool podpora = (bool)Czytaj(szkielet, "LewaStopaPodparta");
             Vector2 stopa = (Vector2)Czytaj(szkielet, "LewaStopa");
             if (podpora)
