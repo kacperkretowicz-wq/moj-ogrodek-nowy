@@ -8,7 +8,8 @@
 > gatunki startowe (B6), „Posadź” z zapasu (B7), miejsca bez funkcji „Wkrótce” (B5) i Rabaty 11–12 od stopnia 7 (B12).
 > Kod PR #11 (B4/B1 na `main`) dubluje tamte zmiany innymi nazwami pól i zderzy się z PR #4, dlatego na P1
 > przeniesiono tylko analizę i krzywą cen. Zdania o „Kronice po 62 minutach” opisują `main`. Skala postaci i motyli
-> oraz import lasu: rozdz. 6 (poprawione 21.10).
+> oraz import lasu: rozdz. 6 (poprawione 21.10). **Krzywa cen z rozdz. 5 wdrożona 21.10 (decyzja właściciela)**:
+> `krzywa_cen_wdroz.py` → `productPrice` 29 gatunków w `GardenRulesSource.json` (25 w katalogu gry) i ceny kwiatów bukietów.
 
 ## 0. Najważniejsze
 

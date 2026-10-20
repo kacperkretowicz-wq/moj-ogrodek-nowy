@@ -1,5 +1,13 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 21.10.2026 — Claude: krzywa cen długich upraw wdrożona (decyzja właściciela)
+
+- `productPrice` 29 gatunków (25 w katalogu gry) wg `Docs/Analiza/krzywa_cen.csv` (zysk z cyklu `1,2·T^0,62`):
+  np. róża 16 → 25, lawenda 12 → 21, hortensja 18 → 34, stokrotka 2 → 4. Kwiaty bukietów mają te same ceny.
+  Skrypt `Docs/Analiza/krzywa_cen_wdroz.py`; `katalog.py`: diffs 0.
+- Symulacja: aktywny gracz ten sam stopień i rabaty (monety +1…+36%), wizyty co 8 h +72%. Kronika ok. 40 h / 14 rozdziałów, jak przed zmianą.
+- Lokalnie: EditMode 409/326/0/83, PlayMode 6/6 PASS. Kontrole dowodowe T02 (prośba i bukiet 82, róża 25) zaktualizowane.
+
 ## 21.10.2026 (noc) — Claude: skala postaci i motyli, import lasu, analiza gatunku na P1, skille projektu
 
 - Gałąź `claude/logika-skala` (od PR #10, zawiera #9 i #10), PR do `codex/p1-2026-10-20`. Nie scalono.

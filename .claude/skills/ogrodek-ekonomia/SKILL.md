@@ -48,8 +48,11 @@ Zmień je na nowe wartości z komentarzem, skąd pochodzą:
 
 Potem pełny EditMode i PlayMode (skill `ogrodek-unity-batch`).
 
-## Otwarte decyzje (21.10.2026)
+## Historia decyzji
 
-- **Krzywa cen długich upraw** (`Docs/Analiza/ANALIZA_GATUNKU_2026-10-20.md`, rozdz. 5) jest gotowa do wdrożenia.
-  Symulacja: aktywny gracz ma ten sam stopień i tyle samo rabat, monety +1…+36%; wizyty co 3 h +30%, co 8 h +72%.
-  Czeka na zgodę właściciela, bo zmienia źródłowe ceny JS i nagrody Haliny i bukietów.
+- **21.10.2026: krzywa cen długich upraw wdrożona** (zgoda właściciela). `Docs/Analiza/krzywa_cen_wdroz.py` wpisuje
+  `cena_propozycja` z `krzywa_cen.csv` do JSON i katalogu (idempotentnie). Kwiaty bukietów
+  (`GardenBouquetFlowerCatalog`) mają te same ceny. Kontrole: prośba Haliny „róża ×2” = 82, bukiet z dwóch róż = 82,
+  cena róży = 25 (było 53/53/16 ze źródła JS). Symulacja przed wdrożeniem: aktywny gracz ten sam stopień i tyle samo
+  rabat, monety +1…+36%; wizyty co 3 h +30%, co 8 h +72%. Kronika (`kronika.py`) bez zmiany tempa: ok. 40 h na 14 rozdziałów.
+  Cofnięcie: przywrócić `productPrice` z `cena_dzis` w `krzywa_cen.csv` (oba pliki danych) i ceny kwiatów.

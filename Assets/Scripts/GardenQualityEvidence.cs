@@ -27,7 +27,7 @@ public static class GardenQualityEvidence
         try
         {
             var rose=Rose;
-            if(catalog){var actual=catalog.Find("rose")?.rule;Check(actual!=null&&actual.tolerance==14&&actual.rarity=="rare"&&actual.productPrice==16,
+            if(catalog){var actual=catalog.Find("rose")?.rule;Check(actual!=null&&actual.tolerance==14&&actual.rarity=="rare"&&actual.productPrice==25,
                 "The active flower catalog has the actual source rose care threshold, rarity and base price.");}
             // Exercise Unity's real null-array round trip before normalization:
             // older inventory must survive even when its absent lots become [].
