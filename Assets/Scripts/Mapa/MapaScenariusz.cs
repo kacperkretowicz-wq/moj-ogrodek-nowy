@@ -1500,12 +1500,15 @@ namespace Ember.Mapa
             var minL = new float[npc.Length]; var maxL = new float[npc.Length];
             var minP = new float[npc.Length]; var maxP = new float[npc.Length];
             bool przeciwne = true;
-            float limit = Time.realtimeSinceStartup + 12f;
-            while (Time.realtimeSinceStartup < limit)
+            // Kontroler odlicza postoje przez deltaTime. Czas zapisu PNG nie może skracać
+            // dwunastu sekund obserwacji ruchu; osobny limit ścienny wykrywa zatrzymany silnik.
+            float poczatekGry = Time.time, poczatekRzeczywisty = Time.realtimeSinceStartup, sumaDelta = 0f;
+            while (Time.time - poczatekGry < 12f && Time.realtimeSinceStartup - poczatekRzeczywisty < 45f)
             {
                 // Odczytujemy Transform po poprzednim LateUpdate; WaitForEndOfFrame
                 // nie jest obslugiwane przez uruchomienia Edytora w batchmode.
                 yield return null;
+                sumaDelta += Time.deltaTime;
                 bool gotowe = true;
                 for (int i = 0; i < npc.Length; i++)
                 {
@@ -1523,6 +1526,7 @@ namespace Ember.Mapa
                 }
                 if (gotowe) break;
             }
+            raport.AppendLine($"Czas obserwacji nóg NPC: gra={Time.time - poczatekGry:F3} s, delta={sumaDelta:F3} s, rzeczywisty={Time.realtimeSinceStartup - poczatekRzeczywisty:F3} s, timeScale={Time.timeScale:F3}");
             for (int i = 0; i < npc.Length; i++)
             {
                 var n = npc[i];
@@ -1943,13 +1947,14 @@ namespace Ember.Mapa
             st.Zamknij();
             g.AddProducts(oferta.selection.species, 1);
             gra.OtworzStragan();
-            yield return new WaitForSeconds(0.3f);
+            // Strażnik podwójnego dotyku straganu trwa 0,45 s także po zamknięciu okna.
+            yield return new WaitForSeconds(0.5f);
             if (st.LiczbaKart > 0) st.Karta(0).onClick.Invoke();
             var trzecia = st.Oferta;
             int monetyTrzeciej = g.state.coins;
             st.PrzyciskSprzedaj.onClick.Invoke();
-            Sprawdz(trzecia.Valid && g.state.coins == monetyTrzeciej + trzecia.total && g.state.stall.served == 2 && !st.OstatniaPierwsza,
-                "Zamkniecie i nowe otwarcie straganu: kolejna udana sprzedaz liczy nowa klientke i placi pelna kwote");
+            Sprawdz(trzecia.Valid && st.OstatniaUdana && g.state.coins == monetyTrzeciej + trzecia.total && g.state.stall.served == 2 && !st.OstatniaPierwsza,
+                $"Zamkniecie i nowe otwarcie straganu: kolejna udana sprzedaz liczy nowa klientke i placi pelna kwote (oferta={trzecia.Valid}, sprzedaż={st.OstatniaUdana}, monety={g.state.coins}/{monetyTrzeciej + trzecia.total}, klienci={g.state.stall.served})");
             st.Zamknij();
             yield return null;
             yield return null;
