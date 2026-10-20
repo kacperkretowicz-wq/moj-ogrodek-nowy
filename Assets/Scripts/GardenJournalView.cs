@@ -29,14 +29,14 @@ public class GardenJournalView : MonoBehaviour
     {
         if(garden==null||garden.state==null)return;
         var chapter=garden.story?.Current;
-        if(progressHint&&chapter!=null){int next=-1;for(int i=0;i<chapter.tasks.Length;i++)if(garden.story.TaskProgress(i)<chapter.tasks[i].count){next=i;break;}progressHint.text=next<0?"Kronika: odbierz nagrodę":"Kronika: "+garden.story.TaskText(next)+" · "+garden.story.TaskProgress(next)+"/"+chapter.tasks[next].count;}
+        if(progressHint&&chapter!=null)progressHint.text=garden.story.ProgressHint;
         if(ActiveTab==3){
             heading.text=chapter?.title??"Opowieść ogrodu";
             letter.text=chapter?.letter??"Wszystkie listy zostały przeczytane.";
             for(int i=0;i<taskTexts.Length;i++){
                 bool exists=chapter!=null&&i<chapter.tasks.Length;taskTexts[i].transform.parent.gameObject.SetActive(exists);if(!exists)continue;
                 int have=garden.story.TaskProgress(i),count=chapter.tasks[i].count;
-                taskTexts[i].text=garden.story.TaskText(i)+"   "+have+"/"+count;
+                taskTexts[i].text=garden.story.TaskText(i)+"   "+(GardenStory.Supported(chapter.tasks[i])||have>=count?have+"/"+count:"wkrótce");
                 taskTexts[i].color=have>=count?new Color(.29f,.43f,.20f):new Color(.28f,.17f,.09f);
                 int icon=chapter.tasks[i].kind=="water"?1:chapter.tasks[i].kind=="harvest"?2:chapter.tasks[i].kind=="plant"?0:3;
                 if(storyIcons!=null&&storyIcons.Length>icon)taskIcons[i].sprite=storyIcons[icon];
