@@ -243,7 +243,9 @@ public class MapaNpcSzkieletTests
                 for (int j = 0; j < 16; j++) Assert.That(teraz[j], Is.EqualTo(zrodlowePozy[i][j]).Within(.000001f));
             }
         }
-        for (int f = 0; f < 30; f++) Wywolaj(szkielet, "Krok", 1f / 60f, new Vector2(.33f, 0f), false, false);
+        // Po zatrzymaniu szkielet kończy krok i dostawia stopy (bez poślizgu), dopiero potem wraca do pozy Animatora.
+        for (int f = 0; f < 90; f++) Wywolaj(szkielet, "Krok", 1f / 60f, new Vector2(.33f, 0f), false, false);
+        Assert.That(Czytaj(szkielet, "NogiAktywne"), Is.False);
         Assert.That(Czytaj(szkielet, "UdzialChodu"), Is.EqualTo(0f));
         Assert.That((float)Wywolaj(szkielet, "BladPozyZrodlowej"), Is.LessThan(.00001f));
     }

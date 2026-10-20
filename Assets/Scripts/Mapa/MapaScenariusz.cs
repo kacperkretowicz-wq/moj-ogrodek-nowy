@@ -1653,6 +1653,10 @@ namespace Ember.Mapa
             }
             Sprawdz(przeciwne, "Stare rigi bez SpriteSkin zachowują przeciwfazę kątów nóg");
             yield return new WaitForSeconds(0.3f);
+            // Szkielet nie ściąga stóp do pozy w 0,3 s (to był poślizg): kończy krok i dostawia stopy,
+            // a podparte stoją. Czekamy na pozę spoczynkową najwyżej 1,5 s; próg kątów bez zmian.
+            float dostawianie = Time.realtimeSinceStartup + 1.5f;
+            while (Time.realtimeSinceStartup < dostawianie && System.Array.Exists(npc, n => n.Szkielet && n.Szkielet.NogiAktywne)) yield return null;
             foreach (var n in npc)
             {
                 Sprawdz(!n.Idzie && n.KierunekPatrzenia == -1 && Mathf.Abs(n.KatLewejNogi) < 0.01f && Mathf.Abs(n.KatPrawejNogi) < 0.01f,

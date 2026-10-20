@@ -21,6 +21,9 @@ namespace Ember.Mapa
         // Wysokość postaci w świecie (drzwi domu na zdjęciu mają ~0,2 j.).
         public float wysokosc = 0.26f;
         public float predkosc = 0.22f;
+        // Szkielet chodzi z naturalną kadencją: krótkie nogi chibi nie nadążą za 0,22 j/s bez podskoku,
+        // więc postać idzie nie szybciej niż długość cyklu × kadencja / 2 (krok 3 planu szkieletu).
+        public float PredkoscChodu => szkielet && szkielet.Gotowy ? Mathf.Min(predkosc, szkielet.PredkoscNaturalna) : predkosc;
         // Czas pełnego zwrotu (s) i najmniejsza szerokość postaci w jego połowie.
         public float czasObrotu = 0.18f;
         public const float SzerokoscMinObrotu = 0.58f;
@@ -464,7 +467,8 @@ namespace Ember.Mapa
             kierunekTrasy = KierunekDrogi();
             float tempo = UnikajSasiadow(out var bok);
             odsuniecie = Vector2.MoveTowards(odsuniecie, bok, dt * 0.16f);
-            float przysp = predkosc / 0.35f;   // ~0,35 s do pełnej prędkości i do zatrzymania
+            float pred = PredkoscChodu;
+            float przysp = pred / 0.35f;   // ~0,35 s do pełnej prędkości i do zatrzymania
             if (postoj > 0f)
             {
                 postoj -= dt;
@@ -476,7 +480,7 @@ namespace Ember.Mapa
                 float cel = NastepnyPostoj();
                 float dist = Mathf.Abs(cel - s);
                 // Hamowanie przed postojem: prędkość, z której zdąży się zatrzymać.
-                float vMax = Mathf.Min(predkosc * tempo, Mathf.Sqrt(2f * przysp * dist) + 0.01f);
+                float vMax = Mathf.Min(pred * tempo, Mathf.Sqrt(2f * przysp * dist) + 0.01f);
                 v = Mathf.MoveTowards(v, vMax, przysp * dt);
                 float krok = v * dt;
                 if (dist <= krok + 0.0005f)
@@ -519,7 +523,7 @@ namespace Ember.Mapa
             szerokoscObrotu = Mathf.Lerp(SzerokoscMinObrotu, 1f, gladko);
             float znak = zwrot < 0f || (zwrot == 0f && zwrotCel < 0f) ? -1f : 1f;
             float uniesienie = 1f + 0.035f * (1f - gladko);
-            float k = predkosc > 0f ? v / predkosc : 0f;
+            float k = pred > 0f ? v / pred : 0f;
             ruchNog = Mathf.MoveTowards(ruchNog, maChod ? 0f : k, dt * 6f);
             fazaKroku += dt * k * Mathf.PI * 2f * 1.7f;   // ~1,7 kroku na sekundę przy pełnej prędkości
             float krokS = Mathf.Abs(Mathf.Sin(fazaKroku));

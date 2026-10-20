@@ -24,11 +24,19 @@ namespace Ember.Mapa
             public Transform gora, staw, koniec, zrodlo;
             public Vector3 stawSpoczynek, koniecSpoczynek, kontaktLokalny;
             public Vector3 offsetZrodla;
-            public Quaternion goraBaza;
-            public Vector2 kotwica, startLotu, ostatniKoniec;
-            public float fazaPoprzednia, lotWiek, bladKotwicy, przesuniecieFazy, skokStopy;
-            public Vector2 poprzedniKontakt;
-            public bool podparcie, znana, wczesnyLot;
+            public Quaternion goraBaza, stopaSpoczynek;
+            // W przestrzeni postaci: biodro–kostka w pozie spoczynkowej i suma obu odcinków (granica IK).
+            public float dlugosc, zasiegIk;
+            // Z pozy spoczynkowej tej klatki: kontakt z ziemią, wektor kostka→kontakt i boczne przesunięcie,
+            // które stawia kostkę pod biodrem.
+            public Vector2 ziemia, kontaktOffset, poprzedniKontakt;
+            public float podBiodrem, poprzedniaZiemia;
+            // Podparta stopa stoi w świecie w osi X (kotwica). W osi Y idzie z ziemią postaci: w widoku z przodu
+            // ruch w górę i w dół ekranu to głębia, więc nie rozciąga nogi.
+            public float kotwicaX, startX, celX, zostaloX, x, h, wysokoscStartu, uniesienie;
+            public float fazaOderwania, fazaPoprzednia, lot, czasLotu;
+            public float bladKotwicy, skokStopy, poslizg;
+            public bool podparcie = true, bylaPodparta;
         }
 
         struct Skora
@@ -48,13 +56,44 @@ namespace Ember.Mapa
         readonly List<Powiazanie> powiazania = new List<Powiazanie>(8);
         readonly List<Skora> skory = new List<Skora>(6);
         Konczyna lewaNoga, prawaNoga, lewaReka, prawaReka;
+        Konczyna[] nogi = new Konczyna[0];
         Vector2 poprzedniaPodstawa, kierunek = Vector2.right;
         Vector3 punktStopLokalnie;
         float dystansKroku, udzial, faza, wzrostSwiata, dlugoscKroku;
         int poprzedniZwrot;
         bool podstawaZnana, gotowy;
 
+        // Chód (krok 3 planu szkieletu, 20.10.2026; model i strojenie: Tools/AnalizaSzkieletu/gait_v2.py).
+        // Faza z przebytej drogi, długość cyklu z zasięgu prawdziwych nóg, miednica jak odwrócone wahadło:
+        // opada tylko tyle, by podparte stopy były w zasięgu. Podparcie przez 58% cyklu daje zawsze chwilę
+        // podwójnego podparcia, więc nigdy obie stopy nie są w powietrzu. MapaNpc nie przekracza prędkości naturalnej.
+        public const float Kadencja = 2.1f;          // kroki na sekundę przy prędkości naturalnej
+        const float UdzialPodparcia = .58f;
+        const float Wysieg = .38f;                   // podparta stopa od +Wysieg do −Wysieg długości nogi względem biodra
+        const float Zasieg = .99f;                   // najdalszy cel podpartej stopy; IK obcina dopiero przy .999
+        const float ZasiegWymachu = .995f;
+        const float Uniesienie = .06f;               // stopa w wymachu, w długościach nogi (kolano ~45°)
+        const float Wznoszenie = 1.2f;               // długości nogi na sekundę: miednica wraca w górę płynnie
+        const float Ladowanie = .85f, Puszczanie = .3f;
+        const float CzasDostawienia = .26f;          // krok dostawiający po zatrzymaniu
+        const float CzasWygaszenia = .4f;            // z IK do pozy Animatora, gdy stopy już stoją w pozie spoczynkowej
+        const float CzasWymachu = (1f - UdzialPodparcia) * 2f / Kadencja;
+        const float NajnizejMiednica = -.3f;         // w długościach nogi; głębiej noga odrywa się wcześniej
+        float dlugoscNogi, dlugoscNogiSwiata, predkoscNaturalna, opad, wagaNog;
+        bool nogiAktywne, chodzi, ustalone;
+        int przyziemienia, wczesneOderwania;
+
         public bool Gotowy => gotowy;
+        public float PredkoscNaturalna => predkoscNaturalna;
+        public float DlugoscKroku => dlugoscKroku;
+        // Nogi pod IK: w chodzie i w dostawianiu po zatrzymaniu. Poza tym kości nóg mają pozę Animatora.
+        public bool NogiAktywne => nogiAktywne;
+        public bool ObieStopyWPowietrzu => nogiAktywne && !lewaNoga.podparcie && !prawaNoga.podparcie;
+        public int Przyziemienia => przyziemienia;
+        public int WczesneOderwania => wczesneOderwania;
+        // Ruch podpartej stopy w tej klatce poza ruchem ziemi postaci w osi Y; przy zwrocie w odbitym układzie.
+        public float PoslizgStop => lewaNoga != null ? Mathf.Max(lewaNoga.poslizg, prawaNoga.poslizg) : 0f;
+        public float OpadMiednicy => aktor ? opad * Mathf.Abs(aktor.lossyScale.y) : 0f;
         public int LiczbaSkor => skory.Count;
         public int LiczbaKosci => szkielet ? szkielet.GetComponentsInChildren<Transform>(true).Length - 1 : 0;
         public float FazaKroku => faza;
@@ -138,13 +177,18 @@ namespace Ember.Mapa
                     prawaReka = Reka("R", b, new Vector2(97, 66), new Vector2(100, 81), new Vector2(100, 95));
                 }
                 // Pełny cykl obu nóg wiąże się z dystansem, a nie liczbą Update ani deklarowaną prędkością.
-                float noga = Vector3.Distance(lewaNoga.gora.position, lewaNoga.koniec.position);
-                dlugoscKroku = Mathf.Clamp(noga * 2.25f, wzrostSwiata * .32f, wzrostSwiata * .5f);
+                // Długość cyklu wynika z zasięgu nogi: podparta stopa przechodzi pod biodrem od +Wysieg do −Wysieg.
+                nogi = new[] { lewaNoga, prawaNoga };
+                dlugoscNogi = (Dlugosc(lewaNoga) + Dlugosc(prawaNoga)) * .5f;
+                dlugoscNogiSwiata = dlugoscNogi * Mathf.Abs(aktor.lossyScale.y);
+                dlugoscKroku = 2f * Wysieg * dlugoscNogiSwiata / UdzialPodparcia;
+                predkoscNaturalna = dlugoscKroku * Kadencja * .5f;
                 punktStopLokalnie = aktor.InverseTransformPoint((Kontakt(lewaNoga) + Kontakt(prawaNoga)) * .5f);
                 poprzedniaPodstawa = npc.PozycjaPodstawy; podstawaZnana = true;
                 poprzedniZwrot = aktor.localScale.x < 0f ? -1 : 1;
                 gotowy = true;
                 KopiujPoze();
+                foreach (var n in nogi) { n.poprzedniKontakt = Kontakt(n); n.poprzedniaZiemia = n.poprzedniKontakt.y; }
                 return true;
             }
             catch (Exception e)
@@ -212,6 +256,16 @@ namespace Ember.Mapa
             k.goraBaza = k.gora.localRotation;
             SkoraDla(r, new[] { k.gora, k.staw, k.koniec });
             return k;
+        }
+
+        // Długości w przestrzeni postaci: tam liczymy też zasięg nogi przy obniżaniu miednicy.
+        float Dlugosc(Konczyna k)
+        {
+            Vector3 biodro = aktor.InverseTransformPoint(k.gora.position), kolano = aktor.InverseTransformPoint(k.staw.position);
+            Vector3 kostka = aktor.InverseTransformPoint(k.koniec.position);
+            k.dlugosc = Vector3.Distance(biodro, kostka);
+            k.zasiegIk = Vector3.Distance(biodro, kolano) + Vector3.Distance(kolano, kostka);
+            return k.dlugosc;
         }
 
         void SkoraDla(SpriteRenderer r, Transform[] kosci)
@@ -313,20 +367,24 @@ namespace Ember.Mapa
             }
             if (odleglosc > .00001f) kierunek = delta / Mathf.Max(.00001f, delta.magnitude);
             int zwrot = aktor.localScale.x < 0f ? -1 : 1;
-            if (zwrot != poprzedniZwrot) { udzial = 0f; WyzerujStopy(); }
+            // Zwrot odbija obraz kopii wokół punktu stóp (MapaNpc: Postac = poz − OdsuniecieStop). Kotwice i wymach
+            // odbijamy tak samo, więc poza nóg w przestrzeni postaci trwa dalej, bez zerowania i przeskoku do spoczynku.
+            if (zwrot != poprzedniZwrot && nogiAktywne) { OdbijStope(lewaNoga, podstawa.x); OdbijStope(prawaNoga, podstawa.x); }
             poprzedniZwrot = zwrot;
             // Odsunięcie podczas mijania też jest ruchem, nawet gdy patrol chwilowo stoi.
-            bool chod = (idzie || odleglosc / dt > wzrostSwiata * .035f) && !obraca;
+            bool chod = idzie || odleglosc / dt > wzrostSwiata * .035f;
             udzial = Mathf.MoveTowards(udzial, chod ? 1f : 0f, dt * 7f);
-            if (chod) dystansKroku += odleglosc;
-            faza = Mathf.Repeat(dystansKroku / Mathf.Max(.00001f, dlugoscKroku), 1f);
             KopiujPoze();
-            if (udzial <= .0001f) { WyzerujStopy(); return; }
+            Spoczynek(lewaNoga); Spoczynek(prawaNoga);
+            if (chod)
+            {
+                if (!chodzi) Synchronizuj();
+                dystansKroku += odleglosc;
+            }
+            faza = Mathf.Repeat(dystansKroku / Mathf.Max(.00001f, dlugoscKroku), 1f);
 
             // Miednica i tułów pracują niezależnie od nieruchomego punktu gruntu/rootu.
             float rytm = Mathf.Sin(faza * Mathf.PI * 2f);
-            float odbicie = Mathf.Sin(faza * Mathf.PI * 4f);
-            miednica.position += Vector3.up * (wzrostSwiata * (-.013f + .004f * odbicie) * udzial);
             miednica.localRotation *= Quaternion.Euler(0f, 0f, rytm * .8f * udzial);
             var wymach = Quaternion.Euler(0f, 0f, -rytm * 1.1f * udzial);
             tulow.localRotation *= wymach;
@@ -336,10 +394,26 @@ namespace Ember.Mapa
             }
             glowa.localRotation *= Quaternion.Euler(0f, 0f, rytm * .3f * udzial);
 
+            if (chod)
+            {
+                if (ustalone) opad *= wagaNog;
+                chodzi = nogiAktywne = true; ustalone = false; wagaNog = 1f;
+                NogaWChodzie(lewaNoga, prawaNoga, faza);
+                NogaWChodzie(prawaNoga, lewaNoga, Mathf.Repeat(faza + .5f, 1f));
+            }
+            else if (nogiAktywne)
+            {
+                if (chodzi) { chodzi = false; PrzejdzWCzas(lewaNoga); PrzejdzWCzas(prawaNoga); }
+                Dostawiaj(dt);
+            }
+            if (nogiAktywne)
+            {
+                UstawMiednice(dt);
+                Ik(lewaNoga); Ik(prawaNoga);
+            }
             RekaWKroku(lewaReka, rytm, 1f);
             RekaWKroku(prawaReka, -rytm, -1f);
-            StopaWKroku(lewaNoga, faza, dt);
-            StopaWKroku(prawaNoga, Mathf.Repeat(faza + .5f, 1f), dt);
+            Zapisz(lewaNoga); Zapisz(prawaNoga);
         }
 
         // Kość pod Pelvis obraca się wokół Spine tak, jak dziecko tułowia (w przestrzeni miednicy, więc lustro działa).
@@ -357,77 +431,214 @@ namespace Ember.Mapa
             r.koniec.localRotation = Quaternion.Euler(0f, 0f, -strona * Mathf.Max(0f, rytm) * 2f * udzial);
         }
 
-        void StopaWKroku(Konczyna n, float p, float dt)
+        // Z pozy Animatora tej klatki, przed kołysaniem: stopa podparta nie obraca się z miednicą.
+        void Spoczynek(Konczyna n)
         {
-            p = Mathf.Repeat(p + n.przesuniecieFazy, 1f);
-            Vector2 spoczynek = n.koniec.position;
-            Quaternion stopaRot = n.koniec.rotation;
-            Vector2 kontaktOffset = n.koniec.TransformVector(n.kontaktLokalny);
-            bool nowyCykl = n.znana && p < n.fazaPoprzednia - .5f;
-            if (nowyCykl) n.wczesnyLot = false;
-            bool podparcie = p < .56f && !n.wczesnyLot;
-            if (!n.znana)
+            n.ziemia = Kontakt(n);
+            n.kontaktOffset = n.koniec.TransformVector(n.kontaktLokalny);
+            n.podBiodrem = n.gora.position.x - n.koniec.position.x;
+            n.stopaSpoczynek = n.koniec.rotation;
+        }
+
+        // Ruszenie, także po krótkim postoju lub w trakcie dostawiania: faza wynika z bieżącego układu stóp.
+        void Synchronizuj()
+        {
+            Konczyna l = lewaNoga, p = prawaNoga;
+            if (!nogiAktywne)
             {
-                n.znana = true; n.kotwica = spoczynek + kontaktOffset;
-                n.startLotu = spoczynek; n.ostatniKoniec = spoczynek;
-                n.poprzedniKontakt = n.kotwica;
+                WyzerujStopy();
+                l.kotwicaX = l.x = l.ziemia.x; p.kotwicaX = p.x = p.ziemia.x;
             }
-            if (podparcie && !n.podparcie) n.kotwica = n.ostatniKoniec + kontaktOffset;
-            Vector2 cel = podparcie ? n.kotwica - kontaktOffset : spoczynek;
+            float fazaL;
+            if (l.podparcie && p.podparcie)
+            {
+                // Stopa z tyłu (względem kierunku ruchu) odrywa się pierwsza; z miejsca pierwszy jest pół kroku.
+                float znak = kierunek.x < 0f ? -1f : 1f;
+                float ol = (l.kotwicaX - l.ziemia.x - l.podBiodrem) * znak, op = (p.kotwicaX - p.ziemia.x - p.podBiodrem) * znak;
+                float tyl = Mathf.Clamp((dlugoscKroku * UdzialPodparcia * .5f - Mathf.Min(ol, op)) / dlugoscKroku,
+                    0f, UdzialPodparcia - .001f);
+                fazaL = ol <= op ? tyl : Mathf.Repeat(tyl + .5f, 1f);
+            }
+            else
+            {
+                // Stopa w wymachu leci dalej z bieżącego miejsca; podparta zostaje w podparciu.
+                var lot = l.podparcie ? p : l;
+                float stoi = Mathf.Min(Mathf.Repeat(UdzialPodparcia + lot.lot * (1f - UdzialPodparcia) - .5f, 1f), UdzialPodparcia - .001f);
+                float leci = stoi + .5f;
+                lot.startX = lot.x; lot.wysokoscStartu = lot.h; lot.fazaOderwania = leci; lot.lot = 0f;
+                fazaL = lot == l ? leci : stoi;
+            }
+            dystansKroku = fazaL * dlugoscKroku;
+            l.fazaPoprzednia = fazaL; p.fazaPoprzednia = Mathf.Repeat(fazaL + .5f, 1f);
+        }
+
+        // Faza nogi: podparcie w [0, UdzialPodparcia), wymach do końca cyklu; zawinięcie fazy to przyziemienie.
+        void NogaWChodzie(Konczyna n, Konczyna inna, float p)
+        {
+            float poprzednia = n.fazaPoprzednia;
+            bool zawiniecie = p < poprzednia - .5f;
+            n.fazaPoprzednia = p;
+            if (n.podparcie)
+            {
+                // Odrywa się dopiero, gdy druga stopa stoi: nigdy obie w powietrzu.
+                if (!inna.podparcie || zawiniecie) return;
+                // Wymach liczy się od chwili przekroczenia fazy podparcia, nie od klatki, w której to widać:
+                // przy rzadkich klatkach stopa nie nadrabia spóźnienia szybszym lotem.
+                if (p >= UdzialPodparcia) Oderwij(n, Mathf.Max(UdzialPodparcia, poprzednia), Uniesienie);
+                else if (Obnizenie(n, new Vector2(n.kotwicaX, n.ziemia.y), Zasieg * n.dlugosc) < NajnizejMiednica * dlugoscNogi)
+                {
+                    // Bezpiecznik (start z dziwnego układu, ostry zakręt): zamiast głębokiego przysiadu krok wcześniej.
+                    Oderwij(n, p, Uniesienie); wczesneOderwania++;
+                }
+                if (n.podparcie) return;
+            }
+            n.lot = zawiniecie ? 1f : Mathf.Clamp01((p - n.fazaOderwania) / Mathf.Max(.0001f, 1f - n.fazaOderwania));
+            float zostalo = zawiniecie ? 0f : (1f - p) * dlugoscKroku;
+            // Ląduje tam, gdzie po przejściu biodra stopa będzie +Wysieg przed nim (w osi X; Y to głębia).
+            n.zostaloX = kierunek.x * zostalo;
+            n.celX = n.ziemia.x + n.podBiodrem + kierunek.x * (zostalo + dlugoscKroku * UdzialPodparcia * .5f);
+            if (n.lot >= 1f) { Przyziemienie(n); przyziemienia++; }
+        }
+
+        void Oderwij(Konczyna n, float p, float uniesienie)
+        {
+            n.podparcie = false; n.startX = n.kotwicaX; n.wysokoscStartu = 0f; n.lot = 0f;
+            n.fazaOderwania = p; n.uniesienie = uniesienie * dlugoscNogiSwiata;
+        }
+
+        void Przyziemienie(Konczyna n)
+        {
+            n.podparcie = true; n.kotwicaX = n.x = n.celX; n.h = 0f; n.lot = 0f;
+        }
+
+        // Po zatrzymaniu wymach trwa w czasie, z bieżącego miejsca stopy.
+        void PrzejdzWCzas(Konczyna n)
+        {
+            if (n.podparcie) return;
+            n.czasLotu = Mathf.Max(.12f, (1f - n.lot) * CzasWymachu);
+            n.startX = n.x; n.wysokoscStartu = n.h; n.lot = 0f;
+        }
+
+        // Postój: stopy w wymachu lądują pod biodrem, a potem po jednej dostawiamy stopy do pozy spoczynkowej.
+        // Podparte stopy stoją cały czas; dopiero w pozie spoczynkowej miednica wraca i IK nóg się wygasza.
+        void Dostawiaj(float dt)
+        {
+            bool stoja = true;
+            foreach (var n in nogi)
+            {
+                if (n.podparcie) continue;
+                n.lot = Mathf.Clamp01(n.lot + dt / Mathf.Max(.0001f, n.czasLotu));
+                n.celX = n.ziemia.x; n.zostaloX = 0f;
+                if (n.lot >= 1f) Przyziemienie(n);
+                else stoja = false;
+            }
+            if (!stoja) return;
+            Konczyna dalsza = Mathf.Abs(lewaNoga.kotwicaX - lewaNoga.ziemia.x) >= Mathf.Abs(prawaNoga.kotwicaX - prawaNoga.ziemia.x)
+                ? lewaNoga : prawaNoga;
+            if (!ustalone && Mathf.Abs(dalsza.kotwicaX - dalsza.ziemia.x) > dlugoscNogiSwiata * .01f)
+            {
+                Oderwij(dalsza, 0f, Uniesienie * .6f); dalsza.czasLotu = CzasDostawienia;
+                return;
+            }
+            // Poza spoczynkowa: IK nóg i obniżenie miednicy wygaszają się razem do pozy Animatora. Prawe kolano
+            // Basi i Haliny jest w grafice lekko ugięte do tyłu, a IK zgina je do przodu: przejście trwa 0,4 s,
+            // żeby ta różnica nie przesuwała stopy o więcej niż ~0,05 teksela na klatkę.
+            ustalone = true;
+            wagaNog = Mathf.MoveTowards(wagaNog, 0f, dt / CzasWygaszenia);
+            if (wagaNog <= 0f) WyzerujStopy();
+        }
+
+        // Odwrócone wahadło: miednica opada tylko tyle, ile trzeba, by stopy sięgnęły celów; w górę wraca płynnie.
+        void UstawMiednice(float dt)
+        {
+            float zasieg = ustalone ? 1f : Zasieg;
+            float cel = Mathf.Min(0f, Mathf.Min(Ograniczenie(lewaNoga, zasieg), Ograniczenie(prawaNoga, zasieg)));
+            cel = Mathf.Max(cel, NajnizejMiednica * dlugoscNogi);
+            opad = cel < opad ? cel : Mathf.MoveTowards(opad, cel, Wznoszenie * dlugoscNogi * dt);
+            miednica.localPosition += Vector3.up * (ustalone ? opad * wagaNog : opad);
+        }
+
+        float Ograniczenie(Konczyna n, float zasieg)
+        {
+            if (n.podparcie) return Obnizenie(n, new Vector2(n.kotwicaX, n.ziemia.y), zasieg * n.dlugosc);
+            // Pod koniec wymachu miednica zapowiada lądowanie (względem biodra w chwili przyziemienia).
+            float ladowanie = Mathf.SmoothStep(0f, 1f, (n.lot - Ladowanie) / (1f - Ladowanie))
+                * Obnizenie(n, new Vector2(n.celX - n.zostaloX, n.ziemia.y), zasieg * n.dlugosc);
+            // Na początku wymachu stopa ma być w zasięgu IK: miednica nie podrywa jej do biodra po oderwaniu.
+            float oderwanie = (1f - Mathf.SmoothStep(0f, 1f, (n.lot - Puszczanie) / Puszczanie))
+                * Obnizenie(n, CelKontaktu(n), ZasiegWymachu * n.zasiegIk);
+            return Mathf.Min(ladowanie, oderwanie);
+        }
+
+        // Ile (w przestrzeni postaci) miednica może się podnieść (> 0) albo musi obniżyć (< 0), by kostka sięgnęła celu.
+        float Obnizenie(Konczyna n, Vector2 kontakt, float promien)
+        {
+            Vector2 biodro = aktor.InverseTransformPoint(n.gora.position);
+            Vector2 kostka = aktor.InverseTransformPoint(kontakt - n.kontaktOffset);
+            float dx = kostka.x - biodro.x, dy = biodro.y - kostka.y;
+            return Mathf.Abs(dx) < promien ? Mathf.Sqrt(promien * promien - dx * dx) - dy : -dy;
+        }
+
+        Vector2 CelKontaktu(Konczyna n)
+        {
+            if (n.podparcie) { n.x = n.kotwicaX; n.h = 0f; }
+            else
+            {
+                n.x = n.startX + (n.celX - n.startX) * Mathf.SmoothStep(0f, 1f, n.lot);
+                n.h = Mathf.Max((1f - n.lot) * n.wysokoscStartu, Mathf.Sin(n.lot * Mathf.PI) * n.uniesienie);
+            }
+            return new Vector2(n.x, n.ziemia.y + n.h);
+        }
+
+        void Ik(Konczyna n)
+        {
+            Vector2 cel = CelKontaktu(n) - n.kontaktOffset;
+            float zgiecieStopy = n.podparcie ? 0f : Mathf.Sin(n.lot * Mathf.PI) * 7f;
             Vector2 lokalny = n.gora.InverseTransformPoint(cel);
             float dlugosc = n.stawSpoczynek.magnitude + n.koniecSpoczynek.magnitude;
             float minDystans = Mathf.Sqrt(n.stawSpoczynek.sqrMagnitude + n.koniecSpoczynek.sqrMagnitude
                 + 2f * n.stawSpoczynek.magnitude * n.koniecSpoczynek.magnitude * Mathf.Cos(115f * Mathf.Deg2Rad));
-            // W projekcji z góry stopa kończy podparcie przy granicy zasięgu. Nigdy nie ciągniemy jej po ziemi.
-            if (podparcie && (lokalny.magnitude > dlugosc * .995f || lokalny.magnitude < minDystans))
-            {
-                n.wczesnyLot = true; podparcie = false; n.lotWiek = 0f;
-            }
-            float zgiecieStopy = 0f;
-            bool ladowanieWczesne = false;
-            if (!podparcie)
-            {
-                if (n.podparcie) { n.startLotu = n.ostatniKoniec; n.lotWiek = 0f; }
-                n.lotWiek += dt;
-                float u = n.wczesnyLot ? Mathf.Clamp01(n.lotWiek / .19f) : Mathf.Clamp01((p - .56f) / .44f);
-                Vector2 ladowanie = spoczynek + kierunek * (dlugoscKroku * .14f);
-                cel = Vector2.Lerp(n.startLotu, ladowanie, Mathf.SmoothStep(0f, 1f, u));
-                cel += Vector2.up * (Mathf.Sin(u * Mathf.PI) * wzrostSwiata * .032f);
-                zgiecieStopy = Mathf.Sin(u * Mathf.PI) * 7f * udzial;
-                ladowanieWczesne = n.wczesnyLot && u >= 1f;
-            }
-            lokalny = n.gora.InverseTransformPoint(cel);
             // Rzeczywiste długości obu segmentów są stałe. Ograniczamy cel, zamiast przesuwać kostkę
             // po rozwiązaniu IK i pozornie zaliczać nieruchomą stopę kosztem rozciągnięcia podudzia.
             float zasieg = Mathf.Clamp(lokalny.magnitude, minDystans, dlugosc * .999f);
             lokalny = lokalny.sqrMagnitude > .000000001f ? lokalny.normalized * zasieg : Vector2.down * minDystans;
             Vector2 staw = MapaNpcSkora.Kolano(Vector2.zero, lokalny, n.stawSpoczynek.magnitude,
                 n.koniecSpoczynek.magnitude, 1f);
-            float a = Vector2.SignedAngle(n.stawSpoczynek, staw);
-            float b = Vector2.SignedAngle(n.koniecSpoczynek, lokalny - staw) - a;
-            n.gora.localRotation *= Quaternion.Euler(0f, 0f, a * udzial);
-            n.staw.localRotation = Quaternion.Euler(0f, 0f, b * udzial);
-            n.koniec.rotation = stopaRot * Quaternion.Euler(0f, 0f, zgiecieStopy);
-            n.ostatniKoniec = n.koniec.position;
-            if (ladowanieWczesne)
-            {
-                // Krótszy krok po osiągnięciu granicy zasięgu: natychmiast nowe podparcie,
-                // nie przeciąganie opuszczonego buta do odległego końca globalnego cyklu.
-                n.przesuniecieFazy = Mathf.Repeat(n.przesuniecieFazy - p, 1f);
-                p = 0f; n.wczesnyLot = false; podparcie = true;
-                n.kotwica = Kontakt(n);
-            }
-            n.podparcie = podparcie; n.fazaPoprzednia = p;
-            n.bladKotwicy = podparcie ? Vector2.Distance(Kontakt(n), n.kotwica) : 0f;
+            // atan2 zamiast Vector2.SignedAngle (acos): przy prawie prostej nodze acos gubi ~0,02°, czyli ~1e-5 świata.
+            float a = KatOd(n.stawSpoczynek, staw);
+            float b = KatOd(n.koniecSpoczynek, lokalny - staw) - a;
+            n.gora.localRotation *= Quaternion.Euler(0f, 0f, a * wagaNog);
+            n.staw.localRotation = Quaternion.Euler(0f, 0f, b * wagaNog);
+            n.koniec.rotation = Quaternion.Slerp(n.koniec.rotation, n.stopaSpoczynek * Quaternion.Euler(0f, 0f, zgiecieStopy), wagaNog);
+        }
+
+        static float KatOd(Vector2 a, Vector2 b) => Mathf.Atan2(a.x * b.y - a.y * b.x, a.x * b.x + a.y * b.y) * Mathf.Rad2Deg;
+
+        void OdbijStope(Konczyna n, float os)
+        {
+            n.kotwicaX = 2f * os - n.kotwicaX; n.startX = 2f * os - n.startX; n.x = 2f * os - n.x;
+            n.poprzedniKontakt.x = 2f * os - n.poprzedniKontakt.x;
+        }
+
+        void Zapisz(Konczyna n)
+        {
             Vector2 kontakt = Kontakt(n);
+            bool stoi = nogiAktywne && n.podparcie;
             n.skokStopy = Vector2.Distance(kontakt, n.poprzedniKontakt);
-            n.poprzedniKontakt = kontakt;
+            n.poslizg = stoi && n.bylaPodparta
+                ? Vector2.Distance(kontakt - n.poprzedniKontakt, new Vector2(0f, n.ziemia.y - n.poprzedniaZiemia)) : 0f;
+            n.bladKotwicy = stoi ? Vector2.Distance(kontakt, new Vector2(n.kotwicaX, n.ziemia.y)) : 0f;
+            n.poprzedniKontakt = kontakt; n.poprzedniaZiemia = n.ziemia.y; n.bylaPodparta = stoi;
         }
 
         void WyzerujStopy()
         {
-            if (lewaNoga != null) { lewaNoga.znana = lewaNoga.podparcie = lewaNoga.wczesnyLot = false; lewaNoga.bladKotwicy = 0f; lewaNoga.przesuniecieFazy = 0f; }
-            if (prawaNoga != null) { prawaNoga.znana = prawaNoga.podparcie = prawaNoga.wczesnyLot = false; prawaNoga.bladKotwicy = 0f; prawaNoga.przesuniecieFazy = 0f; }
+            nogiAktywne = chodzi = ustalone = false; opad = 0f; wagaNog = 0f;
+            foreach (var n in nogi)
+            {
+                n.podparcie = true; n.bylaPodparta = false; n.lot = 0f; n.h = 0f;
+                n.bladKotwicy = n.poslizg = 0f;
+            }
         }
 
         public void Wstrzymaj()

@@ -8,6 +8,9 @@ namespace Ember.Mapa
 {
     public sealed partial class MapaScenariusz
     {
+        // Największy ruch podpartej stopy w jednej klatce, w wysokościach postaci (ok. 0,1 teksela A5).
+        const float PoslizgStopyMax=.001f;
+
         IEnumerator SprawdzSzkieletyNpc(MapaKamera kam,Camera cam)
         {
             var postacie=FindObjectsByType<MapaNpc>(FindObjectsSortMode.None);
@@ -25,7 +28,11 @@ namespace Ember.Mapa
             var probki=new int[liczba];var podpory=new int[liczba];
             var minK=new float[liczba];var maxK=new float[liczba];var kotwica=new float[liczba];
             var rozciagniecie=new float[liczba];var zgiecie=new float[liczba];var skok=new float[liczba];
-            for(int i=0;i<liczba;i++){minK[i]=float.PositiveInfinity;maxK[i]=float.NegativeInfinity;rozciagniecie[i]=1f;}
+            // Przejścia (krok 3 planu): obie stopy w powietrzu, poślizg podpartej stopy przy ruszaniu,
+            // zatrzymaniu i zwrocie oraz kadencja w równym chodzie.
+            var wPowietrzu=new int[liczba];var poslizgPrzejscia=new float[liczba];var poslizgZwrotu=new float[liczba];
+            var poslizgChodu=new float[liczba];var czasChodu=new float[liczba];var kroki=new int[liczba];var przyziemienia=new int[liczba];
+            for(int i=0;i<liczba;i++){minK[i]=float.PositiveInfinity;maxK[i]=float.NegativeInfinity;rozciagniecie[i]=1f;przyziemienia[i]=postacie[i].Szkielet.Przyziemienia;}
             float koniec=Time.realtimeSinceStartup+12f;
             while(Time.realtimeSinceStartup<koniec)
             {
@@ -33,7 +40,15 @@ namespace Ember.Mapa
                 for(int i=0;i<liczba;i++)
                 {
                     var n=postacie[i];var s=n.Szkielet;
-                    if(!n.Idzie||n.Obraca||s.UdzialChodu<.99f)continue;
+                    if(s.ObieStopyWPowietrzu)wPowietrzu[i]++;
+                    if(n.Obraca)poslizgZwrotu[i]=Mathf.Max(poslizgZwrotu[i],s.PoslizgStop);
+                    else if(s.UdzialChodu<.99f)poslizgPrzejscia[i]=Mathf.Max(poslizgPrzejscia[i],s.PoslizgStop);
+                    else poslizgChodu[i]=Mathf.Max(poslizgChodu[i],s.PoslizgStop);
+                    int teraz=s.Przyziemienia;
+                    bool rowny=n.Idzie&&!n.Obraca&&s.UdzialChodu>=.99f;
+                    if(rowny){czasChodu[i]+=Time.deltaTime;kroki[i]+=teraz-przyziemienia[i];}
+                    przyziemienia[i]=teraz;
+                    if(!rowny)continue;
                     probki[i]++;
                     minK[i]=Mathf.Min(minK[i],s.ZgiecieLewegoKolana);maxK[i]=Mathf.Max(maxK[i],s.ZgiecieLewegoKolana);
                     zgiecie[i]=Mathf.Max(zgiecie[i],Mathf.Max(s.ZgiecieLewegoKolana,s.ZgieciePrawegoKolana));
@@ -51,6 +66,13 @@ namespace Ember.Mapa
                 Sprawdz(podpory[i]>0&&kotwica[i]<.0001f,opis+": nieruchomy kontakt stopy, podpór "+podpory[i]+", błąd "+kotwica[i]);
                 Sprawdz(rozciagniecie[i]<1.0001f&&zgiecie[i]<=115.1f,opis+": stałe długości nóg i ograniczony kąt kolana");
                 raport.AppendLine(opis+": największy krok stopy między próbkami "+skok[i]);
+                float wys=postacie[i].wysokosc;
+                Sprawdz(wPowietrzu[i]==0,opis+": nigdy obie stopy w powietrzu, klatek "+wPowietrzu[i]);
+                Sprawdz(poslizgChodu[i]<=PoslizgStopyMax*wys&&poslizgPrzejscia[i]<=PoslizgStopyMax*wys&&poslizgZwrotu[i]<=PoslizgStopyMax*wys,
+                    opis+": podparta stopa nie ślizga się w chodzie, ruszaniu/zatrzymaniu i zwrocie, "+poslizgChodu[i]+"/"+poslizgPrzejscia[i]+"/"+poslizgZwrotu[i]);
+                float kadencja=czasChodu[i]>0f?kroki[i]/czasChodu[i]:0f;
+                raport.AppendLine(opis+": kadencja "+kadencja.ToString("F2")+" kroku/s w "+czasChodu[i].ToString("F1")+" s równego chodu, prędkość chodu "+postacie[i].PredkoscChodu.ToString("F3")+" j/s, wcześniejsze oderwania "+postacie[i].Szkielet.WczesneOderwania);
+                Sprawdz(czasChodu[i]<1.5f||kadencja<=2.3f,opis+": spacer, nie trucht (kadencja "+kadencja.ToString("F2")+" kroku/s)");
             }
             foreach(var n in postacie)
             {

@@ -1,0 +1,74 @@
+{
+ "halina": {
+  "H_px": 124,
+  "L_px": 18.51,
+  "S_px": 24.26,
+  "v_px_s": 25.47,
+  "v_world": 0.0555,
+  "v_heights_s": 0.205,
+  "cadence": 2.1,
+  "bothAir": 0,
+  "frames": 419,
+  "stanceFrac": {
+   "L": 0.58,
+   "R": 0.582
+  },
+  "kneeSwingMax": 41.0,
+  "kneeStanceMax": 42.8,
+  "pelvisDrop_px": [
+   -1.66,
+   -0.05
+  ],
+  "pelvisBob_frac_H": 0.013,
+  "ikClampFrames": 64,
+  "anchorErr_px": 0.0
+ },
+ "basia": {
+  "H_px": 124,
+  "L_px": 26.04,
+  "S_px": 34.12,
+  "v_px_s": 35.83,
+  "v_world": 0.0722,
+  "v_heights_s": 0.289,
+  "cadence": 2.1,
+  "bothAir": 0,
+  "frames": 419,
+  "stanceFrac": {
+   "L": 0.58,
+   "R": 0.582
+  },
+  "kneeSwingMax": 42.5,
+  "kneeStanceMax": 43.4,
+  "pelvisDrop_px": [
+   -2.38,
+   -0.07
+  ],
+  "pelvisBob_frac_H": 0.0187,
+  "ikClampFrames": 68,
+  "anchorErr_px": 0.0
+ },
+ "zdzislaw": {
+  "H_px": 124,
+  "L_px": 31.63,
+  "S_px": 41.44,
+  "v_px_s": 43.52,
+  "v_world": 0.0983,
+  "v_heights_s": 0.351,
+  "cadence": 2.1,
+  "bothAir": 0,
+  "frames": 419,
+  "stanceFrac": {
+   "L": 0.58,
+   "R": 0.582
+  },
+  "kneeSwingMax": 46.5,
+  "kneeStanceMax": 47.1,
+  "pelvisDrop_px": [
+   -2.86,
+   0.0
+  ],
+  "pelvisBob_frac_H": 0.0231,
+  "ikClampFrames": 59,
+  "anchorErr_px": 0.0
+ }
+}

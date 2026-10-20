@@ -1,5 +1,17 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 20.10.2026 (noc) — Claude: naturalny chód NPC (krok 3 planu szkieletu)
+
+- Gałąź `claude/szkielet-chod` (od PR #9), PR do `codex/p1-2026-10-20`. Nie scalono.
+- Chód jak odwrócone wahadło na prawdziwych długościach nóg (`MapaNpcSzkielet`, model w `Tools/AnalizaSzkieletu/gait_v2.py`):
+  - kadencja ~2,15 kroku/s, podparcie 58%, nigdy obie stopy w powietrzu;
+  - kolano w chodzie 34–42° zamiast ~110°;
+  - postój kończy krok i dostawia stopy bez poślizgu;
+  - zwrot odbija kotwice zamiast zerować chód.
+- Postacie idą z prędkością naturalną: 0,043–0,076 j/s zamiast 0,22. To do oceny Kacpra; dźwignia to `Kadencja`.
+- Lokalnie: EditMode 409/326 PASS/0 FAIL/83 SKIP, PlayMode 6/6 PASS (nowe kontrole: obie stopy w powietrzu = 0, poślizg ≤ 0,001 wys., kadencja ≤ 2,3). CI offline.
+- Szczegóły: `Docs/Handoff/PRZEKAZANIE_2026-10-20_SZKIELET_CHOD.md`.
+
 ## 20.10.2026 (wieczór) — Claude: szybkie poprawki szkieletu NPC (krok 2 planu szkieletu)
 
 - Gałąź `claude/szkielet-poprawki` (od PR #7), PR do `codex/p1-2026-10-20`. Nie scalono.
