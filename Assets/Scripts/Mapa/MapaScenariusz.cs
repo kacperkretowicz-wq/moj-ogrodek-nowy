@@ -582,6 +582,25 @@ namespace Ember.Mapa
             // co dotyk „Kup” (MapaGra.Kup); stopień 13 i monety ustawione w profilu walidacyjnym.
             var miejsca = new Dictionary<string, MapaMiejsce>();
             foreach (var m in FindObjectsByType<MapaMiejsce>(FindObjectsSortMode.None)) miejsca[m.id] = m;
+            foreach (string id in new[] { "m05", "m08", "m09", "m12" })
+            {
+                miejsca.TryGetValue(id, out var nieczynne);
+                int monetyMiejsca = g.state.coins, akcjeMiejsca = gra.WykonaneAkcje;
+                if (nieczynne) root.Pokaz(nieczynne);
+                Sprawdz(nieczynne && nieczynne.Stan == MapaStan.Wkrotce && nieczynne.Nastepna == null
+                    && !root.PrzyciskKupna.gameObject.activeSelf && !gra.Kup(nieczynne, out _)
+                    && g.state.coins == monetyMiejsca && gra.WykonaneAkcje == akcjeMiejsca,
+                    id + ": Wkrótce bez przycisku Kup i bez pobierania monet");
+                root.Pokaz(null);
+            }
+            miejsca.TryGetValue("m10", out var poleBukietow);
+            var liczba7 = poleBukietow && poleBukietow.tabliczka ? poleBukietow.tabliczka.GetComponentInChildren<TextMesh>(true) : null;
+            Sprawdz(poleBukietow && poleBukietow.stopien == 7 && poleBukietow.Nastepna != null && poleBukietow.Nastepna.stopien == 7
+                && poleBukietow.tabliczka.sprite == poleBukietow.tabliczkaBezLiczby && liczba7 && liczba7.text == "7" && liczba7.gameObject.activeSelf,
+                "Rabaty 11–12: bramka 7, własna pusta tabliczka i widoczny napis 7 zamiast rastra 10");
+            miejsca.TryGetValue("m15", out var oranzeria);
+            Sprawdz(oranzeria && oranzeria.Nastepna != null && oranzeria.Nastepna.id == "para-16" && oranzeria.Stan != MapaStan.Wkrotce,
+                "Oranżeria zachowuje działającą ofertę Rabat 15–16 bez kupowanych szklarni");
             miejsca.TryGetValue("m13", out var m13);
             Sprawdz(m13 && m13.tabliczka && gra.Rabata(12) && gra.Rabata(13) && !gra.Rabata(12).Aktywna,
                 "Leśna polana: tabliczka 13 i Rabaty 13–14 na mapie (" + (m13 ? m13.Etykieta() : "brak") + ")");
@@ -619,6 +638,9 @@ namespace Ember.Mapa
                 Sprawdz(g.beds.Length == 14 && r12.Aktywna && gra.Rabata(13).Aktywna && g.beds[12].soil == r12.ziemia && g.beds[13].soil == gra.Rabata(13).ziemia,
                     $"Zakup Rabat 13–14: rabaty {g.beds.Length}, ziemia gry na polanie");
                 Sprawdz(m13.Stan == MapaStan.Odblokowane, "Polana po zakupie: " + m13.Etykieta());
+                Sprawdz(poleBukietow && poleBukietow.Stan == MapaStan.Odblokowane && liczba7 && !liczba7.gameObject.activeSelf
+                    && poleBukietow.tabliczka.sprite == poleBukietow.tabliczkaBezLiczby && poleBukietow.tabliczka.transform.Find("Odblokowane"),
+                    "Zakup Rabat 11–12 zastępuje napis 7 odznaką Odblokowane");
                 // Kropka (już ukryta) i znak „Odblokowane” z atlasu UI, w świecie tej wielkości co dawne tekstury 48 px.
                 var kropkaM13 = m13.transform.Find("Znacznik dostępności");
                 var znakM13 = m13.tabliczka.transform.Find("Odblokowane");
@@ -647,8 +669,17 @@ namespace Ember.Mapa
             Sprawdz(m09 && !gra.Kup(m09, out _) && g.state.coins == monetyPrzedBlokada && gra.WykonaneAkcje == akcjePrzedBlokada,
                 "Bezposredni zakup m09 bez calego m05 odrzuca wymagania bez zmiany ekonomii");
             miejsca.TryGetValue("m05", out var m05);
-            var oferta05 = m05 ? m05.Nastepna : null;
-            Sprawdz(m05 && gra.Kup(m05, out _), "Zakup budynku trafia do mapUnlocks");
+            var oferta05 = m05 && m05.oferty.Length > 0 ? m05.oferty[0] : null;
+            Sprawdz(m05 && m05.Stan == MapaStan.Wkrotce && m05.Nastepna == null && !gra.Kup(m05, out _)
+                && g.state.coins == monetyPrzedBlokada && gra.WykonaneAkcje == akcjePrzedBlokada,
+                "Tunel bez funkcji: Wkrótce i odrzucony zakup bez zmiany monet ani liczby akcji");
+            // Dawny zapis mógł kupić tunel. Zachowujemy jego wpis przy wczytaniu, bez nowej płatności.
+            if (oferta05 != null)
+            {
+                var dawneMiejsca = new List<string>(g.state.mapUnlocks ?? System.Array.Empty<string>());
+                if (!dawneMiejsca.Contains(oferta05.id)) dawneMiejsca.Add(oferta05.id);
+                g.state.mapUnlocks = dawneMiejsca.ToArray();
+            }
             g.RefreshState();
             float wiekPrezentu = czasPrezentu >= 0f ? Time.time - czasPrezentu : -1f;
             Sprawdz(wiekPrezentu > 0f && wiekPrezentu < 120f && (g.state.plants[1].growth >= 1f || g.state.plants[1].cycles > 0),
@@ -1034,14 +1065,17 @@ namespace Ember.Mapa
                     "Film sadzenia zawiera jedna realna akcje i jeden pop rabaty");
 
                 MapaMiejsce miejsce = null;
-                // m05 ma juz kupiony tunel, wiec nastepna oferta lowiska jest darmowa.
-                // m08: niekupiona parcela-2, stopien 8, cena 900; fixture po reloadzie ma stopien 13.
-                foreach (var m in FindObjectsByType<MapaMiejsce>(FindObjectsSortMode.None)) if (m.id == "m08") miejsce = m;
+                // Realna działająca oferta: Rabaty 15–16 w m15, przy kupionych 14 rabatach.
+                // Budynki/parcelę pokazujemy jako Wkrótce, więc film nie kupuje już pustej obietnicy m08.
+                g.state.wisdom = Mathf.Max(g.state.wisdom, 2070);
+                g.state.coins = Mathf.Max(g.state.coins, 1000);
+                g.RefreshState();
+                foreach (var m in FindObjectsByType<MapaMiejsce>(FindObjectsSortMode.None)) if (m.id == "m15") miejsce = m;
                 root.OdswiezMiejsca();
                 var przyciskKup = root.PrzyciskKupna;
                 bool platnaOferta = miejsce && miejsce.Stan == MapaStan.DoKupienia && miejsce.Nastepna != null
                     && miejsce.Nastepna.monety > 0 && przyciskKup;
-                Sprawdz(platnaOferta, "Film panelu ma dostepna prawdziwa platna oferte m08 i przycisk Kup");
+                Sprawdz(platnaOferta, "Film panelu ma dostępną prawdziwą ofertę Rabat 15–16 i przycisk Kup");
                 if (platnaOferta)
                 {
                     int monetyPrzed = g.state.coins, koszt = miejsce.Nastepna.monety;
@@ -1051,7 +1085,7 @@ namespace Ember.Mapa
                     // CPU world bounds nie uwzgledniaja deformacji shadera; kamera ich nie zmienia.
                     // Pobierz baze po uspokojeniu poprzednich animacji, przed zakupem.
                     Bounds tabliczkaPrzedZakupem = miejsce.tabliczka.bounds;
-                    yield return Nagraj(cam, katalogFilmu, "04-panel-zakup", new[] { "0-9: mapa bez panelu", "10: wejscie panelu m08, parcela-2", "36: rzeczywisty przycisk Kup, cena " + koszt + ", lot 6 monet", "75: wyjscie panelu", "76-89: koniec animacji" },
+                    yield return Nagraj(cam, katalogFilmu, "04-panel-zakup", new[] { "0-9: mapa bez panelu", "10: wejście panelu m15, Rabaty 15–16", "36: rzeczywisty przycisk Kup, cena " + koszt + ", lot 6 monet", "75: wyjscie panelu", "76-89: koniec animacji" },
                         klatka =>
                         {
                             if (klatka == 10) root.Pokaz(miejsce);
@@ -1061,9 +1095,9 @@ namespace Ember.Mapa
                                 Sprawdz(root.AktywneMonetyZakupu == 6 && root.OstatniaPrezentowanaCena == koszt
                                     && g.state.coins == monetyPrzed - koszt && gra.WykonaneAkcje == akcjePrzed + 1,
                                     "Film platnego zakupu: jeden rzeczywisty zakup, jedna oplata i 6 aktywnych monet prezentacyjnych");
-                                Sprawdz(miejsce.Stan == MapaStan.Odblokowane && miejsce.tabliczkaBezLiczby
-                                    && miejsce.tabliczka.sprite == miejsce.tabliczkaBezLiczby,
-                                    "Zakup m08 wybiera wlasna tabliczke bez liczby, zamiast wariantu tab1");
+                                Sprawdz(g.beds.Length == 16 && miejsce.Stan == MapaStan.Wkrotce && miejsce.Nastepna == null
+                                    && !przyciskKup.gameObject.activeSelf,
+                                    "Zakup pary działa; sama oranżeria zostaje Wkrótce bez kolejnego Kup");
                             }
                             else if (klatka == 75) root.Pokaz(null);
                         });
@@ -1072,7 +1106,7 @@ namespace Ember.Mapa
                     var tabliczkaPoZakupie = miejsce.tabliczka.bounds;
                     Sprawdz((tabliczkaPoZakupie.center - tabliczkaPrzedZakupem.center).sqrMagnitude < 0.00000001f
                         && (tabliczkaPoZakupie.size - tabliczkaPrzedZakupem.size).sqrMagnitude < 0.00000001f,
-                        "Po animacji zakupu m08 tabliczka zachowuje world bounds oryginalu");
+                        "Po animacji zakupu m15 tabliczka zachowuje world bounds oryginału");
                 }
                 root.Pokaz(null); kam.UstawOgrod(true);
             }

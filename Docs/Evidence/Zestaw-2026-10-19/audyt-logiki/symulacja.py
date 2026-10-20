@@ -52,7 +52,7 @@ class Gra:
         if lvl > self.celebrated:
             bonus = sum(L * 5 for L in range(self.celebrated + 1, lvl + 1))
             for L in range(self.celebrated + 1, lvl + 1):
-                g = gift(L)
+                g = plantable_gift(gift(L), self.unlocked)
                 if g: self.seeds[g] = self.seeds.get(g, 0) + 1
             self.coins += bonus; self.celebrated = lvl
             self.events.append((self.t, f'awans na stopień {lvl} (+{bonus} monet)'))

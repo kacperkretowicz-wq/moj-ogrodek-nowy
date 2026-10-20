@@ -1,5 +1,13 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 20.10.2026 — Codex: P0 grupa 3, działające zakupy, prezenty i stopień 7
+
+- Miejsca bez funkcji pokazują „Wkrótce”; także bezpośrednie wywołanie zakupu nie pobiera monet. Pary rabat w tych miejscach nadal działają, również para-16 przy przyszłej szklarni w m15. Starsze `mapUnlocks` pozostają w zapisie.
+- Rabaty 11–12 są dostępne od stopnia 7, po poprzedniej parze. Zmieniono oba skalary mapy, `Tools/Mapa/obiekty.json`, katalog r8 i jego tekst tabliczki. Istniejący pusty wariant tabliczki dostaje cyfrę 7 z czcionki gry; nie zmienia geometrii sprite'a. Numer i odznaka po zakupie wymagają oględzin kadru Unity.
+- Nowe prezenty za awans są zastępowane gatunkiem odblokowanym i rzeczywiście sadzalnym w bieżącym katalogu. Sprawdzany jest łączny przyrost nasion przy awansie o kilka stopni; przepełniona nagroda czeka na wolne miejsce. Zachowany podpis `Advance(save)` oraz stare zasoby gracza.
+- Nowe `MapaPostepTests`, poprawione oczekiwania scenariusza, Evidence i portu ekonomii. Scenariusz kupuje działającą parę zamiast pustego miejsca. Szczegóły i model przed/po: `Docs/Evidence/Zestaw-2026-10-19/audyt-logiki/P0_2026-10-20.md`.
+- Kompilacja całego runtime i testów: 0 błędów, 82 wcześniejsze ostrzeżenia; czyste przypadki NUnit dotyczące prezentów i źródeł generatora PASS poza Unity. `git diff --check` PASS. Testy komponentów, PlayMode i wygląd czekają na końcowy przebieg Unity; nie deklarujemy odbioru tabliczki na podstawie kompilacji.
+
 ## 20.10.2026 — Codex: P0 grupa 2, czas, podlewanie, królik i wizyty na straganie
 
 - Cofnięcie zegara o ponad 10 minut naprawia kotwicę bez przyznawania wzrostu; terminy studni i królika są przesuwane razem z zegarem. Starszy zapis nagrody z siatki UTC migruje bez możliwości dwóch nagród na granicy okna, także przy jednoczesnym cofnięciu zegara o 1 lub 3 godziny.

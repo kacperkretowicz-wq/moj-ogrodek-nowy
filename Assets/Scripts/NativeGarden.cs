@@ -65,9 +65,9 @@ public class NativeGarden : MonoBehaviour
     public void AddCarePoints(int points){GardenProgressionRules.Ensure(state);state.carePoints=(int)Math.Min(int.MaxValue,(long)state.carePoints+Math.Max(0,points));CheckProgression();}
     public void CheckProgression(bool announce=true)
     {
-        EnsureStock();var changed=GardenProgressionRules.Advance(state);if(!changed.Changed)return;LastProgression=changed;
+        EnsureStock();var changed=GardenProgressionRules.AdvanceWithAvailableGifts(state,CanGrowSpecies);if(!changed.Changed)return;LastProgression=changed;
         if(changed.coins>0){Save();PlayRewardFlights(halina?halina.position:transform.position,changed.coins);}
-        if(announce){var text=new List<string>();if(changed.LeveledUp)text.Add("Awans: stopień "+WisdomLevel+" · +"+changed.coins+" monet");if(changed.giftSpecies.Length>0)text.Add(changed.giftSpecies.Length==1?"Prezent: "+SpeciesName(changed.giftSpecies[0])+" · 1 sadzonka":"Prezenty: "+changed.giftSpecies.Length+" sadzonki w koszyku");else if(changed.species.Length>0)text.Add("Odkryto: "+SpeciesName(changed.species[0])+(changed.species.Length>1?" (+"+(changed.species.Length-1)+")":""));progressionNotice=string.Join("\n",text);}
+        if(announce){var text=new List<string>();if(changed.LeveledUp)text.Add("Awans: stopień "+WisdomLevel+" · +"+changed.coins+" monet");if(changed.giftSpecies.Length>0)text.Add(changed.giftSpecies.Length==1?"Prezent: "+SpeciesName(changed.giftSpecies[0])+" · 1 sadzonka":"Prezenty: "+changed.giftSpecies.Length+(changed.giftSpecies.Length<=4?" sadzonki w Spiżarni":" sadzonek w Spiżarni"));else if(changed.species.Length>0)text.Add("Odkryto: "+SpeciesName(changed.species[0])+(changed.species.Length>1?" (+"+(changed.species.Length-1)+")":""));progressionNotice=string.Join("\n",text);}
         ProgressionChanged?.Invoke(changed);
     }
     GardenSaveRepository saveRepository;
@@ -473,9 +473,8 @@ public class NativeGarden : MonoBehaviour
     public string[] StockSpeciesIds(){EnsureStock();var ids=new List<string>();foreach(var entry in speciesCatalog?.entries??Array.Empty<GardenSpeciesVisual>())if(entry?.rule!=null&&!ids.Contains(entry.rule.id))ids.Add(entry.rule.id);foreach(var stock in state.stock)if(!ids.Contains(stock.species))ids.Add(stock.species);return ids.ToArray();}
     public string SpeciesUnlockHint(string species)
     {
-        var rule=GardenProgressionRules.Species(species);if(rule==null||!speciesCatalog||speciesCatalog.Find(species)==null)return "Brak grafiki tego gatunku w tej wersji. Nasiona pozostają w koszyku.";
+        var rule=GardenProgressionRules.Species(species);if(rule!=null&&rule.greenhouse)return "Szklarnia będzie w kolejnej wersji. Nasiona zostają w Spiżarni.";if(rule==null||!speciesCatalog||speciesCatalog.Find(species)==null)return "Brak grafiki tego gatunku w tej wersji. Nasiona zostają w Spiżarni.";
         if(rule.storyOnly)return "Ten gatunek odkryjesz w opowieści ogrodu.";
-        if(rule.greenhouse)return "Ta roślina wymaga szklarni. Nasiona pozostają w koszyku.";
         if(rule.dewPrice>0)return "Ta uprawa wymaga Rosy · dostępna w dalszym rozwoju ogrodu.";
         if(IsSpeciesUnlocked(species))return "Gatunek odkryty · można sadzić w gruncie.";
         int remaining=Math.Max(0,rule.harvests-state.harvests);string text="Jeszcze "+remaining+" "+(remaining==1?"zbiór":remaining>=2&&remaining<=4?"zbiory":"zbiorów");return text+(rule.level>1?" lub stopień "+rule.level+" Mądrości":"")+".";

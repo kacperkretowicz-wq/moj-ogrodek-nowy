@@ -93,7 +93,7 @@
     "zbiory": 18,
     "rabaty": 10,
     "rozdzial": "Ogród pełen gości",
-    "zadania": "Postaw 2 ozdoby w ogrodzie 0/2; Przyjrzyj się 2 gościom ogrodu 0/2; Miej 6 gatunków w Zielniku 2/6",
+    "zadania": "Spełnij 1 prośbę Pani Haliny 0/1; Wypatrz królika w deszczu 0/1; Miej 4 gatunki w Zielniku 2/4",
     "gatunki": 2,
     "prosby": 0
    },
@@ -105,31 +105,31 @@
     "zbiory": 30,
     "rabaty": 10,
     "rozdzial": "Ogród pełen gości",
-    "zadania": "Postaw 2 ozdoby w ogrodzie 0/2; Przyjrzyj się 2 gościom ogrodu 0/2; Miej 6 gatunków w Zielniku 3/6",
+    "zadania": "Spełnij 1 prośbę Pani Haliny 0/1; Wypatrz królika w deszczu 0/1; Miej 4 gatunki w Zielniku 3/4",
     "gatunki": 3,
     "prosby": 0
    },
    {
     "min": 180,
-    "monety": 428,
-    "pkt": 529,
-    "stopien": 7,
-    "zbiory": 52,
-    "rabaty": 10,
+    "monety": 363,
+    "pkt": 569,
+    "stopien": 8,
+    "zbiory": 56,
+    "rabaty": 12,
     "rozdzial": "Ogród pełen gości",
-    "zadania": "Postaw 2 ozdoby w ogrodzie 0/2; Przyjrzyj się 2 gościom ogrodu 0/2; Miej 6 gatunków w Zielniku 3/6",
+    "zadania": "Spełnij 1 prośbę Pani Haliny 0/1; Wypatrz królika w deszczu 0/1; Miej 4 gatunki w Zielniku 3/4",
     "gatunki": 3,
     "prosby": 0
    },
    {
     "min": 240,
-    "monety": 676,
-    "pkt": 731,
+    "monety": 579,
+    "pkt": 835,
     "stopien": 9,
-    "zbiory": 76,
-    "rabaty": 10,
+    "zbiory": 88,
+    "rabaty": 12,
     "rozdzial": "Ogród pełen gości",
-    "zadania": "Postaw 2 ozdoby w ogrodzie 0/2; Przyjrzyj się 2 gościom ogrodu 0/2; Miej 6 gatunków w Zielniku 4/6",
+    "zadania": "Spełnij 1 prośbę Pani Haliny 0/1; Wypatrz królika w deszczu 0/1; Miej 4 gatunki w Zielniku 4/4",
     "gatunki": 4,
     "prosby": 0
    }
@@ -236,32 +236,44 @@
     "awans na stopień 7 (+35 monet)"
    ],
    [
-    154.0,
+    137.7,
+    "kupiono parę rabat -> 12 rabat (120 monet)"
+   ],
+   [
+    153.0,
     "odkryto strawberry"
    ],
    [
-    182.0,
+    168.3,
     "odkryto carnation"
    ],
    [
-    182.0,
+    168.3,
     "awans na stopień 8 (+40 monet)"
    ],
    [
-    212.3,
+    184.7,
     "odkryto hydrangea"
    ],
    [
-    215.3,
+    200.0,
     "odkryto iris"
    ],
    [
-    229.3,
+    200.0,
     "awans na stopień 9 (+45 monet)"
    ],
    [
-    230.7,
+    214.0,
     "odkryto pumpkin"
+   ],
+   [
+    215.3,
+    "odkryto tomato"
+   ],
+   [
+    230.7,
+    "odkryto peony"
    ]
   ]
  },
@@ -335,7 +347,7 @@
     "zbiory": 22,
     "rabaty": 10,
     "rozdzial": "Ogród pełen gości",
-    "zadania": "Postaw 2 ozdoby w ogrodzie 0/2; Przyjrzyj się 2 gościom ogrodu 0/2; Miej 6 gatunków w Zielniku 2/6",
+    "zadania": "Spełnij 1 prośbę Pani Haliny 0/1; Wypatrz królika w deszczu 0/1; Miej 4 gatunki w Zielniku 2/4",
     "gatunki": 2,
     "prosby": 0
    },
@@ -347,7 +359,7 @@
     "zbiory": 34,
     "rabaty": 10,
     "rozdzial": "Ogród pełen gości",
-    "zadania": "Postaw 2 ozdoby w ogrodzie 0/2; Przyjrzyj się 2 gościom ogrodu 0/2; Miej 6 gatunków w Zielniku 2/6",
+    "zadania": "Spełnij 1 prośbę Pani Haliny 0/1; Wypatrz królika w deszczu 0/1; Miej 4 gatunki w Zielniku 2/4",
     "gatunki": 2,
     "prosby": 0
    },
@@ -359,43 +371,43 @@
     "zbiory": 64,
     "rabaty": 10,
     "rozdzial": "Ogród pełen gości",
-    "zadania": "Postaw 2 ozdoby w ogrodzie 0/2; Przyjrzyj się 2 gościom ogrodu 0/2; Miej 6 gatunków w Zielniku 2/6",
+    "zadania": "Spełnij 1 prośbę Pani Haliny 0/1; Wypatrz królika w deszczu 0/1; Miej 4 gatunki w Zielniku 2/4",
     "gatunki": 2,
     "prosby": 0
    },
    {
     "min": 120,
-    "monety": 1876,
-    "pkt": 505,
+    "monety": 1828,
+    "pkt": 529,
     "stopien": 7,
-    "zbiory": 94,
-    "rabaty": 10,
+    "zbiory": 98,
+    "rabaty": 12,
     "rozdzial": "Ogród pełen gości",
-    "zadania": "Postaw 2 ozdoby w ogrodzie 0/2; Przyjrzyj się 2 gościom ogrodu 0/2; Miej 6 gatunków w Zielniku 2/6",
+    "zadania": "Spełnij 1 prośbę Pani Haliny 0/1; Wypatrz królika w deszczu 0/1; Miej 4 gatunki w Zielniku 2/4",
     "gatunki": 2,
     "prosby": 0
    },
    {
     "min": 180,
-    "monety": 3111,
-    "pkt": 745,
+    "monety": 3299,
+    "pkt": 821,
     "stopien": 9,
-    "zbiory": 154,
-    "rabaty": 10,
+    "zbiory": 170,
+    "rabaty": 12,
     "rozdzial": "Ogród pełen gości",
-    "zadania": "Postaw 2 ozdoby w ogrodzie 0/2; Przyjrzyj się 2 gościom ogrodu 0/2; Miej 6 gatunków w Zielniku 2/6",
+    "zadania": "Spełnij 1 prośbę Pani Haliny 0/1; Wypatrz królika w deszczu 0/1; Miej 4 gatunki w Zielniku 2/4",
     "gatunki": 2,
     "prosby": 0
    },
    {
     "min": 240,
-    "monety": 4210,
-    "pkt": 1009,
-    "stopien": 10,
-    "zbiory": 218,
+    "monety": 4684,
+    "pkt": 1109,
+    "stopien": 11,
+    "zbiory": 242,
     "rabaty": 12,
     "rozdzial": "Ogród pełen gości",
-    "zadania": "Postaw 2 ozdoby w ogrodzie 0/2; Przyjrzyj się 2 gościom ogrodu 0/2; Miej 6 gatunków w Zielniku 2/6",
+    "zadania": "Spełnij 1 prośbę Pani Haliny 0/1; Wypatrz królika w deszczu 0/1; Miej 4 gatunki w Zielniku 2/4",
     "gatunki": 2,
     "prosby": 0
    }
@@ -514,6 +526,10 @@
     "awans na stopień 7 (+35 monet)"
    ],
    [
+    90.3,
+    "kupiono parę rabat -> 12 rabat (120 monet)"
+   ],
+   [
     100.3,
     "odkryto pumpkin"
    ],
@@ -526,7 +542,7 @@
     "odkryto tomato"
    ],
    [
-    110.3,
+    108.3,
     "odkryto peony"
    ],
    [
@@ -534,24 +550,24 @@
     "odkryto sage"
    ],
    [
-    128.3,
+    120.3,
     "awans na stopień 8 (+40 monet)"
    ],
    [
-    160.3,
-    "odkryto wildstrawberry"
-   ],
-   [
-    160.3,
+    150.3,
     "awans na stopień 9 (+45 monet)"
    ],
    [
-    208.3,
+    150.3,
+    "odkryto wildstrawberry"
+   ],
+   [
+    188.3,
     "awans na stopień 10 (+50 monet)"
    ],
    [
-    208.3,
-    "kupiono parę rabat -> 12 rabat (120 monet)"
+    228.3,
+    "awans na stopień 11 (+55 monet)"
    ]
   ]
  },
@@ -625,7 +641,7 @@
     "zbiory": 22,
     "rabaty": 10,
     "rozdzial": "Ogród pełen gości",
-    "zadania": "Postaw 2 ozdoby w ogrodzie 0/2; Przyjrzyj się 2 gościom ogrodu 0/2; Miej 6 gatunków w Zielniku 2/6",
+    "zadania": "Spełnij 1 prośbę Pani Haliny 0/1; Wypatrz królika w deszczu 0/1; Miej 4 gatunki w Zielniku 2/4",
     "gatunki": 2,
     "prosby": 0
    },
@@ -637,7 +653,7 @@
     "zbiory": 34,
     "rabaty": 10,
     "rozdzial": "Ogród pełen gości",
-    "zadania": "Postaw 2 ozdoby w ogrodzie 0/2; Przyjrzyj się 2 gościom ogrodu 0/2; Miej 6 gatunków w Zielniku 2/6",
+    "zadania": "Spełnij 1 prośbę Pani Haliny 0/1; Wypatrz królika w deszczu 0/1; Miej 4 gatunki w Zielniku 2/4",
     "gatunki": 2,
     "prosby": 0
    },
@@ -649,43 +665,43 @@
     "zbiory": 64,
     "rabaty": 10,
     "rozdzial": "Ogród pełen gości",
-    "zadania": "Postaw 2 ozdoby w ogrodzie 0/2; Przyjrzyj się 2 gościom ogrodu 0/2; Miej 6 gatunków w Zielniku 2/6",
+    "zadania": "Spełnij 1 prośbę Pani Haliny 0/1; Wypatrz królika w deszczu 0/1; Miej 4 gatunki w Zielniku 2/4",
     "gatunki": 2,
     "prosby": 0
    },
    {
     "min": 120,
-    "monety": 1876,
-    "pkt": 505,
+    "monety": 1828,
+    "pkt": 529,
     "stopien": 7,
-    "zbiory": 94,
-    "rabaty": 10,
+    "zbiory": 98,
+    "rabaty": 12,
     "rozdzial": "Ogród pełen gości",
-    "zadania": "Postaw 2 ozdoby w ogrodzie 0/2; Przyjrzyj się 2 gościom ogrodu 0/2; Miej 6 gatunków w Zielniku 2/6",
+    "zadania": "Spełnij 1 prośbę Pani Haliny 0/1; Wypatrz królika w deszczu 0/1; Miej 4 gatunki w Zielniku 2/4",
     "gatunki": 2,
     "prosby": 0
    },
    {
     "min": 180,
-    "monety": 3111,
-    "pkt": 745,
+    "monety": 3299,
+    "pkt": 821,
     "stopien": 9,
-    "zbiory": 154,
-    "rabaty": 10,
+    "zbiory": 170,
+    "rabaty": 12,
     "rozdzial": "Ogród pełen gości",
-    "zadania": "Postaw 2 ozdoby w ogrodzie 0/2; Przyjrzyj się 2 gościom ogrodu 0/2; Miej 6 gatunków w Zielniku 2/6",
+    "zadania": "Spełnij 1 prośbę Pani Haliny 0/1; Wypatrz królika w deszczu 0/1; Miej 4 gatunki w Zielniku 2/4",
     "gatunki": 2,
     "prosby": 0
    },
    {
     "min": 240,
-    "monety": 4210,
-    "pkt": 1009,
-    "stopien": 10,
-    "zbiory": 218,
+    "monety": 4684,
+    "pkt": 1109,
+    "stopien": 11,
+    "zbiory": 242,
     "rabaty": 12,
     "rozdzial": "Ogród pełen gości",
-    "zadania": "Postaw 2 ozdoby w ogrodzie 0/2; Przyjrzyj się 2 gościom ogrodu 0/2; Miej 6 gatunków w Zielniku 2/6",
+    "zadania": "Spełnij 1 prośbę Pani Haliny 0/1; Wypatrz królika w deszczu 0/1; Miej 4 gatunki w Zielniku 2/4",
     "gatunki": 2,
     "prosby": 0
    }
@@ -804,6 +820,10 @@
     "awans na stopień 7 (+35 monet)"
    ],
    [
+    90.3,
+    "kupiono parę rabat -> 12 rabat (120 monet)"
+   ],
+   [
     100.3,
     "odkryto pumpkin"
    ],
@@ -816,7 +836,7 @@
     "odkryto tomato"
    ],
    [
-    110.3,
+    108.3,
     "odkryto peony"
    ],
    [
@@ -824,24 +844,24 @@
     "odkryto sage"
    ],
    [
-    128.3,
+    120.3,
     "awans na stopień 8 (+40 monet)"
    ],
    [
-    160.3,
-    "odkryto wildstrawberry"
-   ],
-   [
-    160.3,
+    150.3,
     "awans na stopień 9 (+45 monet)"
    ],
    [
-    208.3,
+    150.3,
+    "odkryto wildstrawberry"
+   ],
+   [
+    188.3,
     "awans na stopień 10 (+50 monet)"
    ],
    [
-    208.3,
-    "kupiono parę rabat -> 12 rabat (120 monet)"
+    228.3,
+    "awans na stopień 11 (+55 monet)"
    ]
   ]
  }

@@ -398,7 +398,9 @@ namespace Ember.Mapa
             komunikat = "";
             var g = Ogrod;
             var o = m ? m.Nastepna : null;
+            if (m && m.Stan == MapaStan.Wkrotce) { komunikat = "Będzie w kolejnej wersji."; return false; }
             if (!g || o == null) { komunikat = "Nie ma czego kupić."; return false; }
+            if (!o.Dziala) { komunikat = "Będzie w kolejnej wersji."; return false; }
             if (Kupione(o)) { komunikat = "To miejsce jest już Twoje."; return false; }
             if (o.rodzaj != "para")
                 foreach (string id in m.wymagaMiejsc)
