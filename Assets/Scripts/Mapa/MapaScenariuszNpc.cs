@@ -16,6 +16,7 @@ namespace Ember.Mapa
             var postacie=FindObjectsByType<MapaNpc>(FindObjectsSortMode.None);
             Array.Sort(postacie,(a,b)=>string.CompareOrdinal(a.wzor,b.wzor));
             Sprawdz(postacie.Length==3,"Trzej autonomiczni mieszkańcy mają osobny odbiór szkieletu");
+            if(postacie.Length>0&&Array.TrueForAll(postacie,n=>n.Postac3D)){yield return SprawdzPostacie3D(postacie,kam,cam);yield break;}
             bool gotowe=postacie.Length==3;
             foreach(var n in postacie)
             {

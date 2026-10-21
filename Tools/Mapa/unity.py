@@ -779,13 +779,13 @@ NativeFormatImporter:
 # Rabaty 13–14 (para-14) ma Leśna polana (13) pod zdjęciem — polana.py.
 OFERTY = {'m15': ['para-16', 'szklarnia-3']}
 
-# Wzrost postaci w j. świata (MapaSkala.WzrostDoroslego ≈ 0,33: drzwi domów na zdjęciu 0,28–0,40 j., płot 0,21 j.).
-# 21.10.2026: ×1,25 względem 0,27/0,25/0,28 (dawne założenie „drzwi ~0,2 j.” dawało postać niższą niż drzwi).
+# Wzrost postaci w kadrze (MapaSkala.WzrostPostaciWGrze ≈ 0,42: drzwi z kapeluszem; realnie 0,33 j. wg drzwi 0,28–0,40 j.).
+# 21.10.2026: 0,27/0,25/0,28 → 0,34/0,31/0,35 (skala drzwi) → 0,43/0,40/0,44 (właściciel: „postacie za małe”).
 NPC = {
-    'halina': {'powitanie': '', 'rozmowa': True, 'wysokosc': 0.34},
+    'halina': {'powitanie': '', 'rozmowa': True, 'wysokosc': 0.43},
     # T14: Basia zza płotu to pierwsza klientka — dotyk otwiera stragan (MapaStragan).
-    'basia': {'powitanie': 'Basia macha na powitanie i zagląda na Twój stragan.', 'rozmowa': False, 'stragan': True, 'wysokosc': 0.31},
-    'zdzislaw': {'powitanie': 'Pan Zdzisław kiwa głową: „Ryby dziś biorą przy moście”.', 'rozmowa': False, 'wysokosc': 0.35},
+    'basia': {'powitanie': 'Basia macha na powitanie i zagląda na Twój stragan.', 'rozmowa': False, 'stragan': True, 'wysokosc': 0.4},
+    'zdzislaw': {'powitanie': 'Pan Zdzisław kiwa głową: „Ryby dziś biorą przy moście”.', 'rozmowa': False, 'wysokosc': 0.44},
 }
 
 
@@ -915,7 +915,7 @@ def gra_dodatki(sc, root, obj_go, mo_ids, sr_ids, sg, kam_id, cam_id, las_go):
     sc.sprite(st, f'{{fileID: 21300000, guid: {g_str}, type: 3}}', -999, 9.4, 16.72, material=mats['MapaStrumien'])
     postacie = sc.go('Postacie', parent=root)
     for n in zyc['npc']:
-        cfg = NPC.get(n['id'], {'powitanie': '', 'rozmowa': False, 'wysokosc': 0.33})
+        cfg = NPC.get(n['id'], {'powitanie': '', 'rozmowa': False, 'wysokosc': 0.42})
         g = sc.go(n['wzor'], parent=postacie)
         sc.mono(g, sg['MapaNpc'], f"  wzor: {ystr(n['wzor'])}\n" + vec2_list('trasa', n['trasa']) + vec2_list('postoje', n['postoje']) +
                 f"  wysokosc: {f(cfg['wysokosc'])}\n  predkosc: 0.22\n  powitanie: {ystr(cfg['powitanie'])}\n"

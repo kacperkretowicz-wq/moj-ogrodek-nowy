@@ -12,7 +12,10 @@ namespace Ember.Mapa
         public const float MetrowNaJednostke = 4.95f;
         // Dorosły 1,65 m ≈ 0,33 j.: wzrost drzwi, ok. 1,6 płotu (wcześniej 0,25–0,28 przy założeniu „drzwi ~0,2 j.”).
         public const float WzrostDoroslego = 1.65f / MetrowNaJednostke;
-        // Motyl ok. 0,55 m w skali mapy (8× więcej niż w naturze, żeby był czytelny na telefonie): 1/3 wzrostu postaci,
+        // Wzrost postaci w grze: właściciel 21.10 „postacie są za małe” — jak w grach farmerskich postać jest większa niż
+        // w skali zdjęcia, ok. wysokości drzwi z kapeluszem (0,40 j.), dla czytelności na telefonie: ×1,26 → ok. 0,42 j.
+        public const float WzrostPostaciWGrze = WzrostDoroslego * 1.26f;
+        // Motyl ok. 0,55 m w skali mapy (8× więcej niż w naturze, żeby był czytelny na telefonie): ok. 1/4 wzrostu postaci,
         // mniejszy od dojrzałej róży. Kopia motyla ogrodu miała skalę rabat T02: ~0,26 j., tyle co człowiek; 0,09 j. ginęło na kadrze.
         public const float RozpietoscMotyla = 0.11f;
 

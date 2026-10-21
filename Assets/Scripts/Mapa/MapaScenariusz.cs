@@ -1603,9 +1603,18 @@ namespace Ember.Mapa
                 if (!n.Postac) continue;
                 float h = n.ZmierzonaWysokosc;
                 najnizsza = Mathf.Min(najnizsza, h);
-                raport.AppendLine($"Skala: {n.wzor} wysokość {h:F3} j. ({h * MapaSkala.MetrowNaJednostke:F2} m), docelowo {n.wysokosc:F2}");
-                Sprawdz(Mathf.Abs(h - n.wysokosc) <= n.wysokosc * 0.12f && n.wysokosc >= MapaSkala.WzrostDoroslego * 0.85f && n.wysokosc <= MapaSkala.WzrostDoroslego * 1.15f,
-                    $"Skala: {n.wzor} ma wzrost dorosłego w skali drzwi zdjęcia ({h:F3} j., wzorzec {MapaSkala.WzrostDoroslego:F3} ±15%)");
+                raport.AppendLine($"Skala: {n.wzor} wysokość {h:F3} j. ({h * MapaSkala.MetrowNaJednostke:F2} m), docelowo {n.wysokosc:F2}"
+                    + (n.Postac3D && n.Postac3D.Obraz ? $", 3D granice y {n.Postac3D.Obraz.bounds.min.y:F3}…{n.Postac3D.Obraz.bounds.max.y:F3}, x {n.Postac3D.Obraz.bounds.size.x:F3}, stopy {n.PozycjaPodstawy.y:F3}" : ""));
+                Sprawdz(Mathf.Abs(h - n.wysokosc) <= n.wysokosc * 0.12f && n.wysokosc >= MapaSkala.WzrostPostaciWGrze * 0.85f && n.wysokosc <= MapaSkala.WzrostPostaciWGrze * 1.15f,
+                    $"Skala: {n.wzor} ma wzrost postaci w grze ({h:F3} j., wzorzec {MapaSkala.WzrostPostaciWGrze:F3} ±15%)");
+                if (n.Postac3D)
+                {
+                    // Postać 3D (Tools/Postacie3D): bryła z 17 kośćmi, shader postaci z tonem mapy.
+                    var r3d = n.Postac3D.Obraz;
+                    Sprawdz(n.Postac3D.LiczbaKosci == 17 && r3d && r3d.sharedMaterial && r3d.sharedMaterial.shader.name == "MojOgrodek/Mapa Postac3D",
+                        $"Styl: {n.wzor} jest postacią 3D z konceptu (kości {n.Postac3D.LiczbaKosci}, shader {(r3d && r3d.sharedMaterial ? r3d.sharedMaterial.shader.name : "-")})");
+                    continue;
+                }
                 // Styl mapy: 6 części ciała i powieki z arkusza MapaPostacieMapy (kontur i stawy jak na mapie).
                 int zArkusza = 0, wszystkie = 0;
                 foreach (var r in n.Postac.GetComponentsInChildren<SpriteRenderer>(true))
@@ -1727,7 +1736,7 @@ namespace Ember.Mapa
                 var obracal = new bool[n0];
                 for (int i = 0; i < n0; i++)
                 {
-                    var b = GraniceSprite(npc[i].Postac);
+                    var b = GranicePostaci(npc[i]);
                     szer0[i] = b.size.x; stopa0[i] = b.min.y; minSzer[i] = float.MaxValue; minParam[i] = 1f;
                     npc[i].Przywitaj(npc[i].PozycjaPodstawy + Vector2.right * kierunek);
                 }
@@ -1737,7 +1746,7 @@ namespace Ember.Mapa
                     yield return null;
                     for (int i = 0; i < n0; i++)
                     {
-                        var b = GraniceSprite(npc[i].Postac);
+                        var b = GranicePostaci(npc[i]);
                         obracal[i] |= npc[i].Obraca;
                         minSzer[i] = Mathf.Min(minSzer[i], b.size.x / Mathf.Max(0.0001f, szer0[i]));
                         maxStopa[i] = Mathf.Max(maxStopa[i], Mathf.Abs(b.min.y - stopa0[i]));
@@ -1747,12 +1756,19 @@ namespace Ember.Mapa
                 for (int i = 0; i < n0; i++)
                 {
                     var n = npc[i];
-                    Sprawdz(obracal[i] && n.KierunekPatrzenia == kierunek && !n.Obraca && minParam[i] >= MapaNpc.SzerokoscMinObrotu - 0.001f
-                            && minSzer[i] > 0.5f && maxStopa[i] < 0.004f,
+                    // Bryła 3D obraca się w pełnym kole: szerokość zmienia się naturalnie, ale postać nie znika w „kreskę”.
+                    float progSzer = n.Postac3D ? 0.35f : 0.5f;
+                    // Bryła 3D na pochylonym gruncie: najniższy punkt (pięta/palce) zmienia się przy obrocie o kilka % wzrostu.
+                    float progStopy = n.Postac3D ? n.wysokosc * 0.05f : 0.004f;
+                    Sprawdz((obracal[i] || n.Postac3D) && n.KierunekPatrzenia == kierunek && !n.Obraca && minParam[i] >= MapaNpc.SzerokoscMinObrotu - 0.001f
+                            && minSzer[i] > progSzer && maxStopa[i] < progStopy,
                         $"{n.wzor}: zwrot {(kierunek > 0 ? "w prawo" : "w lewo")} bez wąskiej pozy (min szerokość {minSzer[i]:F2}, parametr {minParam[i]:F2}, stopy ±{maxStopa[i] * 300f:F2} tekseli)");
                 }
             }
         }
+
+        // Granice tego, co widać: renderer postaci 3D albo sprite'y płaskiej postaci.
+        static Bounds GranicePostaci(MapaNpc n) => n.Postac3D && n.Postac3D.Obraz ? n.Postac3D.Obraz.bounds : GraniceSprite(n.Postac);
 
         static Bounds GraniceSprite(Transform t)
         {

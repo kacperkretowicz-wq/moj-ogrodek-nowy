@@ -18,12 +18,13 @@ namespace Ember.Mapa
         public string wzor;
         public Vector2[] trasa = new Vector2[0];
         public Vector2[] postoje = new Vector2[0];
-        // Wysokość postaci w świecie: dorosły ≈ MapaSkala.WzrostDoroslego (drzwi domów na zdjęciu 0,28–0,40 j.).
-        public float wysokosc = 0.33f;
+        // Wysokość postaci w kadrze: ≈ MapaSkala.WzrostPostaciWGrze (wysokość drzwi z kapeluszem, czytelna na telefonie).
+        public float wysokosc = 0.42f;
         public float predkosc = 0.22f;
         // Szkielet chodzi z naturalną kadencją: krótkie nogi chibi nie nadążą za 0,22 j/s bez podskoku,
         // więc postać idzie nie szybciej niż długość cyklu × kadencja / 2 (krok 3 planu szkieletu).
-        public float PredkoscChodu => szkielet && szkielet.Gotowy ? Mathf.Min(predkosc, szkielet.PredkoscNaturalna) : predkosc;
+        public float PredkoscChodu => Postac3D ? Mathf.Min(predkosc, Postac3D.PredkoscNaturalna)
+            : szkielet && szkielet.Gotowy ? Mathf.Min(predkosc, szkielet.PredkoscNaturalna) : predkosc;
         // Czas pełnego zwrotu (s) i najmniejsza szerokość postaci w jego połowie.
         public float czasObrotu = 0.18f;
         public const float SzerokoscMinObrotu = 0.58f;
@@ -33,6 +34,8 @@ namespace Ember.Mapa
         public bool otwieraStragan;
 
         public Transform Postac { get; private set; }
+        // Postać 3D (MapaPostac3D, Tools/Postacie3D), gdy jest model; wtedy bez kopii płaskiej postaci i szkieletu 2D.
+        public MapaPostac3D Postac3D { get; private set; }
         // Liczba rendererów kopii z grafiką w stylu mapy (MapaPostacieMapy); kontrola w MapaScenariusz.
         public int GrafikMapy { get; private set; }
         public bool Idzie { get; private set; }
@@ -70,20 +73,21 @@ namespace Ember.Mapa
         Quaternion lewaRot, prawaRot;
         float ruchNog, stopaLokalna, szerokoscObrotu = 1f;
         public MapaNpcSzkielet Szkielet => szkielet;
-        public bool MaRuchNog => szkielet && szkielet.Gotowy || lewaGrafika && prawaGrafika;
-        public float KatLewejNogi => szkielet && szkielet.Gotowy ? szkielet.KatLewejNogi
+        public bool MaRuchNog => Postac3D || szkielet && szkielet.Gotowy || lewaGrafika && prawaGrafika;
+        public float KatLewejNogi => Postac3D ? Postac3D.KatLewejNogi : szkielet && szkielet.Gotowy ? szkielet.KatLewejNogi
             : lewaGrafika ? Mathf.DeltaAngle(0f, (Quaternion.Inverse(lewaRot) * lewaGrafika.localRotation).eulerAngles.z) : 0f;
-        public float KatPrawejNogi => szkielet && szkielet.Gotowy ? szkielet.KatPrawejNogi
+        public float KatPrawejNogi => Postac3D ? Postac3D.KatPrawejNogi : szkielet && szkielet.Gotowy ? szkielet.KatPrawejNogi
             : prawaGrafika ? Mathf.DeltaAngle(0f, (Quaternion.Inverse(prawaRot) * prawaGrafika.localRotation).eulerAngles.z) : 0f;
         public Vector2 PozycjaPodstawy => poz;
         public Vector2 SrodekDotyku => (Vector2)poz + Vector2.up * wysokosc * 0.5f;
         public int KolejnoscDotyku => grupa ? grupa.sortingOrder : MapaObiekt.Kolejnosc(poz.y, GoraMapy);
         // Odległość względem wielkości postaci: większy prostokąt nie przejmuje sąsiada.
         public float OdlegloscDotyku(Vector2 punkt) => (punkt - SrodekDotyku).sqrMagnitude / Mathf.Max(0.000001f, wysokosc * wysokosc);
-        public int KierunekPatrzenia => Postac ? (Postac.localScale.x < 0f ? -1 : 1) : 0;
+        public int KierunekPatrzenia => Postac3D ? (Mathf.Sin(Postac3D.Kierunek * Mathf.Deg2Rad) > 0f ? -1 : 1)
+            : Postac ? (Postac.localScale.x < 0f ? -1 : 1) : 0;
         // Szerokość względem bazowej (1 = bez obrotu) i czy postać jest w trakcie zwrotu.
-        public float SzerokoscObrotu => szerokoscObrotu;
-        public bool Obraca => Mathf.Abs(zwrot) < 0.999f;
+        public float SzerokoscObrotu => Postac3D ? 1f : szerokoscObrotu;
+        public bool Obraca => Postac3D ? Postac3D.Obraca : Mathf.Abs(zwrot) < 0.999f;
         SpriteRenderer cien;
         static Sprite cienSprite;
         // Cień kontaktowy: alfa ≤ 0,28 (biblia r.8; Docs/Plan/PlanSceny/assety.json, cien_standard.alfa_max).
@@ -149,6 +153,16 @@ namespace Ember.Mapa
             if (Postac || trasa.Length == 0) return;
             var gra = MapaGra.Instancja;
             if (!gra || !gra.Ogrod) return;
+            // Postać 3D z modelu (Tools/Postacie3D), gdy jest: bryła obracana w pełnym kole zamiast kopii płaskiej
+            // postaci z ogrodu ze szkieletem 2D (decyzja właściciela 21.10). Trasa, postoje, unikanie i dotyk bez zmian.
+            if (MapaPostac3D.Ma(wzor) && (Postac3D = MapaPostac3D.Zbuduj(wzor, transform, wysokosc)))
+            {
+                Postac = Postac3D.transform;
+                grupa = Postac3D.gameObject.AddComponent<SortingGroup>();
+                czasPowitania = MapaPostac3D.CzasPowitania;
+                ZbudujTrase();
+                return;
+            }
             Transform zrodlo = null;
             foreach (var t in gra.Ogrod.GetComponentsInChildren<Transform>(true))
                 if (t.name.StartsWith(wzor) && t.GetComponent<Animator>()) { zrodlo = t; break; }
@@ -191,6 +205,15 @@ namespace Ember.Mapa
             if (prawaGrafika) { prawaPoz = prawaGrafika.localPosition; prawaRot = prawaGrafika.localRotation; }
             grupa = kopia.GetComponent<SortingGroup>();
             if (!grupa) grupa = kopia.AddComponent<SortingGroup>();
+            ZbudujTrase();
+            // Dopiero po usunięciu skryptów starego świata: SpriteSkin też jest MonoBehaviour.
+            szkielet = gameObject.AddComponent<MapaNpcSzkielet>();
+            szkielet.Podlacz(this);
+        }
+
+        // Wspólne dla postaci 3D i płaskiej: start na trasie (bez wchodzenia w sąsiada) i cień pod stopami.
+        void ZbudujTrase()
+        {
             Wygladz();
             s = Random.Range(0f, dlug[dlug.Length - 1]);
             // Nie zaczynamy sesji wewnatrz juz utworzonej postaci na wspolnej sciezce.
@@ -205,7 +228,8 @@ namespace Ember.Mapa
             kierunek = Random.value < 0.5f ? 1 : -1;
             poz = Punkt(s);
             kierunekTrasy = KierunekDrogi();
-            Postac.position = poz;
+            if (Postac3D) Postac3D.UstawPozycje(poz);
+            else Postac.position = poz;
             postoj = Random.Range(0.5f, 2f);
             poczatkoweS = s; poczatkowyKierunek = kierunek; poczatkowyPostoj = postoj; poczatekZnany = true;
             // Miękki cień pod stopami (osobny obiekt: nie podskakuje z postacią).
@@ -216,9 +240,6 @@ namespace Ember.Mapa
             cien.color = new Color(0.12f, 0.09f, 0.05f, AlfaCienia);
             go.transform.localScale = new Vector3(wysokosc * 0.62f, wysokosc * 0.17f, 1f) * 100f / 64f;
             if (MapaWiatr.Instancja) MapaWiatr.Instancja.Tonuj(go);
-            // Dopiero po usunięciu skryptów starego świata: SpriteSkin też jest MonoBehaviour.
-            szkielet = gameObject.AddComponent<MapaNpcSzkielet>();
-            szkielet.Podlacz(this);
         }
 
         // Oddech i podskok CozyProceduralAnimator źródła (skala Visuals do 0,8%) nie mogą zostać zamrożone
@@ -358,7 +379,7 @@ namespace Ember.Mapa
         }
 
         // Wzrost postaci w świecie z granic jej sprite'ów (kontrola skali w MapaScenariusz).
-        public float ZmierzonaWysokosc => Postac ? Granice(Postac).size.y : 0f;
+        public float ZmierzonaWysokosc => Postac3D && Postac3D.Obraz ? Postac3D.Obraz.bounds.size.y : Postac ? Granice(Postac).size.y : 0f;
 
         static Bounds Granice(Transform t)
         {
@@ -394,6 +415,7 @@ namespace Ember.Mapa
             if (Mathf.Abs(dx) > 0.01f) zwrotCel = Mathf.Sign(dx);
             if (anim && maChod) anim.SetBool("Walking", false);
             if (anim && maPowitanie) anim.SetTrigger("Greet");
+            if (Postac3D) Postac3D.Przywitaj(punktGracza - (Vector2)poz);
         }
 
         Vector2 KierunekDrogi()
@@ -498,6 +520,7 @@ namespace Ember.Mapa
                     postoj = koniec ? Random.Range(3f, 7f) : Random.Range(1.5f, 4f);
                     if (koniec) kierunek = -kierunek;
                     if (anim && czynnosc != null && Random.value < 0.6f) ZacznijCzynnosc();
+                    else if (Postac3D && Random.value < 0.6f) postoj = Mathf.Max(postoj, Postac3D.ZacznijCzynnosc());
                 }
                 else s += kierunek * krok;
             }
@@ -520,36 +543,46 @@ namespace Ember.Mapa
                 if (anim && maChod) anim.SetBool("Walking", idzie);
             }
             poz = proponowana;
-            // Obrót tylko przy wyraźnym ruchu w bok (6 cm przed siebie) — bez migotania na zakrętach.
-            float dx = kierunekTrasy.x * 0.06f;
-            if (Idzie && Mathf.Abs(dx) > 0.012f) zwrotCel = Mathf.Sign(dx);
-            zwrot = Mathf.MoveTowards(zwrot, zwrotCel, dt * 2f / Mathf.Max(0.02f, czasObrotu));
-            // |zwrot| 1→0→1: szerokość 1 → min → 1, znak zmienia się w połowie (bez zerowej szerokości).
-            float u = Mathf.Abs(zwrot);
-            float gladko = u * u * (3f - 2f * u);
-            szerokoscObrotu = Mathf.Lerp(SzerokoscMinObrotu, 1f, gladko);
-            float znak = zwrot < 0f || (zwrot == 0f && zwrotCel < 0f) ? -1f : 1f;
-            float uniesienie = 1f + 0.035f * (1f - gladko);
-            float k = pred > 0f ? v / pred : 0f;
-            ruchNog = Mathf.MoveTowards(ruchNog, maChod ? 0f : k, dt * 6f);
-            fazaKroku += dt * k * Mathf.PI * 2f * 1.7f;   // ~1,7 kroku na sekundę przy pełnej prędkości
-            float krokS = Mathf.Abs(Mathf.Sin(fazaKroku));
-            float podskok = krokS * wysokosc * 0.028f * k;
-            float sp = 1f + (krokS - 0.5f) * 0.03f * k;  // lekkie rozciągnięcie w kroku
-            float skalaY = skala.y * sp * uniesienie;
-            // Stopy zostają w poz (+ krok): kompensujemy przesunięcie od skalowania wokół pivota.
-            Postac.position = poz + Vector3.up * (podskok + stopaLokalna * (skala.y - skalaY));
-            Postac.localScale = new Vector3(Mathf.Abs(skala.x) * znak * szerokoscObrotu * (2f - sp), skalaY, skala.z);
-            Postac.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(fazaKroku) * 1.4f * k);
-            if (szkielet && szkielet.Gotowy)
+            float podskok = 0f;
+            if (Postac3D)
             {
-                // Root jest punktem gruntu. Ruch bioder/kolan/stóp należy do kości, nie całej wycinanki.
-                szerokoscObrotu = Mathf.Lerp(.9f, 1f, gladko);
-                Postac.localScale = new Vector3(Mathf.Abs(skala.x) * znak * szerokoscObrotu, skala.y, skala.z);
-                Postac.localRotation = Quaternion.identity;
-                // A5 ma przezroczysty margines pod butami. Stopy, nie brzeg canvasa, stają przy cieniu.
-                Postac.position = poz - szkielet.OdsuniecieStop;
-                podskok = 0f;
+                // Bryła sama obraca się w kierunku marszu (pełne koło) i animuje kroki; stopy w poz.
+                Postac3D.UstawPozycje(poz);
+                Postac3D.Animuj(v, (Vector2)poz - poprzedniaPoz, dt);
+            }
+            else
+            {
+                // Obrót tylko przy wyraźnym ruchu w bok (6 cm przed siebie) — bez migotania na zakrętach.
+                float dx = kierunekTrasy.x * 0.06f;
+                if (Idzie && Mathf.Abs(dx) > 0.012f) zwrotCel = Mathf.Sign(dx);
+                zwrot = Mathf.MoveTowards(zwrot, zwrotCel, dt * 2f / Mathf.Max(0.02f, czasObrotu));
+                // |zwrot| 1→0→1: szerokość 1 → min → 1, znak zmienia się w połowie (bez zerowej szerokości).
+                float u = Mathf.Abs(zwrot);
+                float gladko = u * u * (3f - 2f * u);
+                szerokoscObrotu = Mathf.Lerp(SzerokoscMinObrotu, 1f, gladko);
+                float znak = zwrot < 0f || (zwrot == 0f && zwrotCel < 0f) ? -1f : 1f;
+                float uniesienie = 1f + 0.035f * (1f - gladko);
+                float k = pred > 0f ? v / pred : 0f;
+                ruchNog = Mathf.MoveTowards(ruchNog, maChod ? 0f : k, dt * 6f);
+                fazaKroku += dt * k * Mathf.PI * 2f * 1.7f;   // ~1,7 kroku na sekundę przy pełnej prędkości
+                float krokS = Mathf.Abs(Mathf.Sin(fazaKroku));
+                podskok = krokS * wysokosc * 0.028f * k;
+                float sp = 1f + (krokS - 0.5f) * 0.03f * k;  // lekkie rozciągnięcie w kroku
+                float skalaY = skala.y * sp * uniesienie;
+                // Stopy zostają w poz (+ krok): kompensujemy przesunięcie od skalowania wokół pivota.
+                Postac.position = poz + Vector3.up * (podskok + stopaLokalna * (skala.y - skalaY));
+                Postac.localScale = new Vector3(Mathf.Abs(skala.x) * znak * szerokoscObrotu * (2f - sp), skalaY, skala.z);
+                Postac.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(fazaKroku) * 1.4f * k);
+                if (szkielet && szkielet.Gotowy)
+                {
+                    // Root jest punktem gruntu. Ruch bioder/kolan/stóp należy do kości, nie całej wycinanki.
+                    szerokoscObrotu = Mathf.Lerp(.9f, 1f, gladko);
+                    Postac.localScale = new Vector3(Mathf.Abs(skala.x) * znak * szerokoscObrotu, skala.y, skala.z);
+                    Postac.localRotation = Quaternion.identity;
+                    // A5 ma przezroczysty margines pod butami. Stopy, nie brzeg canvasa, stają przy cieniu.
+                    Postac.position = poz - szkielet.OdsuniecieStop;
+                    podskok = 0f;
+                }
             }
             int kol = MapaObiekt.Kolejnosc(poz.y, GoraMapy);
             if (grupa) grupa.sortingOrder = kol;
@@ -564,7 +597,7 @@ namespace Ember.Mapa
 
         void LateUpdate()
         {
-            if (szkielet && szkielet.Gotowy) return;
+            if (Postac3D || szkielet && szkielet.Gotowy) return;
             if (!MaRuchNog) return;
             float kat = Mathf.Sin(fazaKroku) * 4.5f * ruchNog;
             var lewy = Quaternion.Euler(0, 0, kat);
@@ -580,6 +613,7 @@ namespace Ember.Mapa
         {
             Idzie = false;
             v = 0f;
+            if (Postac3D) Postac3D.Zatrzymaj();
             if (anim && maChod) anim.SetBool("Walking", false);
             if (szkielet) szkielet.Wstrzymaj();
             ruchNog = 0f;
