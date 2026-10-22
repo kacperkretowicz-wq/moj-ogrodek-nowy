@@ -117,6 +117,24 @@ domu sąsiadki Haliny, zgodnie z zasadą „Halina = sąsiadka i mentorka”.
   wysokosci i cyfry nad ciemnym slupkiem). Pozostale zestawy: `test_kepy.py`, `test_qa_wyciecia.py`
   oraz `python Docs/Evidence/Mapa/qa/ai/test_maska.py`.
 
+## Cienie przy trasach NPC (22.10.2026)
+
+Postacie „wchodziły pod cienie”: segmentacja przypisała obiektom (zwykle „drzewom”) płaty cienia i trawy przy
+ścieżce, a obiekt sortuje się po najniższym wierszu maski. Postać idąca tuż za takim obiektem była przykryta
+pikselami cienia z jego sprite'a. Poprawka w danych, bez zmian kodu gry:
+
+- `obiekty.json` → `wyciecia_qa`: 5 segmentów z samego cienia/trawy w całości do podłoża (`podloze`:
+  drzewo-liściaste 121, 125, 135, 153, 192) i 5 konturów tego, co w segmencie jest obiektem (`kontur`: słupki
+  płotu 108, 146, 154, mały krzak 175, krzak, wiadro i kij przy szopie 236). Reguła `kontur` może mieć pole
+  `podstawa`: `wyciecia.metadane` ustawia wtedy stopę sortowania z konturu, a nie z pasa cienia, który był
+  najniższym wierszem segmentu (np. 236: 817 → 793). Podłoże pokazuje te same piksele zdjęcia
+  (`roznica.json` max 0), więc cień zostaje na mapie, tylko pod postacią.
+- `zycie.py` → `SYLWETKA` (17, 43): planer tras liczył zasłonę dla postaci 0,26 j.; po powiększeniu postaci do
+  `MapaSkala.WzrostPostaciWGrze` (≈ 0,42 j.) głowa wchodziła pod front szklarni 9 i stragan. `zaslony_tras.py`
+  używa tej samej sylwetki.
+- Wynik: 748 sprite'ów ze zdjęcia (15 oddanych podłożu), `zaslony_tras.py`: Halina 0, Basia 0, Zdzisław 0
+  (> 25% sylwetki). Zostają tylko zasłony prawdziwymi obiektami bliżej widza (słupek płotu, ściana szopy, krzew).
+
 ## Przeglad rzeczywistych kadrów po efektach
 
 Po ukonczeniu eksportu Unity `Docs/Evidence/Mapa/qa/po-efekty` uruchom:

@@ -208,7 +208,7 @@ def main():
     ensure(WORK)
     img = upscaled_image()
     L = np.load(WORK / 'etykiety.npy')
-    meta = sylwetki.metadane(sylwetka074.metadane(load_json(WORK / 'obiekty_seg.json')))
+    meta = wyciecia.metadane(sylwetki.metadane(sylwetka074.metadane(load_json(WORK / 'obiekty_seg.json'))))
     gmask = np.load(WORK / 'podloze.npz')
     Lz = labels_2x(L)
     # Czyste wycięcia: trawa i droga doklejone do drzew, krzewów i płotów wracają do podłoża.

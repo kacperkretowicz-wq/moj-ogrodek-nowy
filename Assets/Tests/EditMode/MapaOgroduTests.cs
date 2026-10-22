@@ -37,11 +37,13 @@ public class MapaOgroduTests
     public void KazdyObiektMapyMaSpriteZAtlasu()
     {
         var obiekty = Komponenty("MapaObiekt");
-        // 10 potwierdzonych płatów trawy/drogi należy w całości do podłoża, nie do sprite'ów.
-        var podloze = new[] { "084", "098", "136", "139", "183", "191", "261", "344", "363", "433" }
+        // 10 potwierdzonych płatów trawy/drogi i 5 płatów cienia przy trasach NPC (22.10.2026) należy w całości
+        // do podłoża, nie do sprite'ów: inaczej zasłaniają postać idącą za obiektem.
+        var podloze = new[] { "084", "098", "136", "139", "183", "191", "261", "344", "363", "433",
+                              "121", "125", "135", "153", "192" }
             .Select(n => "drzewo-lisciaste-" + n).ToArray();
         var polana = obiekty.Where(o => (string)o.GetType().GetField("miejsce").GetValue(o) == "m13").ToArray();
-        Assert.That(obiekty.Length - polana.Length, Is.EqualTo(753), "Liczba obiektów wyciętych ze zdjęcia po oddaniu 10 płatów podłożu");
+        Assert.That(obiekty.Length - polana.Length, Is.EqualTo(748), "Liczba obiektów wyciętych ze zdjęcia po oddaniu 15 płatów podłożu");
         var ids = obiekty.Select(o => (string)o.GetType().GetField("id").GetValue(o)).ToArray();
         Assert.That(ids.Intersect(podloze), Is.Empty, "Płaty podłoża nie mogą pozostać jako kołyszące się obiekty");
         Assert.That(polana.Length, Is.EqualTo(3), "Obiekty leśnej polany");
