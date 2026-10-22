@@ -22,7 +22,10 @@ ten plik opisuje stan i kolejne kroki.
   `claude/project-thread-t7m6ac`, commit df882b4 na bazie 7376fee — tylko do powtarzania przebiegów, nie do scalania.
 
 ## Do zrobienia (kolejność)
-1. CI na HEAD tej gałęzi (EditMode + PlayMode, etykieta `playmode` jest na PR). Oczekiwane: zielone. Gdyby
+1. CI na HEAD tej gałęzi (EditMode + PlayMode, etykieta `playmode` jest na PR). Przebieg 39797392155 na 787a23b
+   nie dał wyniku testów: BOK-016 przeszedł offline w trakcie kroku Unity EditMode (krok został „in_progress”, job
+   oznaczony failure po 13 min, logi 404, PlayMode w kolejce). To nie jest FAIL testu. Gdy runner wróci, uruchomić
+   CI ponownie (re-run albo workflow_dispatch na tej gałęzi). Oczekiwane: zielone. Gdyby
    `SzkieletIChodMieszkancow` znów pokazał poślizg, raport ma teraz `najgorszy przesuw: …` — z niego czytać przyczynę.
 2. Warto dodać deterministyczny test EditMode spotkania Haliny i Basi (dwa `MapaNpc` z `Postac3D` zbudowanym przez
    `MapaPostac3D.Zbuduj`, pola jak w `MapaNpcRuchTests.Npc`, 30 kl./s, 10 s). Z `sasiedzi/det.py` bez poprawki:
