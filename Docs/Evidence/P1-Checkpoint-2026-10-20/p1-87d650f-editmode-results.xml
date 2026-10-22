@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="20" result="Passed" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-20 10:15:18Z" end-time="2026-10-20 10:15:18Z" duration="0,3195131">
+  <test-suite type="TestSuite" id="1000" name="Mój Ogródek — Unity Prototype" fullname="Mój Ogródek — Unity Prototype" runstate="Runnable" testcasecount="336" result="Passed" start-time="2026-10-20 10:15:18Z" end-time="2026-10-20 10:15:18Z" duration="0.319513" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1438" name="Ogrodek.Editor.Tests.dll" fullname="C:/Users/kretowicz_k/Documents/Codex/2026-10-20/pol-2/work/moj-ogrodek-baseline/Library/ScriptAssemblies/Ogrodek.Editor.Tests.dll" runstate="Runnable" testcasecount="101" result="Passed" start-time="2026-10-20 10:15:18Z" end-time="2026-10-20 10:15:18Z" duration="0.278215" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="21484" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestFixture" id="1326" name="GardenAudioP1AssetTests" fullname="GardenAudioP1AssetTests" classname="GardenAudioP1AssetTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-10-20 10:15:18Z" end-time="2026-10-20 10:15:18Z" duration="0.149870" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="ParameterizedMethod" id="1334" name="BackgroundLoopsAreRealStereoStreamingAssets" fullname="GardenAudioP1AssetTests.BackgroundLoopsAreRealStereoStreamingAssets" classname="GardenAudioP1AssetTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-20 10:15:18Z" end-time="2026-10-20 10:15:18Z" duration="0.098931" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1331" name="BackgroundLoopsAreRealStereoStreamingAssets(&quot;music&quot;,100.0f,150.0f)" fullname="GardenAudioP1AssetTests.BackgroundLoopsAreRealStereoStreamingAssets(&quot;music&quot;,100.0f,150.0f)" methodname="BackgroundLoopsAreRealStereoStreamingAssets" classname="GardenAudioP1AssetTests" runstate="Runnable" seed="1752004168" result="Passed" start-time="2026-10-20 10:15:18Z" end-time="2026-10-20 10:15:18Z" duration="0.074962" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1332" name="BackgroundLoopsAreRealStereoStreamingAssets(&quot;garden&quot;,70.0f,100.0f)" fullname="GardenAudioP1AssetTests.BackgroundLoopsAreRealStereoStreamingAssets(&quot;garden&quot;,70.0f,100.0f)" methodname="BackgroundLoopsAreRealStereoStreamingAssets" classname="GardenAudioP1AssetTests" runstate="Runnable" seed="1222091489" result="Passed" start-time="2026-10-20 10:15:18Z" end-time="2026-10-20 10:15:18Z" duration="0.000946" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1333" name="BackgroundLoopsAreRealStereoStreamingAssets(&quot;rain&quot;,30.0f,45.0f)" fullname="GardenAudioP1AssetTests.BackgroundLoopsAreRealStereoStreamingAssets(&quot;rain&quot;,30.0f,45.0f)" methodname="BackgroundLoopsAreRealStereoStreamingAssets" classname="GardenAudioP1AssetTests" runstate="Runnable" seed="312412806" result="Passed" start-time="2026-10-20 10:15:18Z" end-time="2026-10-20 10:15:18Z" duration="0.001989" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+        </test-suite>
+        <test-case id="1335" name="PcmGuardRejectsAnIsolatedClickInsideAnOtherwiseSilentClip" fullname="GardenAudioP1AssetTests.PcmGuardRejectsAnIsolatedClickInsideAnOtherwiseSilentClip" methodname="PcmGuardRejectsAnIsolatedClickInsideAnOtherwiseSilentClip" classname="GardenAudioP1AssetTests" runstate="Runnable" seed="2139439216" result="Passed" start-time="2026-10-20 10:15:18Z" end-time="2026-10-20 10:15:18Z" duration="0.016247" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-suite type="ParameterizedMethod" id="1330" name="ReplacementEffectsHaveSustainedDecodedSignalAndRetainSceneGuid" fullname="GardenAudioP1AssetTests.ReplacementEffectsHaveSustainedDecodedSignalAndRetainSceneGuid" classname="GardenAudioP1AssetTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-20 10:15:18Z" end-time="2026-10-20 10:15:18Z" duration="0.016626" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1327" name="ReplacementEffectsHaveSustainedDecodedSignalAndRetainSceneGuid(&quot;plant&quot;,&quot;682407a0dab10c2428db239d676d6c62&quot;)" fullname="GardenAudioP1AssetTests.ReplacementEffectsHaveSustainedDecodedSignalAndRetainSceneGuid(&quot;plant&quot;,&quot;682407a0dab10c2428db239d676d6c62&quot;)" methodname="ReplacementEffectsHaveSustainedDecodedSignalAndRetainSceneGuid" classname="GardenAudioP1AssetTests" runstate="Runnable" seed="78166142" result="Passed" start-time="2026-10-20 10:15:18Z" end-time="2026-10-20 10:15:18Z" duration="0.005301" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1328" name="ReplacementEffectsHaveSustainedDecodedSignalAndRetainSceneGuid(&quot;harvest&quot;,&quot;e740c345bc8fe494d91e06ebd9c46fe4&quot;)" fullname="GardenAudioP1AssetTests.ReplacementEffectsHaveSustainedDecodedSignalAndRetainSceneGuid(&quot;harvest&quot;,&quot;e740c345bc8fe494d91e06ebd9c46fe4&quot;)" methodname="ReplacementEffectsHaveSustainedDecodedSignalAndRetainSceneGuid" classname="GardenAudioP1AssetTests" runstate="Runnable" seed="111263655" result="Passed" start-time="2026-10-20 10:15:18Z" end-time="2026-10-20 10:15:18Z" duration="0.004131" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1329" name="ReplacementEffectsHaveSustainedDecodedSignalAndRetainSceneGuid(&quot;unlock&quot;,&quot;1b21d21a85287b9419531bb1f13c4ecc&quot;)" fullname="GardenAudioP1AssetTests.ReplacementEffectsHaveSustainedDecodedSignalAndRetainSceneGuid(&quot;unlock&quot;,&quot;1b21d21a85287b9419531bb1f13c4ecc&quot;)" methodname="ReplacementEffectsHaveSustainedDecodedSignalAndRetainSceneGuid" classname="GardenAudioP1AssetTests" runstate="Runnable" seed="1804345713" result="Passed" start-time="2026-10-20 10:15:18Z" end-time="2026-10-20 10:15:18Z" duration="0.003233" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+        </test-suite>
+      </test-suite>
+      <test-suite type="TestFixture" id="1336" name="GardenAudioP1PreferencesTests" fullname="GardenAudioP1PreferencesTests" classname="GardenAudioP1PreferencesTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-10-20 10:15:18Z" end-time="2026-10-20 10:15:18Z" duration="0.056628" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1337" name="DefaultPresentationUsesSixtyFramesAndQuietIndependentBackgrounds" fullname="GardenAudioP1PreferencesTests.DefaultPresentationUsesSixtyFramesAndQuietIndependentBackgrounds" methodname="DefaultPresentationUsesSixtyFramesAndQuietIndependentBackgrounds" classname="GardenAudioP1PreferencesTests" runstate="Runnable" seed="2130766057" result="Passed" start-time="2026-10-20 10:15:18Z" end-time="2026-10-20 10:15:18Z" duration="0.019374" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-suite type="ParameterizedMethod" id="1344" name="InvalidVolumeCannotEnterTheMixer" fullname="GardenAudioP1PreferencesTests.InvalidVolumeCannotEnterTheMixer" classname="GardenAudioP1PreferencesTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-20 10:15:18Z" end-time="2026-10-20 10:15:18Z" duration="0.015878" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1340" name="InvalidVolumeCannotEnterTheMixer(-1.0f,0.0f)" fullname="GardenAudioP1PreferencesTests.InvalidVolumeCannotEnterTheMixer(-1.0f,0.0f)" methodname="InvalidVolumeCannotEnterTheMixer" classname="GardenAudioP1PreferencesTests" runstate="Runnable" seed="969586240" result="Passed" start-time="2026-10-20 10:15:18Z" end-time="2026-10-20 10:15:18Z" duration="0.004115" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1341" name="InvalidVolumeCannotEnterTheMixer(2.0f,1.0f)" fullname="GardenAudioP1PreferencesTests.InvalidVolumeCannotEnterTheMixer(2.0f,1.0f)" methodname="InvalidVolumeCannotEnterTheMixer" classname="GardenAudioP1PreferencesTests" runstate="Runnable" seed="459782087" result="Passed" start-time="2026-10-20 10:15:18Z" end-time="2026-10-20 10:15:18Z" duration="0.002460" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1342" name="InvalidVolumeCannotEnterTheMixer(float.NaN,0.0f)" fullname="GardenAudioP1PreferencesTests.InvalidVolumeCannotEnterTheMixer(float.NaN,0.0f)" methodname="InvalidVolumeCannotEnterTheMixer" classname="GardenAudioP1PreferencesTests" runstate="Runnable" seed="1673514819" result="Passed" start-time="2026-10-20 10:15:18Z" end-time="2026-10-20 10:15:18Z" duration="0.002288" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1343" name="InvalidVolumeCannotEnterTheMixer(float.PositiveInfinity,0.0f)" fullname="GardenAudioP1PreferencesTests.InvalidVolumeCannotEnterTheMixer(float.PositiveInfinity,0.0f)" methodname="InvalidVolumeCannotEnterTheMixer" classname="GardenAudioP1PreferencesTests" runstate="Runnable" seed="1032774353" result="Passed" start-time="2026-10-20 10:15:18Z" end-time="2026-10-20 10:15:18Z" duration="0.002452" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+        </test-suite>
+        <test-case id="1345" name="PauseRejectsNewHapticsUntilResume" fullname="GardenAudioP1PreferencesTests.PauseRejectsNewHapticsUntilResume" methodname="PauseRejectsNewHapticsUntilResume" classname="GardenAudioP1PreferencesTests" runstate="Runnable" seed="361076720" result="Passed" start-time="2026-10-20 10:15:18Z" end-time="2026-10-20 10:15:18Z" duration="0.005272" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1338" name="PreferencesStaySeparateAndLatchQaKeysThroughProfileTeardown" fullname="GardenAudioP1PreferencesTests.PreferencesStaySeparateAndLatchQaKeysThroughProfileTeardown" methodname="PreferencesStaySeparateAndLatchQaKeysThroughProfileTeardown" classname="GardenAudioP1PreferencesTests" runstate="Runnable" seed="2072998765" result="Passed" start-time="2026-10-20 10:15:18Z" end-time="2026-10-20 10:15:18Z" duration="0.005518" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1339" name="VolumesAndBatterySettingSurviveComponentRecreation" fullname="GardenAudioP1PreferencesTests.VolumesAndBatterySettingSurviveComponentRecreation" methodname="VolumesAndBatterySettingSurviveComponentRecreation" classname="GardenAudioP1PreferencesTests" runstate="Runnable" seed="1778682646" result="Passed" start-time="2026-10-20 10:15:18Z" end-time="2026-10-20 10:15:18Z" duration="0.003480" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1412" name="SadzenieIOdzycieTests" fullname="SadzenieIOdzycieTests" classname="SadzenieIOdzycieTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-20 10:15:18Z" end-time="2026-10-20 10:15:18Z" duration="0.063418" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1417" name="AnulowaneSadzenieOdkrywaZapisanaRoslineBezDrugiegoPopu" fullname="SadzenieIOdzycieTests.AnulowaneSadzenieOdkrywaZapisanaRoslineBezDrugiegoPopu" methodname="AnulowaneSadzenieOdkrywaZapisanaRoslineBezDrugiegoPopu" classname="SadzenieIOdzycieTests" runstate="Runnable" seed="1727747316" result="Passed" start-time="2026-10-20 10:15:18Z" end-time="2026-10-20 10:15:18Z" duration="0.018316" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1414" name="OdzycieWymagaZnanegoPrzejsciaZSuszyPodczasPodlewania" fullname="SadzenieIOdzycieTests.OdzycieWymagaZnanegoPrzejsciaZSuszyPodczasPodlewania" methodname="OdzycieWymagaZnanegoPrzejsciaZSuszyPodczasPodlewania" classname="SadzenieIOdzycieTests" runstate="Runnable" seed="1705798635" result="Passed" start-time="2026-10-20 10:15:18Z" end-time="2026-10-20 10:15:18Z" duration="0.011109" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1413" name="PierwszyOdczytIStalaZdrowaWilgocNieOdtwarzajaOdzycia" fullname="SadzenieIOdzycieTests.PierwszyOdczytIStalaZdrowaWilgocNieOdtwarzajaOdzycia" methodname="PierwszyOdczytIStalaZdrowaWilgocNieOdtwarzajaOdzycia" classname="SadzenieIOdzycieTests" runstate="Runnable" seed="2006430740" result="Passed" start-time="2026-10-20 10:15:18Z" end-time="2026-10-20 10:15:18Z" duration="0.009246" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1415" name="PustaRabataINoweSadzenieNieUdajaOdzycia" fullname="SadzenieIOdzycieTests.PustaRabataINoweSadzenieNieUdajaOdzycia" methodname="PustaRabataINoweSadzenieNieUdajaOdzycia" classname="SadzenieIOdzycieTests" runstate="Runnable" seed="1295950690" result="Passed" start-time="2026-10-20 10:15:18Z" end-time="2026-10-20 10:15:18Z" duration="0.004584" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1416" name="WylaczenieKasujeOdzycieIAktywnyKielekBezZmianyBazy" fullname="SadzenieIOdzycieTests.WylaczenieKasujeOdzycieIAktywnyKielekBezZmianyBazy" methodname="WylaczenieKasujeOdzycieIAktywnyKielekBezZmianyBazy" classname="SadzenieIOdzycieTests" runstate="Runnable" seed="957746716" result="Passed" start-time="2026-10-20 10:15:18Z" end-time="2026-10-20 10:15:18Z" duration="0.007257" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: C:/Users/kretowicz_k/AppData/LocalLow/Ember Isles/Mój Ogródek — Unity Prototype\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

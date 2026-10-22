@@ -1,0 +1,205 @@
+=== Assets/Animations/CozyDirector/Pani_Halina___oryginalna_wycinanka_A5_Halina_NPC_Idle.anim  (name=Pani_Halina___oryginalna_wycinanka_A5_Halina_NPC_Idle, 0.000..4.400 s, loop=1, weighted=False, events=0)
+  Euler      Visuals/torso                                                x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=3 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/torso                                                y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=3 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/torso                                                z              min=  -0.2500 max=   0.2500 amp=   0.5000 keys=3 first=-0.2500 last=-0.2500 
+  Euler      Visuals/head                                                 x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=4 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/head                                                 y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=4 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/head                                                 z              min=  -0.6000 max=   0.6000 amp=   1.2000 keys=4 first=-0.6000 last=-0.6000 
+  Euler      Visuals/right-arm                                            x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=3 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/right-arm                                            y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=3 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/right-arm                                            z              min=   0.0000 max=   0.7000 amp=   0.7000 keys=3 first=0.0000 last=0.0000 
+  Euler      Visuals/left-arm                                             x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=3 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/left-arm                                             y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=3 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/left-arm                                             z              min=  -0.5000 max=   0.0000 amp=   0.5000 keys=3 first=0.0000 last=0.0000 
+  Euler      Visuals/left-leg                                             x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=2 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/left-leg                                             y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=2 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/left-leg                                             z              min=   0.0000 max=   0.0000 amp=   0.0000 keys=2 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/right-leg                                            x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=2 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/right-leg                                            y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=2 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/right-leg                                            z              min=   0.0000 max=   0.0000 amp=   0.0000 keys=2 first=0.0000 last=0.0000 ZERO-CONST
+  Scale      Visuals/torso                                                x              min=   1.0000 max=   1.0000 amp=   0.0000 keys=3 first=1.0000 last=1.0000 CONST
+  Scale      Visuals/torso                                                y              min=   1.0000 max=   1.0060 amp=   0.0060 keys=3 first=1.0000 last=1.0000 
+  Scale      Visuals/torso                                                z              min=   1.0000 max=   1.0000 amp=   0.0000 keys=3 first=1.0000 last=1.0000 CONST
+
+=== Assets/Animations/CozyDirector/Pani_Halina___oryginalna_wycinanka_A5_Halina_NPC_Greeting.anim  (name=Pani_Halina___oryginalna_wycinanka_A5_Halina_NPC_Greeting, 0.000..1.800 s, loop=0, weighted=False, events=0)
+  Euler      Visuals/torso                                                x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=5 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/torso                                                y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=5 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/torso                                                z              min=  -1.2000 max=   0.9999 amp=   2.1999 keys=5 first=-0.2500 last=-0.2500 
+  Euler      Visuals/head                                                 x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=6 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/head                                                 y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=6 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/head                                                 z              min=  -2.7000 max=  -0.6000 amp=   2.1000 keys=6 first=-0.6000 last=-0.6000 
+  Euler      Visuals/right-arm                                            x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=7 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/right-arm                                            y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=7 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/right-arm                                            z              min=  -6.0000 max=   0.0000 amp=   6.0000 keys=7 first=0.0000 last=0.0000 
+  Euler      Visuals/left-arm                                             x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=4 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/left-arm                                             y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=4 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/left-arm                                             z              min=   0.0000 max=   3.0000 amp=   3.0000 keys=4 first=0.0000 last=0.0000 
+  Euler      Visuals/left-leg                                             x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=2 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/left-leg                                             y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=2 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/left-leg                                             z              min=   0.0000 max=   0.0000 amp=   0.0000 keys=2 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/right-leg                                            x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=2 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/right-leg                                            y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=2 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/right-leg                                            z              min=   0.0000 max=   0.0000 amp=   0.0000 keys=2 first=0.0000 last=0.0000 ZERO-CONST
+  Scale      Visuals/torso                                                x              min=   1.0000 max=   1.0000 amp=   0.0000 keys=5 first=1.0000 last=1.0000 CONST
+  Scale      Visuals/torso                                                y              min=   0.9950 max=   1.0070 amp=   0.0120 keys=5 first=1.0000 last=1.0000 
+  Scale      Visuals/torso                                                z              min=   1.0000 max=   1.0000 amp=   0.0000 keys=5 first=1.0000 last=1.0000 CONST
+
+=== Assets/Animations/CozyDirector/Basia_Basia_ActivityIdle.anim  (name=Basia_Basia_ActivityIdle, 0.000..14.400 s, loop=1, weighted=False, events=0)
+  Euler      Visuals/SourceResidentCutout/UpperBody                       x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=4 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody                       y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=4 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody                       z              min=  -0.3500 max=   0.0000 amp=   0.3500 keys=4 first=0.0000 last=0.0000 
+  Euler      Visuals/SourceResidentCutout/UpperBody/head                  x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=8 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/head                  y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=8 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/head                  z              min=  -1.8000 max=   0.7000 amp=   2.5000 keys=8 first=0.0000 last=0.0000 
+  Euler      Visuals/SourceResidentCutout/UpperBody/left-arm              x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=6 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/left-arm              y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=6 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/left-arm              z              min=  -1.2500 max=   0.0000 amp=   1.2500 keys=6 first=0.0000 last=0.0000 
+  Euler      Visuals/SourceResidentCutout/UpperBody/right-arm             x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=5 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/right-arm             y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=5 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/right-arm             z              min=  -0.4000 max=   0.4000 amp=   0.8000 keys=5 first=0.0000 last=0.0000 
+  Euler      Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm    x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=2 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm    y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=2 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm    z              min=   0.0000 max=   0.0000 amp=   0.0000 keys=2 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/Forearm x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=2 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/Forearm y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=2 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/Forearm z              min= 115.0000 max= 115.0000 amp=   0.0000 keys=2 first=115.0000 last=115.0000 CONST
+  Scale      Visuals/SourceResidentCutout/UpperBody                       x              min=   1.0000 max=   1.0000 amp=   0.0000 keys=9 first=1.0000 last=1.0000 CONST
+  Scale      Visuals/SourceResidentCutout/UpperBody                       y              min=   1.0000 max=   1.0040 amp=   0.0040 keys=9 first=1.0000 last=1.0000 
+  Scale      Visuals/SourceResidentCutout/UpperBody                       z              min=   1.0000 max=   1.0000 amp=   0.0000 keys=9 first=1.0000 last=1.0000 CONST
+  Float      Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/art m_Enabled(cls212) min=   0.0000 max=   0.0000 amp=   0.0000 keys=2 first=0.0000 last=0.0000 CONST
+  Float      Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/Forearm/art m_Enabled(cls212) min=   0.0000 max=   0.0000 amp=   0.0000 keys=2 first=0.0000 last=0.0000 CONST
+  Float      Visuals/SourceResidentCutout/UpperBody/right-arm/art         m_Enabled(cls212) min=   1.0000 max=   1.0000 amp=   0.0000 keys=2 first=1.0000 last=1.0000 CONST
+  Float      Visuals/SourceResidentCutout/UpperBody/right-arm/art         m_Color.a(cls212) min=   1.0000 max=   1.0000 amp=   0.0000 keys=2 first=1.0000 last=1.0000 CONST
+  Float      Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/art m_Color.a(cls212) min=   1.0000 max=   1.0000 amp=   0.0000 keys=2 first=1.0000 last=1.0000 CONST
+  Float      Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/Forearm/art m_Color.a(cls212) min=   1.0000 max=   1.0000 amp=   0.0000 keys=2 first=1.0000 last=1.0000 CONST
+
+=== Assets/Animations/CozyDirector/Basia_Basia_ActivityGreeting.anim  (name=Basia_Basia_ActivityGreeting, 0.000..1.950 s, loop=0, weighted=False, events=0)
+  Euler      Visuals/SourceResidentCutout/UpperBody                       x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=6 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody                       y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=6 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody                       z              min=  -0.7000 max=   0.0000 amp=   0.7000 keys=6 first=0.0000 last=0.0000 
+  Euler      Visuals/SourceResidentCutout/UpperBody/head                  x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=6 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/head                  y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=6 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/head                  z              min=  -3.1000 max=   0.7000 amp=   3.8000 keys=6 first=0.0000 last=0.0000 
+  Euler      Visuals/SourceResidentCutout/UpperBody/left-arm              x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=6 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/left-arm              y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=6 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/left-arm              z              min=  -4.5000 max=   0.0000 amp=   4.5000 keys=6 first=0.0000 last=0.0000 
+  Euler      Visuals/SourceResidentCutout/UpperBody/right-arm             x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=6 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/right-arm             y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=6 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/right-arm             z              min=   0.0000 max=   1.1000 amp=   1.1000 keys=6 first=0.0000 last=0.0000 
+  Euler      Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm    x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=2 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm    y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=2 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm    z              min=   0.0000 max=   0.0000 amp=   0.0000 keys=2 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/Forearm x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=2 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/Forearm y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=2 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/Forearm z              min= 115.0000 max= 115.0000 amp=   0.0000 keys=2 first=115.0000 last=115.0000 CONST
+  Scale      Visuals/SourceResidentCutout/UpperBody                       x              min=   1.0000 max=   1.0000 amp=   0.0000 keys=6 first=1.0000 last=1.0000 CONST
+  Scale      Visuals/SourceResidentCutout/UpperBody                       y              min=   1.0000 max=   1.0060 amp=   0.0060 keys=6 first=1.0000 last=1.0000 
+  Scale      Visuals/SourceResidentCutout/UpperBody                       z              min=   1.0000 max=   1.0000 amp=   0.0000 keys=6 first=1.0000 last=1.0000 CONST
+  Float      Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/art m_Enabled(cls212) min=   0.0000 max=   0.0000 amp=   0.0000 keys=2 first=0.0000 last=0.0000 CONST
+  Float      Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/Forearm/art m_Enabled(cls212) min=   0.0000 max=   0.0000 amp=   0.0000 keys=2 first=0.0000 last=0.0000 CONST
+  Float      Visuals/SourceResidentCutout/UpperBody/right-arm/art         m_Enabled(cls212) min=   1.0000 max=   1.0000 amp=   0.0000 keys=2 first=1.0000 last=1.0000 CONST
+  Float      Visuals/SourceResidentCutout/UpperBody/right-arm/art         m_Color.a(cls212) min=   1.0000 max=   1.0000 amp=   0.0000 keys=2 first=1.0000 last=1.0000 CONST
+  Float      Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/art m_Color.a(cls212) min=   1.0000 max=   1.0000 amp=   0.0000 keys=2 first=1.0000 last=1.0000 CONST
+  Float      Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/Forearm/art m_Color.a(cls212) min=   1.0000 max=   1.0000 amp=   0.0000 keys=2 first=1.0000 last=1.0000 CONST
+
+=== Assets/Animations/CozyDirector/Basia_Basia_ArrangeBouquet_SingleOutlineCandidate.anim  (name=Basia_Basia_ArrangeBouquet_SingleOutlineCandidate, 0.000..5.800 s, loop=0, weighted=False, events=0)
+  Euler      Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm    x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=15 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm    y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=15 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm    z              min= -48.9999 max=  38.0628 amp=  87.0628 keys=15 first=0.0000 last=0.0000 
+  Euler      Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/Forearm x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=15 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/Forearm y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=15 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/Forearm z              min=  38.0035 max= 115.0000 amp=  76.9965 keys=15 first=115.0000 last=115.0000 
+  Euler      Visuals/SourceResidentCutout/UpperBody                       x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=15 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody                       y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=15 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody                       z              min=   0.0000 max=   0.7000 amp=   0.7000 keys=15 first=0.0000 last=0.0000 
+  Euler      Visuals/SourceResidentCutout/UpperBody/head                  x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=15 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/head                  y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=15 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/head                  z              min=  -1.3999 max=   3.2000 amp=   4.5999 keys=15 first=0.0000 last=0.0000 
+  Euler      Visuals/SourceResidentCutout/UpperBody/right-arm             x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=2 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/right-arm             y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=2 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/right-arm             z              min=   0.0000 max=   0.0000 amp=   0.0000 keys=2 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/left-arm              x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=2 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/left-arm              y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=2 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/left-arm              z              min=   0.0000 max=   0.0000 amp=   0.0000 keys=2 first=0.0000 last=0.0000 ZERO-CONST
+  Scale      Visuals/SourceResidentCutout/UpperBody                       x              min=   1.0000 max=   1.0000 amp=   0.0000 keys=15 first=1.0000 last=1.0000 CONST
+  Scale      Visuals/SourceResidentCutout/UpperBody                       y              min=   1.0000 max=   1.0030 amp=   0.0030 keys=15 first=1.0000 last=1.0000 
+  Scale      Visuals/SourceResidentCutout/UpperBody                       z              min=   1.0000 max=   1.0000 amp=   0.0000 keys=15 first=1.0000 last=1.0000 CONST
+  Float      Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/art m_Enabled(cls212) min=   0.0000 max=   1.0000 amp=   1.0000 keys=6 first=0.0000 last=0.0000 
+  Float      Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/Forearm/art m_Enabled(cls212) min=   0.0000 max=   1.0000 amp=   1.0000 keys=6 first=0.0000 last=0.0000 
+  Float      Visuals/SourceResidentCutout/UpperBody/right-arm/art         m_Enabled(cls212) min=   0.0000 max=   1.0000 amp=   1.0000 keys=6 first=1.0000 last=1.0000 
+  Float      Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/art m_Color.a(cls212) min=   1.0000 max=   1.0000 amp=   0.0000 keys=2 first=1.0000 last=1.0000 CONST
+  Float      Visuals/SourceResidentCutout/UpperBody/BouquetActivityArm/Forearm/art m_Color.a(cls212) min=   1.0000 max=   1.0000 amp=   0.0000 keys=2 first=1.0000 last=1.0000 CONST
+  Float      Visuals/SourceResidentCutout/UpperBody/right-arm/art         m_Color.a(cls212) min=   1.0000 max=   1.0000 amp=   0.0000 keys=2 first=1.0000 last=1.0000 CONST
+
+=== Assets/Animations/CozyDirector/Pan_Zdzisław_Zdzislaw_ObservationIdle.anim  (name=Pan_Zdzisław_Zdzislaw_ObservationIdle, 0.000..18.800 s, loop=1, weighted=False, events=0)
+  Euler      Visuals/SourceResidentCutout/UpperBody                       x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=4 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody                       y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=4 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody                       z              min=   0.0000 max=   0.2500 amp=   0.2500 keys=4 first=0.0000 last=0.0000 
+  Euler      Visuals/SourceResidentCutout/UpperBody/head                  x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=8 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/head                  y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=8 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/head                  z              min=  -0.6000 max=   1.1000 amp=   1.7000 keys=8 first=0.0000 last=0.0000 
+  Euler      Visuals/SourceResidentCutout/UpperBody/left-arm              x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=6 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/left-arm              y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=6 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/left-arm              z              min=   0.0000 max=   0.5500 amp=   0.5500 keys=6 first=0.0000 last=0.0000 
+  Euler      Visuals/SourceResidentCutout/UpperBody/right-arm             x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=5 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/right-arm             y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=5 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/right-arm             z              min=  -0.4000 max=   0.4000 amp=   0.8000 keys=5 first=0.0000 last=0.0000 
+  Scale      Visuals/SourceResidentCutout/UpperBody                       x              min=   1.0000 max=   1.0000 amp=   0.0000 keys=9 first=1.0000 last=1.0000 CONST
+  Scale      Visuals/SourceResidentCutout/UpperBody                       y              min=   1.0000 max=   1.0030 amp=   0.0030 keys=9 first=1.0000 last=1.0000 
+  Scale      Visuals/SourceResidentCutout/UpperBody                       z              min=   1.0000 max=   1.0000 amp=   0.0000 keys=9 first=1.0000 last=1.0000 CONST
+
+=== Assets/Animations/CozyDirector/Pan_Zdzisław_Zdzislaw_ObservationGreeting.anim  (name=Pan_Zdzisław_Zdzislaw_ObservationGreeting, 0.000..2.650 s, loop=0, weighted=False, events=0)
+  Euler      Visuals/SourceResidentCutout/UpperBody                       x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=6 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody                       y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=6 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody                       z              min=   0.0000 max=   0.8000 amp=   0.8000 keys=6 first=0.0000 last=0.0000 
+  Euler      Visuals/SourceResidentCutout/UpperBody/head                  x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=6 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/head                  y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=6 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/head                  z              min=   0.0000 max=   3.8000 amp=   3.8000 keys=6 first=0.0000 last=0.0000 
+  Euler      Visuals/SourceResidentCutout/UpperBody/left-arm              x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=6 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/left-arm              y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=6 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/left-arm              z              min=  -2.3000 max=   0.0000 amp=   2.3000 keys=6 first=0.0000 last=0.0000 
+  Euler      Visuals/SourceResidentCutout/UpperBody/right-arm             x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=6 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/right-arm             y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=6 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      Visuals/SourceResidentCutout/UpperBody/right-arm             z              min=   0.0000 max=   3.4000 amp=   3.4000 keys=6 first=0.0000 last=0.0000 
+  Scale      Visuals/SourceResidentCutout/UpperBody                       x              min=   1.0000 max=   1.0000 amp=   0.0000 keys=6 first=1.0000 last=1.0000 CONST
+  Scale      Visuals/SourceResidentCutout/UpperBody                       y              min=   0.9970 max=   1.0040 amp=   0.0070 keys=6 first=1.0000 last=1.0000 
+  Scale      Visuals/SourceResidentCutout/UpperBody                       z              min=   1.0000 max=   1.0000 amp=   0.0000 keys=6 first=1.0000 last=1.0000 CONST
+
+=== Assets/Animations/ZdzislawActivities/Zdzislaw_ObserveButterfly_Left.anim  (name=Zdzislaw_ObserveButterfly_Left, 0.000..4.600 s, loop=0, weighted=False, events=0)
+  Euler      SourceResidentCutout/UpperBody/head                          x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=11 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      SourceResidentCutout/UpperBody/head                          y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=11 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      SourceResidentCutout/UpperBody/head                          z              min=  -0.3499 max=   2.9000 amp=   3.2499 keys=11 first=0.0000 last=0.0000 
+  Euler      SourceResidentCutout/UpperBody                               x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=11 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      SourceResidentCutout/UpperBody                               y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=11 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      SourceResidentCutout/UpperBody                               z              min=   0.0000 max=   0.3500 amp=   0.3500 keys=11 first=0.0000 last=0.0000 
+  Euler      SourceResidentCutout/UpperBody/right-arm                     x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=11 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      SourceResidentCutout/UpperBody/right-arm                     y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=11 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      SourceResidentCutout/UpperBody/right-arm                     z              min=   0.0000 max=   0.5000 amp=   0.5000 keys=11 first=0.0000 last=0.0000 
+  Euler      SourceResidentCutout/UpperBody/left-arm                      x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=11 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      SourceResidentCutout/UpperBody/left-arm                      y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=11 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      SourceResidentCutout/UpperBody/left-arm                      z              min=  -2.1999 max=   0.0000 amp=   2.1999 keys=11 first=0.0000 last=0.0000 
+  Scale      SourceResidentCutout/UpperBody                               x              min=   1.0000 max=   1.0000 amp=   0.0000 keys=11 first=1.0000 last=1.0000 CONST
+  Scale      SourceResidentCutout/UpperBody                               y              min=   1.0000 max=   1.0020 amp=   0.0020 keys=11 first=1.0000 last=1.0000 
+  Scale      SourceResidentCutout/UpperBody                               z              min=   1.0000 max=   1.0000 amp=   0.0000 keys=11 first=1.0000 last=1.0000 CONST
+
+=== Assets/Animations/ZdzislawActivities/Zdzislaw_ObserveButterfly_Right.anim  (name=Zdzislaw_ObserveButterfly_Right, 0.000..4.600 s, loop=0, weighted=False, events=0)
+  Euler      SourceResidentCutout/UpperBody/head                          x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=11 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      SourceResidentCutout/UpperBody/head                          y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=11 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      SourceResidentCutout/UpperBody/head                          z              min=  -2.9000 max=   0.3499 amp=   3.2499 keys=11 first=0.0000 last=0.0000 
+  Euler      SourceResidentCutout/UpperBody                               x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=11 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      SourceResidentCutout/UpperBody                               y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=11 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      SourceResidentCutout/UpperBody                               z              min=  -0.3500 max=   0.0000 amp=   0.3500 keys=11 first=0.0000 last=0.0000 
+  Euler      SourceResidentCutout/UpperBody/right-arm                     x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=11 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      SourceResidentCutout/UpperBody/right-arm                     y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=11 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      SourceResidentCutout/UpperBody/right-arm                     z              min=   0.0000 max=   2.7999 amp=   2.7999 keys=11 first=0.0000 last=0.0000 
+  Euler      SourceResidentCutout/UpperBody/left-arm                      x              min=   0.0000 max=   0.0000 amp=   0.0000 keys=11 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      SourceResidentCutout/UpperBody/left-arm                      y              min=   0.0000 max=   0.0000 amp=   0.0000 keys=11 first=0.0000 last=0.0000 ZERO-CONST
+  Euler      SourceResidentCutout/UpperBody/left-arm                      z              min=  -0.5000 max=   0.0000 amp=   0.5000 keys=11 first=0.0000 last=0.0000 
+  Scale      SourceResidentCutout/UpperBody                               x              min=   1.0000 max=   1.0000 amp=   0.0000 keys=11 first=1.0000 last=1.0000 CONST
+  Scale      SourceResidentCutout/UpperBody                               y              min=   1.0000 max=   1.0020 amp=   0.0020 keys=11 first=1.0000 last=1.0000 
+  Scale      SourceResidentCutout/UpperBody                               z              min=   1.0000 max=   1.0000 amp=   0.0000 keys=11 first=1.0000 last=1.0000 CONST
+
+=== Assets/Animations/Imported/Halina_Walk.anim  (name=Halina_Walk, 0.000..1.000 s, loop=1, weighted=False, events=0)
+
+=== Assets/Animations/Imported/Halina_Water.anim  (name=Halina_Water, 0.000..1.000 s, loop=0, weighted=False, events=0)
+

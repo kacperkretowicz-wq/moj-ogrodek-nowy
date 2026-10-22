@@ -1,0 +1,16 @@
+﻿{
+    "project":  "C:\\Users\\kretowicz_k\\Documents\\Codex\\2026-10-20\\pol-2\\work\\moj-ogrodek-baseline",
+    "mode":  "EditMode",
+    "filter":  "GardenAudioP1AssetTests;GardenAudioP1PreferencesTests;SadzenieIOdzycieTests;MapaWzrostTests;MapaNagrodyTests;MapaNpcSzkieletTests;MapaNpcSzkieletScenaTests;MapaNpcRuchTests",
+    "exitCode":  2,
+    "timedOut":  false,
+    "start":  "2026-10-20T12:29:48.2503143+02:00",
+    "end":  "2026-10-20T12:30:55.1053432+02:00",
+    "results":  "C:\\Users\\kretowicz_k\\Documents\\Codex\\2026-10-20\\pol-2\\work\\unity-validation\\p1-ebdb82e-editmode\\results.xml",
+    "log":  "C:\\Users\\kretowicz_k\\Documents\\Codex\\2026-10-20\\pol-2\\work\\unity-validation\\p1-ebdb82e-editmode\\unity.log",
+    "result":  "Failed(Child)",
+    "total":  "63",
+    "passed":  "57",
+    "failed":  "6",
+    "skipped":  "0"
+}

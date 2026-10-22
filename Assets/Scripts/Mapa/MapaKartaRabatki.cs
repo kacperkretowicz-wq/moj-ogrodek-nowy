@@ -97,7 +97,8 @@ namespace Ember.Mapa
             int i = g.SelectedBed;
             if (i < 0 || i >= g.beds.Length || i >= g.state.plants.Length) return;
             var p = g.state.plants[i];
-            var rule = g.beds[i].rule;
+            string gatunek = p.planted ? p.species : g.PlantingSpecies(i) ?? p.species;
+            var rule = g.RuleForSpecies(gatunek) ?? g.beds[i].rule;
             if (p == null || rule == null) return;
 
             MapaUi.Zmiesc(nazwa, rule.name, 20, 15, szerSrodka);
@@ -106,9 +107,9 @@ namespace Ember.Mapa
             MapaSprawa sprawa;
             string napis;
             if (!p.planted) { napis = "Pusta rabatka"; sprawa = MapaSprawa.Ogrod; }
+            else if (p.growth >= 1f) { napis = "Do zbioru"; sprawa = MapaSprawa.Plony; }
             else if (p.moisture < rule.moistureMin) { napis = "Sucho · podlej"; sprawa = MapaSprawa.Handel; }
             else if (p.moisture > rule.moistureMax) { napis = "Mokro · odsącz"; sprawa = MapaSprawa.Woda; }
-            else if (p.growth >= 1f) { napis = "Do zbioru"; sprawa = MapaSprawa.Plony; }
             else { napis = "Rośnie · " + Mathf.RoundToInt(p.growth * 100f) + "%"; sprawa = MapaSprawa.Ogrod; }
             stan.text = napis;
             chipStanu.color = p.planted ? MapaPaleta.Jasny(sprawa) : MapaPaleta.Tor;
@@ -117,7 +118,7 @@ namespace Ember.Mapa
             // Miniatura: faza rośliny albo paczka nasion pustej rabatki; pierścień = wzrost.
             var faza = g.beds[i].phases;
             int nr = p.growth >= 1f ? 3 : p.growth >= 0.62f ? 2 : p.growth >= 0.25f ? 1 : 0;
-            Sprite obraz = p.planted && faza != null && faza.Length > nr ? faza[nr] : Paczka(p.species);
+            Sprite obraz = p.planted && faza != null && faza.Length > nr ? faza[nr] : Paczka(gatunek);
             if (roslina.sprite != obraz) roslina.sprite = obraz;
             roslina.enabled = obraz;
             pierscien.enabled = p.planted;
@@ -134,7 +135,7 @@ namespace Ember.Mapa
             procent.text = Mathf.RoundToInt(p.moisture) + "%";
 
             // Nasiona: w koszyku albo cena (tylko pusta rabatka).
-            int nasiona = g.SeedCount(p.species);
+            int nasiona = g.SeedCount(gatunek);
             bool pokazCene = !p.planted;
             chipCeny.gameObject.SetActive(pokazCene);
             if (pokazCene)
@@ -147,7 +148,7 @@ namespace Ember.Mapa
                 {
                     ik.gameObject.SetActive(ikona);
                     var obrazIkony = ik.GetComponent<Image>();
-                    var s = nasiona > 0 ? Paczka(p.species) : gra.Ui("ikona_moneta");
+                    var s = nasiona > 0 ? Paczka(gatunek) : gra.Ui("ikona_moneta");
                     if (obrazIkony.sprite != s) obrazIkony.sprite = s;
                 }
                 chipCeny.color = MapaPaleta.Jasny(nasiona > 0 ? MapaSprawa.Ogrod : MapaSprawa.Plony);

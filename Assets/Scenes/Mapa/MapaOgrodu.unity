@@ -30393,7 +30393,7 @@ MonoBehaviour:
   id: m10
   nazwa: "Pole kwiat\u00F3w na bukiety"
   opis: "Rabaty 11\u201312 przy polu kwiat\u00F3w."
-  stopien: 10
+  stopien: 7
   monety: 120
   katalog:
   - para-12
@@ -30401,7 +30401,7 @@ MonoBehaviour:
   - id: para-12
     nazwa: "Rabaty 11\u201312"
     rodzaj: para
-    stopien: 10
+    stopien: 7
     monety: 120
     rabatyPoZakupie: 12
     wymaga:

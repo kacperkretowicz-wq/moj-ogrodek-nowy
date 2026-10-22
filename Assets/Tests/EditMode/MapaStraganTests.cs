@@ -18,6 +18,10 @@ public class MapaStraganTests
 
     readonly Dictionary<string, object> reguly = new Dictionary<string, object>();
     Delegate funkcjaRegul;
+    object wizyta;
+
+    [SetUp]
+    public void PrzygotujWizyte() { wizyta = Activator.CreateInstance(Typ("GardenStallVisit"), "basia"); }
 
     object Regula(string id, string nazwa, int cena)
     {
@@ -71,7 +75,7 @@ public class MapaStraganTests
 
     bool Sprzedaj(object zapis, object oferta, out object paragon)
     {
-        var args = new[] { zapis, Reguly(), oferta, null };
+        var args = new[] { zapis, Reguly(), oferta, null, wizyta };
         bool ok = (bool)Typ("GardenStall").GetMethod("Sell").Invoke(null, args);
         paragon = args[3];
         return ok;
@@ -125,7 +129,13 @@ public class MapaStraganTests
         Assert.That((int)Pole(zapis, "coins"), Is.EqualTo(przed + 3 * Cena(4, "plain")));
         Assert.That(Pole(drugi, "firstSale"), Is.False, "nagroda/zadanie pierwszej sprzedaży tylko raz");
         Assert.That(Ile(zapis, "daisy", "plain"), Is.EqualTo(1));
-        Assert.That(Pole(stan, "served"), Is.EqualTo(2));
+        Assert.That(Pole(stan, "served"), Is.EqualTo(1), "kolejna partia w tej samej wizycie nie tworzy kolejnego klienta");
+        Assert.That(Pole(drugi, "servedCustomer"), Is.False, "Kronika dostaje serve tylko raz na wizytę");
+        wizyta = Activator.CreateInstance(Typ("GardenStallVisit"), "basia");
+        Assert.That(Sprzedaj(zapis, Oferta(zapis, "daisy", "plain", 1), out var trzeci), Is.True);
+        Assert.That(Pole(stan, "served"), Is.EqualTo(2), "zamknięcie i ponowne otwarcie zaczyna nową wizytę");
+        Assert.That(Pole(trzeci, "servedCustomer"), Is.True);
+        Assert.That(Pole(trzeci, "firstSale"), Is.False);
     }
 
     [Test]
@@ -144,6 +154,70 @@ public class MapaStraganTests
         Assert.That(Sprzedaj(zapis, Oferta(zapis, "rose", "plain", 3), out _), Is.False, "limit monet");
         Assert.That(Ile(zapis, "rose", "plain"), Is.EqualTo(3), "odrzucona sprzedaż nie zabiera plonów");
         Assert.That(Pole(Stragan(zapis), "seq"), Is.EqualTo(0));
+        Assert.That(Pole(Stragan(zapis), "served"), Is.EqualTo(0), "odrzucone oferty nie zużywają wizyty");
+        Assert.That(wizyta.GetType().GetProperty("served").GetValue(wizyta), Is.False);
+    }
+
+    [Test]
+    public void SprzedazBezWizytyNieTworzyKlientaAZlyKlientNieKupuje()
+    {
+        Regula("daisy", "Stokrotka", 4);
+        var zapis = Zapis(0, ("daisy", "plain", 3));
+        wizyta = Activator.CreateInstance(Typ("GardenStallVisit"), "inny");
+        Assert.That(Sprzedaj(zapis, Oferta(zapis, "daisy", "plain", 1), out _), Is.False);
+        Assert.That(Pole(zapis, "coins"), Is.EqualTo(0));
+        Assert.That(Ile(zapis, "daisy", "plain"), Is.EqualTo(3));
+        wizyta = null;
+        Assert.That(Sprzedaj(zapis, Oferta(zapis, "daisy", "plain", 1), out var paragon), Is.True);
+        Assert.That(Pole(zapis, "coins"), Is.EqualTo(4));
+        Assert.That(Pole(Stragan(zapis), "served"), Is.EqualTo(0));
+        Assert.That(Pole(paragon, "servedCustomer"), Is.False);
+    }
+
+    [Test]
+    public void NativeGardenLiczyKronikeRazNaWizytePrzyPelnejZaplacieZaKazdaPartie()
+    {
+        var go = new GameObject("Wizyty straganu testu"); go.SetActive(false);
+        ScriptableObject ksiega = null;
+        try
+        {
+            var ogrod = go.AddComponent(Typ("NativeGarden"));
+            var status = new GameObject("Status", typeof(RectTransform), typeof(UnityEngine.UI.Text)); status.transform.SetParent(go.transform);
+            Pole(ogrod, "statusLabel", status.GetComponent<UnityEngine.UI.Text>());
+            var zapis = Zapis(0, ("daisy", "plain", 5)); Pole(ogrod, "state", zapis);
+            var rabata = Activator.CreateInstance(Typ("GardenBed")); Pole(rabata, "rule", Regula("daisy", "Stokrotka", 4));
+            var rabaty = Array.CreateInstance(Typ("GardenBed"), 1); rabaty.SetValue(rabata, 0); Pole(ogrod, "beds", rabaty);
+            var kronika = go.AddComponent(Typ("GardenStory")); Pole(kronika, "garden", ogrod); Pole(ogrod, "story", kronika);
+            ksiega = ScriptableObject.CreateInstance(Typ("GardenStoryBook")); Pole(kronika, "book", ksiega);
+            var zadania = Array.CreateInstance(Typ("GardenStoryTask"), 2);
+            for (int i = 0; i < 2; i++)
+            {
+                var zadanie = Activator.CreateInstance(Typ("GardenStoryTask"));
+                Pole(zadanie, "kind", i == 0 ? "serve" : "sell"); Pole(zadanie, "count", 100); zadania.SetValue(zadanie, i);
+            }
+            var rozdzial = Activator.CreateInstance(Typ("GardenStoryChapter")); Pole(rozdzial, "id", "wizyty"); Pole(rozdzial, "tasks", zadania);
+            var rozdzialy = Array.CreateInstance(Typ("GardenStoryChapter"), 1); rozdzialy.SetValue(rozdzial, 0); Pole(ksiega, "chapters", rozdzialy);
+            Typ("GardenStory").GetMethod("Ensure").Invoke(kronika, null);
+            Func<bool> sprzedaj = () => (bool)Typ("NativeGarden").GetMethod("SellAtStall").Invoke(ogrod, new[] { Oferta(zapis, "daisy", "plain", 1), null, null });
+            Func<int, int> postep = i => (int)Typ("GardenStory").GetMethod("TaskProgress").Invoke(kronika, new object[] { i });
+            Assert.That(sprzedaj(), Is.True, "transakcja bez panelu płaci, ale nie tworzy wizyty");
+            Assert.That(postep(0), Is.EqualTo(0));
+            Typ("NativeGarden").GetMethod("BeginStallVisit").Invoke(ogrod, new object[] { "basia" });
+            Assert.That(postep(0), Is.EqualTo(0), "samo otwarcie bez sprzedaży nie nalicza");
+            Assert.That(sprzedaj(), Is.True);
+            Typ("NativeGarden").GetMethod("BeginStallVisit").Invoke(ogrod, new object[] { "basia" });
+            Assert.That(sprzedaj(), Is.True);
+            Assert.That(Pole(Stragan(zapis), "served"), Is.EqualTo(1));
+            Assert.That(postep(0), Is.EqualTo(1), "dwie partie i ponowne pokazanie otwartego panelu to jedno serve");
+            Typ("NativeGarden").GetMethod("EndStallVisit").Invoke(ogrod, null);
+            Typ("NativeGarden").GetMethod("BeginStallVisit").Invoke(ogrod, new object[] { "basia" });
+            Assert.That(sprzedaj(), Is.True);
+            Assert.That(postep(0), Is.EqualTo(2));
+            Assert.That(postep(1), Is.EqualTo(16), "sell nadal liczy pełną kwotę każdej z czterech transakcji");
+            Assert.That(Pole(zapis, "coins"), Is.EqualTo(16));
+            Assert.That(Pole(zapis, "carePoints"), Is.EqualTo(0));
+        }
+        finally { UnityEngine.Object.DestroyImmediate(go); if (ksiega) UnityEngine.Object.DestroyImmediate(ksiega); }
     }
 
     [Test]
