@@ -18,6 +18,8 @@ ten plik opisuje stan i kolejne kroki.
     stopa od biodra w długościach nogi) — dopisywany do raportu `MapaScenariuszPostacie3D`.
 - Przebiegi na PC właściciela (BOK-016, batchmode na `C:\Users\kretowicz_k\Desktop\wt-postacie3d`): 7376fee —
   EditMode 3/3, PlayMode 4/4 PASS, poślizg 0. Kadry: `C:\Users\kretowicz_k\Desktop\moj ogrodek nowy\Logs\Postacie3D-kadry-2026-10-22\`.
+  Narzędzie kadrów chodu i listy sprite'ów zasłaniających postać (tymczasowy test PlayMode): gałąź
+  `claude/project-thread-t7m6ac`, commit df882b4 na bazie 7376fee — tylko do powtarzania przebiegów, nie do scalania.
 
 ## Do zrobienia (kolejność)
 1. CI na HEAD tej gałęzi (EditMode + PlayMode, etykieta `playmode` jest na PR). Oczekiwane: zielone. Gdyby
