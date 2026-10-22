@@ -9,12 +9,13 @@ namespace Ember.Mapa
         // Odbiór postaci 3D (21.10.2026): bryła z 17 kośćmi, nogi pracują w przeciwfazie, kadencja spaceru,
         // obrót w pełnym kole bez skoków kąta, powitanie z ręką w górze; kadry „widok gry” i obrót co 45° (8 kadrów).
         // 22.10: krok z podparciem 58% (nogi pół cyklu od siebie, ale nie lustrzane: podparcie dłuższe niż wymach), więc
-        // przeciwfaza = ujemna korelacja kątów ud. Stopy w układzie ziemi: podparta stoi w miejscu w kadrze w każdym
-        // podparciu w marszu (w bok, w głąb kadru, na zakręcie, w krokach w miejscu), a nogi nie krzyżują się przy obrocie.
+        // przeciwfaza = ujemna korelacja kątów ud w marszu (w krokach w miejscu nogi idą pojedynczo, na zmianę). Stopy
+        // w układzie ziemi: podparta stoi w miejscu w kadrze w każdym podparciu w marszu (w bok, w głąb kadru, na zakręcie,
+        // w krokach w miejscu), a nogi nie krzyżują się przy obrocie.
         IEnumerator SprawdzPostacie3D(MapaNpc[] postacie, MapaKamera kam, Camera cam)
         {
             int n = postacie.Length;
-            var minL = new float[n]; var maxL = new float[n]; var probki = new int[n];
+            var minL = new float[n]; var maxL = new float[n]; var probki = new int[n]; var chod = new int[n];
             var minKat = new float[n]; var maxKat = new float[n]; var skokKata = new float[n]; var poprzedniKat = new float[n];
             var sLR = new double[n]; var sLL = new double[n]; var sRR = new double[n]; var sL = new double[n]; var sR = new double[n];
             for (int i = 0; i < n; i++)
@@ -36,7 +37,9 @@ namespace Ember.Mapa
                     skokKata[i] = Mathf.Max(skokKata[i], d / Mathf.Max(Time.deltaTime, 1e-3f));
                     poprzedniKat[i] = p.Kierunek;
                     minKat[i] = Mathf.Min(minKat[i], p.Kierunek); maxKat[i] = Mathf.Max(maxKat[i], p.Kierunek);
-                    if (!npc.Idzie) continue;
+                    // Przeciwfaza w marszu; w krokach w miejscu (obrót, ruszanie) nogi idą na zmianę pojedynczo.
+                    if (npc.Idzie) chod[i]++;
+                    if (!npc.Idzie || !p.Maszeruje) continue;
                     probki[i]++;
                     minL[i] = Mathf.Min(minL[i], p.KatLewejNogi); maxL[i] = Mathf.Max(maxL[i], p.KatLewejNogi);
                     double l = p.KatLewejNogi, r = p.KatPrawejNogi;
@@ -51,7 +54,7 @@ namespace Ember.Mapa
                 double wariancje = System.Math.Sqrt(System.Math.Max(1e-9, (sLL[i] / m - sL[i] / m * (sL[i] / m)) * (sRR[i] / m - sR[i] / m * (sR[i] / m))));
                 float korelacja = (float)(kowariancja / wariancje);
                 var p3 = npc.Postac3D;
-                raport.AppendLine($"Postać 3D {npc.wzor}: próbek chodu {probki[i]}, zakres biodra {minL[i]:F1}…{maxL[i]:F1}°, korelacja nóg {korelacja:F2}, kąt {minKat[i]:F0}…{maxKat[i]:F0}°, najszybszy obrót {skokKata[i]:F0}°/s, "
+                raport.AppendLine($"Postać 3D {npc.wzor}: próbek marszu {probki[i]} z {chod[i]} klatek chodu, zakres biodra {minL[i]:F1}…{maxL[i]:F1}°, korelacja nóg {korelacja:F2}, kąt {minKat[i]:F0}…{maxKat[i]:F0}°, najszybszy obrót {skokKata[i]:F0}°/s, "
                     + $"poślizg stopy {p3.PoslizgStopy:F5} j. w {p3.CzystePodparcia} podparciach w marszu (podparcie {p3.DlugoscPodparcia:F3} j.), "
                     + $"najwęższy rozstaw stóp {p3.MinRozstawStop:F2} spoczynku");
                 Sprawdz(probki[i] >= 10 && maxL[i] - minL[i] > 15f && korelacja < -0.6f,

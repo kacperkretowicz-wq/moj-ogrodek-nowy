@@ -67,6 +67,7 @@ namespace Ember.Mapa
         MapaNpc[] sasiedzi = new MapaNpc[0];
         int priorytet;
         Vector2 kierunekTrasy = Vector2.right, odsuniecie;
+        float witanie;
         Transform lewaGrafika, prawaGrafika;
         MapaNpcSzkielet szkielet;
         Vector3 lewaPoz, prawaPoz;
@@ -411,6 +412,7 @@ namespace Ember.Mapa
             Idzie = false;
             v = 0f;
             postoj = Mathf.Max(2.5f, czasPowitania);
+            witanie = postoj;
             float dx = punktGracza.x - poz.x;
             if (Mathf.Abs(dx) > 0.01f) zwrotCel = Mathf.Sign(dx);
             if (anim && maChod) anim.SetBool("Walking", false);
@@ -509,7 +511,9 @@ namespace Ember.Mapa
             Vector2 poprzedniaPoz = poz;
             kierunekTrasy = KierunekDrogi();
             float tempo = UnikajSasiadow(out var bok);
-            odsuniecie = Vector2.MoveTowards(odsuniecie, bok, dt * 0.16f);
+            // Witająca gracza postać stoi: nie odsuwa się od sąsiada (postać 3D dreptałaby w bok, płaska jechałaby).
+            if (witanie > 0f) witanie -= dt;
+            else odsuniecie = Vector2.MoveTowards(odsuniecie, bok, dt * 0.16f);
             float pred = PredkoscChodu;
             // Postać 3D: w głąb kadru wolniej (stopy nadążają po gruncie, SkalaPredkosci), a po zwrocie trasy rusza
             // dopiero zwrócona w jej stronę (najpierw obrót krokami w miejscu, GotowoscDoMarszu).

@@ -48,6 +48,8 @@ namespace Ember.Mapa
         const float RozstawOminiecia = .35f;
         // Najszybszy obrót postaci w marszu (°/s): na ciaśniejszym zakręcie drogi (w układzie ziemi) MapaNpc zwalnia.
         public const float MaxObrotWMarszu = 60f;
+        // Obrót do gracza przy powitaniu (°/s): żwawszy niż przed ruszeniem — pół obrotu w ok. 0,6 s, zwrot o 55° w 0,45 s.
+        const float ObrotPowitania = 480f;
         // Głębia w kadrze: dalsze (wyżej na mapie) głębiej; zawsze za sprite'ami mapy (z = 0), więc korony drzew zasłaniają.
         public const float GlebiaBazowa = 20f, GlebiaNaJednostke = 1.2f;
         const int Hips = 0, Spine = 1, Chest = 2, Neck = 3, Head = 4, UpperArmL = 5, LowerArmL = 6, UpperArmR = 8, LowerArmR = 9,
@@ -107,7 +109,9 @@ namespace Ember.Mapa
         // Obraca się, gdy kąt zmienia się szybciej niż 20°/s (koniec obrotu = spokojna poza).
         public bool Obraca => Mathf.Abs(predkoscKierunku) > 20f;
         // Nogi w ruchu: marsz wygasa, krok w toku albo obrót jeszcze się nie uspokoił (spoczynek = obie stopy stoją).
-        public bool NogiAktywne => udzialChodu > 1e-3f || !stopy[0].podparta || !stopy[1].podparta || Mathf.Abs(predkoscKierunku) > 1f;
+        public bool NogiAktywne => udzialChodu > 1e-3f || !stopy[0].podparta || !stopy[1].podparta || Obraca;
+        // Marsz (fazy podparcia i wymachu obu nóg), nie kroki w miejscu przy obrocie i ruszaniu.
+        public bool Maszeruje => !krokiWMiejscu;
         public const float CzasPowitania = 1.6f;
 
         // Buduje postać 3D pod rodzicem; wysokość = wysokość postaci w kadrze (j. świata, jak MapaNpc.wysokosc).
@@ -305,7 +309,7 @@ namespace Ember.Mapa
             else if (powitanie >= 0f)
             {
                 celKierunku = celPowitania;
-                kierunek = Mathf.SmoothDampAngle(kierunek, celPowitania, ref predkoscKierunku, 0.18f, ObrotWMiejscu, dt);   // półprofilem do gracza
+                kierunek = Mathf.SmoothDampAngle(kierunek, celPowitania, ref predkoscKierunku, 0.18f, ObrotPowitania, dt);   // półprofilem do gracza
             }
             else
                 predkoscKierunku = Mathf.MoveTowards(predkoscKierunku, 0f, 2000f * dt);
