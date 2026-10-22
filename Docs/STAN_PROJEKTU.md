@@ -1,5 +1,19 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 22.10.2026 (noc) — postacie 3D ostrzejsze: kontur bez przebić, twarze spod kapelusza (gałąź `claude/project-thread-l2bohk` → PR #14)
+
+- Właściciel: postacie w grze „rozmazane”. Przyczyny w kadrze gry (Halina ok. 200 px): kontur odwróconą bryłą
+  przebijał przez drobne fałdy siatki (ciemne kreski na sukience, fartuchu i kapeluszu) i kładł gruby pas pod rondem
+  na oczy (twarze Haliny i Zdzisława schowane), a mipmapy pudełkowe zmiękczały cienkie kreski rysunku.
+- `MapaPostac3D.shader`: kontur tylko poza sylwetką (stencil, bit 128 ustawiany przez bryłę). Atlasy postaci:
+  mipmapy filtrem Kaisera, na telefonie ASTC 4×4 zamiast 6×6 (na urządzeniu nie sprawdzone; ok. +3 MB na atlas).
+  Te same ustawienia w szablonie `.meta` w `Tools/Postacie3D/model3d.py`.
+- Sprawdzony i odrzucony wariant: rzut rysunku na bryłę pod kątem kamery mapy (15°) — rondo dostawało po bokach
+  kolor skóry, a widoki 3/4 bardziej się rozjeżdżały.
+- Zostaje: przy obrocie 3/4 twarz składa się z widoku z przodu i z profilu (4 widoki konceptu), więc bywa niewyraźna.
+- Lokalnie (batchmode): EditMode 334 PASS / 0 FAIL / 83 SKIP, PlayMode 6/6 PASS. Porównanie przed/po:
+  portrety 3 postaci × 8 stron w skali gry i zbliżenie z kadru gry (pliki lokalne `Logs/portrety`, `Logs/zrzuty-dla-wlasciciela`).
+
 ## 22.10.2026 (wieczór) — mijanie postaci 3D bez poślizgu stóp, test spotkania (gałąź `claude/project-thread-l2bohk` → PR #14)
 
 - Przegląd w Unity (EditMode) 324 startów spotkania Haliny i Basi (siatka `det.py`, 10 s, 30 kl./s) na trasach

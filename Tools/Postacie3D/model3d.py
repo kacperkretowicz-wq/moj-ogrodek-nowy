@@ -15,6 +15,9 @@ Wejście: <koncepty>/<id>/{przod,lewy,tyl,prawy}.png (koncepty.py). Kroki:
 Kolor (22.10.2026): sylwetka bryły dopasowana do sylwetki rysunku wiersz po wierszu, widok maluje tylko to, co z niego
 widać (z-bufor) i co leży w sylwetce rysunku, sektory widoków zamiast mieszania cos⁴ (bez półprzezroczystych
 „podwójnych” rysów przy 3/4), brzeg rysunku w atlasie zastąpiony wnętrzem (bez białej obwódki i ciemnych plam).
+Atlas (22.10.2026 wieczorem): mipmapy filtrem Kaisera (ostrzejsze przy pomniejszeniu na mapie), ASTC 4×4 na telefonie.
+Rzut widoków pod kątem kamery mapy (15°) sprawdzony i odrzucony: twarz z przodu podobna, ale rondo dostawało po bokach
+kolor skóry, a widoki 3/4 bardziej się rozjeżdżały; twarz pod rondem odsłonił kontur tylko poza sylwetką (shader).
 """
 import argparse
 import shutil
@@ -538,7 +541,7 @@ TextureImporter:
   externalObjects: {{}}
   serializedVersion: 13
   mipmaps:
-    mipMapMode: 0
+    mipMapMode: 1
     enableMipMap: 1
     sRGBTexture: 1
     linearTexture: 0
@@ -626,14 +629,15 @@ TextureImporter:
 
 
 def metadane(out):
-    """.meta Unity ze stałymi GUID: foldery, model.bytes (TextAsset), atlas.png (mipmapy, ASTC 6×6 na telefonie)."""
+    """.meta Unity ze stałymi GUID: foldery, model.bytes (TextAsset), atlas.png (mipmapy Kaisera, ASTC 4×4 na telefonie:
+    przy 6×6 cienkie kreski rysunku na postaci wysokości ok. 200 px rozmywały się)."""
     for folder in (out.parent, out):
         meta = folder.with_name(folder.name + '.meta')
         if not meta.exists():
             meta.write_text(META_FOLDER.format(guid=_guid('folder/' + folder.name)), encoding='utf-8', newline='\n')
     (out / 'model.bytes.meta').write_text(META_BYTES.format(guid=_guid(out.name + '/model.bytes')), encoding='utf-8', newline='\n')
     platformy = ''.join(META_PLATFORMA.format(cel=c, fmt=f, over=o) for c, f, o in
-                        (('DefaultTexturePlatform', -1, 0), ('Standalone', -1, 0), ('Android', 50, 1), ('iOS', 50, 1)))
+                        (('DefaultTexturePlatform', -1, 0), ('Standalone', -1, 0), ('Android', 48, 1), ('iOS', 48, 1)))
     (out / 'atlas.png.meta').write_text(META_ATLAS.format(guid=_guid(out.name + '/atlas.png'), platformy=platformy),
                                         encoding='utf-8', newline='\n')
 

@@ -53,7 +53,10 @@ ten plik opisuje stan i kolejne kroki.
 4. Zaktualizować opis PR #14 (sekcja Weryfikacja) o wynik CI z punktu 1.
 
 ## Uwagi dla właściciela (bez decyzji blokujących)
-- Halina: pasma włosów pod rondem kapelusza wyglądają jak szare pasy na oczach; drobne ciemne plamki na tyle sukienki.
+- ~~Halina: pasma włosów pod rondem kapelusza wyglądają jak szare pasy na oczach; drobne ciemne plamki na tyle
+  sukienki.~~ Poprawione 22.10 w nocy: to był kontur odwróconą bryłą (gruby pas pod rondem, przebicia przez fałdy
+  siatki); teraz kontur tylko poza sylwetką (stencil w `MapaPostac3D.shader`). Przy obrocie 3/4 twarz nadal składa się
+  z dwóch widoków konceptu.
 - Trzcina-013 ma ten sam `sortingOrder` co Zdzisław w jednym miejscu trasy i cienka kreska przecina mu nogę (remis
   sortowania). Drzewo 236 przed Basią zasłania ją zgodnie z kolejnością; #15 zmienia jego podstawę (817 → 793).
 
