@@ -48,8 +48,10 @@ namespace Ember.Mapa
         const float RozstawOminiecia = .35f;
         // Najszybszy obrót postaci w marszu (°/s): na ciaśniejszym zakręcie drogi (w układzie ziemi) MapaNpc zwalnia.
         public const float MaxObrotWMarszu = 60f;
-        // Obrót do gracza przy powitaniu (°/s): żwawszy niż przed ruszeniem — pół obrotu w ok. 0,6 s, zwrot o 55° w 0,45 s.
-        const float ObrotPowitania = 480f;
+        // Obrót do gracza przy powitaniu: żwawszy niż przed ruszeniem — do 480°/s, wygładzenie 0,12 s: zwrot o 55° (półprofil
+        // z jednej strony na drugą) uspokaja się w ok. 0,35 s, pół obrotu w ok. 0,6 s. Przy 0,18 s zwrot o 55° miał po
+        // 0,45 s jeszcze ok. 20°/s (granica Obraca), więc kontrola zwrotu wypadała raz w lewo, raz w prawo.
+        const float ObrotPowitania = 480f, WygladzeniePowitania = .12f;
         // Długa klatka (zacięcie, wczytywanie, obciążony komputer; Unity daje do 0,33 s): nogi liczone w podkrokach po
         // najwyżej 1/30 s, żeby podparta stopa nie wyjechała poza zasięg nogi, a wymach nie przeskoczył przyziemienia.
         const float KrokNog = 1f / 30f;
@@ -359,7 +361,7 @@ namespace Ember.Mapa
             else if (powitanie >= 0f)
             {
                 celKierunku = celPowitania;
-                kierunek = Mathf.SmoothDampAngle(kierunek, celPowitania, ref predkoscKierunku, 0.18f, ObrotPowitania, dt);   // półprofilem do gracza
+                kierunek = Mathf.SmoothDampAngle(kierunek, celPowitania, ref predkoscKierunku, WygladzeniePowitania, ObrotPowitania, dt);   // półprofilem do gracza
             }
             else
                 predkoscKierunku = Mathf.MoveTowards(predkoscKierunku, 0f, 2000f * dt);
