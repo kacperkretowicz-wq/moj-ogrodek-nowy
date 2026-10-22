@@ -1684,7 +1684,7 @@ namespace Ember.Mapa
                                 podpora[i] = teraz;
                             }
                         }
-                        else przeciwne &= Mathf.Abs(l + p) < 0.05f;
+                        else if (!n.Postac3D) przeciwne &= Mathf.Abs(l + p) < 0.05f;   // 3D: MapaScenariuszPostacie3D (korelacja)
                         kroki[i]++;
                     }
                     gotowe &= kroki[i] >= 10 && maxL[i] - minL[i] > 1f && maxP[i] - minP[i] > 1f;
@@ -1708,10 +1708,13 @@ namespace Ember.Mapa
             // Szkielet nie ściąga stóp do pozy w 0,3 s (to był poślizg): kończy krok i dostawia stopy,
             // a podparte stoją. Czekamy na pozę spoczynkową najwyżej 1,5 s; próg kątów bez zmian.
             float dostawianie = Time.realtimeSinceStartup + 1.5f;
-            while (Time.realtimeSinceStartup < dostawianie && System.Array.Exists(npc, n => n.Szkielet && n.Szkielet.NogiAktywne)) yield return null;
+            // Postać 3D stoi tam, gdzie postawiła stopy (bez ściągania do pozy): spoczynek = obie stopy stoją, bez kroku i obrotu.
+            while (Time.realtimeSinceStartup < dostawianie
+                && System.Array.Exists(npc, n => n.Szkielet && n.Szkielet.NogiAktywne || n.Postac3D && n.Postac3D.NogiAktywne)) yield return null;
             foreach (var n in npc)
             {
-                Sprawdz(!n.Idzie && n.KierunekPatrzenia == -1 && Mathf.Abs(n.KatLewejNogi) < 0.01f && Mathf.Abs(n.KatPrawejNogi) < 0.01f,
+                bool nogiStoja = n.Postac3D ? !n.Postac3D.NogiAktywne : Mathf.Abs(n.KatLewejNogi) < 0.01f && Mathf.Abs(n.KatPrawejNogi) < 0.01f;
+                Sprawdz(!n.Idzie && n.KierunekPatrzenia == -1 && nogiStoja,
                     n.wzor + ": powitanie zatrzymuje nogi i obraca postac do gracza");
                 n.enabled = false;
                 Sprawdz(Mathf.Abs(n.KatLewejNogi) < 0.001f && Mathf.Abs(n.KatPrawejNogi) < 0.001f, n.wzor + ": OnDisable resetuje grafike nog");

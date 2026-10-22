@@ -422,8 +422,9 @@ def wagi(m, poz, info):
 
     def lancuch(maska, segmenty, sigma=0.035):
         d = np.stack([odleglosc(a, b) for a, b, _ in segmenty], 1)
-        w = np.exp(-(d / sigma) ** 2)
-        w /= w.sum(1, keepdims=True) + 1e-9
+        # Względem najbliższego odcinka: daleko od wszystkich kości exp nie znika do zera (wierzchołek bez wag).
+        w = np.exp(-(d ** 2 - (d ** 2).min(1, keepdims=True)) / sigma ** 2)
+        w /= w.sum(1, keepdims=True)
         for j, (_, _, kosc) in enumerate(segmenty):
             W[maska, idx[kosc]] += w[maska, j]
 
@@ -444,7 +445,7 @@ def wagi(m, poz, info):
     # 4 największe wagi
     top = np.argsort(-W, 1)[:, :4]
     tw = np.take_along_axis(W, top, 1)
-    tw /= tw.sum(1, keepdims=True) + 1e-9
+    tw /= np.maximum(tw.sum(1, keepdims=True), 1e-30)
     return top.astype(np.int32), tw.astype(np.float32)
 
 

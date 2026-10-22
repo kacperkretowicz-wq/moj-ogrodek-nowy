@@ -11,9 +11,9 @@ namespace Ember.Mapa
     // Rysowana bezpośrednio w kadrze mapy (shader MojOgrodek/Mapa Postac3D), pochylona do kamery jak obiekty zdjęcia,
     // obraca się płynnie w kierunku marszu w pełnym kole i chodzi tym samym modelem kroku co MapaNpcSzkielet
     // (kadencja, udział podparcia, wysięg nogi), z ruchem rąk, kołysaniem tułowia, oddechem i powitaniem.
-    // Krok (22.10.2026): stopy liczone wprost — podparta stoi w miejscu na ziemi (przesuwa się pod biodrem dokładnie
-    // o drogę postaci), przenoszona idzie łukiem — a udo i podudzie z IK dwóch kości; biodra opadają jak odwrócone
-    // wahadło tyle, ile wymaga podparta noga. Dawniej sinus kąta biodra: stopa ślizgała się w każdym kroku.
+    // Krok (22.10.2026): stopy w układzie gruntu — podparta stoi w miejscu na ziemi w każdym kierunku marszu (także
+    // w głąb kadru i na zakręcie), przenoszona idzie łukiem na pół kroku przed biodrem — a noga z IK (odwiedzenie,
+    // zgięcie biodra i kolana); biodra opadają jak odwrócone wahadło. Dawniej sinus kąta biodra: stopa jechała po ziemi.
     public sealed class MapaPostac3D : MonoBehaviour
     {
         public const string Katalog = "Postacie3D/";
@@ -30,9 +30,24 @@ namespace Ember.Mapa
         const float Uniesienie = .11f, MiekkieKolana = .015f;
         // Krok poniżej 40% pełnego tylko na chwilę ruszania i hamowania (tempo fazy jak przy 40%: bez dreptania w miejscu).
         const float MinAmplituda = .4f;
-        // Ruch w pionie kadru to marsz w głąb: droga po gruncie = ekran y / sin(kąta kamery) (jak KatKierunku), ale nogi
-        // najwyżej 1,6× szybciej niż wynika z kadru — przy stromym marszu stopa trochę jedzie, zamiast dreptać 4× szybciej.
-        public const float MaxGlebiaKroku = 1.6f;
+        // Ruch w pionie kadru to marsz w głąb: droga po gruncie = ekran y / sin(kąta kamery) (jak KatKierunku), w pionie
+        // 3,9× dłuższa niż w kadrze. Ponad naturalne tempo krok wydłuża się do MaxWydluzenia, a kadencja rośnie do
+        // MaxKadencji; szybciej postać nie idzie po gruncie (MapaNpc zwalnia ją w kadrze, SkalaPredkosci): w pionie ok. połowy.
+        public const float MaxKadencji = 1.35f, MaxWydluzenia = 1.15f;
+        // Kroki w miejscu (postój, obrót w miejscu, ostry zakręt): stopy na zmianę, 0,3 s, gdy odjechała od miejsca pod
+        // biodrem o więcej niż 5% nogi; obrót wtedy najwyżej 240°/s, żeby kroki nadążały (nogi się nie krzyżują).
+        // Marsz fazą kroku, dopóki postać patrzy w stronę ruchu (histereza 40°/70°); MapaNpc rusza dopiero, gdy postać
+        // jest zwrócona w stronę trasy (GotowoscDoMarszu: pełna do 35°, zero od 100°).
+        const float CzasKrokuWMiejscu = .3f, ProgKrokuWMiejscu = .05f, WysokoscKrokuWMiejscu = .6f, ObrotWMiejscu = 240f,
+            KatMarszu = 40f, KatKrokowWMiejscu = 70f, KatGotowosci = 35f, KatBezRuchu = 100f, GotowoscWMiejscu = .5f;
+        // Faza kroku dogania podpartą stopę, która odjechała od biodra dalej, niż wynika z fazy (zakręt, przyspieszenie):
+        // najwyżej 3 cykle/s szybciej — stopa odrywa się wcześniej, zamiast ciągnąć biodra w dół.
+        const float KorektaFazy = 3f;
+        // Przenoszona stopa omija podpartą: w poprzek ciała zostaje po swojej stronie o co najmniej taki ułamek rozstawu
+        // stóp w spoczynku (na ciasnym zakręcie i w obrocie podparta stopa przesuwa się względem bioder pod drugą nogę).
+        const float RozstawOminiecia = .35f;
+        // Najszybszy obrót postaci w marszu (°/s): na ciaśniejszym zakręcie drogi (w układzie ziemi) MapaNpc zwalnia.
+        public const float MaxObrotWMarszu = 60f;
         // Głębia w kadrze: dalsze (wyżej na mapie) głębiej; zawsze za sprite'ami mapy (z = 0), więc korony drzew zasłaniają.
         public const float GlebiaBazowa = 20f, GlebiaNaJednostke = 1.2f;
         const int Hips = 0, Spine = 1, Chest = 2, Neck = 3, Head = 4, UpperArmL = 5, LowerArmL = 6, UpperArmR = 8, LowerArmR = 9,
@@ -51,14 +66,21 @@ namespace Ember.Mapa
         BoneWeight[] wagiSkory;
         Matrix4x4[] bindpose;
         float dlugoscCyklu = 0.2f, faza, udzialChodu, kierunek, predkoscKierunku, powitanie = -1f, czas, glowaCel, glowa, celPowitania;
-        float dlugoscNogi = .45f, udo = .22f, podudzie = .22f;   // j. modelu (przed skalą): biodro → kostka
-        readonly Stopa[] stopy = { new Stopa(), new Stopa() };
+        float dlugoscNogi = .45f, udo = .22f, podudzie = .22f, wydluzenie = 1f;   // j. modelu (przed skalą): biodro → kostka
+        float celKierunku;
+        bool krokiWMiejscu = true;
+        Stopa ostatniKrok;
+        readonly Stopa[] stopy = { new Stopa(FootL), new Stopa(FootR) };
 
-        // Stopa w kroku (j. modelu względem biodra): z do przodu; w podparciu cofa się dokładnie o drogę postaci.
+        // Kostka na gruncie w układzie pochylenia (x w bok, y w głąb), j. modelu względem korzenia postaci: podparta
+        // cofa się dokładnie o drogę korzenia po gruncie, więc w kadrze stoi w miejscu niezależnie od obrotu postaci.
         sealed class Stopa
         {
-            public float z, zOderwania;
-            public bool podparta;
+            public readonly int kosc;
+            public Vector2 p, pOderwania;
+            public float h, hOderwania, t0, krok;   // uniesienie; w marszu początek wymachu, w miejscu postęp kroku
+            public bool podparta, gotowa;
+            public Stopa(int kosc) => this.kosc = kosc;
             // kontrola poślizgu (MapaScenariuszPostacie3D)
             public bool czysta, liczona;
             public Vector3 start;
@@ -74,14 +96,18 @@ namespace Ember.Mapa
         public float Kierunek => kierunek;           // stopnie; 0 = przodem do kamery, ±180 = tyłem
         public int LiczbaKosci => kosci?.Length ?? 0;
         public Renderer Obraz => skora;
-        // Największy przesuw podpartej stopy w kadrze (j. świata) w pełnym kroku po prostej, bez obrotu; liczba takich podparć.
+        // Największy przesuw podpartej stopy w kadrze (j. świata) w marszu (prosta, zakręt, kroki w miejscu); liczba podparć.
         public float PoslizgStopy { get; private set; }
         public int CzystePodparcia { get; private set; }
+        // Najwęższy rozstaw stóp w poprzek ciała jako ułamek rozstawu w spoczynku (< 0: nogi skrzyżowane).
+        public float MinRozstawStop { get; private set; } = 1f;
         // Długość kroku w świecie (droga postaci w jednym podparciu); do progu poślizgu.
         public float DlugoscPodparcia => dlugoscCyklu * UdzialPodparcia;
         public bool Wita => powitanie >= 0f;
         // Obraca się, gdy kąt zmienia się szybciej niż 20°/s (koniec obrotu = spokojna poza).
         public bool Obraca => Mathf.Abs(predkoscKierunku) > 20f;
+        // Nogi w ruchu: marsz wygasa, krok w toku albo obrót jeszcze się nie uspokoił (spoczynek = obie stopy stoją).
+        public bool NogiAktywne => udzialChodu > 1e-3f || !stopy[0].podparta || !stopy[1].podparta || Mathf.Abs(predkoscKierunku) > 1f;
         public const float CzasPowitania = 1.6f;
 
         // Buduje postać 3D pod rodzicem; wysokość = wysokość postaci w kadrze (j. świata, jak MapaNpc.wysokosc).
@@ -132,10 +158,16 @@ namespace Ember.Mapa
             }
             var bind = new Matrix4x4[nb];
             for (int i = 0; i < nb; i++) bind[i] = kosci[i].worldToLocalMatrix * model.localToWorldMatrix;
+            // Wagi normalizowane do sumy 1: skóra Unity ich nie normalizuje, a wierzchołek z sumą 0,7 (stare pliki
+            // Haliny: kolana) ciągnie się do początku świata i rozdyma bryłę.
             var wagi = new BoneWeight[nv];
             for (int i = 0; i < nv; i++)
-                wagi[i] = new BoneWeight { boneIndex0 = ki[i * 4], weight0 = kw[i * 4], boneIndex1 = ki[i * 4 + 1], weight1 = kw[i * 4 + 1],
-                    boneIndex2 = ki[i * 4 + 2], weight2 = kw[i * 4 + 2], boneIndex3 = ki[i * 4 + 3], weight3 = kw[i * 4 + 3] };
+            {
+                float s = kw[i * 4] + kw[i * 4 + 1] + kw[i * 4 + 2] + kw[i * 4 + 3];
+                float k = s > 1e-12f ? 1f / s : 0f;
+                wagi[i] = new BoneWeight { boneIndex0 = ki[i * 4], weight0 = s > 1e-12f ? kw[i * 4] * k : 1f, boneIndex1 = ki[i * 4 + 1], weight1 = kw[i * 4 + 1] * k,
+                    boneIndex2 = ki[i * 4 + 2], weight2 = kw[i * 4 + 2] * k, boneIndex3 = ki[i * 4 + 3], weight3 = kw[i * 4 + 3] * k };
+            }
             var mesh = new Mesh { name = "Postać 3D" };
             mesh.SetVertices(wierzcholki); mesh.SetNormals(normalne); mesh.SetColors(wagiWidokow);
             for (int k = 0; k < 4; k++) mesh.SetUVs(k, uv[k]);
@@ -207,66 +239,136 @@ namespace Ember.Mapa
         {
             udzialChodu = 0f; faza = 0f; powitanie = -1f; predkoscKierunku = 0f;
             KatLewejNogi = KatPrawejNogi = 0f;
-            foreach (var st in stopy) { st.z = st.zOderwania = 0f; st.podparta = st.liczona = st.czysta = false; }
+            foreach (var st in stopy) { st.gotowa = st.podparta = st.liczona = st.czysta = false; }
+            wydluzenie = 1f; krokiWMiejscu = true; ostatniKrok = null;
             if (!model) return;
             Animuj(0f, Vector2.zero, 1e-4f);
             KatLewejNogi = KatPrawejNogi = 0f;
         }
 
-        // Droga po gruncie na jednostkę drogi w kadrze dla ruchu w kierunku `ruch` (1 w bok, do MaxGlebiaKroku w pionie).
-        public static float WspolczynnikGruntu(Vector2 ruch)
+        // Droga po gruncie na jednostkę drogi w kadrze dla ruchu w kierunku `kierunekWKadrze` (1 w bok, 3,9 w pionie).
+        public static float WspolczynnikGruntu(Vector2 kierunekWKadrze)
         {
-            float m = ruch.magnitude;
+            float m = kierunekWKadrze.magnitude;
             if (m < 1e-8f) return 1f;
-            float g = new Vector2(ruch.x, ruch.y / Mathf.Sin(KatKamery * Mathf.Deg2Rad)).magnitude / m;
-            return Mathf.Min(g, MaxGlebiaKroku);
+            return new Vector2(kierunekWKadrze.x, kierunekWKadrze.y / Mathf.Sin(KatKamery * Mathf.Deg2Rad)).magnitude / m;
         }
 
-        // Krok animacji: prędkość (j/s), przesunięcie postaci w kadrze w tej klatce (zerowe na postoju).
-        public void Animuj(float v, Vector2 ruch, float dt)
+        // Najszybszy marsz po gruncie (j/s): krok wydłużony do MaxWydluzenia i kadencja do MaxKadencji naturalnych.
+        public float MaxPredkoscGruntu => PredkoscNaturalna * MaxKadencji * MaxWydluzenia;
+
+        // Ułamek prędkości w kadrze `v` w kierunku `kierunekWKadrze`, przy którym marsz po gruncie mieści się
+        // w MaxPredkoscGruntu (w bok 1, w pionie kadru ok. 0,5): stopy nadążają za postacią bez poślizgu i dreptania.
+        public float SkalaPredkosci(Vector2 kierunekWKadrze, float v)
+        {
+            float grunt = v * WspolczynnikGruntu(kierunekWKadrze);
+            return grunt > MaxPredkoscGruntu ? MaxPredkoscGruntu / grunt : 1f;
+        }
+
+        // 0…1: na ile postać może już iść w kierunku `kierunekWKadrze` — pełny marsz, gdy patrzy w tę stronę (do 35°), bez
+        // ruchu przy obrocie o ponad 100° (najpierw kroki w miejscu, potem marsz); w krokach w miejscu najwyżej połowa.
+        public float GotowoscDoMarszu(Vector2 kierunekWKadrze)
+        {
+            if (kierunekWKadrze.sqrMagnitude < 1e-10f) return 1f;
+            float blad = Mathf.Abs(Mathf.DeltaAngle(kierunek, KatKierunku(kierunekWKadrze)));
+            float g = Mathf.Clamp01((KatBezRuchu - blad) / (KatBezRuchu - KatGotowosci));
+            return krokiWMiejscu ? Mathf.Min(g, GotowoscWMiejscu) : g;   // kroki w miejscu nadążają tylko za wolnym ruchem
+        }
+
+        // Krok animacji: prędkość (j/s), przesunięcie postaci w kadrze w tej klatce (zerowe na postoju), opcjonalnie
+        // kierunek trasy, w który postać ma się zwrócić przed ruszeniem.
+        public void Animuj(float v, Vector2 ruch, float dt, Vector2 zamiar = default)
         {
             if (!model || dt <= 0f) return;
             czas += dt;
-            // Tempo nóg z prawdziwego przesunięcia (z omijaniem sąsiadów), przeliczone na drogę po gruncie.
-            float wGruncie = WspolczynnikGruntu(ruch);
-            float u = v > 0.005f ? ruch.magnitude / dt * wGruncie : 0f;
-            float k = PredkoscNaturalna > 0f ? Mathf.Clamp01(u / PredkoscNaturalna) : 0f;
-            udzialChodu = Mathf.MoveTowards(udzialChodu, u > 0.005f ? Mathf.Max(k, MinAmplituda) : 0f, dt * 3f);
+            // Tempo nóg z prawdziwego przesunięcia (z omijaniem sąsiadów) po gruncie: kadr y / sin(kąta kamery).
+            float skala = model.localScale.x;
+            var ruchGruntu = new Vector2(ruch.x, ruch.y / Mathf.Sin(KatKamery * Mathf.Deg2Rad)) / Mathf.Max(1e-4f, skala);
+            float u = v > 0.005f ? ruchGruntu.magnitude * skala / dt : 0f;
+            float k = PredkoscNaturalna > 0f ? u / PredkoscNaturalna : 0f;
+            udzialChodu = Mathf.MoveTowards(udzialChodu, u > 0.005f ? Mathf.Max(Mathf.Min(k, 1f), MinAmplituda) : 0f, dt * 3f);
+            // Ponad naturalne tempo: dłuższy krok (do MaxWydluzenia), resztę daje szybsza kadencja.
+            wydluzenie = Mathf.MoveTowards(wydluzenie, k > 1f ? Mathf.Clamp(Mathf.Sqrt(k), 1f, MaxWydluzenia) : 1f, dt * 2f);
             if (ruch.sqrMagnitude > 1e-8f && v > 0.005f)
             {
                 // Pełne koło: krytycznie tłumiony obrót (bez przeskoku przez 0/360).
-                float cel = KatKierunku(ruch);
-                float roznica = Mathf.DeltaAngle(kierunek, cel);
-                kierunek = Mathf.SmoothDampAngle(kierunek, kierunek + roznica, ref predkoscKierunku, 0.22f, 540f, dt);
+                celKierunku = KatKierunku(ruch);
+                float roznica = Mathf.DeltaAngle(kierunek, celKierunku);
+                kierunek = Mathf.SmoothDampAngle(kierunek, kierunek + roznica, ref predkoscKierunku, 0.22f, krokiWMiejscu ? ObrotWMiejscu : 540f, dt);
+            }
+            else if (zamiar.sqrMagnitude > 1e-10f)
+            {
+                // Obrót w miejscu przed ruszeniem (MapaNpc czeka, GotowoscDoMarszu).
+                celKierunku = KatKierunku(zamiar);
+                kierunek = Mathf.SmoothDampAngle(kierunek, kierunek + Mathf.DeltaAngle(kierunek, celKierunku), ref predkoscKierunku, 0.22f, ObrotWMiejscu, dt);
             }
             else if (powitanie >= 0f)
-                kierunek = Mathf.SmoothDampAngle(kierunek, celPowitania, ref predkoscKierunku, 0.18f, 720f, dt);   // półprofilem do gracza
+            {
+                celKierunku = celPowitania;
+                kierunek = Mathf.SmoothDampAngle(kierunek, celPowitania, ref predkoscKierunku, 0.18f, ObrotWMiejscu, dt);   // półprofilem do gracza
+            }
             else
                 predkoscKierunku = Mathf.MoveTowards(predkoscKierunku, 0f, 2000f * dt);
             obrot.localRotation = Quaternion.Euler(0, 180f + kierunek, 0);
 
-            // Faza lewej nogi 0…1 (prawa +0,5): podparcie [0, UdzialPodparcia), wymach do końca. Podparta stopa cofa się
-            // pod biodrem dokładnie o drogę postaci (stoi na ziemi), przenoszona idzie łukiem na +pół kroku.
+            // Faza lewej nogi 0…1 (prawa +0,5): podparcie [0, UdzialPodparcia), wymach do końca. Podparta stopa stoi na
+            // gruncie (cofa się o drogę korzenia), przenoszona idzie łukiem na pół kroku przed biodro w kierunku twarzy.
+            // Na postoju i przy obrocie bez marszu w stronę twarzy — kroki w miejscu.
             float c = udzialChodu;
-            float skala = model.localScale.x;
-            faza = Mathf.Repeat(faza + u * dt / Mathf.Max(1e-4f, dlugoscCyklu * Mathf.Max(c, MinAmplituda)), 1f);
-            float polKroku = Wysieg * dlugoscNogi * c;
-            float droga = u * dt / Mathf.Max(1e-4f, skala);
-            float hL = KrokStopy(stopy[0], faza, polKroku, droga, c, dt);
-            float hP = KrokStopy(stopy[1], Mathf.Repeat(faza + .5f, 1f), polKroku, droga, c, dt);
-            // Biodra: tak nisko, jak wymaga najbardziej odchylona podparta noga (odwrócone wahadło), plus miękkie kolana.
-            float opad = 0f;
+            bool idzie = u > 0.005f;
+            float blad = Mathf.Abs(Mathf.DeltaAngle(kierunek, celKierunku));
             foreach (var st in stopy)
-                if (st.podparta) opad = Mathf.Max(opad, dlugoscNogi - Mathf.Sqrt(Mathf.Max(0f, dlugoscNogi * dlugoscNogi - st.z * st.z)));
-            opad += MiekkieKolana * dlugoscNogi * c;
+                if (!st.gotowa) { st.p = NaGrunt(pozSpoczynku[st.kosc]); st.h = 0f; st.gotowa = st.podparta = true; }
+            float polKroku = Wysieg * dlugoscNogi * c * wydluzenie;
+            float drogaCyklu = dlugoscCyklu * Mathf.Max(c, MinAmplituda) * wydluzenie / Mathf.Max(1e-4f, skala);   // j. modelu
+            if (krokiWMiejscu && idzie && blad < KatMarszu && stopy[0].podparta && stopy[1].podparta)
+            {
+                // Do marszu: stopa z przodu dostaje fazę podparcia z położenia (z końcem podparcia będzie pół kroku za
+                // biodrem), tylna rusza (wymach skrócony, gdy faza już w nim jest).
+                var przod = ruchGruntu.normalized;
+                float zL = Vector2.Dot(stopy[0].p - NaGrunt(pozSpoczynku[FootL]), przod);
+                float zP = Vector2.Dot(stopy[1].p - NaGrunt(pozSpoczynku[FootR]), przod);
+                float podparcie = Mathf.Clamp(UdzialPodparcia - (Mathf.Max(zL, zP) + polKroku) / Mathf.Max(1e-4f, drogaCyklu), 0f, .42f);
+                faza = Mathf.Repeat(podparcie - (zL >= zP ? 0f : .5f), 1f);
+                krokiWMiejscu = false;
+            }
+            else if (!krokiWMiejscu && (!idzie || blad > KatKrokowWMiejscu))
+            {
+                krokiWMiejscu = true;
+                foreach (var st in stopy) if (!st.podparta) ZacznijKrok(st);   // wymach kończy się krokiem w miejscu
+            }
+            if (krokiWMiejscu) KrokiWMiejscu(ruchGruntu, dt);
+            else
+            {
+                faza = Mathf.Repeat(faza + u * dt / Mathf.Max(1e-4f, dlugoscCyklu * Mathf.Max(c, MinAmplituda) * wydluzenie), 1f);
+                // Podparta stopa w drugiej połowie podparcia, odsunięta od miejsca pod biodrem o `e`, ma fazę co najmniej
+                // B·(pół kroku + e)/krok — po prostej to dokładnie jej faza, na zakręcie faza ją dogania.
+                float dogon = 0f;
+                for (int i = 0; i < 2; i++)
+                {
+                    var st = stopy[i];
+                    float p = i == 0 ? faza : Mathf.Repeat(faza + .5f, 1f);
+                    if (!st.podparta || p < UdzialPodparcia * .5f || p >= UdzialPodparcia) continue;
+                    float e = (st.p - NaGrunt(pozSpoczynku[st.kosc])).magnitude;
+                    dogon = Mathf.Max(dogon, UdzialPodparcia * (polKroku + e) / (2f * Mathf.Max(1e-4f, polKroku)) - p);
+                }
+                faza = Mathf.Repeat(faza + Mathf.Min(dogon, KorektaFazy * dt), 1f);
+                var cykl = ruchGruntu.normalized * drogaCyklu;
+                KrokMarszu(stopy[0], faza, polKroku, ruchGruntu, cykl, c);
+                KrokMarszu(stopy[1], Mathf.Repeat(faza + .5f, 1f), polKroku, ruchGruntu, cykl, c);
+            }
+            // Biodra: tak nisko, jak wymaga najdalsza w poziomie podparta stopa (odwrócone wahadło), plus miękkie kolana.
+            float opad = Mathf.Max(OpadBioder(stopy[0], UpperLegL), OpadBioder(stopy[1], UpperLegR)) + MiekkieKolana * dlugoscNogi * c;
             kosci[Hips].localPosition = pozSpoczynku[Hips] - new Vector3(0, opad, 0);
             kosci[Hips].localRotation = Quaternion.identity;
-            KatLewejNogi = NogaIK(UpperLegL, LowerLegL, FootL, stopy[0].z, hL, opad);
-            KatPrawejNogi = NogaIK(UpperLegR, LowerLegR, FootR, stopy[1].z, hP, opad);
-            // Kontrola tylko w pełnym kroku i bez limitu tempa nóg (stromy marsz w głąb ma jawny poślizg, MaxGlebiaKroku).
-            bool mierz = u > 0.005f && c >= .7f && wGruncie < MaxGlebiaKroku - 1e-3f;
-            Kontroluj(stopy[0], FootL, mierz);
-            Kontroluj(stopy[1], FootR, mierz);
+            KatLewejNogi = NogaIK(UpperLegL, LowerLegL, FootL, stopy[0].p, stopy[0].h, opad);
+            KatPrawejNogi = NogaIK(UpperLegR, LowerLegR, FootR, stopy[1].p, stopy[1].h, opad);
+            float rozstaw = pozSpoczynku[FootL].x - pozSpoczynku[FootR].x;
+            if (Mathf.Abs(rozstaw) > 1e-4f)
+                MinRozstawStop = Mathf.Min(MinRozstawStop, (ZGruntu(stopy[0].p).x - ZGruntu(stopy[1].p).x) / rozstaw);
+            // Kontrola: każde podparcie w marszu (także na zakręcie i w krokach w miejscu).
+            Kontroluj(stopy[0], FootL, idzie);
+            Kontroluj(stopy[1], FootR, idzie);
 
             float sin = Mathf.Sin(faza * Mathf.PI * 2f);
             // Tułów: lekki skręt i przechył w rytmie kroku (biodra stoją, żeby stopy nie jechały); oddech w klatce.
@@ -292,55 +394,135 @@ namespace Ember.Mapa
             if (czynnosc >= 0f) Czynnosci(dt);
         }
 
-        // Stopa w tej klatce; zwraca uniesienie (ułamek Uniesienie × długość nogi, NogaIK). Na postoju stopy wracają
-        // pod biodra.
-        float KrokStopy(Stopa st, float p, float polKroku, float droga, float c, float dt)
+        // Model (obrót postaci) ↔ grunt w układzie pochylenia: obrót wokół pionu o 180° + kierunek.
+        Vector2 NaGrunt(Vector3 lokalnie) { var w = Quaternion.Euler(0, 180f + kierunek, 0) * lokalnie; return new Vector2(w.x, w.z); }
+        Vector3 ZGruntu(Vector2 g) => Quaternion.Euler(0, -(180f + kierunek), 0) * new Vector3(g.x, 0f, g.y);
+
+        // Stopa w marszu w tej klatce (p: faza tej nogi). `cykl`: droga korzenia po gruncie w pełnym cyklu kroku
+        // (j. modelu, w kierunku ruchu).
+        void KrokMarszu(Stopa st, float p, float polKroku, Vector2 ruchGruntu, Vector2 cykl, float c)
         {
-            if (droga <= 0f)
+            if (p < UdzialPodparcia)
             {
-                st.z = Mathf.MoveTowards(st.z, 0f, dt * .6f * dlugoscNogi);
+                st.p -= ruchGruntu;   // stoi na ziemi tam, gdzie postawił ją wymach: korzeń odjeżdża
                 st.podparta = true;
-                return 0f;
+                st.h = 0f;
+                return;
             }
-            bool podparta = p < UdzialPodparcia;
-            if (podparta)
-            {
-                if (!st.podparta) st.z = polKroku;   // przyziemienie na +pół kroku (koniec łuku wymachu)
-                st.z -= droga;
-                st.podparta = true;
-                return 0f;
-            }
-            if (st.podparta) st.zOderwania = st.z;
-            st.podparta = false;
             float t = (p - UdzialPodparcia) / (1f - UdzialPodparcia);
-            float e = t * t * (3f - 2f * t);
-            st.z = Mathf.Lerp(st.zOderwania, polKroku, e);
-            return Mathf.Sin(t * Mathf.PI) * c;
+            if (st.podparta) { st.pOderwania = st.p; st.t0 = t; st.podparta = false; }
+            st.pOderwania -= ruchGruntu;   // punkt oderwania zostaje na ziemi: stopa rusza bez szarpnięcia
+            float w = Mathf.Clamp01((t - st.t0) / Mathf.Max(1e-4f, 1f - st.t0));
+            float e = w * w * (3f - 2f * w);
+            // Cel: pół kroku przed biodrem w chwili przyziemienia, czyli teraz dalej o drogę korzenia do końca wymachu;
+            // stopa siada bez prędkości względem ziemi.
+            var ladowanie = NaGrunt(pozSpoczynku[st.kosc] + new Vector3(0f, 0f, polKroku)) + cykl * (1f - p);
+            st.p = Vector2.Lerp(st.pOderwania, ladowanie, e);
+            st.h = Mathf.Sin(w * Mathf.PI) * c;
+            OminPodparta(st);
         }
 
-        // IK dwóch kości w płaszczyźnie strzałkowej: kostka w (z, ziemia + uniesienie) przy biodrach obniżonych o opad.
-        // Kolano zgina się do przodu, stopa zostaje pozioma. Zwraca kąt uda od pionu (stopnie, + do przodu).
-        float NogaIK(int kUdo, int kPodudzie, int kStopa, float z, float uniesienie, float opad)
+        void OminPodparta(Stopa st)
         {
-            float dy = (pozSpoczynku[kStopa].y + uniesienie * Uniesienie * dlugoscNogi) - (pozSpoczynku[kUdo].y - opad);
-            float r = Mathf.Clamp(Mathf.Sqrt(z * z + dy * dy), Mathf.Abs(udo - podudzie) + 1e-4f, udo + podudzie - 1e-5f);
+            var druga = st == stopy[0] ? stopy[1] : stopy[0];
+            float strona = pozSpoczynku[st.kosc].x - pozSpoczynku[druga.kosc].x;
+            if (Mathf.Abs(strona) < 1e-4f) return;
+            var l = ZGruntu(st.p);
+            float o = ZGruntu(druga.p).x;
+            if ((l.x - o) / strona >= RozstawOminiecia) return;
+            l.x = o + RozstawOminiecia * strona;
+            st.p = NaGrunt(l);
+        }
+
+        // Kroki w miejscu: podparte stoją, a jedna stopa naraz przestawia się pod biodro (tam, gdzie będzie ono pod koniec
+        // kroku), gdy odjechała od tego miejsca o więcej niż próg.
+        void KrokiWMiejscu(Vector2 ruchGruntu, float dt)
+        {
+            var naSekunde = ruchGruntu / dt;
+            Stopa krokuje = null;
+            foreach (var st in stopy)
+            {
+                if (!st.podparta) { krokuje = st; continue; }
+                st.p -= ruchGruntu;
+                st.h = 0f;
+            }
+            if (krokuje == null)
+            {
+                // Na zmianę: najpierw stopa, która nie szła ostatnio, jeśli odjechała ponad próg; inaczej ta sama.
+                float prog = ProgKrokuWMiejscu * dlugoscNogi;
+                var druga = ostatniKrok == stopy[0] ? stopy[1] : stopy[0];
+                if ((MiejsceStopy(druga, naSekunde, 1f) - druga.p).magnitude > prog) krokuje = druga;
+                else if ((MiejsceStopy(ostatniKrok ?? stopy[1], naSekunde, 1f) - (ostatniKrok ?? stopy[1]).p).magnitude > prog) krokuje = ostatniKrok ?? stopy[1];
+                if (krokuje == null) return;
+                krokuje.h = 0f;
+                ZacznijKrok(krokuje);
+                ostatniKrok = krokuje;
+            }
+            krokuje.krok = Mathf.Min(1f, krokuje.krok + dt / CzasKrokuWMiejscu);
+            krokuje.pOderwania -= ruchGruntu;
+            float e = krokuje.krok * krokuje.krok * (3f - 2f * krokuje.krok);
+            krokuje.p = Vector2.Lerp(krokuje.pOderwania, MiejsceStopy(krokuje, naSekunde, 1f - krokuje.krok), e);
+            krokuje.h = krokuje.hOderwania * (1f - e) + Mathf.Sin(krokuje.krok * Mathf.PI) * WysokoscKrokuWMiejscu;
+            OminPodparta(krokuje);
+            if (krokuje.krok >= 1f) { krokuje.podparta = true; krokuje.h = 0f; }
+        }
+
+        // Miejsce stopy za `zaIle` kroku w miejscu: pod biodrem obróconym dalej w stronę celu, a w ruchu (korzeń z
+        // prędkością `naSekunde`) pół kroku przed nim — w podparciu przejdzie pod biodrem na drugą stronę.
+        Vector2 MiejsceStopy(Stopa st, Vector2 naSekunde, float zaIle)
+        {
+            float t = zaIle * CzasKrokuWMiejscu, zostalo = Mathf.Abs(Mathf.DeltaAngle(kierunek, celKierunku));
+            float kat = 180f + kierunek + Mathf.Clamp(predkoscKierunku * t, -zostalo, zostalo);
+            var w = Quaternion.Euler(0, kat, 0) * pozSpoczynku[st.kosc];
+            return new Vector2(w.x, w.z) + naSekunde * (t + .5f * CzasKrokuWMiejscu);
+        }
+
+        // Krok w miejscu od bieżącego położenia i uniesienia stopy.
+        static void ZacznijKrok(Stopa st)
+        {
+            st.pOderwania = st.p; st.hOderwania = st.h; st.krok = 0f; st.podparta = false;
+        }
+
+        // Opad bioder, przy którym prosta noga sięga podpartej stopy odsuniętej w poziomie od stawu biodrowego.
+        float OpadBioder(Stopa st, int kUdo)
+        {
+            if (!st.podparta) return 0f;
+            var l = ZGruntu(st.p) - pozSpoczynku[kUdo];
+            float poziomo2 = l.x * l.x + l.z * l.z;
+            return dlugoscNogi - Mathf.Sqrt(Mathf.Max(0f, dlugoscNogi * dlugoscNogi - poziomo2));
+        }
+
+        // IK nogi: kostka w punkcie gruntu (+ uniesienie) przy biodrach obniżonych o opad. Udo odwodzi się w bok (oś
+        // przód) i zgina w przód, kolano zgina się do przodu, stopa zostaje pozioma i zwrócona jak biodra.
+        // Zwraca zgięcie biodra (stopnie, + do przodu).
+        float NogaIK(int kUdo, int kPodudzie, int kStopa, Vector2 grunt, float uniesienie, float opad)
+        {
+            var cel = ZGruntu(grunt);
+            cel.y = pozSpoczynku[kStopa].y + uniesienie * Uniesienie * dlugoscNogi;
+            var d = cel - (pozSpoczynku[kUdo] - new Vector3(0f, opad, 0f));
+            float odwiedzenie = Mathf.Atan2(d.x, -d.y) * Mathf.Rad2Deg;
+            float wPionie = Mathf.Sqrt(d.x * d.x + d.y * d.y);
+            float r = Mathf.Clamp(Mathf.Sqrt(d.z * d.z + wPionie * wPionie), Mathf.Abs(udo - podudzie) + 1e-4f, udo + podudzie - 1e-5f);
             float katKolana = 180f - Mathf.Acos(Mathf.Clamp((udo * udo + podudzie * podudzie - r * r) / (2f * udo * podudzie), -1f, 1f)) * Mathf.Rad2Deg;
             float alfa = Mathf.Acos(Mathf.Clamp((udo * udo + r * r - podudzie * podudzie) / (2f * udo * r), -1f, 1f)) * Mathf.Rad2Deg;
-            float katBiodra = Mathf.Atan2(z, -dy) * Mathf.Rad2Deg + alfa;
-            Noga(kUdo, kPodudzie, kStopa, katBiodra, katKolana);
+            float katBiodra = Mathf.Atan2(d.z, wPionie) * Mathf.Rad2Deg + alfa;
+            var qUdo = Quaternion.AngleAxis(odwiedzenie, Vector3.forward) * Quaternion.Euler(-katBiodra, 0f, 0f);
+            var qKolano = Quaternion.Euler(katKolana, 0f, 0f);
+            kosci[kUdo].localRotation = qUdo;
+            kosci[kPodudzie].localRotation = qKolano;
+            kosci[kStopa].localRotation = Quaternion.Inverse(qUdo * qKolano);
             return katBiodra;
         }
 
-        // Kontrola poślizgu: przesuw podpartej stopy w kadrze od przyziemienia, liczony tylko w krokach po prostej (bez
-        // obrotu) w pełnym marszu — wtedy stopa ma stać w miejscu co do błędu klatki.
+        // Kontrola poślizgu: przesuw podpartej stopy w kadrze od przyziemienia, liczony w każdym podparciu w marszu (po
+        // prostej, na zakręcie, w krokach w miejscu) — stopa ma stać w miejscu co do błędu klatki.
         void Kontroluj(Stopa st, int kosc, bool idzie)
         {
             Vector3 p = kosci[kosc].position;
-            bool spokojnie = idzie && Mathf.Abs(predkoscKierunku) < 20f;
-            if (st.podparta && !st.liczona) { st.start = p; st.czysta = spokojnie; st.poslizg = 0f; }
+            if (st.podparta && !st.liczona) { st.start = p; st.czysta = idzie; st.poslizg = 0f; }
             else if (st.podparta)
             {
-                st.czysta &= spokojnie;
+                st.czysta &= idzie;
                 st.poslizg = Mathf.Max(st.poslizg, ((Vector2)(p - st.start)).magnitude);
             }
             else if (st.liczona && st.czysta)
@@ -403,13 +585,6 @@ namespace Ember.Mapa
         }
 
         void Dodaj(int kosc, Vector3 euler) => kosci[kosc].localRotation *= Quaternion.Euler(euler);
-
-        void Noga(int udo, int podudzie, int stopa, float katBiodra, float katKolana)
-        {
-            kosci[udo].localRotation = Quaternion.Euler(-katBiodra, 0, 0);
-            kosci[podudzie].localRotation = Quaternion.Euler(katKolana, 0, 0);
-            kosci[stopa].localRotation = Quaternion.Euler(katBiodra - katKolana, 0, 0);
-        }
 
         void Reka(int strona, int ramie, int przedramie, float wahniecie, float opuszczenie, float machanie = 0f)
         {

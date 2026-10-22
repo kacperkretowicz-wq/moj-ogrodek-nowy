@@ -9,7 +9,8 @@ namespace Ember.Mapa
         // Odbiór postaci 3D (21.10.2026): bryła z 17 kośćmi, nogi pracują w przeciwfazie, kadencja spaceru,
         // obrót w pełnym kole bez skoków kąta, powitanie z ręką w górze; kadry „widok gry” i obrót co 45° (8 kadrów).
         // 22.10: krok z podparciem 58% (nogi pół cyklu od siebie, ale nie lustrzane: podparcie dłuższe niż wymach), więc
-        // przeciwfaza = ujemna korelacja kątów ud; podparta stopa w marszu po prostej stoi w miejscu w kadrze.
+        // przeciwfaza = ujemna korelacja kątów ud. Stopy w układzie ziemi: podparta stoi w miejscu w kadrze w każdym
+        // podparciu w marszu (w bok, w głąb kadru, na zakręcie, w krokach w miejscu), a nogi nie krzyżują się przy obrocie.
         IEnumerator SprawdzPostacie3D(MapaNpc[] postacie, MapaKamera kam, Camera cam)
         {
             int n = postacie.Length;
@@ -51,13 +52,13 @@ namespace Ember.Mapa
                 float korelacja = (float)(kowariancja / wariancje);
                 var p3 = npc.Postac3D;
                 raport.AppendLine($"Postać 3D {npc.wzor}: próbek chodu {probki[i]}, zakres biodra {minL[i]:F1}…{maxL[i]:F1}°, korelacja nóg {korelacja:F2}, kąt {minKat[i]:F0}…{maxKat[i]:F0}°, najszybszy obrót {skokKata[i]:F0}°/s, "
-                    + $"poślizg stopy {p3.PoslizgStopy:F4} j. w {p3.CzystePodparcia} podparciach po prostej (podparcie {p3.DlugoscPodparcia:F3} j.)");
+                    + $"poślizg stopy {p3.PoslizgStopy:F5} j. w {p3.CzystePodparcia} podparciach w marszu (podparcie {p3.DlugoscPodparcia:F3} j.), "
+                    + $"najwęższy rozstaw stóp {p3.MinRozstawStop:F2} spoczynku");
                 Sprawdz(probki[i] >= 10 && maxL[i] - minL[i] > 15f && korelacja < -0.6f,
                     $"{npc.wzor}: nogi 3D pracują w przeciwfazie podczas chodu (zakres biodra {maxL[i] - minL[i]:F1}°, korelacja {korelacja:F2})");
-                // Poślizg tylko po prostych podparciach (bez obrotu); stromy marsz w głąb kadru ma jawny limit tempa nóg.
-                if (p3.CzystePodparcia > 0)
-                    Sprawdz(p3.PoslizgStopy <= p3.DlugoscPodparcia * 0.25f,
-                        $"{npc.wzor}: podparta stopa stoi w miejscu (poślizg {p3.PoslizgStopy:F4} j. ≤ 25% drogi w podparciu {p3.DlugoscPodparcia:F3} j.)");
+                Sprawdz(p3.CzystePodparcia > 0 && p3.PoslizgStopy <= p3.DlugoscPodparcia * 0.03f,
+                    $"{npc.wzor}: podparta stopa stoi w miejscu (poślizg {p3.PoslizgStopy:F5} j. ≤ 3% drogi w podparciu {p3.DlugoscPodparcia:F3} j., {p3.CzystePodparcia} podparć)");
+                Sprawdz(p3.MinRozstawStop > 0f, $"{npc.wzor}: nogi nie krzyżują się (najwęższy rozstaw {p3.MinRozstawStop:F2} spoczynku)");
                 Sprawdz(skokKata[i] <= 900f, $"{npc.wzor}: obrót płynny, bez przeskoku kąta ({skokKata[i]:F0}°/s)");
             }
             foreach (var npc in postacie)

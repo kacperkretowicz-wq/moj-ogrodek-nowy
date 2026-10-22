@@ -1,12 +1,24 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 22.10.2026 (po południu) — postacie 3D: stopa stoi w każdym kierunku marszu (gałąź `claude/project-thread-l2bohk` → PR #14)
+
+- Chód (`MapaPostac3D`): stopy w układzie ziemi, więc podparta stoi w kadrze także w marszu w pionie kadru, na zakręcie
+  i przy obrocie (lustro offline: 0% drogi w podparciu wszędzie; wcześniej w pionie ~36%, w starym modelu 19–75%).
+  Obrót krokami w miejscu (jedna stopa naraz), marsz rusza po obrocie do 40°, przenoszona stopa omija podpartą.
+- `MapaNpc`: wolniej w pionie kadru (`SkalaPredkosci`: tempo po gruncie ≤ 1,55× naturalnego) i na ciasnych zakrętach
+  drogi (`ZakretDrogi`, obrót ≤ 60°/s); czeka z ruszeniem, aż postać się obróci (`GotowoscDoMarszu`).
+- PlayMode: poślizg ≤ 3% w każdym podparciu w marszu, nogi się nie krzyżują; powitanie 3D = stopy stoją; wagi skóry
+  normalizowane przy wczytaniu (Halina miała wierzchołki z sumą wag 0,68 → pomiar 1,69 j. wzrostu).
+- Sprawdzone offline (`Tools/Postacie3D/podglad/poslizg.py`, `kadry.py`), kompilacja offline bez nowych błędów;
+  Unity PlayMode — runner CI. Dowody: `Docs/Evidence/Postacie3D-2026-10-22/` (`poslizg-stopy.txt`, `chod-*.jpg`).
+
 ## 22.10.2026 — postacie 3D: wygląd przy obrocie, chód bez poślizgu stóp, skala (gałąź `claude/project-thread-l2bohk` → PR #13)
 
 - Wygląd: koniec „podwójnych” twarzy, rąk i nóg przy obrocie 3/4 i białej obwódki — kolor widoków przeliczony
   (`Tools/Postacie3D/model3d.py --tylko-kolor`: sylwetka rysunku dopasowana do bryły, widoczność z-buforem, sektory widoków);
   siatka, kości i wagi skóry bez zmian.
 - Chód (`MapaPostac3D`): podparta stopa stoi w miejscu (stopy liczone wprost, IK nóg, biodra jak odwrócone wahadło);
-  poślizg w marszu w bok ~10% → 0% drogi w podparciu, w pionie kadru ~63% → ~36% (limit tempa nóg 1,6×).
+  poślizg w marszu w bok ~10% → 0% drogi w podparciu, w pionie kadru ~63% → ~36% (limit tempa nóg 1,6×; dokończone w PR #14).
 - Skala: FAIL PlayMode z 21.10 był błędem pomiaru (`Renderer.bounds` skóry z pudełek kości); `GraniceBryly()` skinuje
   wierzchołki; poprawiona kolejność obrotów przy skalowaniu. Nowe kontrole: korelacja nóg, poślizg podpartej stopy.
 - Sprawdzone offline: podgląd i lustro animacji (`Tools/Postacie3D/podglad/`), kompilacja offline bez nowych błędów

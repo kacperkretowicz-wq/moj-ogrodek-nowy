@@ -424,6 +424,20 @@ namespace Ember.Mapa
             return d.sqrMagnitude > 0.000001f ? d.normalized : kierunekTrasy;
         }
 
+        // Najostrzejszy zakręt drogi do 0,2 j. przed postacią, w stopniach obrotu postaci 3D (w układzie ziemi, KatKierunku)
+        // na jednostkę drogi w kadrze. Zakręt w głąb kadru jest na ziemi do 4× ciaśniejszy niż w kadrze.
+        float ZakretDrogi()
+        {
+            float kat = MapaPostac3D.KatKierunku(kierunekTrasy), max = 0f;
+            for (int i = 1; i <= 4; i++)
+            {
+                float d = i * 0.05f;
+                Vector2 r = Punkt(s + kierunek * (d + 0.06f)) - Punkt(s + kierunek * (d - 0.06f));
+                if (r.sqrMagnitude > 1e-10f) max = Mathf.Max(max, Mathf.Abs(Mathf.DeltaAngle(kat, MapaPostac3D.KatKierunku(r))) / d);
+            }
+            return max;
+        }
+
         float UnikajSasiadow(out Vector2 bok)
         {
             bok = Vector2.zero;
@@ -497,7 +511,12 @@ namespace Ember.Mapa
             float tempo = UnikajSasiadow(out var bok);
             odsuniecie = Vector2.MoveTowards(odsuniecie, bok, dt * 0.16f);
             float pred = PredkoscChodu;
+            // Postać 3D: w głąb kadru wolniej (stopy nadążają po gruncie, SkalaPredkosci), a po zwrocie trasy rusza
+            // dopiero zwrócona w jej stronę (najpierw obrót krokami w miejscu, GotowoscDoMarszu).
+            if (Postac3D) pred *= Postac3D.SkalaPredkosci(kierunekTrasy, pred);
             float przysp = pred / 0.35f;   // ~0,35 s do pełnej prędkości i do zatrzymania
+            if (Postac3D)
+                pred = Mathf.Min(pred, MapaPostac3D.MaxObrotWMarszu / Mathf.Max(1e-3f, ZakretDrogi())) * Postac3D.GotowoscDoMarszu(kierunekTrasy);
             if (postoj > 0f)
             {
                 postoj -= dt;
@@ -548,7 +567,7 @@ namespace Ember.Mapa
             {
                 // Bryła sama obraca się w kierunku marszu (pełne koło) i animuje kroki; stopy w poz.
                 Postac3D.UstawPozycje(poz);
-                Postac3D.Animuj(v, (Vector2)poz - poprzedniaPoz, dt);
+                Postac3D.Animuj(v, (Vector2)poz - poprzedniaPoz, dt, postoj > 0f ? Vector2.zero : kierunekTrasy);
             }
             else
             {
