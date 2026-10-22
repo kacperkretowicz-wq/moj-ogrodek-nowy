@@ -28,30 +28,23 @@ public sealed class GardenAudioFeedback : MonoBehaviour
     public string HapticFailure { get; private set; }
     public const int HapticDurationMs = 12;
     const float MaterialCooldown = .08f, HapticCooldown = .08f;
-    public static string SoundPreferenceKey {
-        get {
-#if UNITY_EDITOR
-            if (!string.IsNullOrEmpty(UnityEditor.SessionState.GetString(GardenSaveRepository.ValidationSavePathKey,"")))
-                return "MojOgrodek.Validation.AudioEnabled";
-#endif
-            return "MojOgrodek.AudioEnabled";
-        }
-    }
-    public static string HapticPreferenceKey {
-        get {
-#if UNITY_EDITOR
-            if (!string.IsNullOrEmpty(UnityEditor.SessionState.GetString(GardenSaveRepository.ValidationSavePathKey,"")))
-                return "MojOgrodek.Validation.HapticsEnabled";
-#endif
-            return "MojOgrodek.HapticsEnabled";
-        }
-    }
+    public static string SoundPreferenceKey => GardenPresentationSettings.Key("AudioEnabled");
+    public static string HapticPreferenceKey => GardenPresentationSettings.Key("HapticsEnabled");
+    public float MusicVolume { get; private set; } = .5f;
+    public float AmbientVolume { get; private set; } = .5f;
+    public bool BatterySaver { get; private set; }
+    public int PreferredFrameRate => GardenPresentationSettings.FrameRate(BatterySaver);
+    public GardenBackgroundAudio Background { get; private set; }
     NativeGarden subscribed;
-    string preferenceKey, hapticPreferenceKey;
+    string preferenceKey, hapticPreferenceKey, musicPreference, ambientPreference, batteryPreference;
     public string PreferenceKey => preferenceKey ??= SoundPreferenceKey;
     public string HapticPreference => hapticPreferenceKey ??= HapticPreferenceKey;
+    public string MusicPreference => musicPreference ??= GardenPresentationSettings.Key("MusicVolume");
+    public string AmbientPreference => ambientPreference ??= GardenPresentationSettings.Key("AmbientVolume");
+    public string BatteryPreference => batteryPreference ??= GardenPresentationSettings.Key("BatterySaver");
     float nextPlant, nextWater, nextDrain, nextHarvest, nextUnlock, nextTouch;
     float nextWood, nextFoliage, nextWaterTouch, nextHaptic;
+    bool paused;
 
 #if UNITY_ANDROID && !UNITY_EDITOR
     AndroidJavaObject vibrator, vibrationEffect;
@@ -63,13 +56,28 @@ public sealed class GardenAudioFeedback : MonoBehaviour
     void Awake() {
         preferenceKey = SoundPreferenceKey;
         hapticPreferenceKey = HapticPreferenceKey;
+        musicPreference = GardenPresentationSettings.Key("MusicVolume");
+        ambientPreference = GardenPresentationSettings.Key("AmbientVolume");
+        batteryPreference = GardenPresentationSettings.Key("BatterySaver");
         SoundEnabled = PlayerPrefs.GetInt(PreferenceKey,1) != 0;
         HapticsEnabled = PlayerPrefs.GetInt(HapticPreference,1) != 0;
+        MusicVolume = GardenPresentationSettings.Volume(PlayerPrefs.GetFloat(MusicPreference,.5f));
+        AmbientVolume = GardenPresentationSettings.Volume(PlayerPrefs.GetFloat(AmbientPreference,.5f));
+        BatterySaver = PlayerPrefs.GetInt(BatteryPreference,0) != 0;
+        if (Application.isPlaying) Application.targetFrameRate = PreferredFrameRate;
         PrepareHaptics();
         RefreshLabel();
     }
-    void OnEnable() { Subscribe(); RefreshLabel(); }
-    void Start() => Subscribe();
+    void OnEnable() { Subscribe(); RefreshLabel(); if (Background) Background.enabled = true; }
+    void Start() {
+        Subscribe();
+        if (!Application.isPlaying || Background) return;
+        var go = new GameObject("Tło ogrodu");
+        go.transform.SetParent(transform, false);
+        Background = go.AddComponent<GardenBackgroundAudio>();
+        Background.feedback = this;
+        Background.SetSuspended(paused);
+    }
     void Subscribe() {
         if (garden == subscribed) return;
         Unsubscribe(); subscribed = garden;
@@ -84,9 +92,16 @@ public sealed class GardenAudioFeedback : MonoBehaviour
         }
         subscribed = null;
     }
-    void OnDisable() { Unsubscribe(); StopVoices(); CancelHaptics(); }
-    void OnApplicationPause(bool paused) { if (paused) CancelHaptics(); }
-    void OnDestroy() { CancelHaptics(); ReleaseHaptics(); }
+    void OnDisable() { Unsubscribe(); StopVoices(); CancelHaptics(); if (Background) Background.enabled = false; }
+    void OnApplicationPause(bool paused) {
+        this.paused = paused;
+        if (paused) { StopVoices(); CancelHaptics(); }
+        if (Background) Background.SetSuspended(paused);
+    }
+    void OnDestroy() {
+        CancelHaptics(); ReleaseHaptics();
+        if (Background) { Background.Stop(); Destroy(Background.gameObject); }
+    }
     public void ToggleSound() => SetSoundEnabled(!SoundEnabled);
     public void SetSoundEnabled(bool enabled) {
         SoundEnabled = enabled;
@@ -98,6 +113,21 @@ public sealed class GardenAudioFeedback : MonoBehaviour
         HapticsEnabled = enabled;
         PlayerPrefs.SetInt(HapticPreference,enabled ? 1 : 0); PlayerPrefs.Save();
         if (!enabled) CancelHaptics(); RefreshLabel();
+    }
+    public void SetMusicVolume(float value) {
+        MusicVolume = GardenPresentationSettings.Volume(value);
+        PlayerPrefs.SetFloat(MusicPreference,MusicVolume); PlayerPrefs.Save();
+        if (Background) Background.RefreshVolumes();
+    }
+    public void SetAmbientVolume(float value) {
+        AmbientVolume = GardenPresentationSettings.Volume(value);
+        PlayerPrefs.SetFloat(AmbientPreference,AmbientVolume); PlayerPrefs.Save();
+        if (Background) Background.RefreshVolumes();
+    }
+    public void SetBatterySaver(bool enabled) {
+        BatterySaver = enabled;
+        PlayerPrefs.SetInt(BatteryPreference,enabled ? 1 : 0); PlayerPrefs.Save();
+        Application.targetFrameRate = PreferredFrameRate;
     }
     void RefreshLabel() {
         if (soundLabel) soundLabel.text = "Dźwięk: " + (SoundEnabled ? "włączony" : "wyłączony");
@@ -129,7 +159,7 @@ public sealed class GardenAudioFeedback : MonoBehaviour
     // Called after an accepted action, independently of audio mute or occupied voices.
     // Ordinary object taps and camera gestures deliberately do not call this method.
     public void ConfirmAction() {
-        if (!HapticsEnabled || !isActiveAndEnabled || Time.unscaledTime < nextHaptic) { SkippedHaptics++; return; }
+        if (!HapticsEnabled || paused || !isActiveAndEnabled || Time.unscaledTime < nextHaptic) { SkippedHaptics++; return; }
         nextHaptic = Time.unscaledTime + HapticCooldown;
         HapticRequests++;
         LastHapticDurationMs = HapticDurationMs;
@@ -138,9 +168,9 @@ public sealed class GardenAudioFeedback : MonoBehaviour
 #endif
     }
 
-    void Play(AudioClip clip,float gain,string kind,ref float next,float pitch=1f,float cooldown=.045f) {
-        if (!SoundEnabled || !isActiveAndEnabled || !clip || Time.unscaledTime < next || voices == null) { SkippedEffects++; return; }
-        // Legacy actions retain their guard; material taps have an 80 ms guard.
+    void Play(AudioClip clip,float gain,string kind,ref float next,float pitch=1f,float cooldown=.08f) {
+        if (!SoundEnabled || paused || !isActiveAndEnabled || !clip || Time.unscaledTime < next || voices == null) { SkippedEffects++; return; }
+        // An 80 ms guard applies to action confirmations and ordinary material taps.
         next = Time.unscaledTime + cooldown;
         AudioSource selected = null;
         for (int i=0;i<voices.Length && i<4;i++) {

@@ -117,6 +117,14 @@ def wisdom_level(points):
 def gift(level):
     return {2: 'basil', 4: 'zinnia', 6: 'bellflower', 8: 'carnation', 10: 'sage', 12: 'lucky_bamboo', 14: 'fig', 16: 'sapphire_iris', 18: 'silver_edelweiss', 20: 'tree_of_life'}.get(level)
 
+def plantable_gift(intended, unlocked):
+    def can_plant(sp):
+        s = SPECIES_D.get(sp)
+        return s is not None and s['supported'] and not s['greenhouse'] and not s['storyOnly'] and s['dew'] == 0 and sp in RULES and sp in unlocked
+    if intended is None: return None
+    if can_plant(intended): return intended
+    return next((sp for sp in reversed(unlocked) if can_plant(sp)), None)
+
 def eligible(s, harvests, level):
     return (not s['storyOnly']) and s['harvests'] < 900 and (harvests >= s['harvests'] or (s['level'] > 1 and level >= s['level']))
 
@@ -127,7 +135,7 @@ def expansion_price(count):
     return 40 + max(0, count - 6) * 20
 
 # Pary rabat na mapie (scena MapaOgrodu: m01, m04, m10, m13, m15)
-PAIRS = [(6, 1), (8, 4), (10, 10), (12, 13), (14, 15)]   # (liczba rabat przed zakupem, stopień)
+PAIRS = [(6, 1), (8, 4), (10, 7), (12, 13), (14, 15)]   # (liczba rabat przed zakupem, stopień)
 
 def order_reward(price, count):
     return int(math.floor(max(1, price) * count * 1.6 + .5)) + 2
