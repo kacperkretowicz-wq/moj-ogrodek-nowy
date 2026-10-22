@@ -29,7 +29,7 @@ MonoBehaviour:
       moistureMax: 75
       tolerance: 24
       seedPrice: 0
-      productPrice: 2
+      productPrice: 4
       yieldMin: 1
       yieldMax: 2
       unlockHarvests: 0
@@ -113,7 +113,7 @@ MonoBehaviour:
       moistureMax: 75
       tolerance: 22
       seedPrice: 10
-      productPrice: 4
+      productPrice: 7
       yieldMin: 3
       yieldMax: 6
       unlockHarvests: 20
@@ -141,7 +141,7 @@ MonoBehaviour:
       moistureMax: 75
       tolerance: 22
       seedPrice: 10
-      productPrice: 4
+      productPrice: 7
       yieldMin: 4
       yieldMax: 6
       unlockHarvests: 28
@@ -169,7 +169,7 @@ MonoBehaviour:
       moistureMax: 65
       tolerance: 14
       seedPrice: 18
-      productPrice: 22
+      productPrice: 36
       yieldMin: 1
       yieldMax: 2
       unlockHarvests: 60
@@ -225,7 +225,7 @@ MonoBehaviour:
       moistureMax: 70
       tolerance: 22
       seedPrice: 6
-      productPrice: 4
+      productPrice: 6
       yieldMin: 2
       yieldMax: 4
       unlockHarvests: 10
@@ -253,7 +253,7 @@ MonoBehaviour:
       moistureMax: 65
       tolerance: 24
       seedPrice: 5
-      productPrice: 3
+      productPrice: 4
       yieldMin: 3
       yieldMax: 5
       unlockHarvests: 15
@@ -281,7 +281,7 @@ MonoBehaviour:
       moistureMax: 85
       tolerance: 24
       seedPrice: 12
-      productPrice: 5
+      productPrice: 6
       yieldMin: 3
       yieldMax: 6
       unlockHarvests: 20
@@ -365,7 +365,7 @@ MonoBehaviour:
       moistureMax: 70
       tolerance: 16
       seedPrice: 8
-      productPrice: 5
+      productPrice: 6
       yieldMin: 2
       yieldMax: 4
       unlockHarvests: 3
@@ -393,7 +393,7 @@ MonoBehaviour:
       moistureMax: 70
       tolerance: 24
       seedPrice: 12
-      productPrice: 6
+      productPrice: 9
       yieldMin: 3
       yieldMax: 5
       unlockHarvests: 13
@@ -421,7 +421,7 @@ MonoBehaviour:
       moistureMax: 80
       tolerance: 14
       seedPrice: 16
-      productPrice: 5
+      productPrice: 8
       yieldMin: 4
       yieldMax: 7
       unlockHarvests: 45
@@ -449,7 +449,7 @@ MonoBehaviour:
       moistureMax: 75
       tolerance: 8
       seedPrice: 24
-      productPrice: 7
+      productPrice: 12
       yieldMin: 4
       yieldMax: 8
       unlockHarvests: 80
@@ -477,7 +477,7 @@ MonoBehaviour:
       moistureMax: 50
       tolerance: 10
       seedPrice: 30
-      productPrice: 12
+      productPrice: 21
       yieldMin: 3
       yieldMax: 5
       unlockHarvests: 105
@@ -505,7 +505,7 @@ MonoBehaviour:
       moistureMax: 80
       tolerance: 18
       seedPrice: 28
-      productPrice: 8
+      productPrice: 13
       yieldMin: 5
       yieldMax: 9
       unlockHarvests: 140
@@ -533,7 +533,7 @@ MonoBehaviour:
       moistureMax: 70
       tolerance: 14
       seedPrice: 35
-      productPrice: 16
+      productPrice: 25
       yieldMin: 2
       yieldMax: 4
       unlockHarvests: 50
@@ -561,7 +561,7 @@ MonoBehaviour:
       moistureMax: 85
       tolerance: 12
       seedPrice: 40
-      productPrice: 18
+      productPrice: 34
       yieldMin: 2
       yieldMax: 3
       unlockHarvests: 65
@@ -589,7 +589,7 @@ MonoBehaviour:
       moistureMax: 80
       tolerance: 16
       seedPrice: 32
-      productPrice: 35
+      productPrice: 55
       yieldMin: 1
       yieldMax: 2
       unlockHarvests: 75
@@ -617,7 +617,7 @@ MonoBehaviour:
       moistureMax: 70
       tolerance: 16
       seedPrice: 38
-      productPrice: 15
+      productPrice: 28
       yieldMin: 2
       yieldMax: 4
       unlockHarvests: 85
@@ -645,7 +645,7 @@ MonoBehaviour:
       moistureMax: 85
       tolerance: 20
       seedPrice: 30
-      productPrice: 9
+      productPrice: 17
       yieldMin: 3
       yieldMax: 5
       unlockHarvests: 70
@@ -673,7 +673,7 @@ MonoBehaviour:
       moistureMax: 55
       tolerance: 20
       seedPrice: 28
-      productPrice: 11
+      productPrice: 18
       yieldMin: 3
       yieldMax: 5
       unlockHarvests: 100
@@ -701,7 +701,7 @@ MonoBehaviour:
       moistureMax: 70
       tolerance: 20
       seedPrice: 14
-      productPrice: 6
+      productPrice: 7
       yieldMin: 3
       yieldMax: 5
       unlockHarvests: 23
@@ -729,7 +729,7 @@ MonoBehaviour:
       moistureMax: 65
       tolerance: 22
       seedPrice: 18
-      productPrice: 8
+      productPrice: 13
       yieldMin: 2
       yieldMax: 4
       unlockHarvests: 36
@@ -757,7 +757,7 @@ MonoBehaviour:
       moistureMax: 75
       tolerance: 16
       seedPrice: 26
-      productPrice: 12
+      productPrice: 16
       yieldMin: 2
       yieldMax: 5
       unlockHarvests: 48
@@ -785,7 +785,7 @@ MonoBehaviour:
       moistureMax: 70
       tolerance: 22
       seedPrice: 20
-      productPrice: 14
+      productPrice: 13
       yieldMin: 3
       yieldMax: 5
       unlockHarvests: 35
@@ -813,7 +813,7 @@ MonoBehaviour:
       moistureMax: 70
       tolerance: 22
       seedPrice: 22
-      productPrice: 9
+      productPrice: 10
       yieldMin: 3
       yieldMax: 6
       unlockHarvests: 52
@@ -841,7 +841,7 @@ MonoBehaviour:
       moistureMax: 65
       tolerance: 22
       seedPrice: 28
-      productPrice: 14
+      productPrice: 15
       yieldMin: 3
       yieldMax: 5
       unlockHarvests: 75

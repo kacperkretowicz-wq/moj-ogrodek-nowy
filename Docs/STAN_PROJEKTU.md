@@ -1,5 +1,143 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 21.10.2026 — Claude: krzywa cen długich upraw wdrożona (decyzja właściciela)
+
+- `productPrice` 29 gatunków (25 w katalogu gry) wg `Docs/Analiza/krzywa_cen.csv` (zysk z cyklu `1,2·T^0,62`):
+  np. róża 16 → 25, lawenda 12 → 21, hortensja 18 → 34, stokrotka 2 → 4. Kwiaty bukietów mają te same ceny.
+  Skrypt `Docs/Analiza/krzywa_cen_wdroz.py`; `katalog.py`: diffs 0.
+- Symulacja: aktywny gracz ten sam stopień i rabaty (monety +1…+36%), wizyty co 8 h +72%. Kronika ok. 40 h / 14 rozdziałów, jak przed zmianą.
+- Lokalnie: EditMode 409/326/0/83, PlayMode 6/6 PASS. Kontrole dowodowe T02 (prośba i bukiet 82, róża 25) zaktualizowane.
+
+## 21.10.2026 (noc) — Claude: skala postaci i motyli, import lasu, analiza gatunku na P1, skille projektu
+
+- Gałąź `claude/logika-skala` (od PR #10, zawiera #9 i #10), PR do `codex/p1-2026-10-20`. Nie scalono.
+- **Skala w świecie** (`MapaSkala`, pomiary zdjęcia x4: drzwi 0,28–0,40 j., płot 0,21 j., mediana 4,95 m/j.):
+  postacie ×1,25 (Halina 0,34, Basia 0,31, Zdzisław 0,35; było 0,25–0,28 przy błędnym „drzwi ~0,2 j.”), motyle
+  0,11 j. rozpiętości (były ~0,26 j., w skali rabat T02, tyle co człowiek). Kontrola w PlayMode `SprawdzSkaleSwiata`.
+- **Import:** pasy lasu w 4096 zamiast 2048 (było −27% rozdzielczości). Offline `Tools/Mapa/audyt_skali.py`: mapa 0 uwag.
+- **PR #11 (main)** dubluje B4/B1, które P1 ma od PR #4, i zderzy się z nim. Na P1 przeniesiono tylko
+  `Docs/Analiza/ANALIZA_GATUNKU_2026-10-20.md` (z notą o stanie P1) i krzywą cen. Nowa symulacja
+  `Docs/Analiza/krzywa_cen_symulacja.py`: aktywny gracz ten sam stopień i rabaty, monety +1…+36%; wizyty co 8 h +72%.
+  **Ceny w grze bez zmian**: czeka na decyzję właściciela (zmienia źródłowe ceny JS, nagrody Haliny i bukietów).
+- **Skille projektu** w `.claude/skills/`: `ogrodek-unity-batch`, `ogrodek-skala-assetow`, `ogrodek-ekonomia`, `ogrodek-github`.
+- Lokalnie: EditMode 409/326/0/83, PlayMode 6/6 PASS (powtórka nagród po zmianie motyla PASS), budżety Ogród ≤ 73 z 79, Mapa ≤ 137 z 139. CI offline.
+  Szczegóły: `Docs/Evidence/Skala-2026-10-21/README.md`.
+
+## 20.10.2026 (noc) — Claude: naturalny chód NPC (krok 3 planu szkieletu)
+
+- Gałąź `claude/szkielet-chod` (od PR #9), PR do `codex/p1-2026-10-20`. Nie scalono.
+- Chód jak odwrócone wahadło na prawdziwych długościach nóg (`MapaNpcSzkielet`, model w `Tools/AnalizaSzkieletu/gait_v2.py`):
+  - kadencja ~2,15 kroku/s, podparcie 58%, nigdy obie stopy w powietrzu;
+  - kolano w chodzie 34–42° zamiast ~110°;
+  - postój kończy krok i dostawia stopy bez poślizgu;
+  - zwrot odbija kotwice zamiast zerować chód.
+- Postacie idą z prędkością naturalną: 0,043–0,076 j/s zamiast 0,22. To do oceny Kacpra; dźwignia to `Kadencja`.
+- Lokalnie: EditMode 409/326 PASS/0 FAIL/83 SKIP, PlayMode 6/6 PASS (nowe kontrole: obie stopy w powietrzu = 0, poślizg ≤ 0,001 wys., kadencja ≤ 2,3). CI offline.
+- Szczegóły: `Docs/Handoff/PRZEKAZANIE_2026-10-20_SZKIELET_CHOD.md`.
+
+## 20.10.2026 (wieczór) — Claude: szybkie poprawki szkieletu NPC (krok 2 planu szkieletu)
+
+- Gałąź `claude/szkielet-poprawki` (od PR #7), PR do `codex/p1-2026-10-20`. Nie scalono.
+- Basia kończy gest bukietu przed ruszeniem (postój = klip + przejścia, przed ruszeniem powrót do Idle). Motyl Zdzisława pominięty na mapie do czasu kopii klipów (A8). Kopia NPC dostaje spoczynek `Visuals` (bez zamrożonego oddechu). Głowa i barki Haliny pod Pelvis z wymachem wokół Spine (bez ścinania: było 4,28e-5 w Greeting, próg 1e-5 bez zmian). A/B GPU w scenariuszu porównuje pozę Idle.
+- Lokalnie (Unity 6000.6.6f1 batchmode): EditMode 394/311 PASS/0 FAIL/83 SKIP, PlayMode 6/6 PASS. Dowód RED nowych testów na starej logice: 4 FAIL. CI czeka na runner `bok016-ogrodek` (offline).
+- Szczegóły i dalsze kroki (naturalny chód, kontakt stóp z alfy, wydajność skór): `Docs/Handoff/PRZEKAZANIE_2026-10-20_SZKIELET_POPRAWKI.md`.
+
+## 20.10.2026 — zapis checkpointu i przekazanie na polecenie właściciela
+
+- P0/PR #4: `dbc7d44`, CI `39404139758` SUCCESS, EM233PASS/0FAIL/83SKIP, PM2/2 i284kontrole PASS. Nie scalono.
+- P1 pozostaje robocze: szkielet 15kości/6SpriteSkin każdego NPC, A1–A7/audio i testy w źródłach. Target EM `ebdb82e`: **57PASS/6FAIL** — 5testów A3 z ObjectDisposedException w odczycie Sprite oraz1test neutralnej pozy riga (2,321381e-5 wobec progu1e-5). Prawdziwe scenowe rigi3/3 i nagrody15/15 PASS. PMszkieletu/nagród oraz nagrania nieuruchomione.
+- Aktywna woda nadal przekracza budżet; nie podnoszono limitów. Naprawa warstw tła doku `fde400f` ma4nowe przypadki regresji, jeszcze bez uruchomienia.
+- Nieukończoną generalizację capture zapisano jako patch w Docs/Handoff/WIP i wyłączono z aktywnych źródeł. T17 czeka na telefon. Brak deklaracji naturalnego ruchu lub ukończenia P1/P2.
+- Końcowa kompilacja offline całego runtime i testów na `0f49f4a`: 0błędów/88ostrzeżeń,11,67s,exit0; prawdziwe DLL Unity6/2DAnimation/Collections. To nie usuwa6FAIL ostatniego EditMode. Dalej tylko zapis logu i dokumentacji.
+- **Najnowsze przekazanie:** `Docs/Handoff/PRZEKAZANIE_CODEX_2026-10-20_P1_W_TOKU.md`; surowe wyniki `Docs/Evidence/P1-Checkpoint-2026-10-20/`. Właściciel poprosił o zapis/push bieżącej pracy, dlatego publikacja P1 jako DRAFT z jawnymi brakami.
+
+## 20.10.2026 — Codex: szkielety NPC i osobny odbiór ruchu przygotowane
+
+- Runtime kopie Basi, Haliny i Zdzisława dostały 15 kości i sześć SpriteSkin na istniejących głównych warstwach, bez zmian PNG/PPU/pivotów/sceny T02. Siatka zagęszcza wyłącznie oryginalne trójkąty; bindpose i znormalizowane wagi zachowują źródło. Animator jest źródłem pozy, nowe kości mają jednego właściciela.
+- Chód zależy od przebytej drogi, używa IK kolan, stałych długości nóg, kotwicy podpartej stopy i przeciwnego ruchu ramion/tułowia. Poprawiono wyłączenie samego kontrolera NPC. To źródła bez wyniku Unity; nie ogłaszamy naturalności ruchu.
+- Osobny PlayMode `SzkieletIChodMieszkancow`: prawdziwe kości/kolana/kontakt/długości oraz stabilny GPU A/B źródło–skóra każdego NPC. Główny scenariusz zachowuje limit 12 s i mierzy naprzemienne podpory nowego riga zamiast równości dwóch dawnych sinusów.
+- Kolejne kroki: rzeczywiste testy, nagranie chodu/zwrotu/czynności wszystkich trzech NPC i ocena obrazu. A8 z rekwizytami jest rozwijane osobno. Ochrona T02 pozostaje aktywna.
+- P0: CI `39404139758` na `dbc7d44` SUCCESS; XML potwierdzają EM 233 PASS / 0 FAIL / 83 SKIP, PM 2/2 PASS (284 kontrole). P1 poprawione fixture: EM 20/20 PASS i prawdziwy lifecycle PM 2/2 PASS. Aktywny budżet P1 wymaga naprawy (80 draw przy limicie 79); próg zachowany.
+
+## 20.10.2026 — Codex: robocze nagrody A6/A7
+
+- Jeden pokaz przyznanego awansu/odkrycia/prezentu i zakończenia rozdziału, z kolejką oraz kopią wyniku. `Claimed` pojawia się po transakcji i zapisie; UI nie nalicza nagrody ponownie.
+- „Posadź teraz” jest jednym poleceniem `NativeGarden.PlantOwnedSeed`, bez zakupów zastępczych, ze sprawdzeniem zapasu po zamknięciu. Pełne rabaty prowadzą do „Do ogrodu”.
+- Osłona blokuje cały ekran, treść reaguje na safe area i rozmiar kanwy, HUD/kamera wracają po przerwaniu. `GardenHudFocus` otrzymuje czasową flagę modalu, zachowując aktywne dzieci potrzebne istniejącym aktualizacjom HUD.
+- Przygotowano 15 przypadków EditMode oraz osobny rzeczywisty scenariusz PlayMode nagród, przerwań, safe area i aktywnego budżetu. **Nie uruchamiano jeszcze kompilacji ani tych testów, brak odbioru wizualnego A6/A7.** Dwa zamierzone przypisania kolejności kanwy wymagają rzeczywistego audytu DepthRule; baseline nie zmieniono. Szczegóły: `Docs/Evidence/P1-Nagrody-2026-10-20.md`.
+- T02 zachowuje SHA256 `a8d5597e5ae990a94c66ad2f3083ee182b2f64e3306d1950dd9f9950af8dfc50`.
+
+## 20.10.2026 — Codex: A3 przygotowane do walidacji
+
+- Źródła `a6f7a95`: przenikanie faz 0,34 s z wzrostem do 4%, subtelny skłon i blik gotowej rośliny. Jedna rozgrzana siatka na rabatę zastępuje jej źródłowe renderery tylko w czasie efektu; przerwanie przywraca ich stan. Shader korzysta z istniejącego tonu mapy.
+- Przygotowano 5 EditMode: cały katalog faz bez fallbacku, UV i pikselowy render przenikania, sort/flip, blik i przerwania. Scenariusz PlayMode ma pomiar rzeczywistego przejścia i pełnego cyklu gotowości. Bez wyniku Unity A3; sortowanie i budżety 79/139 wymagają odbioru.
+- Kompilacja offline P1 korzysta też z prawdziwych DLL 2D Animation i Collections zaimportowanej kopii. Brak tych referencji jest błędem, bez zastępczego SpriteSkin. CI P0 i lokalne Unity nie są uruchamiane jednocześnie.
+
+## 20.10.2026 — Codex: roboczy checkpoint P1 A1/A2/A4/A5 i audio
+
+- Dodano trwały wybór 60/30 FPS, osobne suwaki muzyki i tła, trzy pętle CC0 oraz zastąpiono trzy niemal nieme SFX źródłami Kenney CC0 z zachowaniem GUID. Źródła i ustawienia: `Docs/Evidence/P1-Audio-2026-10-20.md`.
+- Sadzenie: jedna ogrzana para łopatka/nasiono na HUD, ukrycie kiełka do kontaktu i jeden pop. Podlewanie znanej suchej rośliny prostuje ją ze sprężyną; pierwszy odczyt, deszcz i odrzucona akcja nie uruchamiają odżycia.
+- Jeden reprezentatywny plon leci do faktycznej ikony Spiżarni; szybka seria sumuje +n bez ponownego naliczania zapasu. Wyłączenie lotu/doku anuluje prezentację i odłącza callback.
+- Rozszerzono kontrolę prawdziwych akcji w PlayMode, przerwań i szybkich serii, celu lotu w czterech proporcjach, aktywnych efektów przy dotychczasowych progach oraz PCM/audio/ustawień. Testy EditMode: 15 audio i 5 sadzenie/odżycie.
+- To checkpoint źródeł do walidacji, **bez wyniku Unity i odbioru wizualnego P1**. Kompilator offline ostatniego przebiegu: 0 błędów / 84 ostrzeżenia. A3, nagrody A6/A7 oraz szkielety/czynności A8 są kolejnymi etapami. T02 zachowuje oryginalny SHA256.
+
+## 20.10.2026 — Codex: regresja mijania NPC wykryta w CI
+
+- PR #4 opublikowany za zgodą właściciela. CI `39399886456` na `a97ca18`: EditMode 225 PASS / 0 FAIL / 83 SKIP, PlayMode 1 PASS / 1 FAIL. Lokalny wcześniejszy PASS nie potwierdził stabilności mijania postaci.
+- Telemetria ujawniła Halinę i Basię zatrzymane przy granicy minimalnego odstępu. Prostopadłe odsunięcia obu tras nie dawały wolnego kierunku dalszego ruchu.
+- Identyczny nowy fixture na `7ab6858`: 6 FAIL / 2 PASS; po poprawce `eaacda5`: 8/8 PASS w Unity. Obejmuje dokładny stan z CI, obie kolejności aktualizacji, 30/60 FPS, pełne patrole 300 s i spotkanie na prostej.
+- Poprawka 19 linii wybiera odsunięcie od najbliższego sąsiada. Limity odległości, szybkość odsuwania, trasy i postoje zachowane. Pełne EditMode na `eaacda5`: 233 PASS / 0 FAIL / 83 SKIP; PlayMode: 2/2 PASS i 284/284 kontrole scenariusza. Budżety PC PASS: ogród max 73 draw / 10,913 ms, mapa max 136 draw / 9,449 ms. Dowody: `Docs/Evidence/P0-NPC-2026-10-20/`. Nowe CI nadal wymaga oddzielnego wyniku.
+- Nowe wymaganie właściciela: szkielet i naturalny ruch postaci. To kolejny zakres P1; same liczniki nóg nie są odbiorem naturalności. T17 nadal oczekuje na fizyczny telefon.
+
+## 20.10.2026 — Codex: P0 grupy 2–4, recenzje i lokalny odbiór PASS
+
+- Końcowy sprawdzony kod: `2e45b6d`. Rzeczywiste Unity 6000.6.5f1, ukryty batchmode z GPU, osobny worktree i izolowany profil.
+- EditMode: 308 przypadków = 225 PASS, 0 FAIL, 83 SKIP (81 wycofanych r16 i 2 smoke innego runnera). PlayMode: oba testy PASS, pełny scenariusz mapy PASS w 71,32 s. Chroniona scena T02 zachowała SHA256 `a8d5597e5ae990a94c66ad2f3083ee182b2f64e3306d1950dd9f9950af8dfc50`.
+- Budżet PC: ogród max 73 draw / 6,339 ms, mapa 132 draw / 10,040 ms; wszystkie cztery bramki PASS. Telefon nie był dostępny, więc nie jest to odbiór Androida/T17.
+- Trzy niezależne recenzje, poprawiona pusta lista odblokowań, stara podpowiedź w teście i oczekiwanie na istniejący strażnik straganu. Dotyk NPC wybiera najbliższą postać zamiast pierwszej w hierarchii; 5 testów overlap PASS. Nie zmieniano niepotwierdzonego mechanizmu unikania.
+- Cyfra 7 i odznaka sprawdzone rzeczywistymi kadrami. Dwa wpisy sortowania podpisu dopisane do baseline po audycie i oględzinach, bez wyłączenia guarda. Dowody: `Docs/Evidence/P0-2026-10-20/`; szczegóły modelu i recenzji w `Docs/Evidence/Zestaw-2026-10-19/audyt-logiki/P0_2026-10-20.md`.
+- Użytkownik wyraził zgodę na publikację PR po testach. Scalenie nadal wymaga zielonego aktualnego CI i zgody właściciela. Następny etap lokalny: P1 animacje i dźwięk, potem P2; T17 pozostaje oczekujący.
+
+## 20.10.2026 — Codex: P0 grupa 4, start, własne nasiona i termin wymiany Haliny
+
+- Nowy profil mapy startuje z szybkimi gatunkami i jedną stokrotką-prezentem. Róża i lawenda zostają dostępne, opisane na straganie jako dobre na noc. Stare profile i chroniona scena T02 bez zmian. Uwzględniono pustą listę odblokowań serializowaną w scenie.
+- „Posadź” i wszystkie podglądy używają tej samej reguły: nasiona gatunku rabaty, inny dozwolony zapas, następnie zakup. Brak pobrania monet przy użyciu zapasu lub odrzuconej akcji.
+- Halina: jedna darmowa wymiana co 30 minut; addytywny termin w zapisie, odliczanie i wyłączony przycisk. Spełnienie prośby nie usuwa limitu; naprawa cofniętego zegara zachowuje pozostały czas.
+- Kompilacja 0 błędów / 82 wcześniejsze ostrzeżenia, czyste NUnit 21/21 PASS poza silnikiem, kontrole modelu PASS. Raport przed/po i ograniczenia: `Docs/Evidence/Zestaw-2026-10-19/audyt-logiki/P0_2026-10-20.md`.
+- Rzeczywisty baseline Unity: EditMode 187 PASS / 0 FAIL / 83 SKIP; PlayMode T01 PASS, mapa z trzema wcześniejszymi błędami NPC. Budżet baseline w limicie (ogród 73, mapa 130 draw calls). Kontrola grup P0 w silniku i naprawa NPC w toku; brak deklaracji końcowego odbioru. Telefon T17 nadal niedostępny.
+
+## 20.10.2026 — Codex: P0 grupa 3, działające zakupy, prezenty i stopień 7
+
+- Miejsca bez funkcji pokazują „Wkrótce”; także bezpośrednie wywołanie zakupu nie pobiera monet. Pary rabat w tych miejscach nadal działają, również para-16 przy przyszłej szklarni w m15. Starsze `mapUnlocks` pozostają w zapisie.
+- Rabaty 11–12 są dostępne od stopnia 7, po poprzedniej parze. Zmieniono oba skalary mapy, `Tools/Mapa/obiekty.json`, katalog r8 i jego tekst tabliczki. Istniejący pusty wariant tabliczki dostaje cyfrę 7 z czcionki gry; nie zmienia geometrii sprite'a. Numer i odznaka po zakupie wymagają oględzin kadru Unity.
+- Nowe prezenty za awans są zastępowane gatunkiem odblokowanym i rzeczywiście sadzalnym w bieżącym katalogu. Sprawdzany jest łączny przyrost nasion przy awansie o kilka stopni; przepełniona nagroda czeka na wolne miejsce. Zachowany podpis `Advance(save)` oraz stare zasoby gracza.
+- Nowe `MapaPostepTests`, poprawione oczekiwania scenariusza, Evidence i portu ekonomii. Scenariusz kupuje działającą parę zamiast pustego miejsca. Szczegóły i model przed/po: `Docs/Evidence/Zestaw-2026-10-19/audyt-logiki/P0_2026-10-20.md`.
+- Kompilacja całego runtime i testów: 0 błędów, 82 wcześniejsze ostrzeżenia; czyste przypadki NUnit dotyczące prezentów i źródeł generatora PASS poza Unity. `git diff --check` PASS. Testy komponentów, PlayMode i wygląd czekają na końcowy przebieg Unity; nie deklarujemy odbioru tabliczki na podstawie kompilacji.
+
+## 20.10.2026 — Codex: P0 grupa 2, czas, podlewanie, królik i wizyty na straganie
+
+- Cofnięcie zegara o ponad 10 minut naprawia kotwicę bez przyznawania wzrostu; terminy studni i królika są przesuwane razem z zegarem. Starszy zapis nagrody z siatki UTC migruje bez możliwości dwóch nagród na granicy okna, także przy jednoczesnym cofnięciu zegara o 1 lub 3 godziny.
+- Królik wraca po pełnych 2 godzinach od odbioru; nagroda i zapis należą do `NativeGarden`. Dłuższy deszcz pozwala wrócić królikowi bez ponownego przełączania pogody.
+- Dojrzałej rośliny nie można podlewać ani odsączać. Polecenie, coroutine, HUD, karta rabatki i dymek prowadzą do zbioru; zablokowana pielęgnacja nie nalicza punktów ani zadania `water`.
+- Kilka sprzedaży w jednym otwartym panelu daje jednego obsłużonego klienta; wszystkie transakcje płacą pełną kwotę. Samo otwarcie lub przełączanie zakładek nie nalicza klienta. Nowa sprzedaż po zamknięciu i otwarciu panelu rozpoczyna nową wizytę.
+- Rozszerzone testy `CzasIPodlewanieTests`, `MapaStraganTests`, rzeczywisty `MapaScenariusz`, historyczne Evidence i port ekonomii. Sceny bez zmian.
+- Nowe sprawdzenia: pełna kompilacja C# 0 błędów / 82 wcześniejsze ostrzeżenia; 11/11 czystych metod NUnit wykonanych na .NET z prawdziwymi bibliotekami Unity (bez uruchamiania silnika); kontrole portu Python i `git diff --check` PASS. UI, JSON i coroutine czekają na końcowy przebieg Unity po wszystkich grupach P0. Dowody lokalne: `work/p0-group2-compile.log`, `work/pure-tests/results-group2-final.json`.
+
+## 20.10.2026 — Codex: przejęcie dzisiejszego PR #3 i naprawa kompilacji offline
+
+- Aktualna baza: `ffb82c4` z `claude/project-thread-572om5`; kontynuacja w osobnym worktree `codex/continue-2026-10-20`. Stara kopia na pulpicie i jej zmiany zachowane. Kontekst: `Docs/Handoff/KONTEKST_CODEX_2026-10-20.md`.
+- W `Tools/KompilacjaOffline` brakowało śledzonego `Testy.csproj`; `kompiluj.sh` filtrował komunikaty i mógł zgłosić sukces po błędzie samego procesu. Projekt został dołączony, a kod wyjścia procesu jest sprawdzany. Wariant Windows `kompiluj.ps1` korzysta z prawdziwych bibliotek z zainstalowanej Unity 6000.6.5f1.
+- Nowa walidacja kompilacji baseline `ffb82c4`: 0 błędów, 82 ostrzeżenia. Negatywne przypadki brakującego projektu/referencji zwracają błąd i nie wypisują „KOMPILACJA OK”. To kontrola typów C#, nie wykonanie testów ani potwierdzenie obrazu gry. Starszy wariant referencji chmurowych ma opisane w README ograniczenia API.
+- Uruchomiony osobny baseline Unity batchmode z GPU; wynik zostanie dopisany po zakończeniu. Użytkownik potwierdził brak dostępnego telefonu: T17 na fizycznym Androidzie oczekuje.
+
+## 20.10.2026 — plan dopracowania, PR #2 scalony, P0 grupa 1 (Kronika, zapis, seed), kompilacja offline (gałąź `claude/project-thread-572om5`)
+
+- Przegląd i plan braków (P0 logika, P1 animacje i dźwięk, P2 treść): `Docs/Handoff/PLAN_DOPRACOWANIA_2026-10-20.md`.
+- PR #2 scalony do `main` 20.10 (squash `b2e6072`) na prośbę właściciela, bez czekania na CI. Pierwszy przebieg PlayMode na CI: `MapaGraTests` PASS, `T01SceneIntegrityTests` FAIL przez wyciek sceny ogrodu z 14 rabatami — naprawione w `MapaGraTests.TearDown`.
+- P0 grupa 1: Kronika bez niewykonalnych zadań (łatka „ciąg dalszy wkrótce” + rozdziały 3–14 przepisane na liczone rodzaje), bezpieczny zapis (kopia `.nieczytelny-*`, migracja nieznanego gatunku do pustej rabatki stokrotek), losowy seed nowego profilu (walidacja przy 31051987). Testy EditMode `KronikaIZapisTests`, kontrole w `MapaScenariusz`, symulacja `audyt-logiki/kronika.py`.
+- Nowe narzędzie `Tools/KompilacjaOffline/` — sprawdzanie kompilacji C# (runtime + testy) bez Unity: KOMPILACJA OK.
+- Nie uruchomione: Unity (EditMode/PlayMode) — czeka na CI w biurze. Pozostałe grupy P0 (2–4), recenzje i dalsze etapy: `Docs/Handoff/PRZEKAZANIE_2026-10-20.md`.
+
 ## 19.10.2026 (wieczór) — polecany zestaw w grze, cieplejsze kolory, audyt assetów i logiki (gałąź `claude/project-thread-2o3ezr`)
 
 - Decyzja właściciela: polecany zestaw A1 + B1 + C + D1 i D2, czcionki „Polecana”, odrobinę przytulniej i cieplej (kolory jak sprzedawca na straganie). W grze (HUD T02 przerabiany w `MapaWyglad`, scena T02 bez zmian):

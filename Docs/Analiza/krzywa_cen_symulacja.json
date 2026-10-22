@@ -1,0 +1,192 @@
+{
+ "samouczek, reakcja 20 s, 4 h": {
+  "przed": {
+   "monety": 1014,
+   "stopien": 10,
+   "zbiory": 110,
+   "rabaty": 12,
+   "gatunki": 7,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 995,
+   "gatunki_na_rabatach": [
+    "basil",
+    "bellflower",
+    "carnation",
+    "daisy",
+    "pansy",
+    "radish",
+    "sage",
+    "tulip",
+    "zinnia"
+   ]
+  },
+  "po": {
+   "monety": 1376,
+   "stopien": 10,
+   "zbiory": 110,
+   "rabaty": 12,
+   "gatunki": 7,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 1357,
+   "gatunki_na_rabatach": [
+    "basil",
+    "bellflower",
+    "carnation",
+    "daisy",
+    "pansy",
+    "radish",
+    "sage",
+    "tulip",
+    "zinnia"
+   ]
+  }
+ },
+ "sprytny, reakcja 20 s, 4 h": {
+  "przed": {
+   "monety": 4115,
+   "stopien": 10,
+   "zbiory": 208,
+   "rabaty": 12,
+   "gatunki": 5,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 3909,
+   "gatunki_na_rabatach": [
+    "bellflower",
+    "carnation",
+    "chives"
+   ]
+  },
+  "po": {
+   "monety": 4148,
+   "stopien": 10,
+   "zbiory": 208,
+   "rabaty": 12,
+   "gatunki": 5,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 3942,
+   "gatunki_na_rabatach": [
+    "bellflower",
+    "carnation",
+    "chives"
+   ]
+  }
+ },
+ "sprytny+halina, reakcja 120 s, 4 h": {
+  "przed": {
+   "monety": 4115,
+   "stopien": 10,
+   "zbiory": 208,
+   "rabaty": 12,
+   "gatunki": 5,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 3909,
+   "gatunki_na_rabatach": [
+    "bellflower",
+    "carnation",
+    "chives"
+   ]
+  },
+  "po": {
+   "monety": 4148,
+   "stopien": 10,
+   "zbiory": 208,
+   "rabaty": 12,
+   "gatunki": 5,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 3942,
+   "gatunki_na_rabatach": [
+    "bellflower",
+    "carnation",
+    "chives"
+   ]
+  }
+ },
+ "wizyty co 1 h, 24 h": {
+  "przed": {
+   "monety": 3536,
+   "stopien": 8,
+   "zbiory": 120,
+   "rabaty": 12,
+   "gatunki": 5,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 3511,
+   "gatunki_na_rabatach": [
+    "bellflower",
+    "mint"
+   ]
+  },
+  "po": {
+   "monety": 4091,
+   "stopien": 8,
+   "zbiory": 120,
+   "rabaty": 12,
+   "gatunki": 5,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 4066,
+   "gatunki_na_rabatach": [
+    "bellflower",
+    "mint"
+   ]
+  }
+ },
+ "wizyty co 3 h, 48 h": {
+  "przed": {
+   "monety": 4819,
+   "stopien": 9,
+   "zbiory": 163,
+   "rabaty": 12,
+   "gatunki": 7,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 4754,
+   "gatunki_na_rabatach": [
+    "bellflower",
+    "chives",
+    "mint",
+    "wild_rose"
+   ]
+  },
+  "po": {
+   "monety": 6275,
+   "stopien": 10,
+   "zbiory": 155,
+   "rabaty": 12,
+   "gatunki": 7,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 6239,
+   "gatunki_na_rabatach": [
+    "bellflower",
+    "mint",
+    "wild_rose"
+   ]
+  }
+ },
+ "wizyty co 8 h (noc), 72 h": {
+  "przed": {
+   "monety": 3719,
+   "stopien": 8,
+   "zbiory": 68,
+   "rabaty": 12,
+   "gatunki": 6,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 3834,
+   "gatunki_na_rabatach": [
+    "bellflower",
+    "lavender",
+    "wild_rose"
+   ]
+  },
+  "po": {
+   "monety": 6386,
+   "stopien": 8,
+   "zbiory": 68,
+   "rabaty": 12,
+   "gatunki": 5,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 6511,
+   "gatunki_na_rabatach": [
+    "bellflower",
+    "lavender"
+   ]
+  }
+ }
+}

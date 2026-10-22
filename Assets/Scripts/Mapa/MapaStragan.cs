@@ -245,6 +245,9 @@ namespace Ember.Mapa
         {
             var g = gra ? gra.Ogrod : null;
             if (!zbudowany || !g) return;
+            // The same visible panel/customer remains one visit even if an entry point
+            // opens it again. Switching Buy/Sell tabs cannot create another customer.
+            if (!Otwarty || Klient != klient) g.EndStallVisit();
             if (g.sheet && g.sheet.activeSelf) g.CloseSheet();
             var mapaUi = gra.GetComponent<MapaRoot>();
             if (mapaUi) mapaUi.Pokaz(null);
@@ -265,6 +268,7 @@ namespace Ember.Mapa
         {
             if (!otwarcie && sprzedaz == Sprzedaz) return;
             Sprzedaz = sprzedaz;
+            if (sprzedaz && gra && gra.Ogrod) gra.Ogrod.BeginStallVisit(Klient);
             wybrana = null; wybranyGatunek = null;
             Ustaw(zakladkaKup, !sprzedaz);
             Ustaw(zakladkaSprzedaj, sprzedaz);
@@ -296,6 +300,7 @@ namespace Ember.Mapa
         public void Zamknij()
         {
             if (!zbudowany || !panel.gameObject.activeSelf) return;
+            if (gra && gra.Ogrod) gra.Ogrod.EndStallVisit();
             panel.gameObject.SetActive(false);
             tlo.gameObject.SetActive(false);
             blokadaGory.gameObject.SetActive(false);
@@ -582,6 +587,7 @@ namespace Ember.Mapa
                 if (rule != null)
                 {
                     opis.text = rule.name + " · paczka nasion · w koszyku " + g.SeedCount(wybranyGatunek)
+                        + (rule.id == "rose" || rule.id == "lavender" ? " · dobra na noc" : "")
                         + (g.state.coins < rule.seedPrice ? " · brakuje " + (rule.seedPrice - g.state.coins) + " " + GardenStall.Monety(rule.seedPrice - g.state.coins) : "");
                     glownyTekst.text = rule.seedPrice > 0 ? "Kup · " + rule.seedPrice : "Weź · gratis";
                 }

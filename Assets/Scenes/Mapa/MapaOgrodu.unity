@@ -30393,7 +30393,7 @@ MonoBehaviour:
   id: m10
   nazwa: "Pole kwiat\u00F3w na bukiety"
   opis: "Rabaty 11\u201312 przy polu kwiat\u00F3w."
-  stopien: 10
+  stopien: 7
   monety: 120
   katalog:
   - para-12
@@ -30401,7 +30401,7 @@ MonoBehaviour:
   - id: para-12
     nazwa: "Rabaty 11\u201312"
     rodzaj: para
-    stopien: 10
+    stopien: 7
     monety: 120
     rabatyPoZakupie: 12
     wymaga:
@@ -148488,7 +148488,7 @@ MonoBehaviour:
   - {x: 1.295, y: 5.06}
   - {x: -0.005, y: 2.76}
   - {x: -0.705, y: 0.31}
-  wysokosc: 0.27
+  wysokosc: 0.34
   predkosc: 0.22
   powitanie: 
   otwieraRozmowe: 1
@@ -148565,7 +148565,7 @@ MonoBehaviour:
   postoje:
   - {x: -1.405, y: 0.21}
   - {x: -1.705, y: 3.16}
-  wysokosc: 0.25
+  wysokosc: 0.31
   predkosc: 0.22
   powitanie: "Basia macha na powitanie i zagl\u0105da na Tw\u00F3j stragan."
   otwieraRozmowe: 0
@@ -148628,7 +148628,7 @@ MonoBehaviour:
   postoje:
   - {x: 1.695, y: -1.49}
   - {x: 3.595, y: -1.69}
-  wysokosc: 0.28
+  wysokosc: 0.35
   predkosc: 0.22
   powitanie: "Pan Zdzis\u0142aw kiwa g\u0142ow\u0105: \u201ERyby dzi\u015B bior\u0105 przy mo\u015Bcie\u201D."
   otwieraRozmowe: 0

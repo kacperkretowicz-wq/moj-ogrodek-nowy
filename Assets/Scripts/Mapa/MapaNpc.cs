@@ -18,9 +18,12 @@ namespace Ember.Mapa
         public string wzor;
         public Vector2[] trasa = new Vector2[0];
         public Vector2[] postoje = new Vector2[0];
-        // Wysokość postaci w świecie (drzwi domu na zdjęciu mają ~0,2 j.).
-        public float wysokosc = 0.26f;
+        // Wysokość postaci w świecie: dorosły ≈ MapaSkala.WzrostDoroslego (drzwi domów na zdjęciu 0,28–0,40 j.).
+        public float wysokosc = 0.33f;
         public float predkosc = 0.22f;
+        // Szkielet chodzi z naturalną kadencją: krótkie nogi chibi nie nadążą za 0,22 j/s bez podskoku,
+        // więc postać idzie nie szybciej niż długość cyklu × kadencja / 2 (krok 3 planu szkieletu).
+        public float PredkoscChodu => szkielet && szkielet.Gotowy ? Mathf.Min(predkosc, szkielet.PredkoscNaturalna) : predkosc;
         // Czas pełnego zwrotu (s) i najmniejsza szerokość postaci w jego połowie.
         public float czasObrotu = 0.18f;
         public const float SzerokoscMinObrotu = 0.58f;
@@ -38,23 +41,43 @@ namespace Ember.Mapa
         Vector3 skala, poz;
         bool maChod, maPowitanie;
         string czynnosc;
+        // Czas całego gestu (klip + przejścia) i powitania: postój trwa co najmniej tyle, więc postać
+        // nie rusza w środku gestu (Basia szła ze sztywną ręką bukietu; plan szkieletu 20.10, pkt 1).
+        float czasCzynnosci, czasPowitania;
+        const float PrzejsciaGestu = .25f;
+        static readonly int StanIdle = Animator.StringToHash("Idle");
+        // BlendTree motyla Zdzisława (ZdzislawActivities) wskazuje SourceResidentCutout/… bez Visuals/,
+        // więc na kopii nic się nie rusza, a postać zamiera na ~4,6 s (plan szkieletu, pkt 2).
+        // Do czasu kopii klipów dla mapy ten wyzwalacz nie jest czynnością postoju.
+        static readonly string[] CzynnosciBezRuchu = { "ObserveButterfly" };
         const float GoraMapy = 8.36f;
         // Wygładzona trasa, długości łuku do kolejnych punktów i miejsca postojów (na łuku).
         Vector2[] droga = new Vector2[0];
         float[] dlug = new float[0];
         float[] przystanki = new float[0];
         float s, v, zwrot = 1f, zwrotCel = 1f, fazaKroku;
+        float poczatkoweS, poczatkowyPostoj;
+        int poczatkowyKierunek;
+        bool poczatekZnany;
         MapaNpc[] sasiedzi = new MapaNpc[0];
         int priorytet;
         Vector2 kierunekTrasy = Vector2.right, odsuniecie;
         Transform lewaGrafika, prawaGrafika;
+        MapaNpcSzkielet szkielet;
         Vector3 lewaPoz, prawaPoz;
         Quaternion lewaRot, prawaRot;
         float ruchNog, stopaLokalna, szerokoscObrotu = 1f;
-        public bool MaRuchNog => lewaGrafika && prawaGrafika;
-        public float KatLewejNogi => lewaGrafika ? Mathf.DeltaAngle(0f, (Quaternion.Inverse(lewaRot) * lewaGrafika.localRotation).eulerAngles.z) : 0f;
-        public float KatPrawejNogi => prawaGrafika ? Mathf.DeltaAngle(0f, (Quaternion.Inverse(prawaRot) * prawaGrafika.localRotation).eulerAngles.z) : 0f;
+        public MapaNpcSzkielet Szkielet => szkielet;
+        public bool MaRuchNog => szkielet && szkielet.Gotowy || lewaGrafika && prawaGrafika;
+        public float KatLewejNogi => szkielet && szkielet.Gotowy ? szkielet.KatLewejNogi
+            : lewaGrafika ? Mathf.DeltaAngle(0f, (Quaternion.Inverse(lewaRot) * lewaGrafika.localRotation).eulerAngles.z) : 0f;
+        public float KatPrawejNogi => szkielet && szkielet.Gotowy ? szkielet.KatPrawejNogi
+            : prawaGrafika ? Mathf.DeltaAngle(0f, (Quaternion.Inverse(prawaRot) * prawaGrafika.localRotation).eulerAngles.z) : 0f;
         public Vector2 PozycjaPodstawy => poz;
+        public Vector2 SrodekDotyku => (Vector2)poz + Vector2.up * wysokosc * 0.5f;
+        public int KolejnoscDotyku => grupa ? grupa.sortingOrder : MapaObiekt.Kolejnosc(poz.y, GoraMapy);
+        // Odległość względem wielkości postaci: większy prostokąt nie przejmuje sąsiada.
+        public float OdlegloscDotyku(Vector2 punkt) => (punkt - SrodekDotyku).sqrMagnitude / Mathf.Max(0.000001f, wysokosc * wysokosc);
         public int KierunekPatrzenia => Postac ? (Postac.localScale.x < 0f ? -1 : 1) : 0;
         // Szerokość względem bazowej (1 = bez obrotu) i czy postać jest w trakcie zwrotu.
         public float SzerokoscObrotu => szerokoscObrotu;
@@ -63,6 +86,43 @@ namespace Ember.Mapa
         static Sprite cienSprite;
         // Cień kontaktowy: alfa ≤ 0,28 (biblia r.8; Docs/Plan/PlanSceny/assety.json, cien_standard.alfa_max).
         const float AlfaCienia = 0.28f;
+
+        // Odczyt na żądanie scenariusza, bez zbierania próbek ani alokacji w Update.
+        // tempo i bok to bieżąca propozycja UnikajSasiadow, nie historia ostatniej klatki.
+        public readonly struct StanDiagnostyczny
+        {
+            public readonly string wzor, najblizszy;
+            public readonly bool aktywny, maPostac, postacAktywna, maNogi, idzie, poczatekZnany;
+            public readonly Vector2 poz, srodekDotyku, kierunekTrasy, odsuniecie, proponowanyBok;
+            public readonly float s, dlugosc, v, postoj, tempo, dystansSasiada, nastepnyPostoj, poczatkoweS, poczatkowyPostoj;
+            public readonly int kierunek, priorytet, kolejnosc, poczatkowyKierunek;
+
+            internal StanDiagnostyczny(MapaNpc n)
+            {
+                wzor = n.wzor; aktywny = n.isActiveAndEnabled; maPostac = n.Postac;
+                postacAktywna = n.Postac && n.Postac.gameObject.activeInHierarchy;
+                maNogi = n.MaRuchNog; idzie = n.Idzie;
+                poz = n.poz; srodekDotyku = n.SrodekDotyku; kierunekTrasy = n.kierunekTrasy; odsuniecie = n.odsuniecie;
+                s = n.s; dlugosc = n.dlug.Length > 0 ? n.dlug[n.dlug.Length - 1] : 0f;
+                v = n.v; postoj = n.postoj; kierunek = n.kierunek; priorytet = n.priorytet; kolejnosc = n.KolejnoscDotyku;
+                tempo = n.UnikajSasiadow(out var bok); proponowanyBok = bok;
+                nastepnyPostoj = n.przystanki.Length > 0 && n.dlug.Length > 0 ? n.NastepnyPostoj() : 0f;
+                poczatekZnany = n.poczatekZnany; poczatkoweS = n.poczatkoweS;
+                poczatkowyKierunek = n.poczatkowyKierunek; poczatkowyPostoj = n.poczatkowyPostoj;
+                najblizszy = null; dystansSasiada = float.PositiveInfinity;
+                foreach (var inny in n.sasiedzi)
+                {
+                    if (!inny || inny == n || !inny.Postac || !inny.isActiveAndEnabled) continue;
+                    float d = Vector2.Distance(n.poz, inny.poz);
+                    if (d < dystansSasiada) { dystansSasiada = d; najblizszy = inny.wzor; }
+                }
+            }
+
+            public override string ToString() => System.FormattableString.Invariant($"{wzor}: active={aktywny}, postac={maPostac}/{postacAktywna}, rig={maNogi}, idzie={idzie}, poz=({poz.x:F6},{poz.y:F6}), s={s:F6}/{dlugosc:F6}, v={v:F6}, postoj={postoj:F6}, kierunek={kierunek}, wektor=({kierunekTrasy.x:F6},{kierunekTrasy.y:F6}), bok=({odsuniecie.x:F6},{odsuniecie.y:F6}), tempo={tempo:F6}, propozycjaBoku=({proponowanyBok.x:F6},{proponowanyBok.y:F6}), stop={nastepnyPostoj:F6}, sasiad={najblizszy ?? "brak"}, dystans={dystansSasiada:F6}, priorytet={priorytet}, kolejnosc={kolejnosc}, startZnany={poczatekZnany}, startS={poczatkoweS:F6}, startKierunek={poczatkowyKierunek}, startPostoj={poczatkowyPostoj:F6}");
+        }
+
+        public StanDiagnostyczny Diagnoza() => new StanDiagnostyczny(this);
+        public string DiagnostykaRuchu() => Diagnoza().ToString();
 
         void Start()
         {
@@ -97,6 +157,7 @@ namespace Ember.Mapa
             magazyn.SetActive(false);
             var kopia = Instantiate(zrodlo.gameObject, magazyn.transform);
             kopia.name = wzor + " · na mapie";
+            UstawSpoczynekWizualu(kopia.transform);
             foreach (var mb in kopia.GetComponentsInChildren<MonoBehaviour>(true)) DestroyImmediate(mb);
             foreach (var c in kopia.GetComponentsInChildren<Collider2D>(true)) DestroyImmediate(c);
             kopia.SetActive(true);
@@ -106,18 +167,7 @@ namespace Ember.Mapa
             UstawWarstwe(kopia.transform, 0);
             Postac = kopia.transform;
             Postac.localRotation = Quaternion.identity;
-            anim = kopia.GetComponent<Animator>();
-            if (anim)
-            {
-                anim.cullingMode = AnimatorCullingMode.CullCompletely;
-                // Oryginalne kontrolery mają „Greet” i własne czynności; chód bywa tylko proceduralny.
-                foreach (var par in anim.parameters)
-                {
-                    if (par.name == "Walking") maChod = true;
-                    else if (par.name == "Greet") maPowitanie = true;
-                    else if (par.type == AnimatorControllerParameterType.Trigger && czynnosc == null) czynnosc = par.name;
-                }
-            }
+            PrzygotujAnimator(kopia.GetComponent<Animator>());
             // Skala do wysokości docelowej (z granic sprite'ów).
             Postac.localScale = Vector3.one;
             var b = Granice(Postac);
@@ -153,6 +203,7 @@ namespace Ember.Mapa
             kierunekTrasy = KierunekDrogi();
             Postac.position = poz;
             postoj = Random.Range(0.5f, 2f);
+            poczatkoweS = s; poczatkowyKierunek = kierunek; poczatkowyPostoj = postoj; poczatekZnany = true;
             // Miękki cień pod stopami (osobny obiekt: nie podskakuje z postacią).
             var go = new GameObject("Cień postaci");
             go.transform.SetParent(transform, false);
@@ -161,6 +212,67 @@ namespace Ember.Mapa
             cien.color = new Color(0.12f, 0.09f, 0.05f, AlfaCienia);
             go.transform.localScale = new Vector3(wysokosc * 0.62f, wysokosc * 0.17f, 1f) * 100f / 64f;
             if (MapaWiatr.Instancja) MapaWiatr.Instancja.Tonuj(go);
+            // Dopiero po usunięciu skryptów starego świata: SpriteSkin też jest MonoBehaviour.
+            szkielet = gameObject.AddComponent<MapaNpcSzkielet>();
+            szkielet.Podlacz(this);
+        }
+
+        // Oddech i podskok CozyProceduralAnimator źródła (skala Visuals do 0,8%) nie mogą zostać zamrożone
+        // w kopii: trafiłyby do kości Hip/Spine i zmieniały długości w świecie w każdej sesji (pkt 5).
+        // Spoczynek Visuals w scenie ogrodu to pozycja 0, brak obrotu i skala 1 dla wszystkich trzech postaci.
+        public static void UstawSpoczynekWizualu(Transform postac)
+        {
+            var wizual = postac ? postac.Find("Visuals") : null;
+            if (!wizual) return;
+            wizual.localPosition = Vector3.zero;
+            wizual.localRotation = Quaternion.identity;
+            wizual.localScale = Vector3.one;
+        }
+
+        // Najdłuższy klip kontrolera, którego nazwa zawiera nazwę wyzwalacza (np. Greet → *_Greeting).
+        public static float DlugoscKlipu(Animator a, string nazwa)
+        {
+            float dl = 0f;
+            var kontroler = a ? a.runtimeAnimatorController : null;
+            if (kontroler)
+                foreach (var k in kontroler.animationClips)
+                    if (k && k.name.Contains(nazwa)) dl = Mathf.Max(dl, k.length);
+            return dl;
+        }
+
+        void PrzygotujAnimator(Animator a)
+        {
+            anim = a;
+            if (!anim) return;
+            anim.cullingMode = AnimatorCullingMode.CullCompletely;
+            // Oryginalne kontrolery mają „Greet” i własne czynności; chód bywa tylko proceduralny.
+            foreach (var par in anim.parameters)
+            {
+                if (par.name == "Walking") maChod = true;
+                else if (par.name == "Greet") maPowitanie = true;
+                else if (par.type == AnimatorControllerParameterType.Trigger && czynnosc == null
+                    && System.Array.IndexOf(CzynnosciBezRuchu, par.name) < 0) czynnosc = par.name;
+            }
+            czasCzynnosci = czynnosc != null ? DlugoscKlipu(anim, czynnosc) + PrzejsciaGestu : 0f;
+            czasPowitania = maPowitanie ? DlugoscKlipu(anim, "Greet") + PrzejsciaGestu : 0f;
+        }
+
+        void ZacznijCzynnosc()
+        {
+            anim.SetTrigger(czynnosc);
+            postoj = Mathf.Max(postoj, czasCzynnosci);
+        }
+
+        // Przed ruszeniem Animator ma być w Idle (wzór: GardenResidentActivity, zniknięcie bukietu).
+        // Idle i Greeting Basi same kluczują m_Enabled rąk, więc przerwany gest nie zostawia ukrytej ręki.
+        void WrocDoIdle()
+        {
+            if (!anim || !anim.isActiveAndEnabled || !anim.HasState(0, StanIdle)) return;
+            if (czynnosc != null) anim.ResetTrigger(czynnosc);
+            if (maPowitanie) anim.ResetTrigger("Greet");
+            bool idle = anim.IsInTransition(0) ? anim.GetNextAnimatorStateInfo(0).shortNameHash == StanIdle
+                : anim.GetCurrentAnimatorStateInfo(0).shortNameHash == StanIdle;
+            if (!idle) anim.CrossFadeInFixedTime(StanIdle, .22f, 0);
         }
 
         // Chaikin x3 na trasie z A* (zachowuje końce), potem długości łuku i postoje rzutowane na trasę.
@@ -241,6 +353,9 @@ namespace Ember.Mapa
             foreach (Transform c in t) UstawWarstwe(c, w);
         }
 
+        // Wzrost postaci w świecie z granic jej sprite'ów (kontrola skali w MapaScenariusz).
+        public float ZmierzonaWysokosc => Postac ? Granice(Postac).size.y : 0f;
+
         static Bounds Granice(Transform t)
         {
             var r = t.GetComponentsInChildren<SpriteRenderer>(true);
@@ -253,7 +368,7 @@ namespace Ember.Mapa
         public bool Zawiera(Vector2 p)
         {
             if (!Postac) return false;
-            var c = (Vector2)poz + Vector2.up * wysokosc * 0.5f;
+            var c = SrodekDotyku;
             return Mathf.Abs(p.x - c.x) < wysokosc * 0.45f && Mathf.Abs(p.y - c.y) < wysokosc * 0.6f;
         }
 
@@ -270,7 +385,7 @@ namespace Ember.Mapa
             if (!Postac) return;
             Idzie = false;
             v = 0f;
-            postoj = 2.5f;
+            postoj = Mathf.Max(2.5f, czasPowitania);
             float dx = punktGracza.x - poz.x;
             if (Mathf.Abs(dx) > 0.01f) zwrotCel = Mathf.Sign(dx);
             if (anim && maChod) anim.SetBool("Walking", false);
@@ -287,6 +402,8 @@ namespace Ember.Mapa
         {
             bok = Vector2.zero;
             float tempo = 1f;
+            float bliskiDystans = float.PositiveInfinity;
+            Vector2 odBliskiego = Vector2.zero;
             foreach (var n in sasiedzi)
             {
                 if (!n || n == this || !n.Postac || !n.isActiveAndEnabled) continue;
@@ -294,6 +411,11 @@ namespace Ember.Mapa
                 float d = delta.magnitude;
                 float odstep = Mathf.Max(wysokosc, n.wysokosc) * 0.55f;
                 if (d >= odstep * 3.2f) continue;
+                if (d < odstep * 1.5f && d < bliskiDystans && d > 0.00001f)
+                {
+                    bliskiDystans = d;
+                    odBliskiego = -delta / d;
+                }
                 float zgodnosc = Vector2.Dot(kierunekTrasy, n.kierunekTrasy);
                 if (zgodnosc < -0.25f)
                 {
@@ -307,6 +429,18 @@ namespace Ember.Mapa
                     float wBok = Mathf.Abs(delta.x * kierunekTrasy.y - delta.y * kierunekTrasy.x);
                     if (wBok < odstep) tempo = Mathf.Min(tempo, Mathf.Clamp01((d - odstep * 1.1f) / odstep));
                 }
+            }
+            if (bliskiDystans < float.PositiveInfinity)
+            {
+                // Na zakręcie prostopadłe do tras boki mogą nadal kierować obie postacie
+                // w ten sam styk. Obracamy cel w stronę wolną od najbliższego sąsiada,
+                // zachowując dotychczasowy limit i szybkość odsuwania oraz strażnik odstępu.
+                Vector2 lewo = new Vector2(-kierunekTrasy.y, kierunekTrasy.x);
+                // Dokładnie współliniowa para potrzebuje wyboru strony, aby nie cofała się
+                // symetrycznie wzdłuż tras. Mały skręt zachowuje stronę zwykłego mijania.
+                if (Mathf.Abs(Vector2.Dot(odBliskiego, lewo)) < 0.01f)
+                    odBliskiego = (odBliskiego + lewo * 0.25f).normalized;
+                bok = odBliskiego * (wysokosc * 0.36f);
             }
             bok = Vector2.ClampMagnitude(bok, wysokosc * 0.36f);
             return tempo;
@@ -324,28 +458,32 @@ namespace Ember.Mapa
             return false;
         }
 
-        void Update()
+        void Update() => Krok(Time.deltaTime);
+
+        // Ten sam krok używany przez Update i deterministyczny test ruchu na prawdziwych trasach.
+        void Krok(float dt)
         {
-            if (!Postac || droga.Length < 2) return;
-            float dt = Time.deltaTime;
+            if (!Postac || droga.Length < 2 || dt <= 0f) return;
             float poprzednieS = s;
             Vector2 poprzednieOdsuniecie = odsuniecie;
             Vector2 poprzedniaPoz = poz;
             kierunekTrasy = KierunekDrogi();
             float tempo = UnikajSasiadow(out var bok);
             odsuniecie = Vector2.MoveTowards(odsuniecie, bok, dt * 0.16f);
-            float przysp = predkosc / 0.35f;   // ~0,35 s do pełnej prędkości i do zatrzymania
+            float pred = PredkoscChodu;
+            float przysp = pred / 0.35f;   // ~0,35 s do pełnej prędkości i do zatrzymania
             if (postoj > 0f)
             {
                 postoj -= dt;
                 v = 0f;
+                if (postoj <= 0f) WrocDoIdle();
             }
             else
             {
                 float cel = NastepnyPostoj();
                 float dist = Mathf.Abs(cel - s);
                 // Hamowanie przed postojem: prędkość, z której zdąży się zatrzymać.
-                float vMax = Mathf.Min(predkosc * tempo, Mathf.Sqrt(2f * przysp * dist) + 0.01f);
+                float vMax = Mathf.Min(pred * tempo, Mathf.Sqrt(2f * przysp * dist) + 0.01f);
                 v = Mathf.MoveTowards(v, vMax, przysp * dt);
                 float krok = v * dt;
                 if (dist <= krok + 0.0005f)
@@ -355,7 +493,7 @@ namespace Ember.Mapa
                     bool koniec = cel <= 0f || cel >= dlug[dlug.Length - 1];
                     postoj = koniec ? Random.Range(3f, 7f) : Random.Range(1.5f, 4f);
                     if (koniec) kierunek = -kierunek;
-                    if (anim && czynnosc != null && Random.value < 0.6f) anim.SetTrigger(czynnosc);
+                    if (anim && czynnosc != null && Random.value < 0.6f) ZacznijCzynnosc();
                 }
                 else s += kierunek * krok;
             }
@@ -388,7 +526,7 @@ namespace Ember.Mapa
             szerokoscObrotu = Mathf.Lerp(SzerokoscMinObrotu, 1f, gladko);
             float znak = zwrot < 0f || (zwrot == 0f && zwrotCel < 0f) ? -1f : 1f;
             float uniesienie = 1f + 0.035f * (1f - gladko);
-            float k = predkosc > 0f ? v / predkosc : 0f;
+            float k = pred > 0f ? v / pred : 0f;
             ruchNog = Mathf.MoveTowards(ruchNog, maChod ? 0f : k, dt * 6f);
             fazaKroku += dt * k * Mathf.PI * 2f * 1.7f;   // ~1,7 kroku na sekundę przy pełnej prędkości
             float krokS = Mathf.Abs(Mathf.Sin(fazaKroku));
@@ -399,6 +537,16 @@ namespace Ember.Mapa
             Postac.position = poz + Vector3.up * (podskok + stopaLokalna * (skala.y - skalaY));
             Postac.localScale = new Vector3(Mathf.Abs(skala.x) * znak * szerokoscObrotu * (2f - sp), skalaY, skala.z);
             Postac.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(fazaKroku) * 1.4f * k);
+            if (szkielet && szkielet.Gotowy)
+            {
+                // Root jest punktem gruntu. Ruch bioder/kolan/stóp należy do kości, nie całej wycinanki.
+                szerokoscObrotu = Mathf.Lerp(.9f, 1f, gladko);
+                Postac.localScale = new Vector3(Mathf.Abs(skala.x) * znak * szerokoscObrotu, skala.y, skala.z);
+                Postac.localRotation = Quaternion.identity;
+                // A5 ma przezroczysty margines pod butami. Stopy, nie brzeg canvasa, stają przy cieniu.
+                Postac.position = poz - szkielet.OdsuniecieStop;
+                podskok = 0f;
+            }
             int kol = MapaObiekt.Kolejnosc(poz.y, GoraMapy);
             if (grupa) grupa.sortingOrder = kol;
             if (cien)
@@ -412,6 +560,7 @@ namespace Ember.Mapa
 
         void LateUpdate()
         {
+            if (szkielet && szkielet.Gotowy) return;
             if (!MaRuchNog) return;
             float kat = Mathf.Sin(fazaKroku) * 4.5f * ruchNog;
             var lewy = Quaternion.Euler(0, 0, kat);
@@ -425,6 +574,10 @@ namespace Ember.Mapa
 
         void OnDisable()
         {
+            Idzie = false;
+            v = 0f;
+            if (anim && maChod) anim.SetBool("Walking", false);
+            if (szkielet) szkielet.Wstrzymaj();
             ruchNog = 0f;
             if (lewaGrafika) { lewaGrafika.localRotation = lewaRot; lewaGrafika.localPosition = lewaPoz; }
             if (prawaGrafika) { prawaGrafika.localRotation = prawaRot; prawaGrafika.localPosition = prawaPoz; }

@@ -109,7 +109,9 @@ namespace Ember.Mapa
             int nr = g.state != null && g.state.story != null ? g.state.story.chapter + 1 : 1;
             int nastepne = -1, ma = 0, ile = 0;
             string rodzaj = null;
-            if (rozdzial?.tasks != null)
+            // Rozdział z zadaniem, którego ta wersja nie liczy (B1): „ciąg dalszy wkrótce” zamiast niewykonalnego zadania.
+            bool czeka = rozdzial != null && story.Waiting;
+            if (rozdzial?.tasks != null && !czeka)
                 for (int i = 0; i < rozdzial.tasks.Length; i++)
                 {
                     int p = story.TaskProgress(i);
@@ -118,25 +120,26 @@ namespace Ember.Mapa
 
             string tekst;
             if (rozdzial == null) { tekst = "Wszystkie rozdziały przeczytane"; Sprawa = MapaSprawa.Kronika; }
+            else if (czeka) { tekst = "Ciąg dalszy wkrótce"; Sprawa = MapaSprawa.Kronika; }
             else if (nastepne < 0) { tekst = "Odbierz nagrodę"; Sprawa = MapaSprawa.Plony; }
             else { tekst = story.TaskText(nastepne); Sprawa = MapaPaleta.ZadaniaSprawa(rodzaj); }
 
             naglowek.text = rozdzial == null ? "KRONIKA" : "KRONIKA  ·  ROZDZIAŁ " + nr;
             MapaUi.Zmiesc(tresc, tekst, 19, 14, szerTresci);
             bool zadanie = rozdzial != null && nastepne >= 0;
-            pasek.Korzen.gameObject.SetActive(rozdzial != null);
+            pasek.Korzen.gameObject.SetActive(rozdzial != null && !czeka);
             pasek.Kolor = MapaPaleta.Glowny(Sprawa);
             pasek.Ustaw(zadanie ? (float)ma / Mathf.Max(1, ile) : 1f);
             licznik.text = zadanie ? ma + "/" + ile : "";
             licznik.color = MapaPaleta.Ciemny(Sprawa);
 
-            int monety = rozdzial?.reward != null ? rozdzial.reward.coins : 0;
+            int monety = rozdzial?.reward != null && !czeka ? rozdzial.reward.coins : 0;
             chipNagrody.gameObject.SetActive(monety > 0);
             if (monety > 0) { nagroda.text = "+" + monety; MapaUi.DopasujChip(chipNagrody, nagroda, 28f, true); }
 
             var s = gra.Ui(MapaPaleta.Rozeta(Sprawa));
             if (s && rozeta.sprite != s) rozeta.sprite = s;
-            var ik = gra.Ui(zadanie ? MapaPaleta.ZadaniaIkona(rodzaj) : nastepne < 0 && rozdzial != null ? "ikona_moneta" : "ikona_kronika");
+            var ik = gra.Ui(zadanie ? MapaPaleta.ZadaniaIkona(rodzaj) : nastepne < 0 && rozdzial != null && !czeka ? "ikona_moneta" : "ikona_kronika");
             if (ikona && ik && ikona.sprite != ik) ikona.sprite = ik;
         }
     }

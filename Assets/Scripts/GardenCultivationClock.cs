@@ -35,7 +35,7 @@ public readonly struct GardenAdvanceResult
 /// <summary>
 /// Saved cultivation clock. The renderer only asks this clock to settle; it never owns
 /// elapsed growth. Source simulate.js uses whole 5000 ms steps, midpoint weather/hour,
-/// a 72 hour catch-up cap, vacation and the resilience.js seven-day clock repair.
+/// a 72 hour catch-up cap, vacation and clock repair after a rollback over ten minutes.
 /// This slice settles moisture and growth only; it does not fabricate other source domains.
 /// </summary>
 public static class GardenCultivationClock
@@ -58,6 +58,13 @@ public static class GardenCultivationClock
         }
         save.weatherHistory ??= new GardenWeatherHistory();
         save.weatherHistory.intervals ??= Array.Empty<GardenWeatherInterval>();
+        // The old grid only identifies a two-hour range, not the claim instant. Its end
+        // (capped at the last known clock) preserves a full cooldown without enabling
+        // a boundary double claim, including an old save loaded after a clock rollback.
+        if (save.lastGuestAtMs == 0 && save.rainRewardWindow >= 0)
+            save.lastGuestAtMs = Math.Min(Math.Max(nowMs, Math.Max(save.clock.lastSimAtMs, save.clock.lastSeenAtMs)),
+                ((double)save.rainRewardWindow + 1) * GardenCultivationRules.GuestCooldownMs);
+        save.rainRewardWindow = -1;
         GardenCropInventory.Ensure(save);
         GardenHarvestState.Ensure(save, nowMs);
         GardenProgressionRules.Ensure(save);
@@ -76,10 +83,13 @@ public static class GardenCultivationClock
         if (!plan.valid) return default;
         if (plan.repairFutureClock)
         {
-            // The only ported source deadline is wellCooldownUntil -> wellReadyAtMs.
-            // Timeless order/bouquet creation dates are not shifted by resilience.js.
+            // Preserve the remaining cooldowns when correcting the garden's time anchor.
             if (save.wellReadyAtMs > nowMs && Finite(save.wellReadyAtMs))
                 save.wellReadyAtMs = Math.Max(nowMs, save.wellReadyAtMs - plan.aheadMs);
+            if (save.lastGuestAtMs > 0 && Finite(save.lastGuestAtMs))
+                save.lastGuestAtMs = Math.Max(0, save.lastGuestAtMs - plan.aheadMs);
+            if (save.neighborOrders != null && save.neighborOrders.nextSwapAtMs > nowMs && Finite(save.neighborOrders.nextSwapAtMs))
+                save.neighborOrders.nextSwapAtMs = Math.Max(nowMs, save.neighborOrders.nextSwapAtMs - plan.aheadMs);
             foreach (var plant in save.plants)
                 if (plant.plantedAtMs > nowMs && Finite(plant.plantedAtMs)) plant.plantedAtMs = Math.Max(nowMs, plant.plantedAtMs - plan.aheadMs);
             // These local observations belong to the erroneous future; they must not

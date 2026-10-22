@@ -1,0 +1,62 @@
+diff --git a/Assets/Scripts/Mapa/MapaZycie.cs b/Assets/Scripts/Mapa/MapaZycie.cs
+index 80b821f..d62052b 100644
+--- a/Assets/Scripts/Mapa/MapaZycie.cs
++++ b/Assets/Scripts/Mapa/MapaZycie.cs
+@@ -32,7 +32,7 @@ struct Drobinka { public Transform t; public SpriteRenderer sr; public Vector3 p
+         struct Owad { public Transform t; public SpriteRenderer sr; public Vector3 srodek; public float faza, promien, tempo; }
+         Owad[] pszczoly = new Owad[0];
+ 
+-        struct Motyl { public Transform t; public Vector3 p, cel; public float czas, odpoczynek; public Animator anim; }
++        struct Motyl { public Transform t; public Vector3 p, cel; public float czas, odpoczynek; public Animator anim; public SpriteRenderer[] obrazy; }
+         Motyl[] motyle = new Motyl[0];
+         Rect pole;
+ 
+@@ -216,10 +216,47 @@ void DodajMotyle()
+                 kopia.transform.position = p;
+                 var anim = kopia.GetComponent<Animator>();
+                 if (anim) anim.SetBool("Flying", true);
+-                motyle[i] = new Motyl { t = kopia.transform, p = p, cel = p, czas = 1f, anim = anim };
++                motyle[i] = new Motyl { t = kopia.transform, p = p, cel = p, czas = 1f, anim = anim,
++                    obrazy = kopia.GetComponentsInChildren<SpriteRenderer>(true) };
+             }
+         }
+ 
++        // Odczyt prawdziwej puli: dekoracyjny gest NPC nie tworzy ani nie przestawia motyla.
++        public Transform NajblizszyWidocznyMotyl(Vector2 punkt, float zasieg)
++        {
++            Transform wynik = null;
++            float odleglosc = zasieg > 0f ? zasieg * zasieg : 0f;
++            for (int i = 0; i < motyle.Length; i++)
++            {
++                ref var m = ref motyle[i];
++                if (!MotylWidoczny(m)) continue;
++                float d = ((Vector2)m.t.position - punkt).sqrMagnitude;
++                if (d < odleglosc) { odleglosc = d; wynik = m.t; }
++            }
++            return wynik;
++        }
++
++        public bool CzyMotylWidoczny(Transform motyl, Vector2 punkt, float zasieg)
++        {
++            if (!motyl || zasieg <= 0f || ((Vector2)motyl.position - punkt).sqrMagnitude > zasieg * zasieg) return false;
++            for (int i = 0; i < motyle.Length; i++)
++                if (motyle[i].t == motyl) return MotylWidoczny(motyle[i]);
++            return false;
++        }
++
++        bool MotylWidoczny(Motyl m)
++        {
++            if (!kamera || !kamera.enabled || !m.t || !m.t.gameObject.activeInHierarchy || m.obrazy == null) return false;
++            foreach (var r in m.obrazy)
++            {
++                if (!r || !r.enabled || !r.gameObject.activeInHierarchy || !r.sprite || r.color.a <= .1f
++                    || (kamera.cullingMask & (1 << r.gameObject.layer)) == 0) continue;
++                Vector3 p = kamera.WorldToViewportPoint(r.bounds.center);
++                if (p.z > 0f && p.x >= 0f && p.x <= 1f && p.y >= 0f && p.y <= 1f) return true;
++            }
++            return false;
++        }
++
+         static void SetLayer(Transform t, int warstwa)
+         {
+             t.gameObject.layer = warstwa;
