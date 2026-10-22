@@ -1,0 +1,11 @@
+Pierwsze 300 s nowego gracza (bot według wskazówek samouczka, reakcja 1.5 s)
+     3.5 s  pierwsze sadzenie
+    39.8 s  pierwszy zbiór
+    44.6 s  stragan otwarty
+    46.9 s  pierwsza sprzedaż
+    53.6 s  Rabaty 7–8 kupione
+    61.3 s  rozdział: Bukiet na sprzedaż
+    61.4 s  stopień 2
+Czekanie bez wskazówki i bez akcji na rabatach: 207 s (69%), najdłużej 155 s
+Akcje: rabata ×10, bez wskazówki: Posadź ×5, koszyk ×1, sprzedaj ×1, stragan-sprzedaj ×1, stragan-zamknij ×1, m01 ×1, kronika ×1, kronika-odbierz ×1, arkusz-zamknij ×1, nagroda ×2, bez wskazówki: Podlej ×6
+Koniec: monety 124, zbiory 2, rabaty 8, stopień 2, Kronika: Bukiet na sprzedaż (Zbierz 4 plony 0/4, Zarób 60 monet 0/60, Miej 8 rabatek w gruncie 8/8)

@@ -73,3 +73,5 @@ Docs/Evidence/Postacie-2026-10-21/*.jpg -filter binary
 Docs/Evidence/Postacie3D-2026-10-22/*.jpg -filter binary
 # Atlasy postaci 3D (Tools/Postacie3D/model3d.py): poza LFS jak atlas UI — środowisko chmurowe nie może wysyłać do lfs.github.com.
 Assets/Resources/Postacie3D/*/atlas.png -filter binary
+# Pierwsze minuty gry (bot według wskazówek, 23.10.2026): zestawienie przed/po poza LFS jak inne dowody.
+Docs/Evidence/PierwszeMinuty-2026-10-23/*.jpg -filter binary

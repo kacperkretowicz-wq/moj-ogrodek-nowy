@@ -1,5 +1,23 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 23.10.2026 (noc) — pierwsze 5 minut gry: samouczek bez przerw (gałąź `claude/pierwsze-5-minut` → PR do #15)
+
+- Bot `MapaPierwszeMinuty` gra 5 minut na świeżym profilu według wskazówek samouczka (prawdziwy czas, reakcja 1,5 s).
+  Raport: `Docs/Analiza/PIERWSZE_5_MINUT_2026-10-23.md`, dowody: `Docs/Evidence/PierwszeMinuty-2026-10-23/`.
+- Przed: do pierwszej sprzedaży (48 s) wzorowo, potem stragan otwarty bez wskazówki, Rabaty 7–8 i rozdział 1 Kroniki
+  nie w 5 min, 85% czasu bez nic do zrobienia. Po: Rabaty 7–8 w 54 s, rozdział 1 odebrany w 61 s, czekanie 69%
+  (rośliny po prezencie rosną 12+ min) z komunikatem, kiedy najbliższy zbiór.
+- `MapaGra`: × straganu po sprzedaży wszystkiego, podlewanie i zbiór Kroniki prowadzą przez sadzenie, gdy nie ma czego
+  podlać, odbiór rozdziału (rozeta → „Odbierz nagrodę” → „Do ogrodu”), komunikat o najbliższym zbiorze.
+- Dwie prezentowe stokrotki (25 s) przed pierwszym zbiorem (`GardenPlantingRules.TutorialGiftCount`, pole zapisu
+  `tutorialGifts` addytywnie). Symulacja `Docs/Analiza/pierwsze_minuty_prezent.py`: rozdział 1 w 0,7 zamiast 12,3 min,
+  po 4 h +1,4% monet, dalsze rozdziały bez zmian.
+- Testy: EditMode `StartINasionaTests.DwiePierwszeStokrotkiPrzedZbioremSaPrezentemSamouczka`, PlayMode
+  `MapaPierwszeMinutyTests.PierwszaMinutaBezPrzerwyWeWskazowkach` (75 s), kontrola × straganu w `MapaScenariusz`.
+  Lokalnie (DESKTOP-OHQ9D7S, Unity 6000.6.6f1): EditMode 330 PASS / 0 FAIL / 83 SKIP, PlayMode 7 PASS / 1 SKIP
+  (bot 5-minutowy jest Explicit).
+- Do decyzji właściciela: krótki gatunek startowy (2–5 min) na pierwszą godzinę — zmiana ekonomii, nie wdrożona.
+
 ## 22.10.2026 (wieczór) — postacie nie wchodzą pod cienie obiektów (gałąź `claude/project-thread-ei3ffx` → PR #15, do #14)
 
 - 5 płatów cienia i trawy oddanych podłożu, 5 konturów obiektów z poprawioną stopą sortowania (`wyciecia_qa`, pole

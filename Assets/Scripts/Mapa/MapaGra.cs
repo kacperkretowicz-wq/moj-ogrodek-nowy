@@ -619,7 +619,7 @@ namespace Ember.Mapa
             if (rule == null) return float.MaxValue;
             int cena = CenaSadzenia(i);
             if (cena < 0 || g.state.coins < cena) return float.MaxValue;
-            bool prezent = !g.state.tutorialGift && g.state.harvests == 0 && gatunek == NativeGarden.TutorialGiftSpecies;
+            bool prezent = GardenPlantingRules.IsTutorialGift(g.state, gatunek);
             return (float)GardenCultivationRules.GrowMinutes(rule.growMinutes, prezent);
         }
 
@@ -632,15 +632,146 @@ namespace Ember.Mapa
 
         void PomocPoBezczynnosci()
         {
-            if (!PomocBezczynnosci || pomocPokazana || WskazanyCel == null || Ogrod.IsWorking) return;
+            if (!PomocBezczynnosci || pomocPokazana || Ogrod.IsWorking) return;
+            if (WskazanyCel == null)
+            {
+                // Nic wskazanego, bo rośliny rosną: kiedy najbliższy zbiór, zamiast ciszy (bot pierwszych minut, 22.10.2026:
+                // po pierwszej sprzedaży 85% z 5 minut bez wskazówki i bez akcji, gracz nie wiedział, na co czeka).
+                string czekanie = NajblizszyZbior();
+                if (czekanie == null) return;
+                pomocPokazana = true;
+                Ogrod.Status(czekanie);
+                return;
+            }
             pomocPokazana = true;
             string tekst = WskazanyCel == "koszyk" ? "Plony czekają w Spiżarni — sprzedaj je Basi na straganie."
                 : WskazanyCel == "sprzedaj" ? "Dotknij „Na stragan”, aby sprzedać plony Basi."
                 : WskazanyCel == "stragan-wybierz" ? "Dotknij karty plonów, które chcesz sprzedać."
                 : WskazanyCel == "stragan-sprzedaj" ? "Sprawdź kwotę i dotknij „Sprzedaj”."
+                : WskazanyCel == "stragan-zamknij" ? "Plony sprzedane — dotknij ×, aby wrócić do ogrodu."
+                : WskazanyCel == "kronika" ? "Rozdział Kroniki ukończony — dotknij rozety Kroniki i odbierz nagrodę."
+                : WskazanyCel == "kronika-odbierz" ? "Dotknij „Odbierz”, aby wziąć nagrodę od Haliny."
+                : WskazanyCel == "arkusz-zamknij" ? "Dotknij „Do ogrodu”, aby wrócić do rabatek."
                 : WskazanyCel == "m01" ? "Masz już monety na Rabaty 7–8 — dotknij tabliczki ze strzałką."
                 : "Dotknij rabatki wskazanej strzałką.";
             Ogrod.Status(tekst);
+        }
+
+        // „Rośliny rosną. Najbliższy zbiór: Rzodkiewka za ok. 11 min.” (+ pusta rabatka, na którą stać); null, gdy nic nie rośnie.
+        // Czas z minut gatunku i postępu wzrostu, bez pogody i zapylaczy — stąd „ok.”.
+        public string NajblizszyZbior()
+        {
+            var g = Ogrod;
+            if (!g || g.state?.plants == null) return null;
+            double najmniej = double.MaxValue;
+            string nazwa = null;
+            bool pusta = false;
+            for (int i = 0; i < g.beds.Length && i < g.state.plants.Length; i++)
+            {
+                var r = Rabata(i);
+                if (!r || !r.Aktywna) continue;
+                var p = g.state.plants[i];
+                if (!p.planted) { pusta |= CzasDoZbioru(i) < float.MaxValue; continue; }
+                if (p.growth >= 1f) continue;
+                var rule = g.RuleForSpecies(p.species) ?? g.beds[i].rule;
+                if (rule == null) continue;
+                double minuty = (1.0 - p.growth) * GardenCultivationRules.GrowMinutes(rule.growMinutes, p.gift);
+                if (minuty < najmniej) { najmniej = minuty; nazwa = rule.name; }
+            }
+            if (nazwa == null) return null;
+            string kiedy = najmniej < 1.0 ? "za chwilę" : "za ok. " + Mathf.CeilToInt((float)najmniej) + " min";
+            return $"Rośliny rosną. Najbliższy zbiór: {nazwa} {kiedy}." + (pusta ? " Na pustej rabatce możesz posadzić kolejną roślinę." : "");
+        }
+
+        // Rabata dla pierwszego niedokończonego zadania Kroniki (sadzenie: najszybsza roślina, na którą stać). Gdy żadne
+        // zadanie nie ma dziś rabaty, a puste są: podlewanie prowadzi przez sadzenie (nowa roślina zawsze potrzebuje wody,
+        // DefaultPlantMoisture poniżej progu gatunków), zbiór — gdy rośnie mniej roślin, niż brakuje zbiorów. Bot pierwszych
+        // minut (22.10.2026): po trzecim podlaniu „Podlej 4 razy” stało na 3/4, a samouczek milczał do dojrzenia stokrotki.
+        string CelKroniki(out Vector2 cel)
+        {
+            cel = Vector2.zero;
+            var g = Ogrod;
+            var rozdzial = g.story ? g.story.Current : null;
+            if (rozdzial?.tasks == null) return null;
+            for (int t = 0; t < rozdzial.tasks.Length; t++)
+            {
+                if (g.story.TaskProgress(t) >= rozdzial.tasks[t].count) continue;
+                string rodzaj = rozdzial.tasks[t].kind;
+                var wynik = CelRabaty(rodzaj == "plant" ? Rodzaj.Posadz : rodzaj == "water" ? Rodzaj.Podlej : rodzaj == "harvest" ? Rodzaj.Zbierz : Rodzaj.Brak, out cel);
+                if (wynik != null) return wynik;
+            }
+            for (int t = 0; t < rozdzial.tasks.Length; t++)
+            {
+                int brakuje = rozdzial.tasks[t].count - g.story.TaskProgress(t);
+                string rodzaj = rozdzial.tasks[t].kind;
+                if (brakuje <= 0 || !(rodzaj == "water" || rodzaj == "harvest" && Rosnace() < brakuje)) continue;
+                var wynik = CelRabaty(Rodzaj.Posadz, out cel);
+                if (wynik != null) return wynik;
+            }
+            return null;
+        }
+
+        // Pierwsza rabata z daną akcją; przy sadzeniu ta z najszybszą rośliną, na którą stać (prezentowa stokrotka), nie róża 5 h (B4).
+        string CelRabaty(Rodzaj akcja, out Vector2 cel)
+        {
+            cel = Vector2.zero;
+            if (akcja == Rodzaj.Brak) return null;
+            string wynik = null;
+            float najkrotszy = float.MaxValue;
+            for (int i = 0; i < Ogrod.beds.Length; i++)
+            {
+                var r = Rabata(i);
+                if (!r || !r.Aktywna || Nastepna(i) != akcja) continue;
+                float czas = akcja == Rodzaj.Posadz ? CzasDoZbioru(i) : 0f;
+                if (czas >= najkrotszy) continue;
+                najkrotszy = czas;
+                wynik = celeRabat[i];
+                cel = new Vector2(r.Srodek.x, r.Gora);
+                if (akcja != Rodzaj.Posadz) break;
+            }
+            return wynik;
+        }
+
+        // Prawdziwy przycisk pod etykietą wskazania UI.
+        Button PrzyciskWskazania(NativeGarden g)
+        {
+            switch (WskazanyCel)
+            {
+                case "koszyk": return g.journal ? g.journal.basketButton : null;
+                case "kronika": return Wyglad ? Wyglad.SkrotKronikiPrzycisk : null;
+                case "kronika-odbierz": return g.journal ? g.journal.claimButton : null;
+                case "arkusz-zamknij": return PrzyciskDoOgrodu;
+                default: return g.sellButton;
+            }
+        }
+
+        // „Do ogrodu” arkusza ze sceny ogrodu (T02 bez zmian, więc po napisie, raz).
+        Button doOgrodu;
+        bool doOgroduSzukany;
+        public Button PrzyciskDoOgrodu
+        {
+            get
+            {
+                if (doOgroduSzukany || !Ogrod || !Ogrod.sheet) return doOgrodu;
+                doOgroduSzukany = true;
+                foreach (var b in Ogrod.sheet.GetComponentsInChildren<Button>(true))
+                {
+                    var t = b.GetComponentInChildren<Text>(true);
+                    if (t && t.text.Trim() == "Do ogrodu") { doOgrodu = b; break; }
+                }
+                return doOgrodu;
+            }
+        }
+
+        int Rosnace()
+        {
+            int n = 0;
+            for (int i = 0; i < Ogrod.beds.Length && i < Ogrod.state.plants.Length; i++)
+            {
+                var r = Rabata(i);
+                if (r && r.Aktywna && Ogrod.state.plants[i].planted && Ogrod.state.plants[i].growth < 1f) n++;
+            }
+            return n;
         }
 
         void ZbudujWskaznikUi()
@@ -716,7 +847,8 @@ namespace Ember.Mapa
             RectTransformUtility.ScreenPointToLocalPointInRectangle(kanwa, kotwica, kamWskaznika, out var lok);
             var rect = kanwa.rect;
             // Tekst mówi, co się stanie, a nie powtarza napisu przycisku.
-            string napis = WskazanyCel == "koszyk" ? "Sprzedaj plony" : "Sprzedaj Basi";
+            string napis = WskazanyCel == "koszyk" ? "Sprzedaj plony" : WskazanyCel == "kronika" || WskazanyCel == "kronika-odbierz" ? "Odbierz nagrodę"
+                : WskazanyCel == "arkusz-zamknij" ? "Wróć do ogrodu" : "Sprzedaj Basi";
             if (wskaznikTekst.text != napis) wskaznikTekst.text = napis;
             float podskok = (PomocBezczynnosci ? 16f : 9f) * (0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * (PomocBezczynnosci ? 7f : 4f)));
             float y = lok.y - rect.yMin + (spod ? -(8f + podskok) : 8f + podskok);
@@ -976,51 +1108,43 @@ namespace Ember.Mapa
             // lub straganie tylko ten etap.
             bool sprzedajTeraz = g.state.harvests > 0 && g.beds.Length == 6 && pierwszaPara && pierwszaPara.Stan == MapaStan.DoKupienia
                 && g.InventoryValue() > 0 && (!PierwszaSprzedaz || g.state.coins < CenaPierwszejPary);
-            if (!g.IsWorking && g.story && (!arkusz || stragan || g.sellButton && g.sellButton.gameObject.activeInHierarchy))
+            bool paraDoKupienia = g.state.harvests > 0 && g.beds.Length == 6 && pierwszaPara && pierwszaPara.Stan == MapaStan.DoKupienia && g.state.coins >= CenaPierwszejPary;
+            // Kronika otwarta w arkuszu (widać „Odbierz”). Bot pierwszych minut (23.10.2026): rozdział 1 ukończony w ~1 min,
+            // ale nic nie prowadziło do nagrody — pasek zadania mówił „Odbierz nagrodę” bez strzałki.
+            bool kronika = arkusz && !stragan && g.journal && g.journal.claimButton && g.journal.claimButton.gameObject.activeInHierarchy;
+            if (!g.IsWorking && g.story && (!arkusz || stragan || kronika || g.sellButton && g.sellButton.gameObject.activeInHierarchy))
             {
                 if (sprzedajTeraz)
                     WskazanyCel = stragan ? (!Stragan.Sprzedaz ? "stragan-zakladka" : Stragan.MaWybor ? "stragan-sprzedaj" : "stragan-wybierz") : arkusz ? "sprzedaj" : "koszyk";
                 // Pierwszy zbior prowadzi do realnej oferty rozbudowy, z tej samej ekonomii.
-                else if (!arkusz && g.state.harvests > 0 && g.beds.Length == 6 && pierwszaPara && pierwszaPara.Stan == MapaStan.DoKupienia && g.state.coins >= CenaPierwszejPary)
+                else if (!arkusz && paraDoKupienia)
                 {
                     WskazanyCel = "m01";
                     cel = pierwszaPara.tabliczka ? (Vector2)pierwszaPara.tabliczka.bounds.max + Vector2.left * pierwszaPara.tabliczka.bounds.extents.x : pierwszaPara.obszar.center;
                 }
-                else if (!arkusz)
-                {
-                    var rozdzial = g.story.Current;
-                    if (rozdzial?.tasks != null)
-                        for (int t = 0; t < rozdzial.tasks.Length && WskazanyCel == null; t++)
-                        {
-                            if (g.story.TaskProgress(t) >= rozdzial.tasks[t].count) continue;
-                            string rodzaj = rozdzial.tasks[t].kind;
-                            float najkrotszy = float.MaxValue;
-                            for (int i = 0; i < g.beds.Length; i++)
-                            {
-                                var r = Rabata(i);
-                                var akcja = Nastepna(i);
-                                if (!r || !r.Aktywna) continue;
-                                bool pasuje = rodzaj == "plant" ? akcja == Rodzaj.Posadz : rodzaj == "water" ? akcja == Rodzaj.Podlej : rodzaj == "harvest" && akcja == Rodzaj.Zbierz;
-                                if (!pasuje) continue;
-                                // Sadzenie: najpierw najszybsza roślina, na którą stać (prezentowa stokrotka), nie róża 5 h (B4).
-                                float czas = rodzaj == "plant" ? CzasDoZbioru(i) : 0f;
-                                if (czas >= najkrotszy) continue;
-                                najkrotszy = czas;
-                                WskazanyCel = celeRabat[i];
-                                cel = new Vector2(r.Srodek.x, r.Gora);
-                                if (rodzaj != "plant") break;
-                            }
-                        }
-                }
+                else if (g.story.CanClaim && (!arkusz || kronika))
+                    WskazanyCel = kronika ? "kronika-odbierz" : Wyglad && Wyglad.SkrotKronikiPrzycisk ? "kronika" : null;
+                else if (!arkusz) WskazanyCel = CelKroniki(out cel);
+                // Po odbiorze rozdziału Kronika zostaje otwarta: „Wróć do ogrodu”, gdy w ogrodzie czeka następny krok.
+                else if (kronika && PrzyciskDoOgrodu && (paraDoKupienia || CelKroniki(out _) != null))
+                    WskazanyCel = "arkusz-zamknij";
+                // Stragan po sprzedaży bez plonów, a poza nim czeka następny krok (Rabaty 7–8 albo rabata Kroniki): wskazanie na ×.
+                // Bot pierwszych minut (22.10.2026): po pierwszej sprzedaży stragan „Spiżarnia jest pusta” zostawał otwarty
+                // bez wskazówki, a komunikat kazał dotknąć tabliczki ze strzałką, której pod straganem nie widać.
+                else if (stragan && g.InventoryValue() == 0 && (paraDoKupienia || CelKroniki(out _) != null))
+                    WskazanyCel = "stragan-zamknij";
             }
-            bool naStraganie = WskazanyCel == "stragan-sprzedaj" || WskazanyCel == "stragan-wybierz" || WskazanyCel == "stragan-zakladka";
-            bool naUi = WskazanyCel == "koszyk" || WskazanyCel == "sprzedaj" || naStraganie;
-            OdswiezWskaznikUi(naUi && !naStraganie && !NagrodaOtwarta ? (WskazanyCel == "koszyk" && g.journal ? g.journal.basketButton : g.sellButton) : null);
+            bool naStraganie = WskazanyCel == "stragan-sprzedaj" || WskazanyCel == "stragan-wybierz" || WskazanyCel == "stragan-zakladka" || WskazanyCel == "stragan-zamknij";
+            bool naUi = WskazanyCel == "koszyk" || WskazanyCel == "sprzedaj" || naStraganie
+                || WskazanyCel == "kronika" || WskazanyCel == "kronika-odbierz" || WskazanyCel == "arkusz-zamknij";
+            // „Odbierz nagrodę” w Kronice bez etykiety: przycisk mówi to samo, a etykieta nad nim zasłaniała linię nagrody.
+            OdswiezWskaznikUi(naUi && !naStraganie && !NagrodaOtwarta && WskazanyCel != "kronika-odbierz" ? PrzyciskWskazania(g) : null);
             if (Stragan)
             {
                 var celStraganu = WskazanyCel == "stragan-sprzedaj" ? Stragan.PrzyciskSprzedaj : WskazanyCel == "stragan-wybierz" ? Stragan.Karta(0)
-                    : WskazanyCel == "stragan-zakladka" ? Stragan.ZakladkaSprzedaj : null;
-                Stragan.Wskaz(celStraganu ? (RectTransform)celStraganu.transform : null, WskazanyCel == "stragan-sprzedaj" ? "Sprzedaj Basi" : "Wybierz plony");
+                    : WskazanyCel == "stragan-zakladka" ? Stragan.ZakladkaSprzedaj : WskazanyCel == "stragan-zamknij" ? Stragan.PrzyciskZamknij : null;
+                Stragan.Wskaz(celStraganu ? (RectTransform)celStraganu.transform : null, WskazanyCel == "stragan-sprzedaj" ? "Sprzedaj Basi"
+                    : WskazanyCel == "stragan-zamknij" ? "Wróć do ogrodu" : "Wybierz plony");
                 if (celStraganu) CelWskaznikaUi = (RectTransform)celStraganu.transform;
             }
             PomocPoBezczynnosci();

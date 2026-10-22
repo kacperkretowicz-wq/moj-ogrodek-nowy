@@ -9,7 +9,7 @@ using UnityEngine.UI;
 [Serializable] public class PlantRule { public string id,name,product,sun,family,rarity,group; public float growMinutes,dryRate,moistureMin,moistureMax,tolerance; public int seedPrice,productPrice,yieldMin,yieldMax,unlockHarvests,reqLevel=1,dewPrice; public bool needsGreenhouse,storyOnly; }
 [Serializable] public class RuleCollection { public PlantRule[] rules; }
 [Serializable] public class GardenPlantState { public string species; public bool planted=true; public float growth=1,moisture=40; public int inventory,cycles,seeds,watered; public long cycleId; public double plantedAtMs,stress,stressTotal,rainMm; public string stressKind,color; public bool careTracked,weak,nibbled,hardened,gift; }
-[Serializable] public class UnityGardenSave { public int schema=5,coins=120,water=24,harvests,wellTotalDrawn,carePoints,wisdom,dew; public uint seed=31051987; public long rainRewardWindow=-1,nextPlantCycleId=1; public double wellReadyAtMs,lastGuestAtMs; public bool halinaRoseWatered,tutorialGift; public GardenPlantState[] plants; public GardenStock[] stock; public string[] unlockedSpecies; public GardenStoryState story; public GardenNeighborOrderState neighborOrders; public GardenBouquetState bouquets; public GardenClockState clock; public GardenWeatherHistory weatherHistory; public GardenProgressionState progression; public string[] mapUnlocks; public GardenStallState stall; }
+[Serializable] public class UnityGardenSave { public int schema=5,coins=120,water=24,harvests,wellTotalDrawn,carePoints,wisdom,dew,tutorialGifts; public uint seed=31051987; public long rainRewardWindow=-1,nextPlantCycleId=1; public double wellReadyAtMs,lastGuestAtMs; public bool halinaRoseWatered,tutorialGift; public GardenPlantState[] plants; public GardenStock[] stock; public string[] unlockedSpecies; public GardenStoryState story; public GardenNeighborOrderState neighborOrders; public GardenBouquetState bouquets; public GardenClockState clock; public GardenWeatherHistory weatherHistory; public GardenProgressionState progression; public string[] mapUnlocks; public GardenStallState stall; }
 [Serializable] public class GardenBed { public Transform root; public SpriteRenderer soil; public SpriteRenderer[] flowers; public Sprite[] phases; public PlantRule rule; }
 
 public class NativeGarden : MonoBehaviour
@@ -284,8 +284,9 @@ public class NativeGarden : MonoBehaviour
         if(!ConsumeSeed(species)){if(ownedOnly)return false;state.coins-=cost;displayedCoins=Mathf.Max(0,Mathf.Min(state.coins,displayedCoins-cost));}
         p.species=species;beds[SelectedBed].rule=visual.rule;beds[SelectedBed].phases=visual.phases;
         GardenHarvestState.Begin(state,p,NowMs());p.planted=true;p.growth=0;p.moisture=(float)GardenCultivationRules.DefaultPlantMoisture;
-        // T13: pierwsza stokrotka nowego profilu to jednorazowy prezent (25 s zamiast 15 min); flaga zapisana od razu.
-        p.gift=!state.tutorialGift&&state.harvests==0&&p.species==TutorialGiftSpecies;if(p.gift)state.tutorialGift=true;
+        // T13: stokrotki nowego profilu przed pierwszym zbiorem (dwie, GardenPlantingRules.TutorialGiftCount) to prezent
+        // (25 s zamiast 15 min); licznik i flaga zapisane od razu.
+        p.gift=GardenPlantingRules.IsTutorialGift(state,p.species);if(p.gift)GardenPlantingRules.UseTutorialGift(state);
         AddCarePoints(2);story?.Record("plant",1);UpdateBed(SelectedBed);UpdateHud();Save();Status(p.gift?"Posadzono: "+beds[SelectedBed].rule.name+" — prezent od Haliny, zakwitnie za chwilę. Podlej ją!":"Posadzono: "+beds[SelectedBed].rule.name+".");Planted?.Invoke(SelectedBed);return true;
     }
     public void HarvestSelected()

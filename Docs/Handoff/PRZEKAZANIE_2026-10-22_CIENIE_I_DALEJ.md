@@ -32,7 +32,11 @@ zapis stanu i instrukcję dla następnego agenta. Nie chce podejmować decyzji a
 3. Obraz dowodowy `cienie-tras.png` nie jest w repo, bo z chmury nie da się wypchnąć LFS. Kopia leży w plikach
    projektu: `/mnt/project-files/cienie-tras/cienie-tras.png`.
 
-## 3. Przerwane: pierwsze 5 minut gry (prośba właściciela z 22.10, 12:00)
+## 3. ~~Przerwane~~ Zrobione 23.10: pierwsze 5 minut gry (prośba właściciela z 22.10, 12:00)
+
+> **23.10.2026:** zrobione na gałęzi `claude/pierwsze-5-minut` (od tej gałęzi): bot według wskazówek w prawdziwym czasie,
+> raport `Docs/Analiza/PIERWSZE_5_MINUT_2026-10-23.md`, 5 poprawek samouczka z testami. Zostaje decyzja o krótkim
+> gatunku startowym i „rytm dnia” (pkt 4).
 
 > „przeanalizuj pierwsze 5 min gry, czy jest samouczek, na ile i jak go ulepszyć i czy wszystko działa,
 > wyłapiesz wtedy co do poprawki i działasz z dalszymi działaniami”

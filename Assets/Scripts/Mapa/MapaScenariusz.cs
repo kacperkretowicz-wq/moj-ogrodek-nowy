@@ -236,7 +236,7 @@ namespace Ember.Mapa
                 "Dwa tapy kamery sadza, a 10 szybkich tapow przyjmuje tylko jedna akcje");
             var zapisPrezentu = new GardenSaveRepository(g.SaveProfilePath).Load();
             Sprawdz(g.state.plants[1].gift && g.state.tutorialGift && zapisPrezentu != null && zapisPrezentu.tutorialGift && zapisPrezentu.plants[1].gift,
-                "Pierwsza stokrotka nowego profilu jest jednorazowym prezentem zapisanym od razu na dysku");
+                "Pierwsza stokrotka nowego profilu jest prezentem samouczka (25 s) zapisanym od razu na dysku");
             czasPrezentu = Time.time;
             yield return SprawdzAnimacjeSadzenia(sadzenie, r1, sadzeniaPrzed, cam);
             Sprawdz(Mathf.Abs(cam.orthographicSize - zoomPrzedSadzeniem) < 0.001f,
@@ -2255,6 +2255,12 @@ namespace Ember.Mapa
                 "Nieaktualna oferta (ponowne potwierdzenie tej samej) nie placi drugi raz");
             Sprawdz(!st.MaWybor, "Po sprzedazy wybor partii znika - kolejna sprzedaz wymaga nowego wyboru");
             yield return new WaitForSeconds(0.25f);
+            // Bot pierwszych minut (22.10.2026): po sprzedaży wszystkiego stragan „Spiżarnia jest pusta” milczał, a dalszy
+            // krok (Rabaty 7–8) czekał pod nim. Teraz wskazanie prowadzi do ×.
+            Sprawdz(g.InventoryValue() > 0 || g.state.coins < MapaGra.CenaPierwszejPary
+                || gra.WskazanyCel == "stragan-zamknij" && st.CelWskazowki == (RectTransform)st.PrzyciskZamknij.transform,
+                "Po sprzedazy wszystkich plonow wskazanie prowadzi do × straganu (dalej Rabaty 7-8): " + gra.WskazanyCel
+                + " (plony za " + g.InventoryValue() + " monet)");
             Kadr(cam, "06e-stragan-po-sprzedazy");
             // Kontrolowany dodatkowy plon zapewnia druga transakcje takze po minimalnym zbiorze.
             g.AddProducts(oferta.selection.species, 2);
@@ -2290,7 +2296,8 @@ namespace Ember.Mapa
             yield return null;
             Sprawdz(g.state.coins < MapaGra.CenaPierwszejPary ? gra.WskazanyCel != "stragan-sprzedaj" : gra.WskazanyCel == "m01",
                 "Po pierwszej sprzedazy wskazanie prowadzi do pierwszej rozbudowy (gdy stac): " + gra.WskazanyCel);
-            Sprawdz(!gra.WskaznikUiWidoczny || gra.WskazanyCel == "koszyk", "Etykieta straganu znika po zamknieciu");
+            Sprawdz(!gra.WskaznikUiWidoczny || gra.WskazanyCel == "koszyk" || gra.WskazanyCel == "kronika",
+                "Etykieta straganu znika po zamknieciu (zostaje tylko Koszyk albo odbiór rozdziału Kroniki): " + gra.WskazanyCel);
 
             // Basia zza plotu: dotyk postaci na mapie otwiera stragan.
             MapaNpc basia = null;
