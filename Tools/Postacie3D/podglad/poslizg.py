@@ -1,7 +1,7 @@
 """Chód postaci 3D w symulacji (lustro MapaPostac3D.Animuj w sim.py; dawny model: stary.py).
 Trasy: proste w 6 kierunkach, łuk, zawracanie z postojem i prawdziwe trasy NPC ze sceny MapaOgrodu (wygładzanie jak
 MapaNpc.Wygladz, prędkość jak MapaNpc.Krok: SkalaPredkosci, zwalnianie na zakrętach ZakretDrogi, GotowoscDoMarszu,
-postoje; bez sąsiadów). Miary: poślizg podpartej stopy w kadrze, opad bioder (min…max, % nogi), najwęższy rozstaw stóp
+postoje; bez sąsiadów), także przy 30 kl./s z zacięciami klatki do 0,33 s. Miary: poślizg podpartej stopy w kadrze, opad bioder (min…max, % nogi), najwęższy rozstaw stóp
 w poprzek ciała (ułamek spoczynku; < 0 = nogi skrzyżowane), klatki z obiema stopami w powietrzu.
 python Tools/Postacie3D/podglad/poslizg.py [Assets/Resources/Postacie3D] [--stary]"""
 import sys, re
@@ -33,7 +33,7 @@ def zwrot(t):   # w prawo, postój 1,5 s, w lewo (koniec trasy MapaNpc)
 
 class Miary:
     def __init__(s, p):
-        s.p = p; s.stance = [None, None]; s.slip = 0.; s.opady = []; s.sep = 9.; s.obie = 0; s.rest = None
+        s.p = p; s.stance = [None, None]; s.odr = [0, 0]; s.slip = 0.; s.opady = []; s.sep = 9.; s.obie = 0; s.rest = None
 
     def klatka(s, poz, v, t0=1.):
         p = s.p; Mw = p.swiat(poz)
@@ -44,6 +44,9 @@ class Miary:
         if v > .005: s.opady.append(p.opad / p.L)
         for li, kf in enumerate((FootL, FootR)):
             fp = Mw[kf][:2, 3]
+            if p.st[li].get('odr', 0) != s.odr[li]:   # w długiej klatce stopa mogła zrobić cały krok i znów stać
+                s.odr[li] = p.st[li].get('odr', 0)
+                if s.stance[li] is not None: s.slip = max(s.slip, s.stance[li][1]); s.stance[li] = None
             if p.st[li]['pod'] and v > .005:
                 if s.stance[li] is None: s.stance[li] = [fp, 0]
                 s.stance[li][1] = max(s.stance[li][1], np.linalg.norm(fp - s.stance[li][0]))
@@ -87,7 +90,11 @@ def trasa_sceny(nazwa):
     return np.array(pts), wek(m['p']), float(m.group(3))
 
 
-def jedz_trasa(id, nazwa, czas=60.):
+def zaciecia(f):   # 30 kl./s, co 47 klatek zacięcie 0,1…0,33 s (obciążony komputer; Unity daje do 0,33 s)
+    return .1 + .23 * (f * 37 % 11) / 10 if f % 47 == 23 else 1 / 30
+
+
+def jedz_trasa(id, nazwa, czas=60., klatka=lambda f: DT):
     dr, po, wys = trasa_sceny(nazwa); dl = np.r_[0, np.cumsum(np.linalg.norm(np.diff(dr, axis=0), axis=1))]
     def P(l):
         l = np.clip(l, 0, dl[-1]); i = min(np.searchsorted(dl, l, side='right') - 1, len(dl) - 2); s = dl[i + 1] - dl[i]
@@ -98,7 +105,9 @@ def jedz_trasa(id, nazwa, czas=60.):
         if ((dr[i] - q) ** 2).sum() < .01 and .05 < dl[i] < dl[-1] - .05: stop.append(dl[i])
     stop = sorted(stop)
     m = load(f'{R}/{id}/model.bytes'); p = P3D(m, wys); s = 0.; k = 1; v = 0.; postoj = 0.; poz = P(0); mi = Miary(p)
-    for f in range(int(czas / DT)):
+    t = 0.; f = 0
+    while t < czas - 1e-9:
+        DT = klatka(f); f += 1; t += DT
         d = P(s + k * .06) - P(s - k * .06); kt = d / np.linalg.norm(d) if np.linalg.norm(d) > 1e-6 else np.array([1., 0])
         pred = min(.22, p.vn); pred *= p.skala_predkosci(kt, pred); przysp = pred / .35
         k0 = p.katk(kt); zakret = 0   # MapaNpc.ZakretDrogi
@@ -131,3 +140,5 @@ if __name__ == '__main__':
             if klasa is P3D:
                 mi, dlug = jedz_trasa(id, nazwa)
                 print(f'{klasa.__name__:5s} {id:9s} {"trasa":9s} ' + mi.opis() + f'  ({dlug:.1f} j., 60 s ze sceny)')
+                mi, dlug = jedz_trasa(id, nazwa, klatka=zaciecia)
+                print(f'{klasa.__name__:5s} {id:9s} {"zaciecia":9s} ' + mi.opis() + '  (ta sama trasa, 30 kl./s z zacięciami 0,1…0,33 s)')

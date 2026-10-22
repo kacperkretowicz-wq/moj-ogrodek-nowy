@@ -9,6 +9,9 @@
   drogi (`ZakretDrogi`, obrót ≤ 60°/s); czeka z ruszeniem, aż postać się obróci (`GotowoscDoMarszu`).
 - PlayMode: poślizg ≤ 3% w każdym podparciu w marszu, nogi się nie krzyżują; powitanie 3D = stopy stoją; wagi skóry
   normalizowane przy wczytaniu (Halina miała wierzchołki z sumą wag 0,68 → pomiar 1,69 j. wzrostu).
+- Długie klatki (zacięcie, obciążony komputer): nogi w podkrokach po najwyżej 1/30 s, więc przy klatce do 0,33 s
+  stopa dalej stoi, a biodra zostają w zakresie spaceru (wcześniej PlayMode na obciążonym runnerze: biodro -88…145°).
+  Nowy test EditMode `MapaPostac3DChodTests` (30 kl./s z zacięciami, trzy postacie).
 - Sprawdzone offline (`Tools/Postacie3D/podglad/poslizg.py`, `kadry.py`), kompilacja offline bez nowych błędów;
   Unity PlayMode — runner CI. Dowody: `Docs/Evidence/Postacie3D-2026-10-22/` (`poslizg-stopy.txt`, `chod-*.jpg`).
 

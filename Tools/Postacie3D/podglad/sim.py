@@ -6,7 +6,7 @@ def Rz(d):
 def E(x,y,z): return Ry(y)@Rx(x)@Rz(z)   # Quaternion.Euler
 Hips,Spine,Chest,Neck,Head,UpperArmL,LowerArmL,UpperArmR,LowerArmR,UpperLegL,LowerLegL,FootL,UpperLegR,LowerLegR,FootR=0,1,2,3,4,5,6,8,9,11,12,13,14,15,16
 KAT=15.; Kad=2.1; B=.58; W=.38; Unies=.11; Miek=.015; MinA=.4; MaxKad=1.35; MaxWyd=1.15
-CzasKW=.3; ProgKW=.05; WysKW=.6; KatM=40; KatKW=70; KorF=3.; GotKW=.5; OMAX=60.; ObrotKW=240.; GotA=100.; GotB=35.; MinRoz=.35
+CzasKW=.3; ProgKW=.05; WysKW=.6; KatM=40; KatKW=70; KorF=3.; GotKW=.5; OMAX=60.; ObrotKW=240.; GotA=100.; GotB=35.; MinRoz=.35; KrokA=1/30.; MaxKrokow=12
 SIN=math.sin(math.radians(KAT))
 def smoothdampangle(cur,target,vel,st,maxs,dt):
     target=cur+((target-cur+180)%360-180)
@@ -26,7 +26,7 @@ class P3D:
         s.udo=np.linalg.norm(s.rest[UpperLegL]-s.rest[LowerLegL]); s.pod=np.linalg.norm(s.rest[LowerLegL]-s.rest[FootL]); s.L=s.udo+s.pod
         s.cyk=2*W*s.L*s.skala/B; s.vn=s.cyk*Kad*.5
         s.faza=0; s.c=0; s.kier=0; s.vk=0; s.wyd=1
-        s.st=[dict(k=k,got=False,pod=False,p=np.zeros(2),po=np.zeros(2),h=0,ho=0,t0=0,krok=0) for k in (FootL,FootR)]; s.kwm=True; s.celk=0; s.ostatnia=None
+        s.st=[dict(k=k,got=False,pod=False,p=np.zeros(2),po=np.zeros(2),h=0,ho=0,t0=0,krok=0,odr=0) for k in (FootL,FootR)]; s.kwm=True; s.celk=0; s.ostatnia=None
         s.rot={i:np.eye(3) for i in range(17)}; s.lpos={}
         bark=s.rest[UpperArmL]; dl=s.rest[UpperArmL+2]; s.roz=[math.degrees(math.atan2(abs(dl[0]-bark[0]),max(.01,bark[1]-dl[1]))) for _ in range(2)]
         bark=s.rest[UpperArmR]; dl=s.rest[UpperArmR+2]; s.roz[1]=math.degrees(math.atan2(abs(dl[0]-bark[0]),max(.01,bark[1]-dl[1])))
@@ -50,7 +50,7 @@ class P3D:
     def krok_marszu(s,st,p,pk,rg,cykl,c):
         if p<B: st['p']=st['p']-rg; st['pod']=True; st['h']=0; return
         t=(p-B)/(1-B)
-        if st['pod']: st['po']=st['p'].copy(); st['t0']=t; st['pod']=False
+        if st['pod']: st['po']=st['p'].copy(); st['t0']=t; st['pod']=False; st['odr']+=1
         st['po']=st['po']-rg
         w=np.clip((t-st['t0'])/max(1e-4,1-st['t0']),0,1); e=w*w*(3-2*w)
         lad=s.na_grunt(s.rest[st['k']]+np.array([0,0,pk]))+cykl*(1-p)
@@ -66,7 +66,7 @@ class P3D:
         T=za*CzasKW; d=(s.celk-s.kier+180)%360-180
         return s.na_grunt(s.rest[st['k']],s.kier+np.clip(s.vk*T,-abs(d),abs(d)))+ns*(T+.5*CzasKW)
     @staticmethod
-    def zacznij(st): st['po']=st['p'].copy(); st['ho']=st['h']; st['krok']=0; st['pod']=False
+    def zacznij(st): st['po']=st['p'].copy(); st['ho']=st['h']; st['krok']=0; st['pod']=False; st['odr']+=1
     def kroki_w_miejscu(s,rg,dt):
         ns=rg/dt; kr=None
         for st in s.st:
@@ -101,6 +101,11 @@ class P3D:
         zn=-1 if strona==0 else 1; op=s.roz[strona]*.65; un=mach*(s.roz[strona]*.65+125)
         s.rot[ram]=E(-wah,0,0)@E(0,0,zn*(op-un)); s.rot[prz]=E(-8*abs(wah)/20,0,0)
     def animuj(s,v,ruch,dt,zamiar=None):
+        # długa klatka: nogi w krokach po najwyżej KrokA (jak MapaPostac3D.Animuj), poza raz na końcu
+        n=int(min(MaxKrokow,max(1,math.ceil(dt/KrokA-1e-3))))
+        for _ in range(n): s.nogi(v,np.asarray(ruch,float)/n,dt/n,zamiar)
+        s.poza(ruch)
+    def nogi(s,v,ruch,dt,zamiar=None):
         s.dt=dt
         rg=np.array([ruch[0],ruch[1]/SIN])/s.skala
         u=np.linalg.norm(rg)*s.skala/dt if v>.005 else 0
@@ -135,7 +140,8 @@ class P3D:
                 s.faza=(s.faza+min(dop,KorF*dt))%1
             n=np.linalg.norm(rg); cykl=(rg/n if n>0 else rg)*(s.cyk*max(c,MinA)*s.wyd/s.skala)
             s.krok_marszu(s.st[0],s.faza,pk,rg,cykl,c); s.krok_marszu(s.st[1],(s.faza+.5)%1,pk,rg,cykl,c)
-        hL=s.st[0]['h']; hP=s.st[1]['h']
+    def poza(s,ruch):
+        c=s.c; hL=s.st[0]['h']; hP=s.st[1]['h']
         s.opad=max(s.opad_bioder(s.st[0],UpperLegL),s.opad_bioder(s.st[1],UpperLegR))+Miek*s.L*c
         s.kL=s.noga(UpperLegL,LowerLegL,FootL,s.st[0]['p'],hL,s.opad); s.kP=s.noga(UpperLegR,LowerLegR,FootR,s.st[1]['p'],hP,s.opad)
         sn=math.sin(s.faza*2*math.pi)

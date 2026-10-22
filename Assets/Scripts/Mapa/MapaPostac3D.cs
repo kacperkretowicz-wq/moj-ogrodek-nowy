@@ -50,6 +50,10 @@ namespace Ember.Mapa
         public const float MaxObrotWMarszu = 60f;
         // Obrót do gracza przy powitaniu (°/s): żwawszy niż przed ruszeniem — pół obrotu w ok. 0,6 s, zwrot o 55° w 0,45 s.
         const float ObrotPowitania = 480f;
+        // Długa klatka (zacięcie, wczytywanie, obciążony komputer; Unity daje do 0,33 s): nogi liczone w podkrokach po
+        // najwyżej 1/30 s, żeby podparta stopa nie wyjechała poza zasięg nogi, a wymach nie przeskoczył przyziemienia.
+        const float KrokNog = 1f / 30f;
+        const int MaxKrokowNog = 12;
         // Głębia w kadrze: dalsze (wyżej na mapie) głębiej; zawsze za sprite'ami mapy (z = 0), więc korony drzew zasłaniają.
         public const float GlebiaBazowa = 20f, GlebiaNaJednostke = 1.2f;
         const int Hips = 0, Spine = 1, Chest = 2, Neck = 3, Head = 4, UpperArmL = 5, LowerArmL = 6, UpperArmR = 8, LowerArmR = 9,
@@ -82,9 +86,11 @@ namespace Ember.Mapa
             public Vector2 p, pOderwania;
             public float h, hOderwania, t0, krok;   // uniesienie; w marszu początek wymachu, w miejscu postęp kroku
             public bool podparta, gotowa;
+            public int oderwania;
             public Stopa(int kosc) => this.kosc = kosc;
             // kontrola poślizgu (MapaScenariuszPostacie3D)
             public bool czysta, liczona;
+            public int widzianeOderwania;
             public Vector3 start;
             public float poslizg;
         }
@@ -285,6 +291,50 @@ namespace Ember.Mapa
         {
             if (!model || dt <= 0f) return;
             czas += dt;
+            int n = Mathf.Clamp(Mathf.CeilToInt(dt / KrokNog - 1e-3f), 1, MaxKrokowNog);
+            bool idzie = false;
+            for (int i = 0; i < n; i++) idzie = Nogi(v, ruch / n, dt / n, zamiar);
+            float c = udzialChodu;
+            // Biodra: tak nisko, jak wymaga najdalsza w poziomie podparta stopa (odwrócone wahadło), plus miękkie kolana.
+            float opad = Mathf.Max(OpadBioder(stopy[0], UpperLegL), OpadBioder(stopy[1], UpperLegR)) + MiekkieKolana * dlugoscNogi * c;
+            kosci[Hips].localPosition = pozSpoczynku[Hips] - new Vector3(0, opad, 0);
+            kosci[Hips].localRotation = Quaternion.identity;
+            KatLewejNogi = NogaIK(UpperLegL, LowerLegL, FootL, stopy[0].p, stopy[0].h, opad);
+            KatPrawejNogi = NogaIK(UpperLegR, LowerLegR, FootR, stopy[1].p, stopy[1].h, opad);
+            float rozstaw = pozSpoczynku[FootL].x - pozSpoczynku[FootR].x;
+            if (Mathf.Abs(rozstaw) > 1e-4f)
+                MinRozstawStop = Mathf.Min(MinRozstawStop, (ZGruntu(stopy[0].p).x - ZGruntu(stopy[1].p).x) / rozstaw);
+            // Kontrola: każde podparcie w marszu (także na zakręcie i w krokach w miejscu).
+            Kontroluj(stopy[0], FootL, idzie);
+            Kontroluj(stopy[1], FootR, idzie);
+
+            float sin = Mathf.Sin(faza * Mathf.PI * 2f);
+            // Tułów: lekki skręt i przechył w rytmie kroku (biodra stoją, żeby stopy nie jechały); oddech w klatce.
+            kosci[Spine].localRotation = Quaternion.Euler(3f * c, sin * 7f * c, sin * 2f * c);
+            float oddech = Mathf.Sin(czas * 1.7f) * (1f - c);
+            kosci[Chest].localRotation = Quaternion.Euler(oddech * 1.2f, -sin * 3f * c, 0);
+            kosci[Chest].localScale = new Vector3(1f + oddech * 0.006f, 1f + oddech * 0.01f, 1f + oddech * 0.008f);
+            // Głowa: spokojne rozglądanie się na postoju, przeciwny skręt w marszu.
+            if (Mathf.Repeat(czas, 3.7f) < dt) glowaCel = UnityEngine.Random.Range(-14f, 14f);
+            glowa = Mathf.Lerp(glowa, glowaCel * (1f - c), dt * 1.5f);
+            kosci[Head].localRotation = Quaternion.Euler(Mathf.Sin(czas * 0.9f) * 2f, glowa - sin * 4f * c, 0);
+            // Ręce: opuszczone z pozy A, wahadło przeciwne do nogi tej samej strony; powitanie prawą ręką.
+            Reka(0, UpperArmL, LowerArmL, -KatLewejNogi * 0.8f, 1f);
+            float machanie = 0f;
+            if (powitanie >= 0f)
+            {
+                powitanie += dt;
+                float t = powitanie / CzasPowitania;
+                machanie = Mathf.Sin(Mathf.Clamp01(t) * Mathf.PI);
+                if (t >= 1f) powitanie = -1f;
+            }
+            Reka(1, UpperArmR, LowerArmR, -KatPrawejNogi * 0.8f, 1f, machanie);
+            if (czynnosc >= 0f) Czynnosci(dt);
+        }
+
+        // Nogi w jednym (pod)kroku: tempo, obrót, kroki w miejscu albo marsz. Zwraca, czy postać idzie.
+        bool Nogi(float v, Vector2 ruch, float dt, Vector2 zamiar)
+        {
             // Tempo nóg z prawdziwego przesunięcia (z omijaniem sąsiadów) po gruncie: kadr y / sin(kąta kamery).
             float skala = model.localScale.x;
             var ruchGruntu = new Vector2(ruch.x, ruch.y / Mathf.Sin(KatKamery * Mathf.Deg2Rad)) / Mathf.Max(1e-4f, skala);
@@ -361,41 +411,7 @@ namespace Ember.Mapa
                 KrokMarszu(stopy[0], faza, polKroku, ruchGruntu, cykl, c);
                 KrokMarszu(stopy[1], Mathf.Repeat(faza + .5f, 1f), polKroku, ruchGruntu, cykl, c);
             }
-            // Biodra: tak nisko, jak wymaga najdalsza w poziomie podparta stopa (odwrócone wahadło), plus miękkie kolana.
-            float opad = Mathf.Max(OpadBioder(stopy[0], UpperLegL), OpadBioder(stopy[1], UpperLegR)) + MiekkieKolana * dlugoscNogi * c;
-            kosci[Hips].localPosition = pozSpoczynku[Hips] - new Vector3(0, opad, 0);
-            kosci[Hips].localRotation = Quaternion.identity;
-            KatLewejNogi = NogaIK(UpperLegL, LowerLegL, FootL, stopy[0].p, stopy[0].h, opad);
-            KatPrawejNogi = NogaIK(UpperLegR, LowerLegR, FootR, stopy[1].p, stopy[1].h, opad);
-            float rozstaw = pozSpoczynku[FootL].x - pozSpoczynku[FootR].x;
-            if (Mathf.Abs(rozstaw) > 1e-4f)
-                MinRozstawStop = Mathf.Min(MinRozstawStop, (ZGruntu(stopy[0].p).x - ZGruntu(stopy[1].p).x) / rozstaw);
-            // Kontrola: każde podparcie w marszu (także na zakręcie i w krokach w miejscu).
-            Kontroluj(stopy[0], FootL, idzie);
-            Kontroluj(stopy[1], FootR, idzie);
-
-            float sin = Mathf.Sin(faza * Mathf.PI * 2f);
-            // Tułów: lekki skręt i przechył w rytmie kroku (biodra stoją, żeby stopy nie jechały); oddech w klatce.
-            kosci[Spine].localRotation = Quaternion.Euler(3f * c, sin * 7f * c, sin * 2f * c);
-            float oddech = Mathf.Sin(czas * 1.7f) * (1f - c);
-            kosci[Chest].localRotation = Quaternion.Euler(oddech * 1.2f, -sin * 3f * c, 0);
-            kosci[Chest].localScale = new Vector3(1f + oddech * 0.006f, 1f + oddech * 0.01f, 1f + oddech * 0.008f);
-            // Głowa: spokojne rozglądanie się na postoju, przeciwny skręt w marszu.
-            if (Mathf.Repeat(czas, 3.7f) < dt) glowaCel = UnityEngine.Random.Range(-14f, 14f);
-            glowa = Mathf.Lerp(glowa, glowaCel * (1f - c), dt * 1.5f);
-            kosci[Head].localRotation = Quaternion.Euler(Mathf.Sin(czas * 0.9f) * 2f, glowa - sin * 4f * c, 0);
-            // Ręce: opuszczone z pozy A, wahadło przeciwne do nogi tej samej strony; powitanie prawą ręką.
-            Reka(0, UpperArmL, LowerArmL, -KatLewejNogi * 0.8f, 1f);
-            float machanie = 0f;
-            if (powitanie >= 0f)
-            {
-                powitanie += dt;
-                float t = powitanie / CzasPowitania;
-                machanie = Mathf.Sin(Mathf.Clamp01(t) * Mathf.PI);
-                if (t >= 1f) powitanie = -1f;
-            }
-            Reka(1, UpperArmR, LowerArmR, -KatPrawejNogi * 0.8f, 1f, machanie);
-            if (czynnosc >= 0f) Czynnosci(dt);
+            return idzie;
         }
 
         // Model (obrót postaci) ↔ grunt w układzie pochylenia: obrót wokół pionu o 180° + kierunek.
@@ -414,7 +430,7 @@ namespace Ember.Mapa
                 return;
             }
             float t = (p - UdzialPodparcia) / (1f - UdzialPodparcia);
-            if (st.podparta) { st.pOderwania = st.p; st.t0 = t; st.podparta = false; }
+            if (st.podparta) { st.pOderwania = st.p; st.t0 = t; st.podparta = false; st.oderwania++; }
             st.pOderwania -= ruchGruntu;   // punkt oderwania zostaje na ziemi: stopa rusza bez szarpnięcia
             float w = Mathf.Clamp01((t - st.t0) / Mathf.Max(1e-4f, 1f - st.t0));
             float e = w * w * (3f - 2f * w);
@@ -484,7 +500,7 @@ namespace Ember.Mapa
         // Krok w miejscu od bieżącego położenia i uniesienia stopy.
         static void ZacznijKrok(Stopa st)
         {
-            st.pOderwania = st.p; st.hOderwania = st.h; st.krok = 0f; st.podparta = false;
+            st.pOderwania = st.p; st.hOderwania = st.h; st.krok = 0f; st.podparta = false; st.oderwania++;
         }
 
         // Opad bioder, przy którym prosta noga sięga podpartej stopy odsuniętej w poziomie od stawu biodrowego.
@@ -523,6 +539,13 @@ namespace Ember.Mapa
         void Kontroluj(Stopa st, int kosc, bool idzie)
         {
             Vector3 p = kosci[kosc].position;
+            if (st.oderwania != st.widzianeOderwania)
+            {
+                // W długiej klatce stopa mogła się oderwać i znów stanąć: to już następne podparcie.
+                st.widzianeOderwania = st.oderwania;
+                if (st.liczona && st.czysta) { PoslizgStopy = Mathf.Max(PoslizgStopy, st.poslizg); CzystePodparcia++; }
+                st.liczona = false;
+            }
             if (st.podparta && !st.liczona) { st.start = p; st.czysta = idzie; st.poslizg = 0f; }
             else if (st.podparta)
             {

@@ -32,6 +32,12 @@ robi PlayMode `MapaScenariuszPostacie3D` na runnerze CI.
   na wszystkich trasach — proste w 6 kierunkach, łuk, zawracanie z postojem i 60 s prawdziwych tras NPC ze sceny
   (wygładzenie i prędkość jak `MapaNpc`); opad bioder do 13% nogi, rozstaw stóp co najmniej +0,31 spoczynku,
   nigdy obie stopy w powietrzu.
+- Długie klatki: PlayMode na obciążonym runnerze (drugi Unity importował projekt) dał biodro -88…145° i poślizg
+  0,077 j. — przy klatce 0,1–0,33 s podparta stopa wyjeżdżała poza zasięg nogi. Teraz nogi liczą się w podkrokach po
+  najwyżej 1/30 s (poza, ręce i kontrola raz na klatkę); wiersze `zaciecia` w `poslizg-stopy.txt` (30 kl./s, co 47
+  klatek zacięcie do 0,33 s): poślizg 0%, opad do 15%, rozstaw +0,28. Bez podkroków ta sama trasa: biodro -89…145°,
+  poślizg 35–43% drogi w podparciu. Test EditMode `MapaPostac3DChodTests` sprawdza to w Unity bez zależności od
+  obciążenia komputera.
 - Kadry (kropka = kostka, pełna gdy stopa stoi; krzyżyk = miejsce przyziemienia): `chod-basia-obrot-i-w-glab.jpg` —
   Basia przodem do kamery dostaje trasę w górę kadru: obrót krokami w miejscu i marsz w głąb (24 klatki co 0,1 s);
   `chod-zdzislaw-do-kamery.jpg` — marsz w dół kadru; `chod-basia-w-bok.jpg`, `chod-zdzislaw-skos.jpg` — jeden cykl
