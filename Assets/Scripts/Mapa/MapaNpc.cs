@@ -444,7 +444,7 @@ namespace Ember.Mapa
         {
             bok = Vector2.zero;
             float tempo = 1f;
-            float bliskiDystans = float.PositiveInfinity;
+            float bliskiDystans = float.PositiveInfinity, odstepBliskiego = 0f;
             Vector2 odBliskiego = Vector2.zero;
             foreach (var n in sasiedzi)
             {
@@ -456,6 +456,7 @@ namespace Ember.Mapa
                 if (d < odstep * 1.5f && d < bliskiDystans && d > 0.00001f)
                 {
                     bliskiDystans = d;
+                    odstepBliskiego = odstep;
                     odBliskiego = -delta / d;
                 }
                 float zgodnosc = Vector2.Dot(kierunekTrasy, n.kierunekTrasy);
@@ -482,7 +483,11 @@ namespace Ember.Mapa
                 // symetrycznie wzdłuż tras. Mały skręt zachowuje stronę zwykłego mijania.
                 if (Mathf.Abs(Vector2.Dot(odBliskiego, lewo)) < 0.01f)
                     odBliskiego = (odBliskiego + lewo * 0.25f).normalized;
-                bok = odBliskiego * (wysokosc * 0.36f);
+                // Od 1,5 do 1 odstępu cel przechodzi płynnie z mijania bokiem w odsunięcie od sąsiada. Przełączenie na
+                // progu (22.10.2026) przerzucało cel między przeciwnymi stronami, gdy para stała na granicy: postać 3D
+                // obracała się krokami w miejscu, jadąc 0,3 j/s po gruncie, i podparta stopa wychodziła poza zasięg nogi.
+                float waga = Mathf.Clamp01((odstepBliskiego * 1.5f - bliskiDystans) / (odstepBliskiego * 0.5f));
+                bok = Vector2.Lerp(bok, odBliskiego * (wysokosc * 0.36f), waga);
             }
             bok = Vector2.ClampMagnitude(bok, wysokosc * 0.36f);
             return tempo;
@@ -515,12 +520,21 @@ namespace Ember.Mapa
             // Postać 3D odsuwa się z prędkością 0,16 j/s po gruncie (w pionie kadru 3,9× wolniej): 0,16 j/s w pionie kadru
             // to 0,62 j/s po ziemi, 2,6× naturalnego tempa — kroki w miejscu nie nadążały i podparta stopa wychodziła poza
             // zasięg nogi (poślizg w PlayMode, gdy trasy Haliny i Basi się spotykają; Tools/Postacie3D/podglad/sasiedzi).
+            // Najwyżej połowa tempa, za którym nadążą stopy (MaxOdsunieciaGruntu), a marsz po trasie dostaje resztę.
+            float dryf = 0f;
             if (witanie > 0f) witanie -= dt;
-            else odsuniecie = Vector2.MoveTowards(odsuniecie, bok, dt * 0.16f / (Postac3D ? MapaPostac3D.WspolczynnikGruntu(bok - odsuniecie) : 1f));
+            else if (!Postac3D) odsuniecie = Vector2.MoveTowards(odsuniecie, bok, dt * 0.16f);
+            else
+            {
+                odsuniecie = Vector2.MoveTowards(odsuniecie, bok,
+                    dt * Mathf.Min(0.16f, Postac3D.MaxOdsunieciaGruntu) / MapaPostac3D.WspolczynnikGruntu(bok - odsuniecie));
+                Vector2 przesuw = odsuniecie - poprzednieOdsuniecie;
+                dryf = przesuw.magnitude * MapaPostac3D.WspolczynnikGruntu(przesuw) / dt;
+            }
             float pred = PredkoscChodu;
             // Postać 3D: w głąb kadru wolniej (stopy nadążają po gruncie, SkalaPredkosci), a po zwrocie trasy rusza
             // dopiero zwrócona w jej stronę (najpierw obrót krokami w miejscu, GotowoscDoMarszu).
-            if (Postac3D) pred *= Postac3D.SkalaPredkosci(kierunekTrasy, pred);
+            if (Postac3D) pred *= Postac3D.SkalaPredkosci(kierunekTrasy, pred, dryf);
             float przysp = pred / 0.35f;   // ~0,35 s do pełnej prędkości i do zatrzymania
             if (Postac3D)
                 pred = Mathf.Min(pred, MapaPostac3D.MaxObrotWMarszu / Mathf.Max(1e-3f, ZakretDrogi())) * Postac3D.GotowoscDoMarszu(kierunekTrasy);

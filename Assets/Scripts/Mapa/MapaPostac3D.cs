@@ -276,11 +276,18 @@ namespace Ember.Mapa
 
         // Ułamek prędkości w kadrze `v` w kierunku `kierunekWKadrze`, przy którym marsz po gruncie mieści się
         // w MaxPredkoscGruntu (w bok 1, w pionie kadru ok. 0,5): stopy nadążają za postacią bez poślizgu i dreptania.
-        public float SkalaPredkosci(Vector2 kierunekWKadrze, float v)
+        // `zajete`: tempo po gruncie, które w tej klatce bierze już odsunięcie od sąsiada (MapaNpc) — razem z marszem.
+        public float SkalaPredkosci(Vector2 kierunekWKadrze, float v, float zajete)
         {
-            float grunt = v * WspolczynnikGruntu(kierunekWKadrze);
-            return grunt > MaxPredkoscGruntu ? MaxPredkoscGruntu / grunt : 1f;
+            float grunt = v * WspolczynnikGruntu(kierunekWKadrze), wolne = Mathf.Max(0f, MaxPredkoscGruntu - zajete);
+            return grunt > wolne ? wolne / grunt : 1f;
         }
+
+        // Najszybsze odsunięcie od sąsiada po gruncie (j/s): połowa tempa, za którym nadążą stopy (w krokach w miejscu
+        // tyle, ile GotowoscDoMarszu daje marszowi). Odsunięcie i marsz po trasie składają się w jeden ruch, a stopy liczą
+        // się z całości: 22.10.2026 przy mijaniu Haliny i Basi suma dochodziła do 0,5 j/s przy 0,38 j/s marszu i 0,3 j/s
+        // w krokach w miejscu — podparta stopa wychodziła poza zasięg nogi.
+        public float MaxOdsunieciaGruntu => .5f * MaxPredkoscGruntu * (krokiWMiejscu ? GotowoscWMiejscu : 1f);
 
         // 0…1: na ile postać może już iść w kierunku `kierunekWKadrze` — pełny marsz, gdy patrzy w tę stronę (do 35°), bez
         // ruchu przy obrocie o ponad 100° (najpierw kroki w miejscu, potem marsz); w krokach w miejscu najwyżej połowa.

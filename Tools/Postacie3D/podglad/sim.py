@@ -37,8 +37,10 @@ class P3D:
         return np.hypot(r[0],r[1]/SIN)/m
     @property
     def maxgr(s): return s.vn*MaxKad*MaxWyd
-    def skala_predkosci(s,kier,v):
-        g=v*s.wg(kier); return s.maxgr/g if g>s.maxgr else 1
+    def skala_predkosci(s,kier,v,zajete=0.):   # zajete: tempo po gruncie odsunięcia od sąsiada (MapaNpc), jak C#
+        g=v*s.wg(kier); wolne=max(0.,s.maxgr-zajete); return wolne/g if g>wolne else 1
+    @property
+    def max_ods(s): return .5*s.maxgr*(GotKW if s.kwm else 1)   # MapaPostac3D.MaxOdsunieciaGruntu
     @staticmethod
     def katk(r):
         gz=r[1]/SIN; return math.degrees(math.atan2(-r[0],-gz))

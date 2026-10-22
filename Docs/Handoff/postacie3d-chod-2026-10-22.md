@@ -28,15 +28,23 @@ ten plik opisuje stan i kolejne kroki.
    CI ponownie (re-run albo workflow_dispatch na tej gałęzi). Oczekiwane: zielone. Gdyby
    `SzkieletIChodMieszkancow` znów pokazał poślizg, raport ma teraz `najgorszy przesuw: …` — z niego czytać przyczynę.
    Run 39801083027 na 16cc374 czekał 22.10 wieczorem na runner (pending). **Lokalnie 22.10 wieczorem** (PC
-   DESKTOP-OHQ9D7S, Unity 6000.6.6f1, batchmode na worktree `wt-mapa`, HEAD z testem z pkt 2): EditMode 415 /
-   332 PASS / 0 FAIL / 83 SKIP (pominięcia zamierzone, jak w linii bazowej), PlayMode 6/6 PASS;
-   `SzkieletIChodMieszkancow`: poślizg 0,00000 j. u Basi, Zdzisława i Haliny (33/28/30 podparć), korelacja nóg
-   −0,72/−0,71/−0,73. To wynik lokalny, nie CI.
+   DESKTOP-OHQ9D7S, Unity 6000.6.6f1, batchmode na worktree `wt-mapa`, HEAD z poprawkami z pkt 2): EditMode 417 /
+   334 PASS / 0 FAIL / 83 SKIP (pominięcia zamierzone, jak w linii bazowej), PlayMode 6/6 PASS;
+   `SzkieletIChodMieszkancow`: poślizg 0,00000 j. u Basi, Zdzisława i Haliny (29/20/23 podparć), korelacja nóg
+   −0,72/−0,69/−0,70. To wynik lokalny, nie CI.
 2. ~~Deterministyczny test EditMode spotkania Haliny i Basi~~ — zrobione:
    `MapaNpcRuchTests.SpotkaniePostaci3DBezPoslizguPodpartejStopy` (dwa `MapaNpc` z `Postac3D` z `MapaPostac3D.Zbuduj`,
-   trasy i wysokości ze sceny, 30 kl./s, 10 s, trzy starty z `sasiedzi/det.py`). Z poprawką: poślizg 0,0% w każdym
-   przypadku. Bez poprawki (lokalnie cofnięta linia `odsuniecie` w `MapaNpc.Krok`): 3/3 FAIL, Halina 27,6%, 32,9%
-   i 64,2% podparcia (lustro: 32,9% i 64,1% dla dwóch ostatnich startów).
+   trasy i wysokości ze sceny, 30 kl./s, 10 s). Starty liczone od miejsca, w którym trasy są najbliżej (siatka jak
+   `det.py`), więc test przetrwa przesunięcie tras (PR #15 skraca trasę Haliny). Uwaga: start 7,869 / 0,0 z pierwszej
+   wersji testu był chaotyczny (poślizg po 8–9 s, po losowym postoju Basi; przesunięcie o 0,00003 j. zmieniało wynik
+   z 27,6% na 0%) — obecne starty dają poślizg w 1–2 s.
+   Przegląd 324 startów w Unity znalazł dwa rzadkie poślizgi mimo 224e93c; poprawione w `MapaNpc.UnikajSasiadow`
+   (płynne przejście mijanie → odsunięcie od 1,5 do 1 odstępu, bez przeskoku celu na progu) i w budżecie tempa nóg
+   (`MapaPostac3D.MaxOdsunieciaGruntu`, `SkalaPredkosci(…, zajete)`: odsunięcie + marsz ≤ tempo, za którym nadążą
+   stopy). Wynik: 0/324 > 3% na trasach sprzed i po #15. Kontrola odwrotna: bez odsunięcia po gruncie 5/5 FAIL,
+   bez limitu sumy 1 FAIL (trasy po #15, 6,4%).
+   Lokalne scalenie #15 do tej gałęzi (gałąź tymczasowa, bez pushu): konflikt tylko w `STAN_PROJEKTU.md` (obie sekcje),
+   EditMode i PlayMode PASS, przegląd 0/324.
 3. Scalenie (zgoda właściciela w wątku: „na wszystko masz pozwolenie”, wcześniej plan scalania zaakceptowany):
    - PR #15 (cienie/trawa przy trasach, inny wątek) → do `claude/project-thread-l2bohk` (merge commit), potem CI
      z playmode na wspólnym HEAD (#15 skraca trasę Haliny o 0,05 j. — sprawdzić, że chód dalej przechodzi);

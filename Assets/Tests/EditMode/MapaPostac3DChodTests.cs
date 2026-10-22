@@ -48,7 +48,7 @@ public class MapaPostac3DChodTests
             t += dt;
             var kier = trasa[Mathf.Min(trasa.Length - 1, (int)(t / 5f))];
             // Prędkość jak MapaNpc.Krok: wolniej w głąb kadru, ruszanie dopiero po zwrocie w stronę trasy.
-            float pred = vn * (float)Wywolaj(p, "SkalaPredkosci", kier, vn) * (float)Wywolaj(p, "GotowoscDoMarszu", kier);
+            float pred = vn * (float)Wywolaj(p, "SkalaPredkosci", kier, vn, 0f) * (float)Wywolaj(p, "GotowoscDoMarszu", kier);
             v = Mathf.MoveTowards(v, pred, vn / .35f * dt);
             var poprzednia = poz;
             poz += kier * v * dt;

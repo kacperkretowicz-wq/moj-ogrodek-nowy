@@ -9,6 +9,8 @@ from sim import mt, OMAX
 KORZEN = Path(__file__).resolve().parents[4]
 SCENA = (KORZEN / 'Assets/Scenes/Mapa/MapaOgrodu.unity').read_text(encoding='utf-8')
 ODS_GRUNT = True   # MapaNpc: odsuniecie 0,16 j/s po gruncie (jak C#); False = stare zachowanie
+BUDZET = True      # odsunięcie ≤ MaxOdsunieciaGruntu, a marsz po trasie dostaje resztę tempa nóg (C# od 22.10 wieczorem)
+PLYNNIE = True     # cel odsunięcia przechodzi płynnie z mijania w odsunięcie od sąsiada (1,5 → 1 odstępu), jak C#
 POSTACIE = [('halina', 'Pani Halina'), ('basia', 'Basia'), ('zdzislaw', 'Pan Zdzis\\u0142aw')]
 
 
@@ -99,11 +101,11 @@ class Npc:
         s.zbud = True
 
     def unikaj(s):
-        bok = np.zeros(2); tempo = 1.; bd = math.inf; odb = np.zeros(2)
+        bok = np.zeros(2); tempo = 1.; bd = math.inf; odb = np.zeros(2); ob = 0.
         for n in s.inni():
             delta = n.poz - s.poz; d = math.hypot(*delta); odst = max(s.wys, n.wys) * .55
             if d >= odst * 3.2: continue
-            if d < odst * 1.5 and d < bd and d > 1e-5: bd = d; odb = -delta / d
+            if d < odst * 1.5 and d < bd and d > 1e-5: bd = d; odb = -delta / d; ob = odst
             zg = float(s.kt @ n.kt)
             if zg < -.25:
                 sila = min(max((odst * 3.2 - d) / (odst * 1.7), 0), 1)
@@ -114,7 +116,8 @@ class Npc:
         if bd < math.inf:
             lewo = np.array([-s.kt[1], s.kt[0]])
             if abs(odb @ lewo) < .01: odb = unorm(odb + lewo * .25)
-            bok = odb * (s.wys * .36)
+            w = min(max((ob * 1.5 - bd) / (ob * .5), 0), 1) if PLYNNIE else 1.
+            bok = bok + (odb * (s.wys * .36) - bok) * w
         return tempo, clampmag(bok, s.wys * .36)
 
     def zbliza(s, cel, przed):
@@ -130,10 +133,14 @@ class Npc:
         s.kt = s.kierunek_drogi()
         tempo, bok = s.unikaj()
         s.tempo = tempo; s.bok = bok
+        dryf = 0.
         if s.witanie > 0: s.witanie -= dt
-        else: s.ods = mt2(s.ods, bok, dt * .16 / (s.p3.wg(bok - s.ods) if ODS_GRUNT else 1.))
+        else:
+            szybk = min(.16, s.p3.max_ods) if BUDZET else .16
+            s.ods = mt2(s.ods, bok, dt * szybk / (s.p3.wg(bok - s.ods) if ODS_GRUNT else 1.))
+            if BUDZET: r = s.ods - pOds; dryf = math.hypot(*r) * s.p3.wg(r) / dt
         pred = min(s.predkosc, s.p3.vn)
-        pred *= s.p3.skala_predkosci(s.kt, pred)
+        pred *= s.p3.skala_predkosci(s.kt, pred, dryf)
         przysp = pred / .35
         pred = min(pred, OMAX / max(1e-3, s.zakret())) * s.p3.gotowosc(s.kt)
         if s.postoj > 0:

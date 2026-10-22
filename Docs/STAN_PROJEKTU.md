@@ -1,13 +1,22 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
-## 22.10.2026 (wieczór) — test spotkania postaci 3D, przebieg lokalny (gałąź `claude/project-thread-l2bohk` → PR #14)
+## 22.10.2026 (wieczór) — mijanie postaci 3D bez poślizgu stóp, test spotkania (gałąź `claude/project-thread-l2bohk` → PR #14)
 
-- Nowy test EditMode `MapaNpcRuchTests.SpotkaniePostaci3DBezPoslizguPodpartejStopy`: Halina i Basia z postaciami 3D
-  na trasach ze sceny spotykają się (trzy starty z lustra `Tools/Postacie3D/podglad/sasiedzi/det.py`, 30 kl./s, 10 s);
-  poślizg podpartej stopy ≤ 3% podparcia. Z poprawką z 224e93c: 0,0%. Bez niej: 3/3 FAIL (Halina 27,6–64,2%), jak w lustrze.
-- Lokalnie (DESKTOP-OHQ9D7S, Unity 6000.6.6f1, batchmode na worktree): EditMode 332 PASS / 0 FAIL / 83 SKIP,
-  PlayMode 6/6 PASS, poślizg w `SzkieletIChodMieszkancow` 0,00000 j. u trzech postaci. CI na runnerze BOK-016 czeka
-  (runner offline). Scalenie #15 → #14 → `postacie-styl` dalej po zielonym CI (`Docs/Handoff/postacie3d-chod-2026-10-22.md`).
+- Przegląd w Unity (EditMode) 324 startów spotkania Haliny i Basi (siatka `det.py`, 10 s, 30 kl./s) na trasach
+  sprzed i po PR #15 pokazał dwa rzadkie przypadki poślizgu mimo poprawki 224e93c (17,6% i 6,4% podparcia):
+  - `MapaNpc.UnikajSasiadow`: na progu 1,5 odstępu cel odsunięcia przeskakiwał między mijaniem bokiem a odsunięciem
+    od sąsiada (przeciwne strony), gdy para stała na granicy; postać obracała się krokami w miejscu przy 0,3 j/s po
+    gruncie. Teraz przejście płynne od 1,5 do 1 odstępu.
+  - Odsunięcie i marsz po trasie razem przekraczały tempo nóg (0,5 j/s przy 0,38 j/s marszu). `MaxOdsunieciaGruntu`
+    (połowa tempa nóg, w krokach w miejscu mniej) i `SkalaPredkosci(…, zajete)`: trasa dostaje resztę.
+  - Po poprawkach 0 z 324 startów > 3% na obu wersjach tras (wcześniej 1/324; bez odsunięcia po gruncie 36–39/324).
+- Test EditMode `MapaNpcRuchTests.SpotkaniePostaci3DBezPoslizguPodpartejStopy`: 5 startów względem miejsca, w którym
+  trasy są najbliżej (przetrwa przesunięcie tras przez planer). Bez odsunięcia po gruncie 5/5 FAIL (19–58%), bez
+  limitu sumy 1 FAIL na trasach po #15 (6,4%). Lustro `Tools/Postacie3D/podglad/sasiedzi` zaktualizowane.
+- Lokalnie (DESKTOP-OHQ9D7S, Unity 6000.6.6f1, batchmode na worktree): EditMode 417 / 334 PASS / 0 FAIL / 83 SKIP,
+  PlayMode 6/6 PASS, poślizg w `SzkieletIChodMieszkancow` 0,00000 j. u trzech postaci. Lokalne scalenie #15 do #14
+  (bez pushu): te same testy PASS. CI na runnerze BOK-016 czeka (runner offline); scalenie #15 → #14 → `postacie-styl`
+  po zielonym CI i zgodzie (`Docs/Handoff/postacie3d-chod-2026-10-22.md`).
 
 ## 22.10.2026 (po południu) — postacie 3D: stopa stoi w każdym kierunku marszu (gałąź `claude/project-thread-l2bohk` → PR #14)
 
