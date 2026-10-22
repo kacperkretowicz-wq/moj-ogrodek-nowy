@@ -22,7 +22,7 @@ main ← #3 ⊂ #4 ⊂ #5 ⊂ #7 ⊂ #9 ⊂ #10 ⊂ #12 ⊂ #13 ← #14 ← #15
 | #10 | claude/szkielet-chod | **main** (przestawione) | |
 | #12 | claude/logika-skala | **main** (przestawione) | zawiera analizę gatunku z #11 |
 | #13 | claude/postacie-styl (`74e38ec`) | **main** (przestawione) | mergeable clean, CI EditMode zielone; PlayMode na `74e38ec` miał 1 FAIL skali postaci 3D (naprawiany w #14) |
-| #14 | claude/project-thread-l2bohk (`7376fee`) | claude/postacie-styl | wygląd i chód NPC 3D; CI z etykietą `playmode` złapało poślizg stopy Basi i Haliny przy spotkaniu tras (lokalnie zielone) — do naprawy |
+| #14 | claude/project-thread-l2bohk (`224e93c`) | claude/postacie-styl | wygląd i chód NPC 3D; poprawka poślizgu stopy przy spotkaniu tras wypchnięta w `224e93c`, CI z etykietą `playmode` jeszcze nie przeszło |
 | #15 | (NPC pod cieniami mapy) | gałąź #14 | CI zielone |
 | #8 | cursor/cloud-agent-env-3204 | main | draft, 2 pliki dokumentacji; konflikt tylko w `Docs/STAN_PROJEKTU.md` ze stosem |
 
@@ -32,7 +32,7 @@ Zrobione:
 
 ## Do zrobienia, w tej kolejności
 
-1. **Naprawić #14**: poślizg stopy w PlayMode `SzkieletIChodMieszkancow`, gdy trasy Basi i Haliny się spotykają (losowy start). Dopiero zielone CI z etykietą `playmode`.
+1. **Potwierdzić #14**: poprawka poślizgu stopy (`224e93c`) jest wypchnięta; poczekać na zielone CI z etykietą `playmode`. Szczegóły NPC: `Docs/Handoff/postacie3d-chod-2026-10-22.md` na gałęzi `claude/project-thread-l2bohk`.
 2. **#15 → gałąź #14** (merge commit), potem **#14 → `claude/postacie-styl`** (merge commit), po zielonym CI na wspólnym HEAD.
 3. **#13 → `main` zwykłym merge commitem (nie squash, nie rebase).** Dzięki temu GitHub sam oznaczy #3, #4, #5, #7, #9, #10, #12 jako scalone. Sprawdzić, że tak się stało; jeśli któryś został otwarty, zamknąć z komentarzem „zawarty w #13”.
 4. **#8**: zrobić merge `main` do gałęzi (lub przenieść commit na nową gałąź od `main`), rozwiązać konflikt w `Docs/STAN_PROJEKTU.md` (zachować obie sekcje), scalić.
