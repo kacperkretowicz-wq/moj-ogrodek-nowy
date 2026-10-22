@@ -12,6 +12,8 @@ namespace Ember.Mapa
         public string id;
         public string nazwa;
         public string rodzaj;
+        // W tej wersji działają tylko pary rabat; pozostałe miejsca czekają na swoje systemy.
+        public bool Dziala => rodzaj == "para";
         public int stopien;
         public int monety;
         // Para rabat: liczba rabat po zakupie (8, 10, …); 0 dla budynków i miejsc.
@@ -49,6 +51,9 @@ namespace Ember.Mapa
         Transform znacznik, odznaka;
         SpriteRenderer znacznikSr;
         Sprite tabliczkaZdjecia;
+        TextMesh liczbaTabliczki;
+        MeshRenderer liczbaObraz;
+        int dopasowaniaLiczby;
         float faza;
         MapaObiekt[] obiekty;
 
@@ -66,9 +71,15 @@ namespace Ember.Mapa
             else if (stopien == 0) Stan = MapaStan.Las;
             else
             {
+                bool wPrzyszlosci = false;
                 foreach (var o in oferty)
-                    if (!kupione(o)) { Nastepna = o; break; }
-                if (oferty.Length > 0 && Nastepna == null) Stan = MapaStan.Odblokowane;
+                {
+                    if (o == null) continue;
+                    if (!o.Dziala) { wPrzyszlosci = true; continue; }
+                    if (Nastepna == null && !kupione(o)) Nastepna = o;
+                }
+                if (Nastepna == null && wPrzyszlosci) Stan = MapaStan.Wkrotce;
+                else if (oferty.Length > 0 && Nastepna == null) Stan = MapaStan.Odblokowane;
                 else if (Nastepna == null) Stan = poziomGracza >= stopien ? MapaStan.DoKupienia : MapaStan.Zablokowane;
                 else
                 {
@@ -83,6 +94,8 @@ namespace Ember.Mapa
                     else Stan = MapaStan.DoKupienia;
                 }
             }
+
+            if (tabliczka && !tabliczkaZdjecia) tabliczkaZdjecia = tabliczka.sprite;
 
             // Dostępne miejsce dostaje złotą kropkę nad tabliczką. Tabliczka zostaje
             // bez zmian, bo jej piksele są częścią zdjęcia (nie zmniejszamy jej).
@@ -105,7 +118,6 @@ namespace Ember.Mapa
             bool odblok = Stan == MapaStan.Odblokowane && tabliczka && pusta;
             if (odblok && !odznaka)
             {
-                tabliczkaZdjecia = tabliczka.sprite;
                 tabliczka.sprite = pusta;
                 var go = new GameObject("Odblokowane");
                 go.transform.SetParent(tabliczka.transform, false);
@@ -123,6 +135,9 @@ namespace Ember.Mapa
                 odznaka = null;
             }
 
+            // Zdjęcie ma tu cyfrę 10; własny pusty wariant zachowuje geometrię, tekst pokazuje aktualny stopień 7.
+            UstawLiczbeTabliczki(id == "m10" && stopien == 7 && Stan != MapaStan.Odblokowane, tabliczkaPusta);
+
             // Miejsca zamknięte są lekko przygaszone (dane wiatru w kolorze zostają).
             float jasnosc = Stan == MapaStan.Zablokowane ? 0.84f : 1f;
             var wiatr = MapaWiatr.Instancja;
@@ -131,6 +146,49 @@ namespace Ember.Mapa
                 if (!o.obraz || o.typ == "tabliczka" || o.typ == "drogowskaz") continue;
                 if (wiatr) wiatr.UstawJasnosc(o.obraz, jasnosc);
             }
+        }
+
+        void UstawLiczbeTabliczki(bool widoczna, Sprite ogolnaPusta)
+        {
+            if (liczbaTabliczki) liczbaTabliczki.gameObject.SetActive(widoczna);
+            var pusta = tabliczkaBezLiczby ? tabliczkaBezLiczby : ogolnaPusta;
+            if (!widoczna || !tabliczka || !pusta) return;
+            tabliczka.sprite = pusta;
+            if (!liczbaTabliczki)
+            {
+                var go = new GameObject("Stopień na tabliczce");
+                go.transform.SetParent(tabliczka.transform, false);
+                liczbaTabliczki = go.AddComponent<TextMesh>();
+                var gra = MapaGra.Instancja;
+                var font = gra && gra.czcionka ? gra.czcionka : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                liczbaTabliczki.font = font;
+                liczbaTabliczki.fontSize = 100;
+                liczbaTabliczki.characterSize = 1f;
+                liczbaTabliczki.anchor = TextAnchor.MiddleCenter;
+                liczbaTabliczki.alignment = TextAlignment.Center;
+                liczbaTabliczki.color = new Color(0.36f, 0.24f, 0.18f);
+                liczbaObraz = go.GetComponent<MeshRenderer>();
+                liczbaObraz.sharedMaterial = font.material;
+                liczbaObraz.sortingLayerID = tabliczka.sortingLayerID;
+                liczbaObraz.sortingOrder = tabliczka.sortingOrder + 1;
+                liczbaObraz.enabled = false;
+            }
+            liczbaTabliczki.text = stopien.ToString();
+            // Tekst otrzymuje geometrię po utworzeniu komponentu; nie pokazuj niedopasowanej wielkiej cyfry.
+            dopasowaniaLiczby = 2;
+        }
+
+        void LateUpdate()
+        {
+            if (dopasowaniaLiczby <= 0 || !liczbaTabliczki || !liczbaTabliczki.gameObject.activeSelf || !liczbaObraz || !tabliczka) return;
+            if (liczbaObraz.bounds.size.y <= 0f) return;
+            var b = tabliczka.bounds;
+            // ROI starej liczby ze źródła tabliczki (Tools/Mapa/tabliczki.py, tab-10).
+            var srodek = new Vector3(b.min.x + b.size.x * (116f / 238f), b.min.y + b.size.y * (191.5f / 259f), tabliczka.transform.position.z);
+            liczbaTabliczki.transform.localScale *= b.size.y * (103f / 259f) / liczbaObraz.bounds.size.y;
+            liczbaTabliczki.transform.position += srodek - liczbaObraz.bounds.center;
+            liczbaObraz.enabled = true;
+            dopasowaniaLiczby--;
         }
 
         void Update()

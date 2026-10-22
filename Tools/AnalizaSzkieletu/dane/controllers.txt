@@ -1,0 +1,28 @@
+=== Assets/Animations/CozyDirector/Basia.controller
+  AnyState -> Greeting cond=['Greet'] dur=0.11 toSelf=0
+  default: Idle
+  params: [('Greet', '9'), ('ArrangeBouquet', '9')] (1=Float,3=Int,4=Bool,9=Trigger)
+  state ArrangeBouquet   line 139 WD=0 motion=Assets/Animations/CozyDirector/Basia_Basia_ArrangeBouquet_SingleOutlineCandidate.anim
+     -> Idle cond=[] exit=0.97 hasExit=1 dur=0.22
+  state Greeting         line 188 WD=0 motion=Assets/Animations/CozyDirector/Basia_Basia_ActivityGreeting.anim
+     -> Idle cond=[] exit=0.96 hasExit=1 dur=0.18
+  state Idle             line 215 WD=0 motion=Assets/Animations/CozyDirector/Basia_Basia_ActivityIdle.anim
+     -> ArrangeBouquet cond=['ArrangeBouquet'] exit=0.9 hasExit=0 dur=0.14
+=== Assets/Animations/CozyDirector/Pan_Zdzisław.controller
+  AnyState -> Greeting cond=['Greet'] dur=0.11 toSelf=0
+  default: Idle
+  params: [('Greet', '9'), ('ObserveButterfly', '9'), ('ButterflySide', '1')] (1=Float,3=Int,4=Bool,9=Trigger)
+  state ObserveButterfly line 145 WD=0 motion=local:Zdzislaw_ButterflyDirection
+     -> Idle cond=[] exit=0.97 hasExit=1 dur=0.22
+  state Greeting         line 172 WD=0 motion=Assets/Animations/CozyDirector/Pan_Zdzisław_Zdzislaw_ObservationGreeting.anim
+     -> Idle cond=[] exit=0.96 hasExit=1 dur=0.18
+  state Idle             line 199 WD=0 motion=Assets/Animations/CozyDirector/Pan_Zdzisław_Zdzislaw_ObservationIdle.anim
+     -> ObserveButterfly cond=['ObserveButterfly'] exit=0.9 hasExit=0 dur=0.16
+  BlendTree Zdzislaw_ButterflyDirection param ButterflySide children [('Assets/Animations/ZdzislawActivities/Zdzislaw_ObserveButterfly_Left.anim', '-1'), ('Assets/Animations/ZdzislawActivities/Zdzislaw_ObserveButterfly_Right.anim', '1')]
+=== Assets/Animations/CozyDirector/Pani_Halina___oryginalna_wycinanka_A5.controller
+  params: [('Greet', '9')] (1=Float,3=Int,4=Bool,9=Trigger)
+  state Greeting         line 79 WD=0 motion=Assets/Animations/CozyDirector/Pani_Halina___oryginalna_wycinanka_A5_Halina_NPC_Greeting.anim
+     -> Idle cond=[] exit=0.98 hasExit=1 dur=0.16
+  default: Idle
+  state Idle             line 131 WD=0 motion=Assets/Animations/CozyDirector/Pani_Halina___oryginalna_wycinanka_A5_Halina_NPC_Idle.anim
+     -> Greeting cond=['Greet'] exit=0.9 hasExit=0 dur=0.12

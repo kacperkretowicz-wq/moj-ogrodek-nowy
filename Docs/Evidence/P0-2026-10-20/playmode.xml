@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-20 09:16:22Z" end-time="2026-10-20 09:17:35Z" duration="73,2316366">
+  <test-suite type="TestSuite" id="1008" name="Mój Ogródek — Unity Prototype" fullname="Mój Ogródek — Unity Prototype" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-20 09:16:22Z" end-time="2026-10-20 09:17:35Z" duration="73.231637" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1005" name="Ogrodek.Play.Tests.dll" fullname="C:/Users/kretowicz_k/Documents/Codex/2026-10-20/pol-2/work/moj-ogrodek-baseline/Library/ScriptAssemblies/Ogrodek.Play.Tests.dll" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-20 09:16:22Z" end-time="2026-10-20 09:17:35Z" duration="73.211108" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="24852" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1001" name="MapaGraTests" fullname="MapaGraTests" classname="MapaGraTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-20 09:16:22Z" end-time="2026-10-20 09:17:35Z" duration="72.877756" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1002" name="ScenariuszGraczaNaMapie" fullname="MapaGraTests.ScenariuszGraczaNaMapie" methodname="ScenariuszGraczaNaMapie" classname="MapaGraTests" runstate="Runnable" seed="1028007080" result="Passed" start-time="2026-10-20 09:16:22Z" end-time="2026-10-20 09:17:35Z" duration="72.843412" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="Timeout" value="360000" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+Mapa: scenariusz
+PASS MapaGra podłączyła NativeGarden ze sceny ogrodu
+skala 0,961, rabaty 6, monety 120, stopień 1
+PASS Wyglad R04/R01: zestaw UI podpiety, podmienione grafiki HUD i paneli: 355 (paczki bez ramki: 7 gatunków, 14 obrazów HUD; pasek R04: gwiazda, monety, kropla, ustawienia, plecak (odstęp 9); dok: Sklep -> stragan (Kup); dok 5: Ogród, Sklep, Spiżarnia, Urządź, Okolica; dok: podświetlenie aktywnego ekranu (5 wejść); A1: pasek zadania z rozetą (Posadź 3 rośliny); D1/D2: komunikat z ikoną sprawy, słowa Haliny w dymku; B1: karta rabatki (Tulipan · Pusta rabatka); C: nagłówki jako wstęgi: 9; C: tło arkusza — rozmyty ogród i ciepłe przyciemnienie; niskie pola tekstu bez przycinania: 121; czcionki: 501 napisów Baloo 2 Bold -> ExtraBold; strefy dotyku HUD: 254; podmienione grafiki: 355)
+PASS 6 rabat NativeGarden podpiętych pod rabaty mapy
+PASS Kamera mapy jest kamerą gry
+PASS Bez awatara (konewka jako narzędzie dotyku)
+PASS rabata 0: ziemia z assetów gry (bed-soil-dry)
+PASS rabata 1: ziemia z assetów gry (bed-soil-ok)
+PASS rabata 2: ziemia z assetów gry (bed-soil-dry)
+PASS rabata 3: ziemia z assetów gry (bed-soil-ok)
+PASS rabata 4: ziemia z assetów gry (bed-soil-dry)
+PASS rabata 5: ziemia z assetów gry (bed-soil-ok)
+PASS Nowy profil mapy zaczyna z szescioma pustymi rabatami
+PASS Pierwszy start uzywa nowego, izolowanego profilu
+PASS Start mapy: pusta rabatka 0 ma dozwolony szybki gatunek tulip
+PASS Start mapy: pusta rabatka 1 ma dozwolony szybki gatunek daisy
+PASS Start mapy: pusta rabatka 2 ma dozwolony szybki gatunek tulip
+PASS Start mapy: pusta rabatka 3 ma dozwolony szybki gatunek radish
+PASS Start mapy: pusta rabatka 4 ma dozwolony szybki gatunek pansy
+PASS Start mapy: pusta rabatka 5 ma dozwolony szybki gatunek daisy
+PASS Profil walidacyjny zachowuje stały seed 31051987 (nowy profil gracza losuje własny): 31051987
+PASS Pierwszy zapis na dysku zawiera szesc pustych rabat
+PASS Pusta rabata 0 nie odtwarza pozornego sadzenia przy starcie
+PASS Pusta rabata 1 nie odtwarza pozornego sadzenia przy starcie
+PASS Pusta rabata 2 nie odtwarza pozornego sadzenia przy starcie
+PASS Pusta rabata 3 nie odtwarza pozornego sadzenia przy starcie
+PASS Pusta rabata 4 nie odtwarza pozornego sadzenia przy starcie
+PASS Pusta rabata 5 nie odtwarza pozornego sadzenia przy starcie
+PASS Kronika wskazuje najpierw stokrotke (prezent 25 s), nie roze 5 h: rabata-1
+PASS Regula podlewania: 52 gatunkow bez przelania z podpowiedzi i bez petli ()
+PASS Zegar: dokladnie 10 minut czeka, ponad 10 minut naprawia bez nagrody wzrostu
+PASS Naprawa zegara przesuwa studnie, odbior krolika i date sadzenia bez wzrostu ani przyszlej pogody
+PASS Po naprawie ogrod rosnie od nastepnego kroku 5 s
+PASS Krolik: nowy profil od razu, kolejne nagrody po pelnych 2 h (11:59/12:00 zablokowane)
+PASS Stary zapis okna krolika migruje raz konserwatywnie i zachowuje nowy czas w JSON
+PASS Wiatr: 260 dodatkowych segmentow dzieli parametry GPU z kepa (407 kep)
+PASS Atlas ma filtrowanie trilinear i anizo 2 (mipBias 0 w pipeline)
+PASS Istnieje wieloczesciowa kepa osiagalna rzeczywistym dotykiem
+PASS Dotyk wybral cala kepe drzewo-iglaste-074 (2 segmentow)
+PASS Kepa po dotyku ma identyczna translacje X bez zmiany podstawy, skali, obrotu i kodu GPU (etap 0)
+PASS Kepa po dotyku ma identyczna translacje X bez zmiany podstawy, skali, obrotu i kodu GPU (etap 1)
+PASS Wszystkie segmenty kepy wracaja do pozycji bazowej po dotyku
+PASS Wylaczenie reakcji dotyku resetuje cala kepe w tej samej klatce
+PASS Mapa ma trzy szklane budowle oraz wiatr dziesieciu tabliczek i pola
+PASS Osobny cache materialu szyby 0
+PASS Maska szyby 0 miesci sie we wlasnym sprite i ma rozny cykl blysku
+PASS Szyba 0: poza blyskiem rzeczywisty render przywraca wspolny material i zero wariantow
+PASS Szyba 0: w szczycie render wybiera tylko jeden wariant materialu
+PASS Szyba 0: prawdziwy render blysku zmienia piksele przy stalym wietrze (0,0342%)
+PASS Szyba 0: po blysku render ponownie laczy material i zeruje warianty
+PASS Osobny cache materialu szyby 1
+PASS Maska szyby 1 miesci sie we wlasnym sprite i ma rozny cykl blysku
+PASS Szyba 1: poza blyskiem rzeczywisty render przywraca wspolny material i zero wariantow
+PASS Szyba 1: w szczycie render wybiera tylko jeden wariant materialu
+PASS Szyba 1: prawdziwy render blysku zmienia piksele przy stalym wietrze (0,0465%)
+PASS Szyba 1: po blysku render ponownie laczy material i zeruje warianty
+PASS Osobny cache materialu szyby 2
+PASS Maska szyby 2 miesci sie we wlasnym sprite i ma rozny cykl blysku
+PASS Szyba 2: poza blyskiem rzeczywisty render przywraca wspolny material i zero wariantow
+PASS Szyba 2: w szczycie render wybiera tylko jeden wariant materialu
+PASS Szyba 2: prawdziwy render blysku zmienia piksele przy stalym wietrze (0,0103%)
+PASS Szyba 2: po blysku render ponownie laczy material i zeruje warianty
+PASS Cienie chmur maja limit sily 0.08
+PASS Cienie chmur przesuwaja sie na rzeczywistym renderze calej mapy
+PASS Ryba i ptak na plocie maja sprite w stalej puli
+PASS Powtorne wywolanie ryby nie tworzy drugiego przeplyniecia ani obiektu
+PASS Ptak odlatuje od zerdzi po dotyku
+PASS Dym korzysta ze zmiennego lagodnego podmuchu wiatru
+PASS Ryba po 2.8 s wraca do tej samej puli
+PASS Ptak wraca dokladnie na swoja zerdz po odlocie
+PASS Pierwsza klatka aktywnej ryby ma od razu pozycje w stawie i zerowa alfe, bez bialego blysku w punkcie 0,0
+PASS OnDisable ukrywa rybe i ptaka z pul
+PASS OnEnable przywraca ptaka na zerdzi bez pozornego przeplyniecia ryby
+PASS Dwie konstrukcje sa dostepne dla rzeczywistego dotyku
+PASS Dotyk konstrukcji rozpoczyna cieply puls materialu
+PASS Kolejny dotyk przywraca pierwszy material i wykorzystuje ten sam material pulsu
+PASS OnDisable przywraca material konstrukcji i zeruje podswietlenie
+PASS Puls konstrukcji konczy sie powrotem do wspolnego materialu
+PASS Mapa żyje bez dotyku: 1,9% pikseli kadru zmienia się w 0,45 s (wiatr, woda, motyle, NPC)
+PASS Strumień płynie: 81,5% pikseli zmienia się nad wodą w 0,45 s
+PASS Dwa tapy kamery sadza, a 10 szybkich tapow przyjmuje tylko jedna akcje
+PASS Pierwsza stokrotka nowego profilu jest jednorazowym prezentem zapisanym od razu na dysku
+PASS Pierwsze rzeczywiste sadzenie uruchamia jeden widoczny pop roslin
+PASS Szybkie tapy rabaty nie przechwytuja akcji do zoomu kamery
+PASS Pop sadzenia wraca do skali bazowej
+PASS Jedno sadzenie po szybkich tapach zglasza jeden impuls 12 ms w adapterze Editor (bez fizycznej wibracji)
+PASS Dotyk rabaty wybiera ją w NativeGarden
+PASS Sucha roślina pokazuje sprite -weak gatunku (tulip-weak)
+PASS Podlewanie: wilgotność 8 → 38
+PASS Szybkie tapy podczas podlewania nie powielaja akcji ani przyrostu wody
+PASS Po podlaniu roślina wraca do fazy wzrostu
+PASS Rosliny kolysza sie: kat -1,41 -> -0,55 stopni
+PASS Odsączanie po przelaniu: wilgotność 65 ≤ 70
+PASS Dojrzala sucha roslina: HUD blokuje Podlej, dymek proponuje Zbierz
+PASS Zablokowane podlewanie dojrzalej rosliny nie zmienia punktow, Kroniki ani licznika akcji
+PASS Zbierz ma priorytet rowniez przed Odsacz na dojrzalej mokrej rabacie
+PASS Zmiana fazy wzrostu daje widoczny pop rosliny
+PASS Pop wraca do skali bazowej
+PASS Zbiór liczy się w stanie gry
+PASS Seria 10 szybkich stukniec nie sadzi automatycznie po zbiorze
+PASS Zbior jest jedna akcja i resetuje skale ukrytych roslin
+PASS Po pierwszym zbiorze, przed pierwsza sprzedaza, wskazanie prowadzi przez Koszyk na stragan: koszyk
+PASS Po pierwszym zbiorze koszyk ma plony do sprzedazy (20 monet)
+PASS Przed pierwsza sprzedaza wskazanie prowadzi do prawdziwego przycisku Koszyka: koszyk
+PASS Etykieta „Sprzedaj plony” stoi w kadrze (pod plecakiem w górnym pasku, nie nad krawędzią ekranu)
+PASS W Koszyku przycisk sprzedazy prowadzi „Na stragan” i ma wskazanie: sprzedaj
+PASS Etykieta wskazania w Koszyku nie zaslania innego przycisku (np. „Ułóż bukiet”)
+PASS „Na stragan” otwiera panel straganu Basi i niczego nie sprzedaje bez potwierdzenia
+PASS Stragan pokazuje wybrana partie, liczbe i kwote przed sprzedaza (1 kart): Basia zapłaci: 4 × 5 = 20 monet
+PASS Wskazanie samouczka stoi nad „Sprzedaj” w straganie: stragan-sprzedaj
+PASS Uklad straganu 1080x2340: karty >= 52 dp, przyciski >= 48 dp, arkusz nie zaslania straganu i Basi
+PASS Anuluj zamyka stragan bez sprzedazy (monety i koszyk bez zmian)
+PASS Przycisk − zmniejsza liczbe i kwote (3 szt., 15 monet)
+PASS Sprzedaz Basi: 10 → 30 monet (oczekiwane 30) raz mimo podwojnego dotkniecia
+PASS Zapis na dysku po sprzedazy: monety i stragan (pierwsza sprzedaz, 1 klientka, zarobek)
+PASS Monety sprzedazy leca do licznika HUD (6)
+PASS Po pierwszej sprzedazy podpowiedz pierwszej rozbudowy (Rabaty 7-8, 40 monet): Pierwsza sprzedaż: +20 monet! Następny krok: Rabaty 7–8 za 40 monet — brakuje jeszcze 10.
+PASS Nieaktualna oferta (ponowne potwierdzenie tej samej) nie placi drugi raz
+PASS Po sprzedazy wybor partii znika - kolejna sprzedaz wymaga nowego wyboru
+PASS Samo otwarcie i przelaczanie Kup/Sprzedaj nie nalicza klientow
+PASS Druga sprzedaz w tej samej wizycie: +10 monet, jedna klientka i jedna pierwsza sprzedaz
+PASS Zamkniecie i nowe otwarcie straganu: kolejna udana sprzedaz liczy nowa klientke i placi pelna kwote (oferta=True, sprzedaż=True, monety=45/45, klienci=2)
+PASS Po pierwszej sprzedazy wskazanie prowadzi do pierwszej rozbudowy (gdy stac): m01
+PASS Etykieta straganu znika po zamknieciu
+NPC przy dotyku Basi: Pan Zdzisław: active=True, postac=True/True, rig=True, idzie=True, poz=(3.595000,-1.686336), s=2.115552/2.119217, v=0.062840, postoj=-0.011372, kierunek=-1, wektor=(-0.103831,0.994595), bok=(0.000000,0.000000), tempo=1.000000, propozycjaBoku=(0.000000,0.000000), stop=0.000000, sasiad=Pani Halina, dystans=6.557253, priorytet=2, kolejnosc=1005, startZnany=True, startS=1.139328, startKierunek=-1, startPostoj=0.590467, trafienie=False, punkt=(-2.25128, 3.75244)
+NPC przy dotyku Basi: Pani Halina: active=True, postac=True/True, rig=True, idzie=True, poz=(-1.387488,2.576572), s=5.376729/9.313335, v=0.220000, postoj=-0.009247, kierunek=1, wektor=(-0.797454,-0.603379), bok=(0.000000,0.000000), tempo=1.000000, propozycjaBoku=(0.000000,0.000000), stop=9.313335, sasiad=Basia, dystans=1.374270, priorytet=0, kolejnosc=578, startZnany=True, startS=0.435323, startKierunek=1, startPostoj=1.505134, trafienie=False, punkt=(-2.25128, 3.75244)
+NPC przy dotyku Basi: Basia: active=True, postac=True/True, rig=True, idzie=True, poz=(-2.251275,3.645445), s=5.536638/6.268210, v=0.220000, postoj=-0.004763, kierunek=-1, wektor=(-0.941296,0.337581), bok=(0.000000,0.000000), tempo=1.000000, propozycjaBoku=(0.000000,0.000000), stop=0.000000, sasiad=Pani Halina, dystans=1.374270, priorytet=1, kolejnosc=471, startZnany=True, startS=3.278257, startKierunek=1, startPostoj=1.118147, trafienie=True, punkt=(-2.25128, 3.75244)
+PASS Nakładający się dotyk wybiera Basię przy jej środku, niezależnie od kolejności NPC
+PASS Dotyk Basi na mapie otwiera jej stragan
+PASS Zakladka Kup pokazuje nasiona z katalogu (7 kart), wybrane na start: daisy
+PASS Dotyk karty wybiera płatne nasiona: Rzodkiewka za 4
+PASS Kup u Pana Jana: Rzodkiewka za 4 monet, jedna paczka mimo podwojnego dotkniecia
+PASS Zakup nasion na straganie zapisany na dysku
+PASS Koralowe X zamyka stragan
+PASS Po zakupie nasion innego gatunku podpowiedz, jak ich uzyc: Nasiona w Spiżarni: Rzodkiewka. „Posadź” na pustej rabatce najpierw wykorzysta zapas nasion.
+PASS Test zapasu wybiera tulipan na pustej rabacie
+PASS Posadz zapowiada gatunek rabaty z zapasu bez zakupu i bez monet
+PASS Posadz zuzywa najpierw tulipan rabaty i zachowuje inne kupione nasiona
+PASS Bez zapasu tulipana dymek zapowiada kupiona rzodkiewke
+PASS Posadz sadzi inny zapas bez dodatkowej oplaty i zapisuje prawdziwy gatunek
+PASS Dymek nad pustą rabatą: cena paczki albo powód (Posadź: Rzodkiewka / Posadź: Rzodkiewka)
+PASS Sadzenie na pustej rabacie
+PASS Miejsce 1 do kupienia (Do kupienia: Rabaty 7–8 · 40 monet)
+PASS Zloty przycisk Kup ma sprite wcisniety i nieaktywny z zestawu UI
+PASS Zakup Rabat 7–8: rabaty 8, monety 496 → 456
+PASS Prawdziwy przycisk Kup pobiera cene raz i uruchamia szesc prezentacyjnych monet mimo serii klikniec
+PASS Nowe rabaty działają na mapie
+PASS Monety zakupu wracaja do puli bez drugiego pobrania ani nagrody
+PASS Jabłoń: potrząśnięcie i jabłko (+1 monet)
+PASS Postać na mapie: Pan Zdzisław
+PASS Postać na mapie: Pani Halina
+PASS Postać na mapie: Basia
+PASS Mapa ma trzy autonomiczne postacie
+NPC przed chodem: Pan Zdzisław: active=True, postac=True/True, rig=True, idzie=True, poz=(2.863011,-1.344796), s=1.198281/2.119217, v=0.220000, postoj=-0.011372, kierunek=-1, wektor=(-0.970809,-0.239854), bok=(0.000000,0.000000), tempo=1.000000, propozycjaBoku=(0.000000,0.000000), stop=0.000000, sasiad=Pani Halina, dystans=5.877796, priorytet=2, kolejnosc=970, startZnany=True, startS=1.139328, startKierunek=-1, startPostoj=0.590467
+NPC przed chodem: Pani Halina: active=True, postac=True/True, rig=True, idzie=True, poz=(-2.028213,1.914715), s=6.312335/9.313335, v=0.220000, postoj=-0.009247, kierunek=1, wektor=(-0.903205,-0.429209), bok=(0.000000,0.000000), tempo=1.000000, propozycjaBoku=(0.000000,0.000000), stop=9.313335, sasiad=Basia, dystans=1.882041, priorytet=0, kolejnosc=645, startZnany=True, startS=0.435323, startKierunek=1, startPostoj=1.505134
+NPC przed chodem: Basia: active=True, postac=True/True, rig=True, idzie=True, poz=(-2.560211,3.720000), s=5.217789/6.268210, v=0.220000, postoj=-0.136757, kierunek=-1, wektor=(-0.999998,-0.001867), bok=(0.000000,0.000000), tempo=1.000000, propozycjaBoku=(0.000000,0.000000), stop=0.000000, sasiad=Pani Halina, dystans=1.882041, priorytet=1, kolejnosc=464, startZnany=True, startS=3.278257, startKierunek=1, startPostoj=1.118147
+Czas obserwacji nóg NPC: gra=0,167 s, delta=0,167 s, rzeczywisty=0,163 s, timeScale=1,000
+NPC po chodzie: Pan Zdzisław: active=True, postac=True/True, rig=True, idzie=True, poz=(2.826807,-1.350542), s=1.161613/2.119217, v=0.220000, postoj=-0.011372, kierunek=-1, wektor=(-0.989685,-0.143260), bok=(0.000000,0.000000), tempo=1.000000, propozycjaBoku=(0.000000,0.000000), stop=0.000000, sasiad=Pani Halina, dystans=5.867311, priorytet=2, kolejnosc=971, startZnany=True, startS=1.139328, startKierunek=-1, startPostoj=0.590467, klatki Idzie=10, przesunięcie=0,03666
+PASS Pan Zdzisław: obie nogi pracuja podczas chodu (10 klatek, zakresy 4,49/4,49 stopni)
+NPC po chodzie: Pani Halina: active=True, postac=True/True, rig=True, idzie=True, poz=(-2.060016,1.896656), s=6.349004/9.313335, v=0.220000, postoj=-0.009247, kierunek=1, wektor=(-0.863607,-0.504165), bok=(0.000000,0.000000), tempo=1.000000, propozycjaBoku=(0.000000,0.000000), stop=9.313335, sasiad=Basia, dystans=1.898174, priorytet=0, kolejnosc=646, startZnany=True, startS=0.435323, startKierunek=1, startPostoj=1.505134, klatki Idzie=10, przesunięcie=0,03657
+PASS Pani Halina: obie nogi pracuja podczas chodu (10 klatek, zakresy 6,25/6,25 stopni)
+NPC po chodzie: Basia: active=True, postac=True/True, rig=True, idzie=True, poz=(-2.596631,3.717400), s=5.181121/6.268210, v=0.220000, postoj=-0.136757, kierunek=-1, wektor=(-0.988708,-0.149858), bok=(0.000000,0.000000), tempo=1.000000, propozycjaBoku=(0.000000,0.000000), stop=0.000000, sasiad=Pani Halina, dystans=1.898174, priorytet=1, kolejnosc=464, startZnany=True, startS=3.278257, startKierunek=1, startPostoj=1.118147, klatki Idzie=10, przesunięcie=0,03651
+PASS Basia: obie nogi pracuja podczas chodu (10 klatek, zakresy 4,49/4,49 stopni)
+PASS Nogi NPC poruszaja sie w przeciwfazie
+PASS Pan Zdzisław: powitanie zatrzymuje nogi i obraca postac do gracza
+PASS Pan Zdzisław: OnDisable resetuje grafike nog
+PASS Pani Halina: powitanie zatrzymuje nogi i obraca postac do gracza
+PASS Pani Halina: OnDisable resetuje grafike nog
+PASS Basia: powitanie zatrzymuje nogi i obraca postac do gracza
+PASS Basia: OnDisable resetuje grafike nog
+PASS Pan Zdzisław: zwrot w prawo bez wąskiej pozy (min szerokość 0,59, parametr 0,59, stopy ±0,01 tekseli)
+PASS Pani Halina: zwrot w prawo bez wąskiej pozy (min szerokość 0,59, parametr 0,59, stopy ±0,01 tekseli)
+PASS Basia: zwrot w prawo bez wąskiej pozy (min szerokość 0,59, parametr 0,59, stopy ±0,01 tekseli)
+PASS Pan Zdzisław: zwrot w lewo bez wąskiej pozy (min szerokość 0,59, parametr 0,59, stopy ±0,01 tekseli)
+PASS Pani Halina: zwrot w lewo bez wąskiej pozy (min szerokość 0,59, parametr 0,59, stopy ±0,01 tekseli)
+PASS Basia: zwrot w lewo bez wąskiej pozy (min szerokość 0,59, parametr 0,59, stopy ±0,01 tekseli)
+PASS Miejsce 4 zamknięte do stopnia 4: Od stopnia 4 · Rabaty 9–10 · 80 monet
+PASS Panel zaczyna wejscie od skali 0.9 i zerowej alfy
+PASS Odswiezenie tego samego panelu nie restartuje animacji
+PASS Zamkniecie przerywa wejscie i od razu zwalnia dotyk
+PASS Ponowne otwarcie osiada bez dryfu skali i alfy
+PASS Panel po wyjsciu jest ukryty i nie przechwytuje gestow
+PASS Audio korzysta z czterech istniejacych glosow
+PASS Material Wood: istniejacy clip i pitch, jeden dzwiek mimo szybkich tapow (bez deklaracji odsluchu)
+PASS Material Foliage: istniejacy clip i pitch, jeden dzwiek mimo szybkich tapow (bez deklaracji odsluchu)
+PASS Material Water: istniejacy clip i pitch, jeden dzwiek mimo szybkich tapow (bez deklaracji odsluchu)
+PASS Mute blokuje audio, a guard przyjmuje jeden niezalezny impuls haptyczny
+PASS Wylaczenie haptyki nie blokuje dzwieku materialu
+PASS Przelacznik Wibracje jest widoczny w otwartym sklepie
+PASS Rzeczywisty raycast sklepu trafia widoczny przycisk Wibracje
+PASS Prawdziwy klik Wibracje zmienia tylko preferencje haptyki
+PASS Dok ma 5 aktywnych wejsc w kolejnosci Ogrod, Sklep, Spizarnia, Urzadz, Okolica: Ogród, Okolica, Sklep, Spiżarnia, Urządź
+PASS Dok „Sklep” otwiera stragan na zakladce Kup (stary arkusz nasion wygaszony)
+PASS Dok „Spizarnia” otwiera Koszyk (plony, nasiona, bukiety)
+PASS Dok „Urzadz” otwiera okienko R04 (dekoracje wkrotce, przejscie do rozbudowy)
+PASS „Rozbuduj ogrod” zamyka okienko i pokazuje mape z tabliczkami
+PASS Dok „Okolica” otwiera sasiadke: Dzień dobry, sąsiadzie!
+PASS Kronika ma okragly skrot przy gornym pasku
+PASS Skrot Kroniki otwiera Kronike ogrodu
+PASS A1: pasek zadania z rozetą: KRONIKA  ·  ROZDZIAŁ 1 | Posadź 3 rośliny | 2/3
+PASS B1: Kronika 1.0 liczy każde zadanie (Pierwsza wiosna)
+PASS B1: zadanie spoza tej wersji → „Kronika: ciąg dalszy wkrótce”, karta: Ciąg dalszy wkrótce
+PASS B1: po próbie wraca prawdziwa Kronika: Posadź 3 rośliny
+PASS B1: karta rabatki: Rzodkiewka | Sucho · podlej | wilgotność 0,20
+PASS Dok: w kadrze ogrodu aktywny „Ogród” (Ogród)
+PASS D1: komunikat ogrodu z ikoną sprawy (Plony)
+PASS D2: słowa Haliny w dymku jej pismem
+PASS Dok: przy otwartej Spiżarni aktywna „Spiżarnia” (Spiżarnia)
+PASS C: nagłówki okien jako wstęgi: 9
+PASS C: pod oknem rozmyty, ciepło przyciemniony ogród
+PASS Pasek R04 ma kapsule Ustawien (kolo zebate)
+PASS Kapsula Ustawien otwiera okienko Dzwiek/Wibracje
+PASS Przelacznik Dzwiek zmienia i zapisuje tylko dzwiek
+PASS Przelacznik Wibracje zmienia haptyke
+PASS X/oslona zamyka okienko Ustawien
+PASS Seria rzeczywistych klikniec HUD odprowadza wode raz, nie podlewa automatycznie i emituje jeden Drained/impuls
+PASS Ustawienia i prezentacja audio/haptyki nie zmieniaja monet; Editor nie deklaruje fizycznych wibracji
+PASS Dotyk Haliny: powitanie i rozmowa w HUD
+PASS Rozmowa Haliny pokazuje prawidlowa prosbe z niepustym gatunkiem
+PASS Pierwsza wymiana Haliny jest bezplatna i zapisuje 30 minut oczekiwania
+PASS Bezposrednie ponowienie wymiany przed terminem nie losuje nowej prosby
+PASS Panel Haliny pokazuje czas do nastepnej bezplatnej wymiany i blokuje przycisk
+PASS Oczekiwanie na wymiane prosby Haliny przetrwa odczyt zapisu
+PASS Dokladnie po 30 minutach mozna wymienic jedna prosbe bez oplaty ani dodatkowych punktow
+PASS Odczyt prosby Haliny nie dopisuje pustego gatunku do zasobow
+PASS Zapis po rozmowie Haliny pozostaje poprawny dla rzeczywistego reloadu
+PASS Deszcz włączony z HUD
+PASS Królik z deszczu na mapie: dotyk daje prezent (+12)
+PASS Powtorny dotyk i przelaczanie deszczu nie daja drugiego prezentu krolika
+PASS Czas odebrania krolika zostaje w zapisie zamiast siatki UTC
+PASS Krolik wraca po pelnych dwoch godzinach odbioru podczas trwajacego deszczu
+PASS W widoku Mapa widoczne sa ikony stanu zasadzonych rabat
+PASS HUD blokuje gest i dotyk mapy przez rzeczywisty EventSystem
+PASS Kamera kontynuuje ruch po puszczeniu palca
+PASS Przeciagniecie nie emituje dotyku swiata
+PASS Pinch zachowuje punkt swiata pod palcami
+PASS Pinch z ruchem srodka zachowuje kotwice bez tapu swiata
+PASS Gumka na krawedzi nie odslania pustki poza lasem
+PASS Kamera lagodnie wraca z krawedzi
+PASS Podwojne stukniecie przybliza miejsce o jeden stopien
+PASS Kolejne podwojne stukniecia dochodza do maksymalnego zblizenia
+PASS Plynny powrot do kadru Ogrod
+pomiar rabata 0: radish, wzrost 0,00, wilgotnosc 24
+pomiar rabata 1: daisy, wzrost 1,00, wilgotnosc 42
+pomiar rabata 2: tulip, wzrost 1,00, wilgotnosc 24
+pomiar rabata 3: radish, wzrost 0,68, wilgotnosc 42
+pomiar rabata 4: pansy, wzrost 0,68, wilgotnosc 24
+pomiar rabata 5: daisy, wzrost 0,68, wilgotnosc 42
+kadr Ogród: 6,34 ms/klatkę bez limitu (Edytor), batche 0, setPass 62, draw calls 71, SpriteRenderer 1559
+draw calls z tych samych 180 klatek: mean 71,67, min 71, max 73
+PASS Budzet Ogrod: max draw calls 73 <= 79,35 (+15%); wszystkie 180 prob ma poprawny licznik
+PASS Budzet Ogrod: 6,339 ms/klatke <= 17,296 ms (+15%)
+kadr Mapa: 10,04 ms/klatkę bez limitu (Edytor), batche 0, setPass 123, draw calls 130, SpriteRenderer 1559
+draw calls z tych samych 180 klatek: mean 130,62, min 129, max 132
+PASS Budzet Mapa: max draw calls 132 <= 139,15 (+15%); wszystkie 180 prob ma poprawny licznik
+PASS Budzet Mapa: 10,040 ms/klatke <= 24,139 ms (+15%)
+PASS Proporcje 1080x2340: stragan (1 kart) - karty >= 52 dp, przyciski >= 48 dp, tekst >= 11 dp, arkusz nie zaslania straganu
+proporcje 1080x2340: przyciski 13, poza ekranem/safe 0, najmniejszy cel 57 dp (Dymek), tekstow 21, najmniejszy tekst 10,7 dp (Napis: Sucho · podlej), mapa 9,41x20,39 w granicach: True
+PASS Proporcje 1080x2340: 13 aktywnych przyciskow w ekranie i w safe area
+PASS Proporcje 1080x2340: maksymalne oddalenie nie wychodzi poza pokryte tlo mapy
+PASS Proporcje 1080x2340: cele dotyku UI mapy (dymek, Mapa/Ogrod) maja >= 48 dp (57 dp)
+PASS Proporcje 1080x2340: kazdy aktywny cel dotyku ma >= 48 dp (najmniejszy 57 dp: Dymek)
+PASS Proporcje 1080x1920: stragan (1 kart) - karty >= 52 dp, przyciski >= 48 dp, tekst >= 11 dp, arkusz nie zaslania straganu
+proporcje 1080x1920: przyciski 13, poza ekranem/safe 0, najmniejszy cel 57 dp (Dymek), tekstow 22, najmniejszy tekst 10,7 dp (Napis: Sucho · podlej), mapa 9,41x16,73 w granicach: True
+PASS Proporcje 1080x1920: 13 aktywnych przyciskow w ekranie i w safe area
+PASS Proporcje 1080x1920: maksymalne oddalenie nie wychodzi poza pokryte tlo mapy
+PASS Proporcje 1080x1920: cele dotyku UI mapy (dymek, Mapa/Ogrod) maja >= 48 dp (57 dp)
+PASS Proporcje 1080x1920: kazdy aktywny cel dotyku ma >= 48 dp (najmniejszy 57 dp: Dymek)
+PASS Proporcje 720x1600: stragan (1 kart) - karty >= 52 dp, przyciski >= 48 dp, tekst >= 11 dp, arkusz nie zaslania straganu
+proporcje 720x1600: przyciski 13, poza ekranem/safe 0, najmniejszy cel 50 dp (Dymek), tekstow 22, najmniejszy tekst 9,3 dp (Napis: Sucho · podlej), mapa 9,41x20,91 w granicach: True
+PASS Proporcje 720x1600: 13 aktywnych przyciskow w ekranie i w safe area
+PASS Proporcje 720x1600: maksymalne oddalenie nie wychodzi poza pokryte tlo mapy
+PASS Proporcje 720x1600: cele dotyku UI mapy (dymek, Mapa/Ogrod) maja >= 48 dp (50 dp)
+PASS Proporcje 720x1600: kazdy aktywny cel dotyku ma >= 48 dp (najmniejszy 50 dp: Dymek)
+PASS Proporcje 1080x2340-safe: stragan (1 kart) - karty >= 52 dp, przyciski >= 48 dp, tekst >= 11 dp, arkusz nie zaslania straganu
+proporcje 1080x2340-safe: przyciski 13, poza ekranem/safe 0, najmniejszy cel 58 dp (Dymek), tekstow 21, najmniejszy tekst 10,7 dp (Napis: Sucho · podlej), mapa 9,41x20,39 w granicach: True
+PASS Proporcje 1080x2340-safe: 13 aktywnych przyciskow w ekranie i w safe area
+PASS Proporcje 1080x2340-safe: maksymalne oddalenie nie wychodzi poza pokryte tlo mapy
+PASS Proporcje 1080x2340-safe: cele dotyku UI mapy (dymek, Mapa/Ogrod) maja >= 48 dp (58 dp)
+PASS Proporcje 1080x2340-safe: kazdy aktywny cel dotyku ma >= 48 dp (najmniejszy 58 dp: Dymek)
+PASS m05: Wkrótce bez przycisku Kup i bez pobierania monet
+PASS m08: Wkrótce bez przycisku Kup i bez pobierania monet
+PASS m09: Wkrótce bez przycisku Kup i bez pobierania monet
+PASS m12: Wkrótce bez przycisku Kup i bez pobierania monet
+PASS Rabaty 11–12: bramka 7, własna pusta tabliczka i widoczny napis 7 zamiast rastra 10
+PASS Cyfra 7 ma rzeczywistą geometrię mniejszą od tabliczki i włączony renderer
+PASS Oranżeria zachowuje działającą ofertę Rabat 15–16 bez kupowanych szklarni
+PASS Leśna polana: tabliczka 13 i Rabaty 13–14 na mapie (Od stopnia 13 · Rabaty 13–14 · 160 monet)
+PASS Pary po kolei przy 8 rabatach (panel bez „Kup”): Najpierw: Rabaty 9–10 · Rabaty 11–12 · 120 monet / Najpierw: Rabaty 9–10 · Rabaty 13–14 · 160 monet
+PASS Pary po kolei: m04 do kupienia po poprzedniej parze (Do kupienia: Rabaty 9–10 · 80 monet)
+zakup m04: Dodano dwie puste rabatki za 80 monet. Ogród ma teraz 10 rabatek.
+PASS Pary po kolei: m10 do kupienia po poprzedniej parze (Do kupienia: Rabaty 11–12 · 120 monet)
+zakup m10: Dodano dwie puste rabatki za 120 monet. Ogród ma teraz 12 rabatek.
+PASS Pary po kolei: m13 do kupienia po poprzedniej parze (Do kupienia: Rabaty 13–14 · 160 monet)
+zakup m13: Dodano dwie puste rabatki za 160 monet. Ogród ma teraz 14 rabatek.
+PASS Zakup Rabat 13–14: rabaty 14, ziemia gry na polanie
+PASS Polana po zakupie: Odblokowane
+PASS Zakup Rabat 11–12 zastępuje napis 7 odznaką Odblokowane
+PASS Kropka i znak „Odblokowane” z atlasu UI, 0,4 j. i 0,3 j. jak dawne tekstury 48 px
+PASS Sadzenie na rabacie 13 (polana)
+PASS Kolejne sadzenie po pierwszym zbiorze nie daje drugiego prezentu (basil)
+PASS Bezposredni zakup m09 bez calego m05 odrzuca wymagania bez zmiany ekonomii
+PASS Tunel bez funkcji: Wkrótce i odrzucony zakup bez zmiany monet ani liczby akcji
+PASS Prezentowa stokrotka dojrzala zywym zegarem w 52 s od posadzenia (wzrost 1,00; zwykla: 15 min)
+PASS Zapis na dysku przed reloadem zawiera 14 rabat i posadzona polane
+PASS Mapa ponownie uruchamia silnik z zapisu
+PASS Reload tworzy nowy NativeGarden z tego samego profilu, zamiast uzyc starej instancji
+PASS Reload zachowuje zakup Rabat 13-14 i rosliny na polanie
+PASS Reload zachowuje mapUnlocks oraz monety
+PASS Reload zachowuje stragan: pierwsza sprzedaz zaliczona, 2 obsluzonych, 35 monet ze straganu
+PASS Dwie minuty offline zwiekszaja wzrost bez automatycznego zbioru
+PASS Reload zachowuje wszystkie 14 rabat, cykle i mapUnlocks oraz stosuje ten sam zegar offline
+offline: 120000 ms, wzrost polany 0,200000 -> 0,238461, wilgotnosc 79,7495
+Czas scenariusza: 71,32 s
+WYNIK: PASS
+
+]]></output>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1003" name="T01SceneIntegrityTests" fullname="T01SceneIntegrityTests" classname="T01SceneIntegrityTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-20 09:17:35Z" end-time="2026-10-20 09:17:35Z" duration="0.330551" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1004" name="AuthoredGardenLoadsWithSixBedsAndThirtySixFlowersOnAnIsolatedSave" fullname="T01SceneIntegrityTests.AuthoredGardenLoadsWithSixBedsAndThirtySixFlowersOnAnIsolatedSave" methodname="AuthoredGardenLoadsWithSixBedsAndThirtySixFlowersOnAnIsolatedSave" classname="T01SceneIntegrityTests" runstate="Runnable" seed="1283048841" result="Passed" start-time="2026-10-20 09:17:35Z" end-time="2026-10-20 09:17:35Z" duration="0.327551" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: C:/Users/kretowicz_k/AppData/LocalLow/Ember Isles/Mój Ogródek — Unity Prototype\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

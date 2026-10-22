@@ -5,33 +5,34 @@ Model gracza: co `reakcja` sekund patrzy na ogród i wykonuje dostępne akcje (j
   zbierz dojrzałe -> sprzedaj na straganie (każda partia = 1 transakcja) -> posadź puste -> podlej, gdy NeedsWater
   -> odbierz rozdział Kroniki -> kup parę rabat przy tabliczce, gdy stać i stopień pozwala.
 Strategie:
-  'samouczek'   : gatunki domyślne rabat (rose, daisy, sunflower, lavender, pansy, tulip), nowe rabaty = daisy.
+  'samouczek'   : szybkie gatunki startu mapy (tulip, daisy, tulip, radish, pansy, daisy), nowe rabaty = daisy.
   'sprytny'     : gracz zmienia gatunek pustych rabat na najlepszy odblokowany szybki gatunek (Zmień gatunek, karta 5).
-  'sprytny+halina': jak wyżej + realizuje prośby Haliny i wymienia je za darmo (Swap) aż trafi gatunek, który ma.
+  'sprytny+halina': jak wyżej + realizuje prośby Haliny; bezpłatna wymiana najwyżej raz na 30 min.
 Czas: start o 10:00 lokalnie (dzień), pogoda zastępcza 18°C bez deszczu (GardenCultivationClock.FallbackWeather).
 """
 import math, sys, os, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from silnik import *
 
-SEED = 31051987   # UnityGardenSave.seed — stała, nigdy nie losowana (NativeGarden.cs:12)
+SEED = 31051987   # UnityGardenSave.seed stanu autorskiego. Od B8 nowy profil gracza losuje własny seed (NativeGarden.Awake),
+                  # stały 31051987 zostaje w profilu walidacyjnym (testy, MapaScenariusz, *Evidence) — tu jako powtarzalna próbka.
 
 class Gra:
     def __init__(self, strategia, reakcja=20):
         self.s = strategia; self.reakcja = reakcja
         self.coins = 120; self.care = 0; self.wisdom = 0; self.harvests = 0; self.dew = 0
         self.cycle = 7   # ResetState+Ensure przydzieliło cycleId 1..6 sześciu (wtedy jeszcze posadzonym) rabatom
-        self.unlocked = ["rose", "daisy", "sunflower", "lavender", "pansy", "tulip"]
+        self.unlocked = ["rose", "daisy", "sunflower", "lavender", "pansy", "tulip", "radish"]
         self.harvested_species = []
         self.celebrated = 1
         self.tutorial_gift = False
         self.seeds = {}; self.lots = {}   # (species, quality) -> count
         self.beds = []
-        for i, sp in enumerate(["rose", "daisy", "sunflower", "lavender", "pansy", "tulip"]):
+        for i, sp in enumerate(["tulip", "daisy", "tulip", "radish", "pansy", "daisy"]):
             self.beds.append(dict(species=sp, planted=False, growth=0., moisture=24 if i % 2 == 0 else 42,
                                   stress=0., stressTotal=0., kind=None, cycle=0, gift=False))
         self.chapter = 0; self.progress = [0, 0, 0]; self.claimed = []
-        self.order_seq = 0; self.order = None; self.orders_done = 0; self.swaps = 0
+        self.order_seq = 0; self.order = None; self.orders_done = 0; self.swaps = 0; self.next_swap = 0
         self.served = 0; self.sold = 0
         self.t = 0.0; self.log = []; self.events = []
         self.advance_progression(announce=False)
@@ -51,7 +52,7 @@ class Gra:
         if lvl > self.celebrated:
             bonus = sum(L * 5 for L in range(self.celebrated + 1, lvl + 1))
             for L in range(self.celebrated + 1, lvl + 1):
-                g = gift(L)
+                g = plantable_gift(gift(L), self.unlocked)
                 if g: self.seeds[g] = self.seeds.get(g, 0) + 1
             self.coins += bonus; self.celebrated = lvl
             self.events.append((self.t, f'awans na stopień {lvl} (+{bonus} monet)'))
@@ -115,11 +116,14 @@ class Gra:
         return best
     def plant(self, b):
         sp = b['species']
+        if not (self.can_grow(sp) and self.seeds.get(sp, 0) > 0):
+            sp = next((s for s, n in self.seeds.items() if n > 0 and self.can_grow(s)), sp)
         if not self.can_grow(sp): return False
         if self.seeds.get(sp, 0) > 0: self.seeds[sp] -= 1
         else:
             if self.coins < RULES[sp]['seedPrice']: return False
             self.coins -= RULES[sp]['seedPrice']
+        b['species'] = sp
         self.cycle += 1
         b.update(planted=True, growth=0., moisture=DEFAULT_MOIST, stress=0., stressTotal=0., kind=None, cycle=self.cycle)
         b['gift'] = (not self.tutorial_gift) and self.harvests == 0 and sp == 'daisy'
@@ -127,9 +131,11 @@ class Gra:
         self.add_care(2); self.record('plant')
         return True
     def water(self, b):
+        if not b['planted'] or b['growth'] >= 1: return False
         before = b['moisture']; b['moisture'] = min(100, b['moisture'] + 30)
         if needs_water(before, RULES[b['species']]): self.add_care(2)
         self.record('water')
+        return True
     def harvest(self, b):
         r = RULES[b['species']]
         n, q = roll_harvest(SEED, b['cycle'], r['yieldMin'], r['yieldMax'], r['tolerance'], b['stressTotal'])
@@ -143,21 +149,23 @@ class Gra:
             b.update(planted=False, growth=0., gift=False)
         return n, q
     def sell_all(self):
+        served_visit = False
         for (sp, q), c in list(self.lots.items()):
             if c <= 0: continue
             if self.s.endswith('+halina') and self.order and self.order['item'] == sp: continue
             total = unit_price(RULES[sp]['productPrice'], q) * c
             self.coins += total; self.lots[(sp, q)] = 0
-            self.served += 1; self.sold += total
-            self.record('sell', total); self.record('serve', 1)
+            self.sold += total; served_visit = True
+            self.record('sell', total)
+        if served_visit:
+            self.served += 1; self.record('serve', 1)
     def halina(self):
-        # Wymiana prośby jest darmowa i natychmiastowa (GardenNeighborOrders.Swap) — gracz losuje do skutku.
+        # Jedna bezpłatna wymiana na 30 minut; realizacja prośby nie resetuje tego terminu.
         if not self.order: return
-        tries = 0
-        while self.inventory(self.order['item']) < self.order['count'] and tries < 30:
+        if self.inventory(self.order['item']) < self.order['count'] and self.t >= self.next_swap:
             have_any = any(self.inventory(f) >= 2 for f in SOURCE_FLOWER_ORDER)
-            if not have_any: return
-            self.new_order(); self.swaps += 1; tries += 1
+            if have_any:
+                self.new_order(); self.swaps += 1; self.next_swap = self.t + 1800
         if self.inventory(self.order['item']) >= self.order['count']:
             left = self.order['count']
             for q in ['weak', 'plain', 'fine', 'grand']:   # ConsumeCheapest

@@ -29,6 +29,8 @@ public sealed class GardenHudFocus : MonoBehaviour
 
     public bool IsStatusPersistent { get; private set; }
     public bool DrawerControlsSuppressed { get; private set; }
+    // A separate presentation modal may share the same HUD suppression without opening the Chronicle.
+    public bool PresentationModalOpen { get; set; }
     public float StatusOpacity => statusVisibility ? statusVisibility.alpha : 1f;
 
     static readonly string[] PersistentFragments = {
@@ -104,7 +106,7 @@ public sealed class GardenHudFocus : MonoBehaviour
         if (!garden || !garden.statusLabel) return;
         Initialize();
         if (garden.safeArea && (garden.safeArea.rect.size - previousSafeSize).sqrMagnitude > .25f) LayoutNow();
-        bool drawer = garden.sheet && garden.sheet.activeInHierarchy;
+        bool drawer = (garden.sheet && garden.sheet.activeInHierarchy) || PresentationModalOpen;
         KeepPersistentUiAboveDrawers();
         DrawerControlsSuppressed = drawer;
         SetControls(selectionVisibility, !drawer);

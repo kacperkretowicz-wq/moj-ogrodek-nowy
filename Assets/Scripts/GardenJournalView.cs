@@ -14,6 +14,8 @@ public class GardenJournalView : MonoBehaviour
     public Sprite[] storyIcons;
     public ScrollRect letterScroll;
     public int ActiveTab {get;private set;}=-1;
+    Text swapText;
+    int swapSeconds=-1;
     public void Apply(int tab)
     {
         ActiveTab=tab;bool visible=tab==3||tab==4;
@@ -29,14 +31,14 @@ public class GardenJournalView : MonoBehaviour
     {
         if(garden==null||garden.state==null)return;
         var chapter=garden.story?.Current;
-        if(progressHint&&chapter!=null){int next=-1;for(int i=0;i<chapter.tasks.Length;i++)if(garden.story.TaskProgress(i)<chapter.tasks[i].count){next=i;break;}progressHint.text=next<0?"Kronika: odbierz nagrodę":"Kronika: "+garden.story.TaskText(next)+" · "+garden.story.TaskProgress(next)+"/"+chapter.tasks[next].count;}
+        if(progressHint&&chapter!=null)progressHint.text=garden.story.ProgressHint;
         if(ActiveTab==3){
             heading.text=chapter?.title??"Opowieść ogrodu";
             letter.text=chapter?.letter??"Wszystkie listy zostały przeczytane.";
             for(int i=0;i<taskTexts.Length;i++){
                 bool exists=chapter!=null&&i<chapter.tasks.Length;taskTexts[i].transform.parent.gameObject.SetActive(exists);if(!exists)continue;
                 int have=garden.story.TaskProgress(i),count=chapter.tasks[i].count;
-                taskTexts[i].text=garden.story.TaskText(i)+"   "+have+"/"+count;
+                taskTexts[i].text=garden.story.TaskText(i)+"   "+(GardenStory.Supported(chapter.tasks[i])||have>=count?have+"/"+count:"wkrótce");
                 taskTexts[i].color=have>=count?new Color(.29f,.43f,.20f):new Color(.28f,.17f,.09f);
                 int icon=chapter.tasks[i].kind=="water"?1:chapter.tasks[i].kind=="harvest"?2:chapter.tasks[i].kind=="plant"?0:3;
                 if(storyIcons!=null&&storyIcons.Length>icon)taskIcons[i].sprite=storyIcons[icon];
@@ -54,11 +56,21 @@ public class GardenJournalView : MonoBehaviour
                 orderReward.text="Nagroda: "+order.reward+" monet";
                 fulfillButton.interactable=garden.neighborOrders.CanFulfill();
             }
+            RefreshSwap();
         }
     }
     public void OpenBasket(){garden.ShowTab(1);}
     public void Claim(){if(garden.story.Claim())garden.Status("Halina dziękuje. Otrzymujesz nagrodę za rozdział.");Refresh();}
     public void Fulfill(){if(garden.neighborOrders.Fulfill()){garden.halinaAnimator?.SetTrigger("Greet");garden.Status("Przekazano kwiaty sąsiadce. Dziękuje za pomoc.");}Refresh();}
-    public void Swap(){garden.neighborOrders.Swap();garden.Status("Halina ma inną prośbę. Bez pośpiechu.");Refresh();}
+    void RefreshSwap()
+    {
+        if(!swapButton||!garden||!garden.neighborOrders)return;
+        swapSeconds=Mathf.CeilToInt((float)(garden.neighborOrders.SwapRemainingMs/1000));
+        swapButton.interactable=swapSeconds==0;
+        if(!swapText)swapText=swapButton.GetComponentInChildren<Text>();
+        if(swapText)swapText.text=swapSeconds==0?"Wymień bezpłatnie":"Wymiana za "+swapSeconds/60+":"+(swapSeconds%60).ToString("00");
+    }
+    void Update(){if(ActiveTab==4&&content&&content.activeInHierarchy&&garden&&garden.neighborOrders&&Mathf.CeilToInt((float)(garden.neighborOrders.SwapRemainingMs/1000))!=swapSeconds)RefreshSwap();}
+    public void Swap(){garden.neighborOrders.Swap();Refresh();}
     public void CloseToGarden(){garden.CloseSheet();}
 }

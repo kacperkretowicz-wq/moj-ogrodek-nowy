@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>disable</Nullable>
+    <DefineConstants>UNITY_EDITOR;UNITY_STANDALONE;UNITY_STANDALONE_WIN;UNITY_INCLUDE_TESTS;UNITY_2021_3_OR_NEWER;UNITY_2022_2_OR_NEWER;UNITY_6000_0_OR_NEWER</DefineConstants>
+    <Repo Condition="'$(Repo)' == ''">$(MSBuildThisFileDirectory)../../..</Repo>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(Repo)/Assets/Scripts/**/*.cs" />
+    <Compile Include="$(Repo)/Assets/Tests/EditMode/*.cs" />
+    <Compile Include="$(Repo)/Assets/Tests/PlayMode/*.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(UnityData)' == ''">
+    <Compile Include="../stuby/*.cs" />
+    <Compile Include="stuby-testy/*.cs" />
+    <Reference Include="$(Cache)/unityengine.modules/lib/netstandard2.0/*.dll" />
+    <Reference Include="UnityEditor"><HintPath>$(Cache)/unity3d.sdk/lib/UnityEditor.dll</HintPath></Reference>
+    <PackageReference Include="NUnit" Version="3.13.3" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(UnityData)' != ''">
+    <Reference Include="$(UnityData)/Managed/UnityEngine/*.dll" />
+    <Reference Include="UnityEngine.UI"><HintPath>$(UnityTemplateAssemblies)/UnityEngine.UI.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.TestRunner"><HintPath>$(UnityTemplateAssemblies)/UnityEngine.TestRunner.dll</HintPath></Reference>
+    <Reference Include="UnityEditor.TestRunner"><HintPath>$(UnityTemplateAssemblies)/UnityEditor.TestRunner.dll</HintPath></Reference>
+    <Reference Include="Unity.Collections"><HintPath>$(UnityProjectAssemblies)/Unity.Collections.dll</HintPath></Reference>
+    <Reference Include="Unity.2D.Animation.Runtime"><HintPath>$(UnityProjectAssemblies)/Unity.2D.Animation.Runtime.dll</HintPath></Reference>
+    <Reference Include="nunit.framework"><HintPath>$(UnityData)/Resources/PackageManager/BuiltInPackages/com.unity.ext.nunit/net472/unity-custom/nunit.framework.dll</HintPath></Reference>
+  </ItemGroup>
+  <Target Name="ValidateReferences" BeforeTargets="ResolveReferences">
+    <Error Condition="'$(UnityData)' == '' And !Exists('$(Cache)/unityengine.modules/lib/netstandard2.0/UnityEngine.CoreModule.dll')" Text="Brak referencji UnityEngine. Uruchom przygotuj.sh." />
+    <Error Condition="'$(UnityData)' == '' And !Exists('$(Cache)/unity3d.sdk/lib/UnityEditor.dll')" Text="Brak referencji UnityEditor. Uruchom przygotuj.sh." />
+    <Error Condition="'$(UnityData)' != '' And !Exists('$(UnityData)/Managed/UnityEngine/UnityEngine.CoreModule.dll')" Text="Niepoprawny katalog UnityData." />
+    <Error Condition="'$(UnityData)' != '' And !Exists('$(UnityTemplateAssemblies)/UnityEngine.UI.dll')" Text="Brak prawdziwych referencji uGUI i TestRunner z instalacji Unity." />
+    <Error Condition="'$(UnityData)' != '' And !Exists('$(UnityProjectAssemblies)/Unity.Collections.dll')" Text="Brak referencji Unity.Collections; podaj UnityProjectAssemblies." />
+    <Error Condition="'$(UnityData)' != '' And !Exists('$(UnityProjectAssemblies)/Unity.2D.Animation.Runtime.dll')" Text="Brak referencji 2D Animation; podaj UnityProjectAssemblies." />
+  </Target>
+</Project>

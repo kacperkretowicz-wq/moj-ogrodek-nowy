@@ -10,6 +10,15 @@ public sealed class GardenStallState
     public string lastCustomer;
 }
 
+// Runtime only: reopening the sale panel starts a new visit; buying/switching tabs does not.
+public sealed class GardenStallVisit
+{
+    public readonly string customer;
+    public bool served { get; private set; }
+    public GardenStallVisit(string customer) { this.customer = customer; }
+    public bool Serve() { if (served) return false; served = true; return true; }
+}
+
 /// <summary>Price and amount shown to the player before confirmation.</summary>
 public readonly struct GardenStallOffer
 {
@@ -27,11 +36,11 @@ public readonly struct GardenStallOffer
 
 public readonly struct GardenStallReceipt
 {
-    public readonly bool ok, firstSale;
+    public readonly bool ok, firstSale, servedCustomer;
     public readonly string message;
     public readonly GardenStallOffer offer;
-    public GardenStallReceipt(bool ok, string message, GardenStallOffer offer, bool firstSale)
-    { this.ok = ok; this.message = message; this.offer = offer; this.firstSale = firstSale; }
+    public GardenStallReceipt(bool ok, string message, GardenStallOffer offer, bool firstSale, bool servedCustomer = false)
+    { this.ok = ok; this.message = message; this.offer = offer; this.firstSale = firstSale; this.servedCustomer = servedCustomer; }
     public long total => ok ? offer.total : 0;
 }
 
@@ -74,11 +83,12 @@ public static class GardenStall
         return new GardenStallOffer(stall.seq, selection, count, lot.count, GardenCropInventory.UnitPrice(rule, lot), customer);
     }
 
-    public static bool Sell(UnityGardenSave save, Func<string, PlantRule> rules, GardenStallOffer offer, out GardenStallReceipt receipt)
+    public static bool Sell(UnityGardenSave save, Func<string, PlantRule> rules, GardenStallOffer offer, out GardenStallReceipt receipt, GardenStallVisit visit = null)
     {
         var stall = Ensure(save);
         if (offer.seq != stall.seq) return Fail(offer, "Ta oferta jest już nieaktualna. Sprawdź stragan jeszcze raz.", out receipt);
         if (offer.selection == null || offer.count < 1) return Fail(offer, "Wybierz plony i liczbę sztuk.", out receipt);
+        if (visit != null && visit.customer != offer.customer) return Fail(offer, "Ta oferta jest dla innego klienta. Otwórz jego stragan.", out receipt);
         var now = Quote(save, rules, offer.selection, offer.count, offer.customer);
         if (now.available < offer.count) return Fail(offer, "W koszyku nie ma już tylu plonów.", out receipt);
         if (now.unitPrice != offer.unitPrice) return Fail(offer, "Cena się zmieniła. Sprawdź nową kwotę przed sprzedażą.", out receipt);
@@ -86,12 +96,13 @@ public static class GardenStall
         if (!GardenCropInventory.Take(save, offer.selection, offer.count)) return Fail(offer, "Nie udało się wziąć plonów z koszyka.", out receipt);
         save.coins += (int)now.total;
         stall.seq = stall.seq == int.MaxValue ? 0 : stall.seq + 1;
-        stall.served = stall.served == int.MaxValue ? int.MaxValue : stall.served + 1;
+        bool served = visit != null && visit.Serve();
+        if (served) stall.served = stall.served == int.MaxValue ? int.MaxValue : stall.served + 1;
         stall.coinsEarned = (int)Math.Min(int.MaxValue, (long)stall.coinsEarned + now.total);
         bool first = !stall.firstSale;
         stall.firstSale = true;
         stall.lastCustomer = offer.customer;
-        receipt = new GardenStallReceipt(true, CustomerName(offer.customer) + " kupuje " + now.count + " szt. za " + now.total + " " + Monety(now.total) + ".", now, first);
+        receipt = new GardenStallReceipt(true, CustomerName(offer.customer) + " kupuje " + now.count + " szt. za " + now.total + " " + Monety(now.total) + ".", now, first, served);
         return true;
     }
 

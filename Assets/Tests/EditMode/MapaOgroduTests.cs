@@ -62,7 +62,7 @@ public class MapaOgroduTests
         Assert.That(miejsca.Length, Is.EqualTo(14));
         var oczekiwane = new System.Collections.Generic.Dictionary<string, int>
         {
-            {"m01", 1}, {"m04", 4}, {"m05", 5}, {"m08", 8}, {"m09", 9}, {"m10", 10}, {"m12", 12}, {"m13", 13}, {"m15", 15}, {"zagroda", -1}, {"rdzen", 0},
+            {"m01", 1}, {"m04", 4}, {"m05", 5}, {"m08", 8}, {"m09", 9}, {"m10", 7}, {"m12", 12}, {"m13", 13}, {"m15", 15}, {"zagroda", -1}, {"rdzen", 0},
         };
         foreach (var m in miejsca)
         {

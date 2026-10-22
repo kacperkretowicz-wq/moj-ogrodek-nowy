@@ -1,0 +1,170 @@
+NativeGarden MB 66794273 line 3884 on GO Mój Ogródek · oryginalne sprite’y Ember Isles path Mój Ogródek · oryginalne sprite’y Ember Isles
+  candidate for 'Pani Halina' : 'Pani Halina · oryginalna wycinanka A5' hasAnimator True path Mój Ogródek · oryginalne sprite’y Ember Isles/Świat 2.5D/Pani Halina · oryginalna wycinanka A5 line 44706
+==> MapaNpc.Zbuduj picks for 'Pani Halina' : Mój Ogródek · oryginalne sprite’y Ember Isles/Świat 2.5D/Pani Halina · oryginalna wycinanka A5
+    Animator 858928495 line 44727 controller ('9100000', '60d9915f05ac4c243ad0db2cb255e651') -> Assets/Animations/CozyDirector/Pani_Halina___oryginalna_wycinanka_A5.controller
+       m_Enabled 1
+       m_CullingMode 0
+       m_UpdateMode 0
+       m_ApplyRootMotion 0
+       m_WriteDefaultValuesOnDisable 0
+       m_KeepAnimatorStateOnDisable 0
+       m_Avatar {fileID: 0}
+    hierarchy:
+      Pani Halina · oryginalna wycinanka A5 [act=1] ['61', 'Animator', 'SortingGroup', 'MB:GardenResidentDepth.cs', 'MB:CozyProceduralAnimator.cs'] 
+         pos {x: -4.6285033, y: 1.7181314, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 0.9444078, y: 0.9444078, z: 0.9444078}
+        Visuals [act=1] [] 
+           pos {x: 0, y: 0, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+          left-leg [act=1] [] 
+             pos {x: -0.097674064, y: 0.4232555, z: 0} rot {x: -0, y: -0, z: -0, w: 1} scale {x: 1, y: 1, z: 1}
+            art [act=1] ['SpriteRenderer']  sprite=a5-halina-left-leg.png:21300000 en=1
+               pos {x: 0.09767442, y: -0.68372095, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1.627907, y: 1.627907, z: 1.627907}
+          right-leg [act=1] [] 
+             pos {x: 0.09767507, y: 0.4232555, z: 0} rot {x: -0, y: -0, z: -0, w: 1} scale {x: 1, y: 1, z: 1}
+            art [act=1] ['SpriteRenderer']  sprite=a5-halina-right-leg.png:21300000 en=1
+               pos {x: -0.09767442, y: -0.68372095, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1.627907, y: 1.627907, z: 1.627907}
+          torso [act=1] [] 
+             pos {x: 0, y: 0.716279, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+            art [act=1] ['SpriteRenderer']  sprite=a5-halina-torso.png:21300000 en=1
+               pos {x: 0, y: -0.97674423, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1.627907, y: 1.627907, z: 1.627907}
+          left-arm [act=1] [] 
+             pos {x: -0.22790699, y: 1.2372093, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+            art [act=1] ['SpriteRenderer']  sprite=a5-halina-left-arm.png:21300000 en=1
+               pos {x: 0.22790699, y: -1.4976745, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1.627907, y: 1.627907, z: 1.627907}
+          right-arm [act=1] [] 
+             pos {x: 0.2279075, y: 1.2372093, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+            art [act=1] ['SpriteRenderer']  sprite=a5-halina-right-arm.png:21300000 en=1
+               pos {x: -0.22790699, y: -1.4976745, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1.627907, y: 1.627907, z: 1.627907}
+          head [act=1] [] 
+             pos {x: 0, y: 1.3674418, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+            art [act=1] ['SpriteRenderer']  sprite=a5-halina-head.png:21300000 en=1
+               pos {x: 0, y: -1.627907, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1.627907, y: 1.627907, z: 1.627907}
+          eyelids [act=1] [] 
+             pos {x: 0, y: 1.5627904, z: 0} rot {x: -0, y: -0, z: -0, w: 1} scale {x: 1, y: 1, z: 1}
+            art [act=0] ['SpriteRenderer']  sprite=a5-halina-eyelids.png:21300000 en=0
+               pos {x: 0, y: -1.8232559, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1.627907, y: 1.627907, z: 1.627907}
+          Outfit [act=1] [] 
+             pos {x: 0, y: 0, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+          Hair [act=1] [] 
+             pos {x: 0, y: 0, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+          Hat [act=1] [] 
+             pos {x: 0, y: 0, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+          ToolSocket [act=1] [] 
+             pos {x: 0, y: 0, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+        BlobShadow [act=1] ['33', '23', 'MB:GardenContactShadow.cs'] 
+           pos {x: 0, y: 0, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+  candidate for 'Basia' : 'Basia' hasAnimator True path Mój Ogródek · oryginalne sprite’y Ember Isles/Świat 2.5D/Basia line 2969
+==> MapaNpc.Zbuduj picks for 'Basia' : Mój Ogródek · oryginalne sprite’y Ember Isles/Świat 2.5D/Basia
+    Animator 49745006 line 3129 controller ('9100000', '75366cd61e09aa742a3485f9147188c3') -> Assets/Animations/CozyDirector/Basia.controller
+       m_Enabled 1
+       m_CullingMode 0
+       m_UpdateMode 0
+       m_ApplyRootMotion 0
+       m_WriteDefaultValuesOnDisable 0
+       m_KeepAnimatorStateOnDisable 0
+       m_Avatar {fileID: 0}
+    hierarchy:
+      Basia [act=1] ['SpriteRenderer', 'MB:CozyResident.cs', 'SortingGroup', 'MB:GardenResidentDepth.cs', 'Animator', '61', 'MB:GardenResidentActivity.cs', 'MB:CozyProceduralAnimator.cs']  sprite=a5-basia-whole.png:21300000 en=0
+         pos {x: 2.5089643, y: 2.2323883, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1.5374086, y: 1.5374086, z: 1.5374086}
+        Visuals [act=1] [] 
+           pos {x: 0, y: 0, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+          SourceResidentCutout [act=1] [] 
+             pos {x: -0, y: -0, z: 0} rot {x: -0, y: -0, z: -0, w: 1} scale {x: 1, y: 1, z: 1}
+            UpperBody [act=1] [] 
+               pos {x: 0, y: 0.7162791, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+              art [act=1] ['SpriteRenderer']  sprite=a5-basia-torso.png:21300000 en=1
+                 pos {x: 0, y: -0.7162789, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+              left-arm [act=1] [] 
+                 pos {x: -0.22790699, y: 0.52093023, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+                art [act=1] ['SpriteRenderer']  sprite=a5-basia-left-arm.png:21300000 en=1
+                   pos {x: 0.22790699, y: -1.2372091, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+              right-arm [act=1] [] 
+                 pos {x: 0.22790699, y: 0.52093023, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+                art [act=1] ['SpriteRenderer']  sprite=a5-basia-right-arm.png:21300000 en=1
+                   pos {x: -0.22790699, y: -1.2372091, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+              head [act=1] [] 
+                 pos {x: 0, y: 0.683721, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+                art [act=1] ['SpriteRenderer']  sprite=a5-basia-head.png:21300000 en=1
+                   pos {x: 0, y: -1.3999999, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+                UnverifiedEyelidArtHidden [act=1] ['SpriteRenderer']  sprite=a5-basia-eyelids.png:21300000 en=0
+                   pos {x: 0, y: -1.3999999, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+              BouquetActivityArm [act=1] ['SortingGroup'] 
+                 pos {x: 0.22790699, y: 0.52093023, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+                art [act=1] ['SpriteRenderer']  sprite=BasiaArmSegments.png:2459310971166634024 en=0
+                   pos {x: -0.07017377, y: -0.5236091, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 0.041666668, y: 0.041666668, z: 0.041666668}
+                Forearm [act=1] [] 
+                   pos {x: 0.08119186, y: -0.2905, z: 0} rot {x: 0, y: 0, z: 0.8433915, w: 0.5372996} scale {x: 1, y: 1, z: 1}
+                  art [act=1] ['SpriteRenderer']  sprite=BasiaArmSegments.png:4912735296545741426 en=0
+                     pos {x: -0.2098184, y: 0.14917777, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 0.034126982, y: 0.034126982, z: 0.034126986}
+                  FingerPinchPoint [act=1] [] 
+                     pos {x: -0.2511, y: -0.034155555, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+            left-leg [act=1] [] 
+               pos {x: -0.13023256, y: 0.52093023, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+              art [act=1] ['SpriteRenderer']  sprite=a5-basia-left-leg.png:21300000 en=1
+                 pos {x: 0.13023256, y: -0.52093005, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+            right-leg [act=1] [] 
+               pos {x: 0.13023256, y: 0.52093023, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+              art [act=1] ['SpriteRenderer']  sprite=a5-basia-right-leg.png:21300000 en=1
+                 pos {x: -0.13023256, y: -0.52093005, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+          Outfit [act=1] [] 
+             pos {x: 0, y: 0, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+          Hair [act=1] [] 
+             pos {x: 0, y: 0, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+          Hat [act=1] [] 
+             pos {x: 0, y: 0, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+          ToolSocket [act=1] [] 
+             pos {x: 0, y: 0, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+        BlobShadow [act=1] ['33', '23', 'MB:GardenContactShadow.cs'] 
+           pos {x: 0, y: 0, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+  candidate for 'Pan Zdzisław' : 'Pan Zdzisław' hasAnimator True path Mój Ogródek · oryginalne sprite’y Ember Isles/Świat 2.5D/Pan Zdzisław line 6001
+==> MapaNpc.Zbuduj picks for 'Pan Zdzisław' : Mój Ogródek · oryginalne sprite’y Ember Isles/Świat 2.5D/Pan Zdzisław
+    Animator 97533284 line 6161 controller ('9100000', '25713c1d8e80ffd4894e46acd9bf4193') -> Assets/Animations/CozyDirector/Pan_Zdzisław.controller
+       m_Enabled 1
+       m_CullingMode 0
+       m_UpdateMode 0
+       m_ApplyRootMotion 0
+       m_WriteDefaultValuesOnDisable 0
+       m_KeepAnimatorStateOnDisable 0
+       m_Avatar {fileID: 0}
+    hierarchy:
+      Pan Zdzisław [act=1] ['SpriteRenderer', 'MB:CozyResident.cs', 'SortingGroup', 'MB:GardenResidentDepth.cs', 'Animator', '61', 'MB:GardenZdzislawObservation.cs', 'MB:CozyProceduralAnimator.cs']  sprite=a5-zdzislaw-whole.png:21300000 en=0
+         pos {x: -5.087, y: 3.3368373, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1.5374086, y: 1.5374086, z: 1.5374086}
+        Visuals [act=1] [] 
+           pos {x: 0, y: 0, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+          SourceResidentCutout [act=1] [] 
+             pos {x: 0, y: -0, z: 0} rot {x: -0, y: -0, z: -0, w: 1} scale {x: 1, y: 1, z: 1}
+            UpperBody [act=1] [] 
+               pos {x: 0, y: 0.84651166, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+              art [act=1] ['SpriteRenderer']  sprite=a5-zdzislaw-torso.png:21300000 en=1
+                 pos {x: 0, y: -0.84651166, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+              left-arm [act=1] [] 
+                 pos {x: -0.26046512, y: 0.45581394, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+                art [act=1] ['SpriteRenderer']  sprite=a5-zdzislaw-left-arm.png:21300000 en=1
+                   pos {x: 0.26046512, y: -1.3023256, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+              right-arm [act=1] [] 
+                 pos {x: 0.26046512, y: 0.45581394, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+                art [act=1] ['SpriteRenderer']  sprite=a5-zdzislaw-right-arm.png:21300000 en=1
+                   pos {x: -0.26046512, y: -1.3023256, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+              head [act=1] [] 
+                 pos {x: 0, y: 0.5860465, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+                art [act=1] ['SpriteRenderer']  sprite=a5-zdzislaw-head.png:21300000 en=1
+                   pos {x: 0, y: -1.4325582, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+                UnverifiedEyelidArtHidden [act=1] ['SpriteRenderer']  sprite=a5-zdzislaw-eyelids.png:21300000 en=0
+                   pos {x: 0, y: -1.4325582, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+            left-leg [act=1] [] 
+               pos {x: -0.13023256, y: 0.5860465, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+              art [act=1] ['SpriteRenderer']  sprite=a5-zdzislaw-left-leg.png:21300000 en=1
+                 pos {x: 0.13023256, y: -0.5860465, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+            right-leg [act=1] [] 
+               pos {x: 0.13023256, y: 0.5860465, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+              art [act=1] ['SpriteRenderer']  sprite=a5-zdzislaw-right-leg.png:21300000 en=1
+                 pos {x: -0.13023256, y: -0.5860465, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+          Outfit [act=1] [] 
+             pos {x: 0, y: 0, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+          Hair [act=1] [] 
+             pos {x: 0, y: 0, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+          Hat [act=1] [] 
+             pos {x: 0, y: 0, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+          ToolSocket [act=1] [] 
+             pos {x: 0, y: 0, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}
+        BlobShadow [act=1] ['33', '23', 'MB:GardenContactShadow.cs'] 
+           pos {x: 0, y: 0, z: 0} rot {x: 0, y: 0, z: 0, w: 1} scale {x: 1, y: 1, z: 1}

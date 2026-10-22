@@ -1,0 +1,8 @@
+<Project>
+  <!-- Wyniki kompilacji poza repo (katalog cache z przygotuj.sh), osobno dla każdego projektu. -->
+  <PropertyGroup>
+    <Cache Condition="'$(Cache)' == ''">$(HOME)/.cache/ogrodek-kompilacja</Cache>
+    <BaseIntermediateOutputPath>$(Cache)/obj/$(MSBuildProjectName)/</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(Cache)/bin/$(MSBuildProjectName)/</BaseOutputPath>
+  </PropertyGroup>
+</Project>
