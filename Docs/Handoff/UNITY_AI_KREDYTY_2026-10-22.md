@@ -24,9 +24,17 @@ wydawanie kredytów wymaga nowego zlecenia od właściciela.
 | Zadanie 2: dźwięk sadzenia | `elevenlabs-sound-effects-v2`, 0,52 s, stereo 44,1 kHz, 5 kredytów |
 | Saldo po pracy | ok. 983 (993 − 2 × 5); odczyt tuż po drugim zadaniu jeszcze pokazywał 988 (opóźnienie salda) |
 
-Pliki z komputera BOK-016 (wypycha je sesja na tym komputerze w osobnym commicie na tę gałąź, bo w chmurze nie ma
-dostępu do LFS): skrypt `Assets/Editor/UnityAiAgent/UnityAiAgent.cs`, dźwięk w `Assets/AI/2026-10/Dzwieki/`,
-raporty JSON i zestawienie kosztów w `Docs/Evidence/UnityAI-2026-10-22/`. Do gry niczego nie podpięto.
+**Pliki są tylko na komputerze BOK-016, jeszcze nie w repo** (komputer przeszedł offline 22.10 ok. 14:50, zanim
+je wypchnięto). Pierwszy krok następcy na BOK-016: skopiować je na tę gałąź i wypchnąć:
+
+| Źródło na BOK-016 | Cel w repo |
+| --- | --- |
+| `C:\Users\kretowicz_k\Desktop\wt-unityai\Assets\Editor\UnityAiAgent\UnityAiAgent.cs` (+ `.meta`; kopia także w `Logs\UnityAI-2026-10-22\`) | `Assets/Editor/UnityAiAgent/` |
+| `C:\Users\kretowicz_k\Desktop\moj ogrodek nowy\Logs\UnityAI-2026-10-22\sadzenie-nasiona-sfx.wav` | `Assets/AI/2026-10/Dzwieki/` |
+| raporty JSON z tego samego folderu `Logs` (bez `sadzenie-nasiona-TTS-pomylka.wav`) | `Docs/Evidence/UnityAI-2026-10-22/` |
+
+Na górze `UnityAiAgent.cs` dopisać komentarz z dokładną linią `unity open` i parametrami partii. Skrypt leży w
+`Editor/`, więc nie trafia do buildu; ma działać tylko przez `-executeMethod`. Do gry niczego nie podpięto.
 
 ## 3. Jak generować (sprawdzona droga)
 
@@ -36,7 +44,7 @@ raporty JSON i zestawienie kosztów w `Docs/Evidence/UnityAI-2026-10-22/`. Do gr
    `C:\Users\kretowicz_k\Desktop\moj ogrodek nowy`.
 3. Normalne okno Edytora na kopii, uruchomione przez Unity CLI:
    `unity open <ścieżka wt-unityai> --args -executeMethod UnityAiAgent.Run`. Skrypt sam generuje i zamyka okno
-   (1–2 min na partię). Dokładna linia poleceń i parametry partii: komentarz na początku `UnityAiAgent.cs`.
+   (1–2 min na partię). Prompt, model i limit partii są w samym `UnityAiAgent.cs` (sekcja 2: gdzie leży).
 4. **Batchmode nie działa**: Unity AI zostaje „anonymous” (bez tokenu), także przez `unity open` w batchmode.
 5. API (wewnętrzne, przez refleksję, pakiet `com.unity.ai.assistant` 2.20.0-pre.2):
    `Unity.AI.Generators.Tools.AssetGenerators.GetAvailableModelsAsync`, darmowa wycena `QuoteAsync`,

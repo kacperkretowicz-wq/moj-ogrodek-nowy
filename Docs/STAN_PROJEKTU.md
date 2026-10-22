@@ -3,7 +3,7 @@
 ## 22.10.2026 — kredyty Unity AI: droga do generatorów działa, praca zatrzymana na prośbę właściciela (gałąź `claude/project-thread-bogbwm`)
 
 - Generatory Unity AI uruchamiane skryptem `UnityAiAgent.Run` w drugim oknie Edytora na kopii `wt-unityai` (BOK-016), przy działającym Unity Hub; batchmode nie loguje się do Unity AI. Żywy projekt właściciela nietknięty.
-- Wydane 10 kredytów (dwa dźwięki sadzenia po 5, pierwszy przez pomyłkę model TTS); saldo ok. 983. Dźwięk 1 sztuka, nic nie podpięte do gry.
+- Wydane 10 kredytów (dwa dźwięki sadzenia po 5, pierwszy przez pomyłkę model TTS); saldo ok. 983. Dźwięk 1 sztuka, nic nie podpięte do gry. Skrypt i dźwięk są jeszcze tylko na BOK-016 (komputer przeszedł offline przed pushem).
 - Ceny: dźwięk/muzyka/sprite ok. 5, ruch `uthana` 24. Właściciel: bez grafik ludzi; logika i błąd „postacie pod cieniami” w kodzie, bez kredytów. Abonament ważny ok. do 29.10.
 - Co zostało i jak kontynuować: `Docs/Handoff/UNITY_AI_KREDYTY_2026-10-22.md`.
 
