@@ -27,9 +27,16 @@ ten plik opisuje stan i kolejne kroki.
    oznaczony failure po 13 min, logi 404, PlayMode w kolejce). To nie jest FAIL testu. Gdy runner wróci, uruchomić
    CI ponownie (re-run albo workflow_dispatch na tej gałęzi). Oczekiwane: zielone. Gdyby
    `SzkieletIChodMieszkancow` znów pokazał poślizg, raport ma teraz `najgorszy przesuw: …` — z niego czytać przyczynę.
-2. Warto dodać deterministyczny test EditMode spotkania Haliny i Basi (dwa `MapaNpc` z `Postac3D` zbudowanym przez
-   `MapaPostac3D.Zbuduj`, pola jak w `MapaNpcRuchTests.Npc`, 30 kl./s, 10 s). Z `sasiedzi/det.py` bez poprawki:
-   Halina s=7,869 k=+1, Basia s=0,0 k=−1 → poślizg 76%; z poprawką 0. Próg jak w PlayMode: ≤ 3% `DlugoscPodparcia`.
+   Run 39801083027 na 16cc374 czekał 22.10 wieczorem na runner (pending). **Lokalnie 22.10 wieczorem** (PC
+   DESKTOP-OHQ9D7S, Unity 6000.6.6f1, batchmode na worktree `wt-mapa`, HEAD z testem z pkt 2): EditMode 415 /
+   332 PASS / 0 FAIL / 83 SKIP (pominięcia zamierzone, jak w linii bazowej), PlayMode 6/6 PASS;
+   `SzkieletIChodMieszkancow`: poślizg 0,00000 j. u Basi, Zdzisława i Haliny (33/28/30 podparć), korelacja nóg
+   −0,72/−0,71/−0,73. To wynik lokalny, nie CI.
+2. ~~Deterministyczny test EditMode spotkania Haliny i Basi~~ — zrobione:
+   `MapaNpcRuchTests.SpotkaniePostaci3DBezPoslizguPodpartejStopy` (dwa `MapaNpc` z `Postac3D` z `MapaPostac3D.Zbuduj`,
+   trasy i wysokości ze sceny, 30 kl./s, 10 s, trzy starty z `sasiedzi/det.py`). Z poprawką: poślizg 0,0% w każdym
+   przypadku. Bez poprawki (lokalnie cofnięta linia `odsuniecie` w `MapaNpc.Krok`): 3/3 FAIL, Halina 27,6%, 32,9%
+   i 64,2% podparcia (lustro: 32,9% i 64,1% dla dwóch ostatnich startów).
 3. Scalenie (zgoda właściciela w wątku: „na wszystko masz pozwolenie”, wcześniej plan scalania zaakceptowany):
    - PR #15 (cienie/trawa przy trasach, inny wątek) → do `claude/project-thread-l2bohk` (merge commit), potem CI
      z playmode na wspólnym HEAD (#15 skraca trasę Haliny o 0,05 j. — sprawdzić, że chód dalej przechodzi);

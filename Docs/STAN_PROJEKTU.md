@@ -1,5 +1,14 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 22.10.2026 (wieczór) — test spotkania postaci 3D, przebieg lokalny (gałąź `claude/project-thread-l2bohk` → PR #14)
+
+- Nowy test EditMode `MapaNpcRuchTests.SpotkaniePostaci3DBezPoslizguPodpartejStopy`: Halina i Basia z postaciami 3D
+  na trasach ze sceny spotykają się (trzy starty z lustra `Tools/Postacie3D/podglad/sasiedzi/det.py`, 30 kl./s, 10 s);
+  poślizg podpartej stopy ≤ 3% podparcia. Z poprawką z 224e93c: 0,0%. Bez niej: 3/3 FAIL (Halina 27,6–64,2%), jak w lustrze.
+- Lokalnie (DESKTOP-OHQ9D7S, Unity 6000.6.6f1, batchmode na worktree): EditMode 332 PASS / 0 FAIL / 83 SKIP,
+  PlayMode 6/6 PASS, poślizg w `SzkieletIChodMieszkancow` 0,00000 j. u trzech postaci. CI na runnerze BOK-016 czeka
+  (runner offline). Scalenie #15 → #14 → `postacie-styl` dalej po zielonym CI (`Docs/Handoff/postacie3d-chod-2026-10-22.md`).
+
 ## 22.10.2026 (po południu) — postacie 3D: stopa stoi w każdym kierunku marszu (gałąź `claude/project-thread-l2bohk` → PR #14)
 
 - Chód (`MapaPostac3D`): stopy w układzie ziemi, więc podparta stoi w kadrze także w marszu w pionie kadru, na zakręcie
