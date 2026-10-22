@@ -1,0 +1,44 @@
+# Handoff: postacie 3D — chód i scalenie PR #14 (22.10.2026)
+
+Gałąź `claude/project-thread-l2bohk` → PR #14 (baza `claude/postacie-styl`). Praca przerwana na prośbę właściciela;
+ten plik opisuje stan i kolejne kroki.
+
+## Zrobione
+- Wygląd przy obrocie 3/4, skala (wagi skóry normalizowane, `GraniceBryly`), chód w układzie ziemi (podparta stopa
+  stoi), obrót krokami w miejscu, omijanie podpartej stopy — opis w PR #14 i `Docs/STAN_PROJEKTU.md`.
+- 142bd8d: nogi w podkrokach ≤ 1/30 s przy długich klatkach; test EditMode `MapaPostac3DChodTests` (CI: PASS).
+- 7376fee: powitanie z wygładzeniem 0,12 s (zwrot w lewo był na granicy progu `Obraca`); scenariusz mapy w CI PASS.
+- Ostatni commit (ten handoff):
+  - `MapaNpc.Krok`: postać 3D odsuwa się od sąsiada 0,16 j/s **po gruncie** (`WspolczynnikGruntu`), nie w kadrze.
+    Przyczyna FAIL `SzkieletIChodMieszkancow` w CI na 7376fee (poślizg Basi 0,0126 j., Haliny 0,0423 j.): przy mijaniu
+    odsunięcie w pionie kadru dawało 0,62 j/s po ziemi, kroki w miejscu nie nadążały, stopa wychodziła poza zasięg nogi.
+    Zależy od losowego startu (czy Halina i Basia się spotkają). Lustro offline: bez poprawki 3/60 przebiegów > 3%,
+    z poprawką 0/60 (`Tools/Postacie3D/podglad/sasiedzi`, README tam).
+  - `MapaPostac3D.OpisPoslizgu`: stan nóg w klatce największego przesuwu (klatka, podkroki, v, marsz/kroki w miejscu,
+    stopa od biodra w długościach nogi) — dopisywany do raportu `MapaScenariuszPostacie3D`.
+- Przebiegi na PC właściciela (BOK-016, batchmode na `C:\Users\kretowicz_k\Desktop\wt-postacie3d`): 7376fee —
+  EditMode 3/3, PlayMode 4/4 PASS, poślizg 0. Kadry: `C:\Users\kretowicz_k\Desktop\moj ogrodek nowy\Logs\Postacie3D-kadry-2026-10-22\`.
+
+## Do zrobienia (kolejność)
+1. CI na HEAD tej gałęzi (EditMode + PlayMode, etykieta `playmode` jest na PR). Oczekiwane: zielone. Gdyby
+   `SzkieletIChodMieszkancow` znów pokazał poślizg, raport ma teraz `najgorszy przesuw: …` — z niego czytać przyczynę.
+2. Warto dodać deterministyczny test EditMode spotkania Haliny i Basi (dwa `MapaNpc` z `Postac3D` zbudowanym przez
+   `MapaPostac3D.Zbuduj`, pola jak w `MapaNpcRuchTests.Npc`, 30 kl./s, 10 s). Z `sasiedzi/det.py` bez poprawki:
+   Halina s=7,869 k=+1, Basia s=0,0 k=−1 → poślizg 76%; z poprawką 0. Próg jak w PlayMode: ≤ 3% `DlugoscPodparcia`.
+3. Scalenie (zgoda właściciela w wątku: „na wszystko masz pozwolenie”, wcześniej plan scalania zaakceptowany):
+   - PR #15 (cienie/trawa przy trasach, inny wątek) → do `claude/project-thread-l2bohk` (merge commit), potem CI
+     z playmode na wspólnym HEAD (#15 skraca trasę Haliny o 0,05 j. — sprawdzić, że chód dalej przechodzi);
+   - PR #14 → `claude/postacie-styl` (merge commit) po zielonym CI;
+   - dać znać wątkowi scalania, że `postacie-styl` gotowa — on scala #13 do `main`.
+4. Zaktualizować opis PR #14 (sekcja Weryfikacja) o wynik CI z punktu 1.
+
+## Uwagi dla właściciela (bez decyzji blokujących)
+- Halina: pasma włosów pod rondem kapelusza wyglądają jak szare pasy na oczach; drobne ciemne plamki na tyle sukienki.
+- Trzcina-013 ma ten sam `sortingOrder` co Zdzisław w jednym miejscu trasy i cienka kreska przecina mu nogę (remis
+  sortowania). Drzewo 236 przed Basią zasłania ją zgodnie z kolejnością; #15 zmienia jego podstawę (817 → 793).
+
+## Zasady pracy na PC właściciela
+- Unity tylko w batchmode na osobnym worktree, nigdy żywy projekt ani okna Editora; niczego nie commitować z PC.
+- Nie uruchamiać Unity, gdy działa Unity.exe z `-testPlatform` (runner CI `C:\actions-runner` na tym samym PC):
+  drugi Unity daje długie klatki i fałszywe FAIL w PlayMode. Inne wątki też tego przestrzegają.
+- Binarki poza LFS (`-filter binary`), bo chmura nie wysyła do lfs.github.com.

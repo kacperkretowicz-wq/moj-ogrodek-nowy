@@ -512,8 +512,11 @@ namespace Ember.Mapa
             kierunekTrasy = KierunekDrogi();
             float tempo = UnikajSasiadow(out var bok);
             // Witająca gracza postać stoi: nie odsuwa się od sąsiada (postać 3D dreptałaby w bok, płaska jechałaby).
+            // Postać 3D odsuwa się z prędkością 0,16 j/s po gruncie (w pionie kadru 3,9× wolniej): 0,16 j/s w pionie kadru
+            // to 0,62 j/s po ziemi, 2,6× naturalnego tempa — kroki w miejscu nie nadążały i podparta stopa wychodziła poza
+            // zasięg nogi (poślizg w PlayMode, gdy trasy Haliny i Basi się spotykają; Tools/Postacie3D/podglad/sasiedzi).
             if (witanie > 0f) witanie -= dt;
-            else odsuniecie = Vector2.MoveTowards(odsuniecie, bok, dt * 0.16f);
+            else odsuniecie = Vector2.MoveTowards(odsuniecie, bok, dt * 0.16f / (Postac3D ? MapaPostac3D.WspolczynnikGruntu(bok - odsuniecie) : 1f));
             float pred = PredkoscChodu;
             // Postać 3D: w głąb kadru wolniej (stopy nadążają po gruncie, SkalaPredkosci), a po zwrocie trasy rusza
             // dopiero zwrócona w jej stronę (najpierw obrót krokami w miejscu, GotowoscDoMarszu).

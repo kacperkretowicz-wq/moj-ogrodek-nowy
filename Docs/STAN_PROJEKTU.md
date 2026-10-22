@@ -12,6 +12,9 @@
 - Długie klatki (zacięcie, obciążony komputer): nogi w podkrokach po najwyżej 1/30 s, więc przy klatce do 0,33 s
   stopa dalej stoi, a biodra zostają w zakresie spaceru (wcześniej PlayMode na obciążonym runnerze: biodro -88…145°).
   Nowy test EditMode `MapaPostac3DChodTests` (30 kl./s z zacięciami, trzy postacie).
+- Mijanie sąsiadów (`MapaNpc`): postać 3D odsuwa się 0,16 j/s po gruncie, nie w kadrze (w pionie kadru było 0,62 j/s
+  po ziemi i stopa wychodziła poza zasięg nogi — FAIL poślizgu w CI, gdy trasy Haliny i Basi się spotkały). Lustro
+  z sąsiadami: `Tools/Postacie3D/podglad/sasiedzi`. Stan i kolejne kroki: `Docs/Handoff/postacie3d-chod-2026-10-22.md`.
 - Sprawdzone offline (`Tools/Postacie3D/podglad/poslizg.py`, `kadry.py`), kompilacja offline bez nowych błędów;
   Unity PlayMode — runner CI. Dowody: `Docs/Evidence/Postacie3D-2026-10-22/` (`poslizg-stopy.txt`, `chod-*.jpg`).
 

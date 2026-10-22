@@ -76,6 +76,8 @@ namespace Ember.Mapa
         float dlugoscCyklu = 0.2f, faza, udzialChodu, kierunek, predkoscKierunku, powitanie = -1f, czas, glowaCel, glowa, celPowitania;
         float dlugoscNogi = .45f, udo = .22f, podudzie = .22f, wydluzenie = 1f;   // j. modelu (przed skalą): biodro → kostka
         float celKierunku;
+        float ostatnieDt, ostatnieV;   // do opisu poślizgu
+        int ostatniePodkroki;
         bool krokiWMiejscu = true;
         Stopa ostatniKrok;
         readonly Stopa[] stopy = { new Stopa(FootL), new Stopa(FootR) };
@@ -94,7 +96,8 @@ namespace Ember.Mapa
             public bool czysta, liczona;
             public int widzianeOderwania;
             public Vector3 start;
-            public float poslizg;
+            public float poslizg, czasPodparcia;
+            public string opis;
         }
         float czynnosc = -1f;
         string id;
@@ -108,6 +111,8 @@ namespace Ember.Mapa
         public Renderer Obraz => skora;
         // Największy przesuw podpartej stopy w kadrze (j. świata) w marszu (prosta, zakręt, kroki w miejscu); liczba podparć.
         public float PoslizgStopy { get; private set; }
+        // Stan nóg w klatce, w której najgorsza (dotąd) podparta stopa odjechała najdalej; pusty, gdy stopy stoją.
+        public string OpisPoslizgu { get; private set; } = "";
         public int CzystePodparcia { get; private set; }
         // Najwęższy rozstaw stóp w poprzek ciała jako ułamek rozstawu w spoczynku (< 0: nogi skrzyżowane).
         public float MinRozstawStop { get; private set; } = 1f;
@@ -294,6 +299,7 @@ namespace Ember.Mapa
             if (!model || dt <= 0f) return;
             czas += dt;
             int n = Mathf.Clamp(Mathf.CeilToInt(dt / KrokNog - 1e-3f), 1, MaxKrokowNog);
+            ostatnieDt = dt; ostatnieV = v; ostatniePodkroki = n;
             bool idzie = false;
             for (int i = 0; i < n; i++) idzie = Nogi(v, ruch / n, dt / n, zamiar);
             float c = udzialChodu;
@@ -545,21 +551,40 @@ namespace Ember.Mapa
             {
                 // W długiej klatce stopa mogła się oderwać i znów stanąć: to już następne podparcie.
                 st.widzianeOderwania = st.oderwania;
-                if (st.liczona && st.czysta) { PoslizgStopy = Mathf.Max(PoslizgStopy, st.poslizg); CzystePodparcia++; }
+                if (st.liczona && st.czysta) ZaliczPodparcie(st);
                 st.liczona = false;
             }
-            if (st.podparta && !st.liczona) { st.start = p; st.czysta = idzie; st.poslizg = 0f; }
+            if (st.podparta && !st.liczona) { st.start = p; st.czysta = idzie; st.poslizg = 0f; st.czasPodparcia = czas; st.opis = null; }
             else if (st.podparta)
             {
                 st.czysta &= idzie;
-                st.poslizg = Mathf.Max(st.poslizg, ((Vector2)(p - st.start)).magnitude);
+                float d = ((Vector2)(p - st.start)).magnitude;
+                if (d > st.poslizg)
+                {
+                    st.poslizg = d;
+                    if (d > PoslizgStopy && d > DlugoscPodparcia * .01f) st.opis = OpisStopy(st, kosc);
+                }
             }
-            else if (st.liczona && st.czysta)
-            {
-                PoslizgStopy = Mathf.Max(PoslizgStopy, st.poslizg);
-                CzystePodparcia++;
-            }
+            else if (st.liczona && st.czysta) ZaliczPodparcie(st);
             st.liczona = st.podparta && idzie;
+        }
+
+        void ZaliczPodparcie(Stopa st)
+        {
+            if (st.poslizg > PoslizgStopy) { PoslizgStopy = st.poslizg; OpisPoslizgu = st.opis ?? ""; }
+            CzystePodparcia++;
+        }
+
+        // Do raportu odbioru: stan nóg w klatce największego przesuwu podpartej stopy (odległość od stawu biodrowego
+        // w poziomie > 1 nogi = stopa poza zasięgiem).
+        string OpisStopy(Stopa st, int kosc)
+        {
+            var l = ZGruntu(st.p) - pozSpoczynku[kosc == FootL ? UpperLegL : UpperLegR];
+            float poziomo = Mathf.Sqrt(l.x * l.x + l.z * l.z) / Mathf.Max(1e-4f, dlugoscNogi);
+            return $"{(kosc == FootL ? "lewa" : "prawa")} stopa po {czas:F1} s, klatka {ostatnieDt * 1000f:F0} ms ({ostatniePodkroki} podkr.), "
+                + $"v {ostatnieV:F3}, {(krokiWMiejscu ? "kroki w miejscu" : "marsz")}, c {udzialChodu:F2}, faza {faza:F2}, "
+                + $"od kierunku celu {Mathf.DeltaAngle(kierunek, celKierunku):F0}°, obrót {predkoscKierunku:F0}°/s, "
+                + $"stopa od biodra {poziomo:F2} nogi, podparcie od {czas - st.czasPodparcia:F2} s";
         }
 
         // Granice tego, co widać w kadrze: wierzchołki skóry w bieżącej pozie (to samo skinowanie co karta graficzna).

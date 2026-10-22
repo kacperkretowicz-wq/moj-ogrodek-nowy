@@ -56,7 +56,8 @@ namespace Ember.Mapa
                 var p3 = npc.Postac3D;
                 raport.AppendLine($"Postać 3D {npc.wzor}: próbek marszu {probki[i]} z {chod[i]} klatek chodu, zakres biodra {minL[i]:F1}…{maxL[i]:F1}°, korelacja nóg {korelacja:F2}, kąt {minKat[i]:F0}…{maxKat[i]:F0}°, najszybszy obrót {skokKata[i]:F0}°/s, "
                     + $"poślizg stopy {p3.PoslizgStopy:F5} j. w {p3.CzystePodparcia} podparciach w marszu (podparcie {p3.DlugoscPodparcia:F3} j.), "
-                    + $"najwęższy rozstaw stóp {p3.MinRozstawStop:F2} spoczynku");
+                    + $"najwęższy rozstaw stóp {p3.MinRozstawStop:F2} spoczynku"
+                    + (p3.OpisPoslizgu.Length > 0 ? $"; najgorszy przesuw: {p3.OpisPoslizgu}" : ""));
                 Sprawdz(probki[i] >= 10 && maxL[i] - minL[i] > 15f && korelacja < -0.6f,
                     $"{npc.wzor}: nogi 3D pracują w przeciwfazie podczas chodu (zakres biodra {maxL[i] - minL[i]:F1}°, korelacja {korelacja:F2})");
                 Sprawdz(p3.CzystePodparcia > 0 && p3.PoslizgStopy <= p3.DlugoscPodparcia * 0.03f,
