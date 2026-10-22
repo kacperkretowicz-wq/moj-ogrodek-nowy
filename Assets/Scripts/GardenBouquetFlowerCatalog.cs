@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 
 // Exported from original core/garden/content.js at ef5bec0624fd6bc87c1591e9323f0233ce3fa1ff.
+// 21.10.2026: ceny kwiatów gruntowych = productPrice z krzywej cen (Docs/Analiza/krzywa_cen.csv), jak w katalogu gatunków.
 // Data only: this catalog does not unlock or grant unimplemented crops.
 public static class GardenBouquetFlowerCatalog
 {
@@ -15,25 +16,25 @@ public static class GardenBouquetFlowerCatalog
     }
     static readonly Dictionary<string, Flower> Flowers = new Dictionary<string, Flower>(StringComparer.Ordinal)
     {
-        { "daisy", new Flower("daisy", "Stokrotka", 2, "white", "pink") },
-        { "pansy", new Flower("pansy", "Bratek", 4, "violet", "yellow", "blue", "orange", "bicolor") },
-        { "sunflower", new Flower("sunflower", "Słonecznik", 22, "gold", "rust") },
-        { "marigold", new Flower("marigold", "Aksamitka", 4, "orange", "gold") },
-        { "chamomile", new Flower("chamomile", "Rumianek", 3, "white") },
-        { "mint", new Flower("mint", "Mięta Pieprzowa", 5, "green") },
-        { "tulip", new Flower("tulip", "Tulipan", 5, "red", "yellow", "pink", "white", "purple") },
-        { "daffodil", new Flower("daffodil", "Żonkil", 6, "yellow", "cream") },
-        { "lavender", new Flower("lavender", "Lawenda", 12, "violet", "white") },
-        { "rose", new Flower("rose", "Róża Angielska", 16, "pink", "red", "tea") },
-        { "hydrangea", new Flower("hydrangea", "Hortensja Bukietowa", 18, "pink", "blue") },
-        { "peony", new Flower("peony", "Piwonia Chińska", 15, "crimson", "white") },
-        { "iris", new Flower("iris", "Irys Syberyjski", 9, "violet", "blue") },
-        { "sage", new Flower("sage", "Szałwia Lekarska", 11, "purple") },
-        { "zinnia", new Flower("zinnia", "Cynia Wytworna", 8, "scarlet", "magenta") },
-        { "dahlia", new Flower("dahlia", "Dalia Kaktusowa", 12, "coral", "burgundy") },
-        { "wild_rose", new Flower("wild_rose", "Dzika Róża", 14, "blush_pink") },
-        { "bellflower", new Flower("bellflower", "Dzwonek Karpacki", 9, "sky_blue", "white") },
-        { "carnation", new Flower("carnation", "Goździk Ogrodowy", 14, "crimson", "salmon") },
+        { "daisy", new Flower("daisy", "Stokrotka", 4, "white", "pink") },
+        { "pansy", new Flower("pansy", "Bratek", 7, "violet", "yellow", "blue", "orange", "bicolor") },
+        { "sunflower", new Flower("sunflower", "Słonecznik", 36, "gold", "rust") },
+        { "marigold", new Flower("marigold", "Aksamitka", 6, "orange", "gold") },
+        { "chamomile", new Flower("chamomile", "Rumianek", 4, "white") },
+        { "mint", new Flower("mint", "Mięta Pieprzowa", 6, "green") },
+        { "tulip", new Flower("tulip", "Tulipan", 6, "red", "yellow", "pink", "white", "purple") },
+        { "daffodil", new Flower("daffodil", "Żonkil", 9, "yellow", "cream") },
+        { "lavender", new Flower("lavender", "Lawenda", 21, "violet", "white") },
+        { "rose", new Flower("rose", "Róża Angielska", 25, "pink", "red", "tea") },
+        { "hydrangea", new Flower("hydrangea", "Hortensja Bukietowa", 34, "pink", "blue") },
+        { "peony", new Flower("peony", "Piwonia Chińska", 28, "crimson", "white") },
+        { "iris", new Flower("iris", "Irys Syberyjski", 17, "violet", "blue") },
+        { "sage", new Flower("sage", "Szałwia Lekarska", 18, "purple") },
+        { "zinnia", new Flower("zinnia", "Cynia Wytworna", 13, "scarlet", "magenta") },
+        { "dahlia", new Flower("dahlia", "Dalia Kaktusowa", 16, "coral", "burgundy") },
+        { "wild_rose", new Flower("wild_rose", "Dzika Róża", 13, "blush_pink") },
+        { "bellflower", new Flower("bellflower", "Dzwonek Karpacki", 10, "sky_blue", "white") },
+        { "carnation", new Flower("carnation", "Goździk Ogrodowy", 15, "crimson", "salmon") },
         { "orchid", new Flower("orchid", "Storczyk Falenopsis", 30, "magenta", "white") },
         { "vanilla", new Flower("vanilla", "Wanilia Pnąca", 45, "yellow") },
         { "bird_of_paradise", new Flower("bird_of_paradise", "Strelicja Królewska", 65, "orange_blue") },

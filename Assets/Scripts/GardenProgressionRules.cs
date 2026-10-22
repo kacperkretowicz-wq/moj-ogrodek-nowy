@@ -70,7 +70,16 @@ public static class GardenProgressionRules
         Ensure(save);if(string.IsNullOrWhiteSpace(species)||Array.IndexOf(save.progression.harvestedSpecies,species)>=0)return;
         var list=new List<string>(save.progression.harvestedSpecies){species};save.progression.harvestedSpecies=list.ToArray();
     }
-    public static GardenProgressionChange Advance(UnityGardenSave save)
+    public static string PlantableGift(UnityGardenSave save,string intended,Predicate<string> available=null)
+    {
+        bool CanPlant(string id){var rule=Species(id);return rule!=null&&rule.supportedGround&&!rule.greenhouse&&!rule.storyOnly&&rule.dewPrice==0&&Array.IndexOf(save.unlockedSpecies,id)>=0&&(available==null||available(id));}
+        if(CanPlant(intended))return intended;
+        // Ten sam zapis daje ten sam prezent: najnowszy odkryty gatunek, który rzeczywiście można posadzić.
+        for(int i=save.unlockedSpecies.Length-1;i>=0;i--)if(CanPlant(save.unlockedSpecies[i]))return save.unlockedSpecies[i];
+        return null;
+    }
+    public static GardenProgressionChange Advance(UnityGardenSave save)=>AdvanceWithAvailableGifts(save,null);
+    public static GardenProgressionChange AdvanceWithAvailableGifts(UnityGardenSave save,Predicate<string> available)
     {
         Ensure(save);var info=Wisdom(TotalPoints(save));var result=new GardenProgressionChange{fromLevel=save.progression.celebrated,level=info.level};
         var unlocked=new List<string>(save.unlockedSpecies);var fresh=new List<string>();
@@ -79,13 +88,21 @@ public static class GardenProgressionRules
         if(info.level<=save.progression.celebrated){result.level=result.fromLevel;return result;}
         long bonus=0;for(int level=save.progression.celebrated+1;level<=info.level;level++)bonus+=level*5;
         if(bonus>(long)int.MaxValue-save.coins){result.level=result.fromLevel;result.rewardPending=true;return result;}
-        for(int level=save.progression.celebrated+1;level<=info.level;level++){string gift=Gift(level);if(gift==null)continue;foreach(var existing in save.stock??Array.Empty<GardenStock>())if(existing.species==gift&&existing.seeds==int.MaxValue){result.level=result.fromLevel;result.rewardPending=true;return result;}}
-        GardenCropInventory.Ensure(save);var gifts=new List<string>();
+        var gifts=new List<string>();var additions=new Dictionary<string,int>();
         for(int level=save.progression.celebrated+1;level<=info.level;level++)
         {
-            string gift=Gift(level);if(gift==null)continue;GardenStock stock=null;foreach(var existing in save.stock)if(existing.species==gift){stock=existing;break;}
+            string intended=Gift(level);if(intended==null)continue;string gift=PlantableGift(save,intended,available);
+            if(gift==null){result.level=result.fromLevel;result.rewardPending=true;return result;}
+            gifts.Add(gift);additions[gift]=additions.TryGetValue(gift,out int count)?count+1:1;
+        }
+        foreach(var addition in additions)foreach(var existing in save.stock??Array.Empty<GardenStock>())
+            if(existing.species==addition.Key&&(long)existing.seeds+addition.Value>int.MaxValue){result.level=result.fromLevel;result.rewardPending=true;return result;}
+        GardenCropInventory.Ensure(save);
+        foreach(string gift in gifts)
+        {
+            GardenStock stock=null;foreach(var existing in save.stock)if(existing.species==gift){stock=existing;break;}
             if(stock==null){stock=new GardenStock{species=gift,lots=Array.Empty<GardenCropLot>(),lotsInitialized=true};Array.Resize(ref save.stock,save.stock.Length+1);save.stock[^1]=stock;}
-            stock.seeds++;gifts.Add(gift);
+            stock.seeds++;
         }
         save.progression.celebrated=info.level;save.coins+=(int)bonus;result.coins=(int)bonus;result.giftSpecies=gifts.ToArray();return result;
     }

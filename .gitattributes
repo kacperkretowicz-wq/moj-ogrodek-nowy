@@ -56,3 +56,16 @@ Assets/Fonts/Baloo2-ExtraBold.ttf -filter binary
 Assets/Fonts/Nunito-Bold.ttf -filter binary
 Assets/Fonts/PlaypenSans-SemiBold.ttf -filter binary
 Docs/Evidence/Zestaw-2026-10-19/*.png -filter binary
+Docs/Evidence/P0-2026-10-20/*.png -filter binary
+Docs/Evidence/P0-2026-10-20/*.xml -text whitespace=-blank-at-eol
+Docs/Evidence/P1-Checkpoint-2026-10-20/*.xml -text whitespace=-blank-at-eol
+# Context lines in saved Git patches intentionally contain a leading space.
+Docs/Handoff/WIP/*.patch -text whitespace=-blank-at-eol,-blank-at-eof
+# Nakładki punktów szkieletu NPC (analiza 20.10, Tools/AnalizaSzkieletu/overlay.py)
+Docs/Evidence/Szkielet-2026-10-20/*.png -filter binary
+# Dowody skali 21.10.2026: małe JPG poza LFS (agenci w chmurze nie mają dostępu do lfs.github.com).
+Docs/Evidence/Skala-2026-10-21/*.jpg -filter binary
+# Arkusz postaci w stylu mapy (Tools/Mapa/postacie.py, 21.10.2026) i jego dowody: poza LFS jak atlas UI.
+Assets/Resources/MapaPostacie/*.png -filter binary
+Docs/Evidence/Postacie-2026-10-21/*.jpg -filter binary
+*.glb filter=lfs diff=lfs merge=lfs -text

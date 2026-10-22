@@ -61,6 +61,8 @@ namespace Ember.Mapa
         public Vector2 krolikMiejsce = new Vector2(-1.7f, -1.25f);
         Transform krolik;
         public Transform Krolik => krolik;
+        public int LiczbaMotyli => motyle.Length;
+        public Transform MotylNaPolu(int i) => motyle[i].t;
         float krolikWiek, krolikOdejscie = -1f;
 
         Transform[] krople;
@@ -210,6 +212,8 @@ namespace Ember.Mapa
                 var kopia = Instantiate(wzor.gameObject, transform);
                 kopia.name = "Motyl nad polem kwiatów";
                 Destroy(kopia.GetComponent<GardenButterfly>());
+                // Kopia nie dziedziczy skali rodzica wzoru w ogrodzie, więc dopasowujemy ją osobno (MapaSkala).
+                MapaSkala.DopasujSzerokosc(kopia.transform, kopia.GetComponentsInChildren<SpriteRenderer>(true), MapaSkala.RozpietoscMotyla);
                 if (MapaWiatr.Instancja) MapaWiatr.Instancja.Tonuj(kopia);
                 SetLayer(kopia.transform, 0);
                 var p = new Vector3(Random.Range(pole.xMin, pole.xMax), Random.Range(pole.yMin, pole.yMax), 0);

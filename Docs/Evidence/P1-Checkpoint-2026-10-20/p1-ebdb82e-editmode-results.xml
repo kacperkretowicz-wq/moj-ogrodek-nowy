@@ -1,0 +1,572 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="63" result="Failed(Child)" total="63" passed="57" failed="6" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:49Z" duration="6,2971178">
+  <test-suite type="TestSuite" id="1000" name="Mój Ogródek — Unity Prototype" fullname="Mój Ogródek — Unity Prototype" runstate="Runnable" testcasecount="371" result="Failed" site="Child" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:49Z" duration="6.297118" total="63" passed="57" failed="6" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1482" name="Ogrodek.Editor.Tests.dll" fullname="C:/Users/kretowicz_k/Documents/Codex/2026-10-20/pol-2/work/moj-ogrodek-baseline/Library/ScriptAssemblies/Ogrodek.Editor.Tests.dll" runstate="Runnable" testcasecount="136" result="Failed" site="Child" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:49Z" duration="6.221640" total="63" passed="57" failed="6" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="7632" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1326" name="GardenAudioP1AssetTests" fullname="GardenAudioP1AssetTests" classname="GardenAudioP1AssetTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.123621" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="ParameterizedMethod" id="1334" name="BackgroundLoopsAreRealStereoStreamingAssets" fullname="GardenAudioP1AssetTests.BackgroundLoopsAreRealStereoStreamingAssets" classname="GardenAudioP1AssetTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.064886" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1331" name="BackgroundLoopsAreRealStereoStreamingAssets(&quot;music&quot;,100.0f,150.0f)" fullname="GardenAudioP1AssetTests.BackgroundLoopsAreRealStereoStreamingAssets(&quot;music&quot;,100.0f,150.0f)" methodname="BackgroundLoopsAreRealStereoStreamingAssets" classname="GardenAudioP1AssetTests" runstate="Runnable" seed="1940292705" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.050526" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1332" name="BackgroundLoopsAreRealStereoStreamingAssets(&quot;garden&quot;,70.0f,100.0f)" fullname="GardenAudioP1AssetTests.BackgroundLoopsAreRealStereoStreamingAssets(&quot;garden&quot;,70.0f,100.0f)" methodname="BackgroundLoopsAreRealStereoStreamingAssets" classname="GardenAudioP1AssetTests" runstate="Runnable" seed="1179563271" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.001203" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1333" name="BackgroundLoopsAreRealStereoStreamingAssets(&quot;rain&quot;,30.0f,45.0f)" fullname="GardenAudioP1AssetTests.BackgroundLoopsAreRealStereoStreamingAssets(&quot;rain&quot;,30.0f,45.0f)" methodname="BackgroundLoopsAreRealStereoStreamingAssets" classname="GardenAudioP1AssetTests" runstate="Runnable" seed="1375273359" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.000767" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+        </test-suite>
+        <test-case id="1335" name="PcmGuardRejectsAnIsolatedClickInsideAnOtherwiseSilentClip" fullname="GardenAudioP1AssetTests.PcmGuardRejectsAnIsolatedClickInsideAnOtherwiseSilentClip" methodname="PcmGuardRejectsAnIsolatedClickInsideAnOtherwiseSilentClip" classname="GardenAudioP1AssetTests" runstate="Runnable" seed="349217026" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.010345" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-suite type="ParameterizedMethod" id="1330" name="ReplacementEffectsHaveSustainedDecodedSignalAndRetainSceneGuid" fullname="GardenAudioP1AssetTests.ReplacementEffectsHaveSustainedDecodedSignalAndRetainSceneGuid" classname="GardenAudioP1AssetTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.033426" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1327" name="ReplacementEffectsHaveSustainedDecodedSignalAndRetainSceneGuid(&quot;plant&quot;,&quot;682407a0dab10c2428db239d676d6c62&quot;)" fullname="GardenAudioP1AssetTests.ReplacementEffectsHaveSustainedDecodedSignalAndRetainSceneGuid(&quot;plant&quot;,&quot;682407a0dab10c2428db239d676d6c62&quot;)" methodname="ReplacementEffectsHaveSustainedDecodedSignalAndRetainSceneGuid" classname="GardenAudioP1AssetTests" runstate="Runnable" seed="2104160933" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.013514" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1328" name="ReplacementEffectsHaveSustainedDecodedSignalAndRetainSceneGuid(&quot;harvest&quot;,&quot;e740c345bc8fe494d91e06ebd9c46fe4&quot;)" fullname="GardenAudioP1AssetTests.ReplacementEffectsHaveSustainedDecodedSignalAndRetainSceneGuid(&quot;harvest&quot;,&quot;e740c345bc8fe494d91e06ebd9c46fe4&quot;)" methodname="ReplacementEffectsHaveSustainedDecodedSignalAndRetainSceneGuid" classname="GardenAudioP1AssetTests" runstate="Runnable" seed="162923463" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.006076" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1329" name="ReplacementEffectsHaveSustainedDecodedSignalAndRetainSceneGuid(&quot;unlock&quot;,&quot;1b21d21a85287b9419531bb1f13c4ecc&quot;)" fullname="GardenAudioP1AssetTests.ReplacementEffectsHaveSustainedDecodedSignalAndRetainSceneGuid(&quot;unlock&quot;,&quot;1b21d21a85287b9419531bb1f13c4ecc&quot;)" methodname="ReplacementEffectsHaveSustainedDecodedSignalAndRetainSceneGuid" classname="GardenAudioP1AssetTests" runstate="Runnable" seed="1374488811" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.011384" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+        </test-suite>
+      </test-suite>
+      <test-suite type="TestFixture" id="1336" name="GardenAudioP1PreferencesTests" fullname="GardenAudioP1PreferencesTests" classname="GardenAudioP1PreferencesTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.053724" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1337" name="DefaultPresentationUsesSixtyFramesAndQuietIndependentBackgrounds" fullname="GardenAudioP1PreferencesTests.DefaultPresentationUsesSixtyFramesAndQuietIndependentBackgrounds" methodname="DefaultPresentationUsesSixtyFramesAndQuietIndependentBackgrounds" classname="GardenAudioP1PreferencesTests" runstate="Runnable" seed="910095213" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.018294" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-suite type="ParameterizedMethod" id="1344" name="InvalidVolumeCannotEnterTheMixer" fullname="GardenAudioP1PreferencesTests.InvalidVolumeCannotEnterTheMixer" classname="GardenAudioP1PreferencesTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.018076" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1340" name="InvalidVolumeCannotEnterTheMixer(-1.0f,0.0f)" fullname="GardenAudioP1PreferencesTests.InvalidVolumeCannotEnterTheMixer(-1.0f,0.0f)" methodname="InvalidVolumeCannotEnterTheMixer" classname="GardenAudioP1PreferencesTests" runstate="Runnable" seed="1063463973" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.004020" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1341" name="InvalidVolumeCannotEnterTheMixer(2.0f,1.0f)" fullname="GardenAudioP1PreferencesTests.InvalidVolumeCannotEnterTheMixer(2.0f,1.0f)" methodname="InvalidVolumeCannotEnterTheMixer" classname="GardenAudioP1PreferencesTests" runstate="Runnable" seed="1201452445" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.002458" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1342" name="InvalidVolumeCannotEnterTheMixer(float.NaN,0.0f)" fullname="GardenAudioP1PreferencesTests.InvalidVolumeCannotEnterTheMixer(float.NaN,0.0f)" methodname="InvalidVolumeCannotEnterTheMixer" classname="GardenAudioP1PreferencesTests" runstate="Runnable" seed="1321134790" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.002508" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1343" name="InvalidVolumeCannotEnterTheMixer(float.PositiveInfinity,0.0f)" fullname="GardenAudioP1PreferencesTests.InvalidVolumeCannotEnterTheMixer(float.PositiveInfinity,0.0f)" methodname="InvalidVolumeCannotEnterTheMixer" classname="GardenAudioP1PreferencesTests" runstate="Runnable" seed="1718301610" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.002691" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+        </test-suite>
+        <test-case id="1345" name="PauseRejectsNewHapticsUntilResume" fullname="GardenAudioP1PreferencesTests.PauseRejectsNewHapticsUntilResume" methodname="PauseRejectsNewHapticsUntilResume" classname="GardenAudioP1PreferencesTests" runstate="Runnable" seed="72140420" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.004403" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1338" name="PreferencesStaySeparateAndLatchQaKeysThroughProfileTeardown" fullname="GardenAudioP1PreferencesTests.PreferencesStaySeparateAndLatchQaKeysThroughProfileTeardown" methodname="PreferencesStaySeparateAndLatchQaKeysThroughProfileTeardown" classname="GardenAudioP1PreferencesTests" runstate="Runnable" seed="2131838034" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.005459" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1339" name="VolumesAndBatterySettingSurviveComponentRecreation" fullname="GardenAudioP1PreferencesTests.VolumesAndBatterySettingSurviveComponentRecreation" methodname="VolumesAndBatterySettingSurviveComponentRecreation" classname="GardenAudioP1PreferencesTests" runstate="Runnable" seed="1905499108" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.003619" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1370" name="MapaNagrodyTests" fullname="MapaNagrodyTests" classname="MapaNagrodyTests" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.291061" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1378" name="BrakZmianyNieDodajePokazuAGatunekBezAwansuJestOdkryciem" fullname="MapaNagrodyTests.BrakZmianyNieDodajePokazuAGatunekBezAwansuJestOdkryciem" methodname="BrakZmianyNieDodajePokazuAGatunekBezAwansuJestOdkryciem" classname="MapaNagrodyTests" runstate="Runnable" seed="1779377079" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.005988" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1375" name="KolejkaJestOgraniczonaIKolejnoscRozdzialowPozostajeStala" fullname="MapaNagrodyTests.KolejkaJestOgraniczonaIKolejnoscRozdzialowPozostajeStala" methodname="KolejkaJestOgraniczonaIKolejnoscRozdzialowPozostajeStala" classname="MapaNagrodyTests" runstate="Runnable" seed="1527009143" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.012902" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1373" name="LaczenieAwansowZachowujePaczkiIOdkryciaBezPowtorek" fullname="MapaNagrodyTests.LaczenieAwansowZachowujePaczkiIOdkryciaBezPowtorek" methodname="LaczenieAwansowZachowujePaczkiIOdkryciaBezPowtorek" classname="MapaNagrodyTests" runstate="Runnable" seed="225498631" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.006661" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1376" name="NowyProfilResetujeKolejkeIZapamietanePokazy" fullname="MapaNagrodyTests.NowyProfilResetujeKolejkeIZapamietanePokazy" methodname="NowyProfilResetujeKolejkeIZapamietanePokazy" classname="MapaNagrodyTests" runstate="Runnable" seed="599604527" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.001954" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1374" name="PowtorzonyWynikNieTworzyDrugiegoPokazu" fullname="MapaNagrodyTests.PowtorzonyWynikNieTworzyDrugiegoPokazu" methodname="PowtorzonyWynikNieTworzyDrugiegoPokazu" classname="MapaNagrodyTests" runstate="Runnable" seed="280491839" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.001882" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1380" name="ReceiptNiePokazujeUjemnejNagrody" fullname="MapaNagrodyTests.ReceiptNiePokazujeUjemnejNagrody" methodname="ReceiptNiePokazujeUjemnejNagrody" classname="MapaNagrodyTests" runstate="Runnable" seed="648213860" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.001035" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1377" name="ReceiptRozdzialuJestNiemutowalny" fullname="MapaNagrodyTests.ReceiptRozdzialuJestNiemutowalny" methodname="ReceiptRozdzialuJestNiemutowalny" classname="MapaNagrodyTests" runstate="Runnable" seed="278914286" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.001727" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1372" name="RozdzialPoprzedzaAwansTejSamejNagrody" fullname="MapaNagrodyTests.RozdzialPoprzedzaAwansTejSamejNagrody" methodname="RozdzialPoprzedzaAwansTejSamejNagrody" classname="MapaNagrodyTests" runstate="Runnable" seed="882893252" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.002378" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-suite type="ParameterizedMethod" id="1383" name="SafeAreaJestNormalizowana" fullname="MapaNagrodyTests.SafeAreaJestNormalizowana" classname="MapaNagrodyTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.004422" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1381" name="SafeAreaJestNormalizowana(-0.2f,-0.1f,1.4f,1.3f)" fullname="MapaNagrodyTests.SafeAreaJestNormalizowana(-0.2f,-0.1f,1.4f,1.3f)" methodname="SafeAreaJestNormalizowana" classname="MapaNagrodyTests" runstate="Runnable" seed="1580370842" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.002078" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1382" name="SafeAreaJestNormalizowana(0.0f,0.0f,0.0f,0.0f)" fullname="MapaNagrodyTests.SafeAreaJestNormalizowana(0.0f,0.0f,0.0f,0.0f)" methodname="SafeAreaJestNormalizowana" classname="MapaNagrodyTests" runstate="Runnable" seed="1921764406" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.000639" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+        </test-suite>
+        <test-suite type="ParameterizedMethod" id="1387" name="UkladNagrodySpelniaWalidator" fullname="MapaNagrodyTests.UkladNagrodySpelniaWalidator" classname="MapaNagrodyTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.228631" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1384" name="UkladNagrodySpelniaWalidator(1080.0f,2340.0f)" fullname="MapaNagrodyTests.UkladNagrodySpelniaWalidator(1080.0f,2340.0f)" methodname="UkladNagrodySpelniaWalidator" classname="MapaNagrodyTests" runstate="Runnable" seed="291894414" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.200099" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1385" name="UkladNagrodySpelniaWalidator(1080.0f,1920.0f)" fullname="MapaNagrodyTests.UkladNagrodySpelniaWalidator(1080.0f,1920.0f)" methodname="UkladNagrodySpelniaWalidator" classname="MapaNagrodyTests" runstate="Runnable" seed="1397194700" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.013448" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1386" name="UkladNagrodySpelniaWalidator(720.0f,1600.0f)" fullname="MapaNagrodyTests.UkladNagrodySpelniaWalidator(720.0f,1600.0f)" methodname="UkladNagrodySpelniaWalidator" classname="MapaNagrodyTests" runstate="Runnable" seed="408523304" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.013014" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+        </test-suite>
+        <test-case id="1371" name="WynikPokazuJestKopiaRzeczywistegoWyniku" fullname="MapaNagrodyTests.WynikPokazuJestKopiaRzeczywistegoWyniku" methodname="WynikPokazuJestKopiaRzeczywistegoWyniku" classname="MapaNagrodyTests" runstate="Runnable" seed="478579068" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.002329" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1379" name="WynikWieluAwansowLaczyNagrodyBezPrzepelnieniaLiczbyMonet" fullname="MapaNagrodyTests.WynikWieluAwansowLaczyNagrodyBezPrzepelnieniaLiczbyMonet" methodname="WynikWieluAwansowLaczyNagrodyBezPrzepelnieniaLiczbyMonet" classname="MapaNagrodyTests" runstate="Runnable" seed="141646116" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:43Z" duration="0.002017" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1388" name="MapaNpcRuchTests" fullname="MapaNpcRuchTests" classname="MapaNpcRuchTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:48Z" duration="4.264067" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="ParameterizedMethod" id="1392" name="ParaZatrzymanaWCIWznawiaObieTrasyBezWejsciaWSasiada" fullname="MapaNpcRuchTests.ParaZatrzymanaWCIWznawiaObieTrasyBezWejsciaWSasiada" classname="MapaNpcRuchTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:44Z" duration="0.868087" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1389" name="ParaZatrzymanaWCIWznawiaObieTrasyBezWejsciaWSasiada(30,False)" fullname="MapaNpcRuchTests.ParaZatrzymanaWCIWznawiaObieTrasyBezWejsciaWSasiada(30,False)" methodname="ParaZatrzymanaWCIWznawiaObieTrasyBezWejsciaWSasiada" classname="MapaNpcRuchTests" runstate="Runnable" seed="1913651612" result="Passed" start-time="2026-10-20 10:30:43Z" end-time="2026-10-20 10:30:44Z" duration="0.280458" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1390" name="ParaZatrzymanaWCIWznawiaObieTrasyBezWejsciaWSasiada(60,False)" fullname="MapaNpcRuchTests.ParaZatrzymanaWCIWznawiaObieTrasyBezWejsciaWSasiada(60,False)" methodname="ParaZatrzymanaWCIWznawiaObieTrasyBezWejsciaWSasiada" classname="MapaNpcRuchTests" runstate="Runnable" seed="112013976" result="Passed" start-time="2026-10-20 10:30:44Z" end-time="2026-10-20 10:30:44Z" duration="0.288897" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1391" name="ParaZatrzymanaWCIWznawiaObieTrasyBezWejsciaWSasiada(30,True)" fullname="MapaNpcRuchTests.ParaZatrzymanaWCIWznawiaObieTrasyBezWejsciaWSasiada(30,True)" methodname="ParaZatrzymanaWCIWznawiaObieTrasyBezWejsciaWSasiada" classname="MapaNpcRuchTests" runstate="Runnable" seed="20290607" result="Passed" start-time="2026-10-20 10:30:44Z" end-time="2026-10-20 10:30:44Z" duration="0.294041" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+        </test-suite>
+        <test-suite type="ParameterizedMethod" id="1396" name="PoMinieciuNpcWielokrotniePrzechodzaObaKonceTras" fullname="MapaNpcRuchTests.PoMinieciuNpcWielokrotniePrzechodzaObaKonceTras" classname="MapaNpcRuchTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-20 10:30:44Z" end-time="2026-10-20 10:30:47Z" duration="2.888138" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1393" name="PoMinieciuNpcWielokrotniePrzechodzaObaKonceTras(0,False)" fullname="MapaNpcRuchTests.PoMinieciuNpcWielokrotniePrzechodzaObaKonceTras(0,False)" methodname="PoMinieciuNpcWielokrotniePrzechodzaObaKonceTras" classname="MapaNpcRuchTests" runstate="Runnable" seed="1751648295" result="Passed" start-time="2026-10-20 10:30:44Z" end-time="2026-10-20 10:30:45Z" duration="0.997682" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1394" name="PoMinieciuNpcWielokrotniePrzechodzaObaKonceTras(12,True)" fullname="MapaNpcRuchTests.PoMinieciuNpcWielokrotniePrzechodzaObaKonceTras(12,True)" methodname="PoMinieciuNpcWielokrotniePrzechodzaObaKonceTras" classname="MapaNpcRuchTests" runstate="Runnable" seed="2112235330" result="Passed" start-time="2026-10-20 10:30:45Z" end-time="2026-10-20 10:30:46Z" duration="0.937365" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1395" name="PoMinieciuNpcWielokrotniePrzechodzaObaKonceTras(31051987,False)" fullname="MapaNpcRuchTests.PoMinieciuNpcWielokrotniePrzechodzaObaKonceTras(31051987,False)" methodname="PoMinieciuNpcWielokrotniePrzechodzaObaKonceTras" classname="MapaNpcRuchTests" runstate="Runnable" seed="2086875191" result="Passed" start-time="2026-10-20 10:30:46Z" end-time="2026-10-20 10:30:47Z" duration="0.944574" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+        </test-suite>
+        <test-suite type="ParameterizedMethod" id="1399" name="WspollinioweSpotkanieNaProstejWybieraBokIPrzepuszczaObiePostacie" fullname="MapaNpcRuchTests.WspollinioweSpotkanieNaProstejWybieraBokIPrzepuszczaObiePostacie" classname="MapaNpcRuchTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-20 10:30:47Z" end-time="2026-10-20 10:30:48Z" duration="0.498838" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1397" name="WspollinioweSpotkanieNaProstejWybieraBokIPrzepuszczaObiePostacie(30)" fullname="MapaNpcRuchTests.WspollinioweSpotkanieNaProstejWybieraBokIPrzepuszczaObiePostacie(30)" methodname="WspollinioweSpotkanieNaProstejWybieraBokIPrzepuszczaObiePostacie" classname="MapaNpcRuchTests" runstate="Runnable" seed="1198762340" result="Passed" start-time="2026-10-20 10:30:47Z" end-time="2026-10-20 10:30:47Z" duration="0.251638" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1398" name="WspollinioweSpotkanieNaProstejWybieraBokIPrzepuszczaObiePostacie(60)" fullname="MapaNpcRuchTests.WspollinioweSpotkanieNaProstejWybieraBokIPrzepuszczaObiePostacie(60)" methodname="WspollinioweSpotkanieNaProstejWybieraBokIPrzepuszczaObiePostacie" classname="MapaNpcRuchTests" runstate="Runnable" seed="520157198" result="Passed" start-time="2026-10-20 10:30:47Z" end-time="2026-10-20 10:30:48Z" duration="0.242821" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+        </test-suite>
+      </test-suite>
+      <test-suite type="TestFixture" id="1400" name="MapaNpcSzkieletScenaTests" fullname="MapaNpcSzkieletScenaTests" classname="MapaNpcSzkieletScenaTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-20 10:30:48Z" end-time="2026-10-20 10:30:49Z" duration="1.073132" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="ParameterizedMethod" id="1404" name="AnatomiaPochodziZPikseliA5ANieZHistorycznegoPivota" fullname="MapaNpcSzkieletScenaTests.AnatomiaPochodziZPikseliA5ANieZHistorycznegoPivota" classname="MapaNpcSzkieletScenaTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-20 10:30:48Z" end-time="2026-10-20 10:30:49Z" duration="1.069281" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1401" name="AnatomiaPochodziZPikseliA5ANieZHistorycznegoPivota(&quot;Basia&quot;,65.0f,68.0f,64.0f,83.0f,76.0f,110.0f)" fullname="MapaNpcSzkieletScenaTests.AnatomiaPochodziZPikseliA5ANieZHistorycznegoPivota(&quot;Basia&quot;,65.0f,68.0f,64.0f,83.0f,76.0f,110.0f)" methodname="AnatomiaPochodziZPikseliA5ANieZHistorycznegoPivota" classname="MapaNpcSzkieletScenaTests" runstate="Runnable" seed="1136653268" result="Passed" start-time="2026-10-20 10:30:48Z" end-time="2026-10-20 10:30:48Z" duration="0.739817" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1402" name="AnatomiaPochodziZPikseliA5ANieZHistorycznegoPivota(&quot;Pani Halina&quot;,64.0f,68.0f,61.0f,85.0f,75.0f,117.0f)" fullname="MapaNpcSzkieletScenaTests.AnatomiaPochodziZPikseliA5ANieZHistorycznegoPivota(&quot;Pani Halina&quot;,64.0f,68.0f,61.0f,85.0f,75.0f,117.0f)" methodname="AnatomiaPochodziZPikseliA5ANieZHistorycznegoPivota" classname="MapaNpcSzkieletScenaTests" runstate="Runnable" seed="170341265" result="Passed" start-time="2026-10-20 10:30:48Z" end-time="2026-10-20 10:30:48Z" duration="0.172506" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1403" name="AnatomiaPochodziZPikseliA5ANieZHistorycznegoPivota(&quot;Pan Zdzisław&quot;,56.0f,65.0f,51.0f,78.0f,65.0f,104.0f)" fullname="MapaNpcSzkieletScenaTests.AnatomiaPochodziZPikseliA5ANieZHistorycznegoPivota(&quot;Pan Zdzisław&quot;,56.0f,65.0f,51.0f,78.0f,65.0f,104.0f)" methodname="AnatomiaPochodziZPikseliA5ANieZHistorycznegoPivota" classname="MapaNpcSzkieletScenaTests" runstate="Runnable" seed="1965341878" result="Passed" start-time="2026-10-20 10:30:48Z" end-time="2026-10-20 10:30:49Z" duration="0.152344" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+        </test-suite>
+      </test-suite>
+      <test-suite type="TestFixture" id="1405" name="MapaNpcSzkieletTests" fullname="MapaNpcSzkieletTests" classname="MapaNpcSzkieletTests" runstate="Runnable" testcasecount="12" result="Failed" site="Child" start-time="2026-10-20 10:30:49Z" end-time="2026-10-20 10:30:49Z" duration="0.297327" total="12" passed="11" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="ParameterizedMethod" id="1417" name="ChodZginaKolanaIMaNieruchomePodparcieStopy" fullname="MapaNpcSzkieletTests.ChodZginaKolanaIMaNieruchomePodparcieStopy" classname="MapaNpcSzkieletTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-20 10:30:49Z" end-time="2026-10-20 10:30:49Z" duration="0.065686" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1415" name="ChodZginaKolanaIMaNieruchomePodparcieStopy(30)" fullname="MapaNpcSzkieletTests.ChodZginaKolanaIMaNieruchomePodparcieStopy(30)" methodname="ChodZginaKolanaIMaNieruchomePodparcieStopy" classname="MapaNpcSzkieletTests" runstate="Runnable" seed="1137933343" result="Passed" start-time="2026-10-20 10:30:49Z" end-time="2026-10-20 10:30:49Z" duration="0.038482" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1416" name="ChodZginaKolanaIMaNieruchomePodparcieStopy(60)" fullname="MapaNpcSzkieletTests.ChodZginaKolanaIMaNieruchomePodparcieStopy(60)" methodname="ChodZginaKolanaIMaNieruchomePodparcieStopy" classname="MapaNpcSzkieletTests" runstate="Runnable" seed="205118664" result="Passed" start-time="2026-10-20 10:30:49Z" end-time="2026-10-20 10:30:49Z" duration="0.021387" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+        </test-suite>
+        <test-suite type="ParameterizedMethod" id="1409" name="NeutralnyBindposeOdtwarzaWszystkieWierzcholkiZrodla" fullname="MapaNpcSzkieletTests.NeutralnyBindposeOdtwarzaWszystkieWierzcholkiZrodla" classname="MapaNpcSzkieletTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-20 10:30:49Z" end-time="2026-10-20 10:30:49Z" duration="0.014463" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1407" name="NeutralnyBindposeOdtwarzaWszystkieWierzcholkiZrodla(1.0f)" fullname="MapaNpcSzkieletTests.NeutralnyBindposeOdtwarzaWszystkieWierzcholkiZrodla(1.0f)" methodname="NeutralnyBindposeOdtwarzaWszystkieWierzcholkiZrodla" classname="MapaNpcSzkieletTests" runstate="Runnable" seed="924392663" result="Passed" start-time="2026-10-20 10:30:49Z" end-time="2026-10-20 10:30:49Z" duration="0.005845" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1408" name="NeutralnyBindposeOdtwarzaWszystkieWierzcholkiZrodla(-1.0f)" fullname="MapaNpcSzkieletTests.NeutralnyBindposeOdtwarzaWszystkieWierzcholkiZrodla(-1.0f)" methodname="NeutralnyBindposeOdtwarzaWszystkieWierzcholkiZrodla" classname="MapaNpcSzkieletTests" runstate="Runnable" seed="1896342076" result="Passed" start-time="2026-10-20 10:30:49Z" end-time="2026-10-20 10:30:49Z" duration="0.005415" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+        </test-suite>
+        <test-case id="1410" name="PozaAnimatoraJestKopiowanaRazBezPodwojnegoZgiecia" fullname="MapaNpcSzkieletTests.PozaAnimatoraJestKopiowanaRazBezPodwojnegoZgiecia" methodname="PozaAnimatoraJestKopiowanaRazBezPodwojnegoZgiecia" classname="MapaNpcSzkieletTests" runstate="Runnable" seed="566203022" result="Failed" start-time="2026-10-20 10:30:49Z" end-time="2026-10-20 10:30:49Z" duration="0.009254" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  Expected: less than 9.99999975E-06f
+  But was:  2.321381E-05f
+]]></message>
+            <stack-trace><![CDATA[at MapaNpcSzkieletTests.PozaAnimatoraJestKopiowanaRazBezPodwojnegoZgiecia () [0x000a7] in C:\Users\kretowicz_k\Documents\Codex\2026-10-20\pol-2\work\moj-ogrodek-baseline\Assets\Tests\EditMode\MapaNpcSzkieletTests.cs:117
+]]></stack-trace>
+          </failure>
+        </test-case>
+        <test-case id="1418" name="ProceduraNieZapisujeKosciAnimatoraAPoZatrzymaniuWracaDoIchPozy" fullname="MapaNpcSzkieletTests.ProceduraNieZapisujeKosciAnimatoraAPoZatrzymaniuWracaDoIchPozy" methodname="ProceduraNieZapisujeKosciAnimatoraAPoZatrzymaniuWracaDoIchPozy" classname="MapaNpcSzkieletTests" runstate="Runnable" seed="729674081" result="Passed" start-time="2026-10-20 10:30:49Z" end-time="2026-10-20 10:30:49Z" duration="0.037023" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1414" name="SasiednieRozneTrojkatyMajaIdentyczneProbkiWspolnejKrawedzi" fullname="MapaNpcSzkieletTests.SasiednieRozneTrojkatyMajaIdentyczneProbkiWspolnejKrawedzi" methodname="SasiednieRozneTrojkatyMajaIdentyczneProbkiWspolnejKrawedzi" classname="MapaNpcSzkieletTests" runstate="Runnable" seed="680255035" result="Passed" start-time="2026-10-20 10:30:49Z" end-time="2026-10-20 10:30:49Z" duration="0.021344" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1406" name="SzkieletMaPrawdziweLancuchyISzescSkorBezNowychRendererow" fullname="MapaNpcSzkieletTests.SzkieletMaPrawdziweLancuchyISzescSkorBezNowychRendererow" methodname="SzkieletMaPrawdziweLancuchyISzescSkorBezNowychRendererow" classname="MapaNpcSzkieletTests" runstate="Runnable" seed="1796064653" result="Passed" start-time="2026-10-20 10:30:49Z" end-time="2026-10-20 10:30:49Z" duration="0.007208" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1412" name="UvZachowujeObrotIPolozenieSpriteWAtlasie" fullname="MapaNpcSzkieletTests.UvZachowujeObrotIPolozenieSpriteWAtlasie" methodname="UvZachowujeObrotIPolozenieSpriteWAtlasie" classname="MapaNpcSzkieletTests" runstate="Runnable" seed="39279250" result="Passed" start-time="2026-10-20 10:30:49Z" end-time="2026-10-20 10:30:49Z" duration="0.006184" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1411" name="WagiSaSkonczoneNieujemneIZnormalizowane" fullname="MapaNpcSzkieletTests.WagiSaSkonczoneNieujemneIZnormalizowane" methodname="WagiSaSkonczoneNieujemneIZnormalizowane" classname="MapaNpcSzkieletTests" runstate="Runnable" seed="312157746" result="Passed" start-time="2026-10-20 10:30:49Z" end-time="2026-10-20 10:30:49Z" duration="0.106606" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1419" name="WylaczenieSamegoKontroleraNeutralizujeChodIZrzucaStareKotwice" fullname="MapaNpcSzkieletTests.WylaczenieSamegoKontroleraNeutralizujeChodIZrzucaStareKotwice" methodname="WylaczenieSamegoKontroleraNeutralizujeChodIZrzucaStareKotwice" classname="MapaNpcSzkieletTests" runstate="Runnable" seed="1685295299" result="Passed" start-time="2026-10-20 10:30:49Z" end-time="2026-10-20 10:30:49Z" duration="0.007172" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1413" name="ZageszczenieNieWychodziPozaZrodloPrzycieteWAtlasie" fullname="MapaNpcSzkieletTests.ZageszczenieNieWychodziPozaZrodloPrzycieteWAtlasie" methodname="ZageszczenieNieWychodziPozaZrodloPrzycieteWAtlasie" classname="MapaNpcSzkieletTests" runstate="Runnable" seed="2062626706" result="Passed" start-time="2026-10-20 10:30:49Z" end-time="2026-10-20 10:30:49Z" duration="0.007243" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1450" name="MapaWzrostTests" fullname="MapaWzrostTests" classname="MapaWzrostTests" runstate="Runnable" testcasecount="5" result="Failed" site="Child" start-time="2026-10-20 10:30:49Z" end-time="2026-10-20 10:30:49Z" duration="0.052279" total="5" passed="0" failed="5" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1454" name="BlikWygasaIOddajeTeSameRendereryBezZmianyKoloru" fullname="MapaWzrostTests.BlikWygasaIOddajeTeSameRendereryBezZmianyKoloru" methodname="BlikWygasaIOddajeTeSameRendereryBezZmianyKoloru" classname="MapaWzrostTests" runstate="Runnable" seed="1971572862" result="Failed" label="Error" start-time="2026-10-20 10:30:49Z" end-time="2026-10-20 10:30:49Z" duration="0.020700" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[System.Reflection.TargetInvocationException : Exception has been thrown by the target of an invocation.
+  ----> System.ObjectDisposedException : The UNKNOWN_OBJECT_TYPE has been deallocated, it is not allowed to access it]]></message>
+            <stack-trace><![CDATA[  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00083] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at MapaWzrostTests.Wywolaj (System.String nazwa, System.Object[] args) [0x00000] in C:\Users\kretowicz_k\Documents\Codex\2026-10-20\pol-2\work\moj-ogrodek-baseline\Assets\Tests\EditMode\MapaWzrostTests.cs:19 
+  at MapaWzrostTests.BlikWygasaIOddajeTeSameRendereryBezZmianyKoloru () [0x0002b] in C:\Users\kretowicz_k\Documents\Codex\2026-10-20\pol-2\work\moj-ogrodek-baseline\Assets\Tests\EditMode\MapaWzrostTests.cs:137 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+--ObjectDisposedException
+  at (wrapper managed-to-native) Unity.Collections.LowLevel.Unsafe.AtomicSafetyHandle.CheckReadAndThrowNoEarlyOut_Injected(Unity.Collections.LowLevel.Unsafe.AtomicSafetyHandle&)
+  at Unity.Collections.LowLevel.Unsafe.AtomicSafetyHandle.CheckReadAndThrowNoEarlyOut (Unity.Collections.LowLevel.Unsafe.AtomicSafetyHandle handle) [0x00000] in <93e6391e4688454a985ab5dc6ed6bd98>:0 
+  at Unity.Collections.NativeSlice`1[T].CheckReadIndex (System.Int32 index) [0x0003c] in <93e6391e4688454a985ab5dc6ed6bd98>:0 
+  at Unity.Collections.NativeSlice`1[T].get_Item (System.Int32 index) [0x00000] in <93e6391e4688454a985ab5dc6ed6bd98>:0 
+  at Ember.Mapa.MapaPrzenikanie.Odczytaj (UnityEngine.Sprite s, Ember.Mapa.MapaPrzenikanie+Wyglad& wynik) [0x0005a] in C:\Users\kretowicz_k\Documents\Codex\2026-10-20\pol-2\work\moj-ogrodek-baseline\Assets\Scripts\Mapa\MapaPrzenikanie.cs:95 
+  at Ember.Mapa.MapaPrzenikanie.Przygotuj (UnityEngine.Sprite stara, UnityEngine.Sprite nastepna, System.Boolean czyWzrost) [0x0005d] in C:\Users\kretowicz_k\Documents\Codex\2026-10-20\pol-2\work\moj-ogrodek-baseline\Assets\Scripts\Mapa\MapaPrzenikanie.cs:121 
+  at Ember.Mapa.MapaPrzenikanie.PokazBlik (UnityEngine.Sprite sprite, System.Single sila, System.Single pozycja) [0x00020] in C:\Users\kretowicz_k\Documents\Codex\2026-10-20\pol-2\work\moj-ogrodek-baseline\Assets\Scripts\Mapa\MapaPrzenikanie.cs:175 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 ]]></stack-trace>
+          </failure>
+        </test-case>
+        <test-case id="1455" name="RzeczywistyRenderProbkujeAtlasoweRectIPlynnieMieszaFazy" fullname="MapaWzrostTests.RzeczywistyRenderProbkujeAtlasoweRectIPlynnieMieszaFazy" methodname="RzeczywistyRenderProbkujeAtlasoweRectIPlynnieMieszaFazy" classname="MapaWzrostTests" runstate="Runnable" seed="801867488" result="Failed" label="Error" start-time="2026-10-20 10:30:49Z" end-time="2026-10-20 10:30:49Z" duration="0.016365" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[System.Reflection.TargetInvocationException : Exception has been thrown by the target of an invocation.
+  ----> System.ObjectDisposedException : The UNKNOWN_OBJECT_TYPE has been deallocated, it is not allowed to access it]]></message>
+            <stack-trace><![CDATA[  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00083] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at MapaWzrostTests.Wywolaj (System.String nazwa, System.Object[] args) [0x00000] in C:\Users\kretowicz_k\Documents\Codex\2026-10-20\pol-2\work\moj-ogrodek-baseline\Assets\Tests\EditMode\MapaWzrostTests.cs:19 
+  at MapaWzrostTests.RzeczywistyRenderProbkujeAtlasoweRectIPlynnieMieszaFazy () [0x00117] in C:\Users\kretowicz_k\Documents\Codex\2026-10-20\pol-2\work\moj-ogrodek-baseline\Assets\Tests\EditMode\MapaWzrostTests.cs:168 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+--ObjectDisposedException
+  at (wrapper managed-to-native) Unity.Collections.LowLevel.Unsafe.AtomicSafetyHandle.CheckReadAndThrowNoEarlyOut_Injected(Unity.Collections.LowLevel.Unsafe.AtomicSafetyHandle&)
+  at Unity.Collections.LowLevel.Unsafe.AtomicSafetyHandle.CheckReadAndThrowNoEarlyOut (Unity.Collections.LowLevel.Unsafe.AtomicSafetyHandle handle) [0x00000] in <93e6391e4688454a985ab5dc6ed6bd98>:0 
+  at Unity.Collections.NativeSlice`1[T].CheckReadIndex (System.Int32 index) [0x0003c] in <93e6391e4688454a985ab5dc6ed6bd98>:0 
+  at Unity.Collections.NativeSlice`1[T].get_Item (System.Int32 index) [0x00000] in <93e6391e4688454a985ab5dc6ed6bd98>:0 
+  at Ember.Mapa.MapaPrzenikanie.Odczytaj (UnityEngine.Sprite s, Ember.Mapa.MapaPrzenikanie+Wyglad& wynik) [0x0005a] in C:\Users\kretowicz_k\Documents\Codex\2026-10-20\pol-2\work\moj-ogrodek-baseline\Assets\Scripts\Mapa\MapaPrzenikanie.cs:95 
+  at Ember.Mapa.MapaPrzenikanie.Przygotuj (UnityEngine.Sprite stara, UnityEngine.Sprite nastepna, System.Boolean czyWzrost) [0x0005d] in C:\Users\kretowicz_k\Documents\Codex\2026-10-20\pol-2\work\moj-ogrodek-baseline\Assets\Scripts\Mapa\MapaPrzenikanie.cs:121 
+  at Ember.Mapa.MapaPrzenikanie.Zacznij (UnityEngine.Sprite stara, UnityEngine.Sprite nastepna) [0x00000] in C:\Users\kretowicz_k\Documents\Codex\2026-10-20\pol-2\work\moj-ogrodek-baseline\Assets\Scripts\Mapa\MapaPrzenikanie.cs:166 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 ]]></stack-trace>
+          </failure>
+        </test-case>
+        <test-case id="1453" name="SiatkaZachowujePivotyObrotyOdbiciaIKolejnoscKwiatow" fullname="MapaWzrostTests.SiatkaZachowujePivotyObrotyOdbiciaIKolejnoscKwiatow" methodname="SiatkaZachowujePivotyObrotyOdbiciaIKolejnoscKwiatow" classname="MapaWzrostTests" runstate="Runnable" seed="1273393631" result="Failed" label="Error" start-time="2026-10-20 10:30:49Z" end-time="2026-10-20 10:30:49Z" duration="0.003028" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[System.Reflection.TargetInvocationException : Exception has been thrown by the target of an invocation.
+  ----> System.ObjectDisposedException : The UNKNOWN_OBJECT_TYPE has been deallocated, it is not allowed to access it]]></message>
+            <stack-trace><![CDATA[  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00083] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at MapaWzrostTests.Wywolaj (System.String nazwa, System.Object[] args) [0x00000] in C:\Users\kretowicz_k\Documents\Codex\2026-10-20\pol-2\work\moj-ogrodek-baseline\Assets\Tests\EditMode\MapaWzrostTests.cs:19 
+  at MapaWzrostTests.SiatkaZachowujePivotyObrotyOdbiciaIKolejnoscKwiatow () [0x00085] in C:\Users\kretowicz_k\Documents\Codex\2026-10-20\pol-2\work\moj-ogrodek-baseline\Assets\Tests\EditMode\MapaWzrostTests.cs:121 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+--ObjectDisposedException
+  at (wrapper managed-to-native) Unity.Collections.LowLevel.Unsafe.AtomicSafetyHandle.CheckReadAndThrowNoEarlyOut_Injected(Unity.Collections.LowLevel.Unsafe.AtomicSafetyHandle&)
+  at Unity.Collections.LowLevel.Unsafe.AtomicSafetyHandle.CheckReadAndThrowNoEarlyOut (Unity.Collections.LowLevel.Unsafe.AtomicSafetyHandle handle) [0x00000] in <93e6391e4688454a985ab5dc6ed6bd98>:0 
+  at Unity.Collections.NativeSlice`1[T].CheckReadIndex (System.Int32 index) [0x0003c] in <93e6391e4688454a985ab5dc6ed6bd98>:0 
+  at Unity.Collections.NativeSlice`1[T].get_Item (System.Int32 index) [0x00000] in <93e6391e4688454a985ab5dc6ed6bd98>:0 
+  at Ember.Mapa.MapaPrzenikanie.Odczytaj (UnityEngine.Sprite s, Ember.Mapa.MapaPrzenikanie+Wyglad& wynik) [0x0005a] in C:\Users\kretowicz_k\Documents\Codex\2026-10-20\pol-2\work\moj-ogrodek-baseline\Assets\Scripts\Mapa\MapaPrzenikanie.cs:95 
+  at Ember.Mapa.MapaPrzenikanie.Przygotuj (UnityEngine.Sprite stara, UnityEngine.Sprite nastepna, System.Boolean czyWzrost) [0x0005d] in C:\Users\kretowicz_k\Documents\Codex\2026-10-20\pol-2\work\moj-ogrodek-baseline\Assets\Scripts\Mapa\MapaPrzenikanie.cs:121 
+  at Ember.Mapa.MapaPrzenikanie.Zacznij (UnityEngine.Sprite stara, UnityEngine.Sprite nastepna) [0x00000] in C:\Users\kretowicz_k\Documents\Codex\2026-10-20\pol-2\work\moj-ogrodek-baseline\Assets\Scripts\Mapa\MapaPrzenikanie.cs:166 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 ]]></stack-trace>
+          </failure>
+        </test-case>
+        <test-case id="1451" name="WszystkieRzeczywisteFazyKataloguPrzenikajaBezFallbacku" fullname="MapaWzrostTests.WszystkieRzeczywisteFazyKataloguPrzenikajaBezFallbacku" methodname="WszystkieRzeczywisteFazyKataloguPrzenikajaBezFallbacku" classname="MapaWzrostTests" runstate="Runnable" seed="1175746507" result="Failed" label="Error" start-time="2026-10-20 10:30:49Z" end-time="2026-10-20 10:30:49Z" duration="0.003979" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[System.Reflection.TargetInvocationException : Exception has been thrown by the target of an invocation.
+  ----> System.ObjectDisposedException : The UNKNOWN_OBJECT_TYPE has been deallocated, it is not allowed to access it]]></message>
+            <stack-trace><![CDATA[  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00083] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at MapaWzrostTests.Wywolaj (System.String nazwa, System.Object[] args) [0x00000] in C:\Users\kretowicz_k\Documents\Codex\2026-10-20\pol-2\work\moj-ogrodek-baseline\Assets\Tests\EditMode\MapaWzrostTests.cs:19 
+  at MapaWzrostTests.WszystkieRzeczywisteFazyKataloguPrzenikajaBezFallbacku () [0x000ec] in C:\Users\kretowicz_k\Documents\Codex\2026-10-20\pol-2\work\moj-ogrodek-baseline\Assets\Tests\EditMode\MapaWzrostTests.cs:73 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+--ObjectDisposedException
+  at (wrapper managed-to-native) Unity.Collections.LowLevel.Unsafe.AtomicSafetyHandle.CheckReadAndThrowNoEarlyOut_Injected(Unity.Collections.LowLevel.Unsafe.AtomicSafetyHandle&)
+  at Unity.Collections.LowLevel.Unsafe.AtomicSafetyHandle.CheckReadAndThrowNoEarlyOut (Unity.Collections.LowLevel.Unsafe.AtomicSafetyHandle handle) [0x00000] in <93e6391e4688454a985ab5dc6ed6bd98>:0 
+  at Unity.Collections.NativeSlice`1[T].CheckReadIndex (System.Int32 index) [0x0003c] in <93e6391e4688454a985ab5dc6ed6bd98>:0 
+  at Unity.Collections.NativeSlice`1[T].get_Item (System.Int32 index) [0x00000] in <93e6391e4688454a985ab5dc6ed6bd98>:0 
+  at Ember.Mapa.MapaPrzenikanie.Odczytaj (UnityEngine.Sprite s, Ember.Mapa.MapaPrzenikanie+Wyglad& wynik) [0x0005a] in C:\Users\kretowicz_k\Documents\Codex\2026-10-20\pol-2\work\moj-ogrodek-baseline\Assets\Scripts\Mapa\MapaPrzenikanie.cs:95 
+  at Ember.Mapa.MapaPrzenikanie.Przygotuj (UnityEngine.Sprite stara, UnityEngine.Sprite nastepna, System.Boolean czyWzrost) [0x0005d] in C:\Users\kretowicz_k\Documents\Codex\2026-10-20\pol-2\work\moj-ogrodek-baseline\Assets\Scripts\Mapa\MapaPrzenikanie.cs:121 
+  at Ember.Mapa.MapaPrzenikanie.Zacznij (UnityEngine.Sprite stara, UnityEngine.Sprite nastepna) [0x00000] in C:\Users\kretowicz_k\Documents\Codex\2026-10-20\pol-2\work\moj-ogrodek-baseline\Assets\Scripts\Mapa\MapaPrzenikanie.cs:166 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 ]]></stack-trace>
+          </failure>
+        </test-case>
+        <test-case id="1452" name="WygaszenieZbiorINowaFazaPrzywracajaWidocznoscZrodel" fullname="MapaWzrostTests.WygaszenieZbiorINowaFazaPrzywracajaWidocznoscZrodel" methodname="WygaszenieZbiorINowaFazaPrzywracajaWidocznoscZrodel" classname="MapaWzrostTests" runstate="Runnable" seed="469897256" result="Failed" label="Error" start-time="2026-10-20 10:30:49Z" end-time="2026-10-20 10:30:49Z" duration="0.003062" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[System.Reflection.TargetInvocationException : Exception has been thrown by the target of an invocation.
+  ----> System.ObjectDisposedException : The UNKNOWN_OBJECT_TYPE has been deallocated, it is not allowed to access it]]></message>
+            <stack-trace><![CDATA[  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00083] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+  at MapaWzrostTests.Wywolaj (System.String nazwa, System.Object[] args) [0x00000] in C:\Users\kretowicz_k\Documents\Codex\2026-10-20\pol-2\work\moj-ogrodek-baseline\Assets\Tests\EditMode\MapaWzrostTests.cs:19 
+  at MapaWzrostTests.WygaszenieZbiorINowaFazaPrzywracajaWidocznoscZrodel () [0x00064] in C:\Users\kretowicz_k\Documents\Codex\2026-10-20\pol-2\work\moj-ogrodek-baseline\Assets\Tests\EditMode\MapaWzrostTests.cs:94 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 
+--ObjectDisposedException
+  at (wrapper managed-to-native) Unity.Collections.LowLevel.Unsafe.AtomicSafetyHandle.CheckReadAndThrowNoEarlyOut_Injected(Unity.Collections.LowLevel.Unsafe.AtomicSafetyHandle&)
+  at Unity.Collections.LowLevel.Unsafe.AtomicSafetyHandle.CheckReadAndThrowNoEarlyOut (Unity.Collections.LowLevel.Unsafe.AtomicSafetyHandle handle) [0x00000] in <93e6391e4688454a985ab5dc6ed6bd98>:0 
+  at Unity.Collections.NativeSlice`1[T].CheckReadIndex (System.Int32 index) [0x0003c] in <93e6391e4688454a985ab5dc6ed6bd98>:0 
+  at Unity.Collections.NativeSlice`1[T].get_Item (System.Int32 index) [0x00000] in <93e6391e4688454a985ab5dc6ed6bd98>:0 
+  at Ember.Mapa.MapaPrzenikanie.Odczytaj (UnityEngine.Sprite s, Ember.Mapa.MapaPrzenikanie+Wyglad& wynik) [0x0005a] in C:\Users\kretowicz_k\Documents\Codex\2026-10-20\pol-2\work\moj-ogrodek-baseline\Assets\Scripts\Mapa\MapaPrzenikanie.cs:95 
+  at Ember.Mapa.MapaPrzenikanie.Przygotuj (UnityEngine.Sprite stara, UnityEngine.Sprite nastepna, System.Boolean czyWzrost) [0x0005d] in C:\Users\kretowicz_k\Documents\Codex\2026-10-20\pol-2\work\moj-ogrodek-baseline\Assets\Scripts\Mapa\MapaPrzenikanie.cs:121 
+  at Ember.Mapa.MapaPrzenikanie.Zacznij (UnityEngine.Sprite stara, UnityEngine.Sprite nastepna) [0x00000] in C:\Users\kretowicz_k\Documents\Codex\2026-10-20\pol-2\work\moj-ogrodek-baseline\Assets\Scripts\Mapa\MapaPrzenikanie.cs:166 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 ]]></stack-trace>
+          </failure>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1456" name="SadzenieIOdzycieTests" fullname="SadzenieIOdzycieTests" classname="SadzenieIOdzycieTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-20 10:30:49Z" end-time="2026-10-20 10:30:49Z" duration="0.043638" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1461" name="AnulowaneSadzenieOdkrywaZapisanaRoslineBezDrugiegoPopu" fullname="SadzenieIOdzycieTests.AnulowaneSadzenieOdkrywaZapisanaRoslineBezDrugiegoPopu" methodname="AnulowaneSadzenieOdkrywaZapisanaRoslineBezDrugiegoPopu" classname="SadzenieIOdzycieTests" runstate="Runnable" seed="161632307" result="Passed" start-time="2026-10-20 10:30:49Z" end-time="2026-10-20 10:30:49Z" duration="0.007887" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1458" name="OdzycieWymagaZnanegoPrzejsciaZSuszyPodczasPodlewania" fullname="SadzenieIOdzycieTests.OdzycieWymagaZnanegoPrzejsciaZSuszyPodczasPodlewania" methodname="OdzycieWymagaZnanegoPrzejsciaZSuszyPodczasPodlewania" classname="SadzenieIOdzycieTests" runstate="Runnable" seed="1548422188" result="Passed" start-time="2026-10-20 10:30:49Z" end-time="2026-10-20 10:30:49Z" duration="0.008750" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1457" name="PierwszyOdczytIStalaZdrowaWilgocNieOdtwarzajaOdzycia" fullname="SadzenieIOdzycieTests.PierwszyOdczytIStalaZdrowaWilgocNieOdtwarzajaOdzycia" methodname="PierwszyOdczytIStalaZdrowaWilgocNieOdtwarzajaOdzycia" classname="SadzenieIOdzycieTests" runstate="Runnable" seed="695366601" result="Passed" start-time="2026-10-20 10:30:49Z" end-time="2026-10-20 10:30:49Z" duration="0.008309" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1459" name="PustaRabataINoweSadzenieNieUdajaOdzycia" fullname="SadzenieIOdzycieTests.PustaRabataINoweSadzenieNieUdajaOdzycia" methodname="PustaRabataINoweSadzenieNieUdajaOdzycia" classname="SadzenieIOdzycieTests" runstate="Runnable" seed="2124741278" result="Passed" start-time="2026-10-20 10:30:49Z" end-time="2026-10-20 10:30:49Z" duration="0.006907" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1460" name="WylaczenieKasujeOdzycieIAktywnyKielekBezZmianyBazy" fullname="SadzenieIOdzycieTests.WylaczenieKasujeOdzycieIAktywnyKielekBezZmianyBazy" methodname="WylaczenieKasujeOdzycieIAktywnyKielekBezZmianyBazy" classname="SadzenieIOdzycieTests" runstate="Runnable" seed="2060376261" result="Passed" start-time="2026-10-20 10:30:49Z" end-time="2026-10-20 10:30:49Z" duration="0.006047" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: C:/Users/kretowicz_k/AppData/LocalLow/Ember Isles/Mój Ogródek — Unity Prototype\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

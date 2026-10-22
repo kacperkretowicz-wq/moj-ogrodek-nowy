@@ -19,6 +19,7 @@ public sealed class GardenStory : MonoBehaviour
     public NativeGarden garden;
     public GardenStoryBook book;
     public event Action Changed;
+    public event Action<GardenStoryClaimReceipt> Claimed;
 
     public GardenStoryChapter Current
     {
@@ -31,6 +32,37 @@ public sealed class GardenStory : MonoBehaviour
     }
 
     bool Ready => garden != null && garden.state != null && book != null && book.chapters != null;
+
+    // Kinds this version can count: Record callers (NativeGarden, GardenExpansion, GardenNeighborOrders,
+    // GardenBouquets) and state mapped in TaskProgress. A chapter with any other task waits for its system.
+    static readonly string[] RecordedKinds = { "plant", "water", "harvest", "sell", "serve", "observe", "order", "bouquet", "gift", "drain", "plots" };
+    static readonly string[] StateKinds = { "plots", "dew", "wisdom", "species" };
+    public const string ComingSoonHint = "Kronika: ciąg dalszy wkrótce";
+    public static bool Supported(GardenStoryTask task) => task != null && Array.IndexOf(task.stateCheck ? StateKinds : RecordedKinds, task.kind) >= 0;
+
+    /// <summary>An unfinished task of the current chapter cannot be counted yet; it is shown as "coming soon".</summary>
+    public bool Waiting
+    {
+        get
+        {
+            var chapter = Current;
+            if (chapter?.tasks == null) return false;
+            for (int i = 0; i < chapter.tasks.Length; i++) if (!Supported(chapter.tasks[i]) && (chapter.tasks[i] == null || TaskProgress(i) < chapter.tasks[i].count)) return true;
+            return false;
+        }
+    }
+
+    public string ProgressHint
+    {
+        get
+        {
+            var chapter = Current;
+            if (chapter?.tasks == null) return string.Empty;
+            if (Waiting) return ComingSoonHint;
+            for (int i = 0; i < chapter.tasks.Length; i++) if (TaskProgress(i) < chapter.tasks[i].count) return "Kronika: " + TaskText(i) + " · " + TaskProgress(i) + "/" + chapter.tasks[i].count;
+            return "Kronika: odbierz nagrodę";
+        }
+    }
 
     public void Ensure()
     {
@@ -114,14 +146,19 @@ public sealed class GardenStory : MonoBehaviour
         state.progress = Array.Empty<int>();
         Ensure();
         var reward = chapter.reward;
+        int oldCoins=garden.state.coins,oldWisdom=garden.state.wisdom,oldDew=garden.state.dew;
         if (reward != null)
         {
             garden.state.wisdom = (int)Math.Min(int.MaxValue, (long)garden.state.wisdom + Math.Max(0, reward.wisdom));
             garden.state.dew = (int)Math.Min(int.MaxValue, (long)garden.state.dew + Math.Max(0, reward.dew));
             if (reward.coins > 0) garden.Reward(garden.halina ? garden.halina.position : garden.transform.position, reward.coins);
         }
+        // Copy the actual credited amounts before RefreshState can add a separate level reward.
+        var receipt = new GardenStoryClaimReceipt(chapter.id,chapter.title,
+            garden.state.coins-oldCoins,garden.state.wisdom-oldWisdom,garden.state.dew-oldDew);
         garden.RefreshState();
         Changed?.Invoke();
+        Claimed?.Invoke(receipt);   // dopiero po zaksięgowaniu, postępie i zapisie
         return true;
     }
 }

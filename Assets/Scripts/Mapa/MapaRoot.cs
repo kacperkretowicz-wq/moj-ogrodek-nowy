@@ -220,7 +220,7 @@ namespace Ember.Mapa
             tytulPanelu.text = m.nazwa;
             stanPanelu.text = m.Etykieta();
             stanPanelu.color = m.Stan == MapaStan.DoKupienia || m.Stan == MapaStan.Ogrod || m.Stan == MapaStan.Odblokowane ? ZielonyTekst : Braz;
-            opisPanelu.text = string.IsNullOrEmpty(OstatniKomunikat) ? m.opis : OstatniKomunikat;
+            opisPanelu.text = string.IsNullOrEmpty(OstatniKomunikat) ? (m.Stan == MapaStan.Wkrotce ? "Będzie w kolejnej wersji." : m.opis) : OstatniKomunikat;
             OstatniKomunikat = "";
             // Rdzeń: ogród jest tutaj — przycisk przybliża kadr ogrodu.
             wejdz.gameObject.SetActive(m.rdzen && kamera && !kamera.WOgrodzie);
