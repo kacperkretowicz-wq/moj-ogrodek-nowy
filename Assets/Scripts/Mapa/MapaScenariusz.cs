@@ -1604,7 +1604,7 @@ namespace Ember.Mapa
                 float h = n.ZmierzonaWysokosc;
                 najnizsza = Mathf.Min(najnizsza, h);
                 raport.AppendLine($"Skala: {n.wzor} wysokość {h:F3} j. ({h * MapaSkala.MetrowNaJednostke:F2} m), docelowo {n.wysokosc:F2}"
-                    + (n.Postac3D && n.Postac3D.Obraz ? $", 3D granice y {n.Postac3D.Obraz.bounds.min.y:F3}…{n.Postac3D.Obraz.bounds.max.y:F3}, x {n.Postac3D.Obraz.bounds.size.x:F3}, stopy {n.PozycjaPodstawy.y:F3}" : ""));
+                    + (n.Postac3D && n.Postac3D.Obraz ? $", 3D bryła y {n.Postac3D.GraniceBryly().min.y:F3}…{n.Postac3D.GraniceBryly().max.y:F3}, x {n.Postac3D.GraniceBryly().size.x:F3}, stopy {n.PozycjaPodstawy.y:F3} (pudełka kości Unity {n.Postac3D.Obraz.bounds.size.y:F3})" : ""));
                 Sprawdz(Mathf.Abs(h - n.wysokosc) <= n.wysokosc * 0.12f && n.wysokosc >= MapaSkala.WzrostPostaciWGrze * 0.85f && n.wysokosc <= MapaSkala.WzrostPostaciWGrze * 1.15f,
                     $"Skala: {n.wzor} ma wzrost postaci w grze ({h:F3} j., wzorzec {MapaSkala.WzrostPostaciWGrze:F3} ±15%)");
                 if (n.Postac3D)
@@ -1767,8 +1767,8 @@ namespace Ember.Mapa
             }
         }
 
-        // Granice tego, co widać: renderer postaci 3D albo sprite'y płaskiej postaci.
-        static Bounds GranicePostaci(MapaNpc n) => n.Postac3D && n.Postac3D.Obraz ? n.Postac3D.Obraz.bounds : GraniceSprite(n.Postac);
+        // Granice tego, co widać: wierzchołki bryły 3D w bieżącej pozie albo sprite'y płaskiej postaci.
+        static Bounds GranicePostaci(MapaNpc n) => n.Postac3D && n.Postac3D.Obraz ? n.Postac3D.GraniceBryly() : GraniceSprite(n.Postac);
 
         static Bounds GraniceSprite(Transform t)
         {

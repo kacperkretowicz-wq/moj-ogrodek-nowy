@@ -378,8 +378,8 @@ namespace Ember.Mapa
             foreach (Transform c in t) UstawWarstwe(c, w);
         }
 
-        // Wzrost postaci w świecie z granic jej sprite'ów (kontrola skali w MapaScenariusz).
-        public float ZmierzonaWysokosc => Postac3D && Postac3D.Obraz ? Postac3D.Obraz.bounds.size.y : Postac ? Granice(Postac).size.y : 0f;
+        // Wzrost postaci w świecie z granic jej sprite'ów albo wierzchołków bryły 3D (kontrola skali w MapaScenariusz).
+        public float ZmierzonaWysokosc => Postac3D && Postac3D.Obraz ? Postac3D.GraniceBryly().size.y : Postac ? Granice(Postac).size.y : 0f;
 
         static Bounds Granice(Transform t)
         {

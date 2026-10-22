@@ -1,5 +1,18 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 22.10.2026 — postacie 3D: wygląd przy obrocie, chód bez poślizgu stóp, skala (gałąź `claude/project-thread-l2bohk` → PR #13)
+
+- Wygląd: koniec „podwójnych” twarzy, rąk i nóg przy obrocie 3/4 i białej obwódki — kolor widoków przeliczony
+  (`Tools/Postacie3D/model3d.py --tylko-kolor`: sylwetka rysunku dopasowana do bryły, widoczność z-buforem, sektory widoków);
+  siatka, kości i wagi skóry bez zmian.
+- Chód (`MapaPostac3D`): podparta stopa stoi w miejscu (stopy liczone wprost, IK nóg, biodra jak odwrócone wahadło);
+  poślizg w marszu w bok ~10% → 0% drogi w podparciu, w pionie kadru ~63% → ~36% (limit tempa nóg 1,6×).
+- Skala: FAIL PlayMode z 21.10 był błędem pomiaru (`Renderer.bounds` skóry z pudełek kości); `GraniceBryly()` skinuje
+  wierzchołki; poprawiona kolejność obrotów przy skalowaniu. Nowe kontrole: korelacja nóg, poślizg podpartej stopy.
+- Sprawdzone offline: podgląd i lustro animacji (`Tools/Postacie3D/podglad/`), kompilacja offline bez nowych błędów
+  (4 stare: brak pakietu 2D Animation w referencjach offline). Unity EditMode/PlayMode — runner CI (PR z etykietą playmode).
+  Dowody: `Docs/Evidence/Postacie3D-2026-10-22/`. Nadal do oceny przez właściciela: wersja A vs B postaci (koncepty B niewdrożone).
+
 ## 21.10.2026 (noc) — Claude: postacie w stylu mapy (Basia, Halina, Zdzisław)
 
 - Gałąź `claude/postacie-styl` (od PR #12), PR do `codex/p1-2026-10-20`. Nie scalono, czeka na ocenę Kacpra.
