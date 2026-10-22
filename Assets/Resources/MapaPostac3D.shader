@@ -5,6 +5,8 @@ Shader "MojOgrodek/Mapa Postac3D"
  // swoje cieniowanie), kontur #5c3d2e odwróconą bryłą (po postaci, odsunięty w głąb: nie przebija w zagłębieniach)
  // i ton mapy jak MojOgrodek/Mapa Ton (_MapaOdbarwienie, _MapaPogoda).
  // Kolejka Transparent: sortuje się z obiektami mapy (SortingGroup), a ZWrite tylko na potrzeby własnej bryły.
+ // Kontur tylko poza sylwetką (stencil, bit 128 ustawiany przez bryłę, 22.10.2026): odwrócona bryła przebijała przez
+ // drobne fałdy siatki (ciemne kreski na sukience, fartuchu i kapeluszu) i kładła gruby pas pod rondem na oczy.
  Properties {
   _MainTex ("Atlas widoków", 2D) = "white" {}
   _Kontur ("Grubość konturu (j. modelu)", Float) = 0.009
@@ -27,6 +29,7 @@ Shader "MojOgrodek/Mapa Postac3D"
   Pass {
    Name "POSTAC"
    Cull Back ZWrite On ZTest LEqual
+   Stencil { Ref 128 WriteMask 128 Comp Always Pass Replace }
    CGPROGRAM
    #pragma vertex vert
    #pragma fragment frag
@@ -57,6 +60,7 @@ Shader "MojOgrodek/Mapa Postac3D"
   Pass {
    Name "KONTUR"
    Cull Front ZWrite On ZTest LEqual Offset 1, 2
+   Stencil { Ref 128 ReadMask 128 Comp NotEqual }
    CGPROGRAM
    #pragma vertex vert
    #pragma fragment frag

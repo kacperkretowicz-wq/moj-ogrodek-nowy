@@ -10,6 +10,14 @@ Wejście: <koncepty>/<id>/{przod,lewy,tyl,prawy}.png (koncepty.py). Kroki:
   5. zapis do Assets/Resources/Postacie3D/<id>/: model.bytes (siatka, UV, wagi, kości) i atlas.png (widoki 2×2).
 
     python Tools/Postacie3D/model3d.py <katalog_konceptow> <id> [--glb gotowy.glb] [--trojkaty 7000]
+    python Tools/Postacie3D/model3d.py <katalog_konceptow> <id> --tylko-kolor   # tylko krok 3 na istniejącym model.bytes
+
+Kolor (22.10.2026): sylwetka bryły dopasowana do sylwetki rysunku wiersz po wierszu, widok maluje tylko to, co z niego
+widać (z-bufor) i co leży w sylwetce rysunku, sektory widoków zamiast mieszania cos⁴ (bez półprzezroczystych
+„podwójnych” rysów przy 3/4), brzeg rysunku w atlasie zastąpiony wnętrzem (bez białej obwódki i ciemnych plam).
+Atlas (22.10.2026 wieczorem): mipmapy filtrem Kaisera (ostrzejsze przy pomniejszeniu na mapie), ASTC 4×4 na telefonie.
+Rzut widoków pod kątem kamery mapy (15°) sprawdzony i odrzucony: twarz z przodu podobna, ale rondo dostawało po bokach
+kolor skóry, a widoki 3/4 bardziej się rozjeżdżały; twarz pod rondem odsłonił kontur tylko poza sylwetką (shader).
 """
 import argparse
 import shutil
@@ -143,7 +151,8 @@ KIERUNEK = {'przod': np.array([0, 0, 1.]), 'tyl': np.array([0, 0, -1.]), 'lewy':
 def atlas_i_uv(m, koncepty):
     """Atlas 2×2 widoków (każdy dopasowany do prostokąta postaci) i UV wierzchołków dla każdego widoku."""
     atlas = Image.new('RGBA', (ATLAS_KOM * 2, ATLAS_KOM * 2), (0, 0, 0, 0))
-    uvs, wagi = [], []
+    uvs, wagi, maski = [], [], []
+    pelne = np.zeros((ATLAS_KOM * 2, ATLAS_KOM * 2), bool)
     n = m.vertex_normals
     for i, w in enumerate(WIDOKI):
         img = Image.open(koncepty / f'{w}.png').convert('RGBA')
@@ -159,28 +168,171 @@ def atlas_i_uv(m, koncepty):
         # obraz: x w prawo, y w dół; UV Unity: v w górę od dołu atlasu
         px = ox + (p[:, 0] - u0) / max(1e-6, u1 - u0) * img.width
         py = oy + (1 - p[:, 1]) * img.height          # wysokość postaci = 1
+        alfa = _czysta_sylwetka(np.asarray(img)[..., 3] > 128)
+        pelne[oy:oy + img.height, ox:ox + img.width] |= ndimage.binary_erosion(alfa & (np.asarray(img)[..., 3] > 200), iterations=ZJEDZ_BRZEG)
+        # Sylwetka bryły i rysunku dopasowana wiersz po wierszu (zwłaszcza profile: kształt Hunyuan3D ma inne
+        # proporcje niż rysunek, więc twarz i przód sukni z profilu lądowały na boku głowy i tułowia).
+        px = ox + _dopasuj_wiersze(px - ox, py - oy, m.faces, alfa)
         # Powierzchnie patrzące w górę (czubek kapelusza, rondo, ramiona) widać z kamery mapy z góry, a rzut z boku
         # trafiłby w twarz albo tło: bierzemy kolor tuż pod górną krawędzią sylwetki w tej kolumnie widoku.
-        alfa = np.asarray(img)[..., 3] > 128
         gora = np.where(alfa.any(0), alfa.argmax(0), img.height - 1).astype(np.float32)
         kol = np.clip((px - ox).astype(int), 0, img.width - 1)
-        py_gora = oy + gora[kol] + 0.025 * img.height
+        py_gora = oy + gora[kol] + 0.04 * img.height
         t = np.clip((n[:, 1] - 0.35) / 0.35, 0, 1)
         t = t * t * (3 - 2 * t)
         # tylko przy górnej krawędzi (czubek, rondo); barki pod rondem zostają przy zwykłym rzucie
         t *= np.clip(1 - (py - py_gora) / (0.10 * img.height), 0, 1)
         py = py * (1 - t) + np.maximum(py_gora, np.minimum(py, py_gora + 0.06 * img.height)) * t
         uvs.append(np.stack([px / atlas.width, 1 - py / atlas.height], 1))
-        wagi.append(np.clip(n @ KIERUNEK[w], 0, 1) ** 4)   # wąska strefa mieszania widoków (mniej „podwójnych” rysów)
-    W = np.stack(wagi, 1) + 1e-4
+        # Widok maluje tylko to, co z niego widać (z-bufor) i co leży w sylwetce rysunku: bez tego profil malował bok
+        # tułowia ręką z rysunku, a ręka dostawała tło — przy 3/4 postać miała „podwójne” ręce, twarze i nogi.
+        rzut_px = np.stack([px - ox, (1 - p[:, 1]) * img.height], 1)   # piksele obrazu widoku (przed poprawką czubka)
+        widac = _widac_z_widoku(m.vertices, m.faces, w, rzut_px, img.width, img.height)
+        w_sylwetce = ndimage.binary_dilation(alfa, iterations=3)[
+            np.clip(rzut_px[:, 1].astype(int), 0, img.height - 1), np.clip(rzut_px[:, 0].astype(int), 0, img.width - 1)]
+        wagi.append(_sektor_widoku(n, w))
+        maski.append((widac & w_sylwetce).astype(np.float32))
+    W0 = np.stack(wagi, 1)
+    M = _wygladz_po_siatce(np.stack(maski, 1), m.faces, len(m.vertices), WYGLADZANIE_MASKI)
+    W = W0 * M ** 2
+    # Wierzchołek niewidoczny z żadnego widoku (pod pachą, między nogami): kolor jak dawniej, z samej normalnej.
+    brak = W.sum(1) < 1e-3
+    W[brak] = W0[brak]
+    W += 1e-4
     W /= W.sum(1, keepdims=True)
-    # Atlas: tło przezroczyste dopełnione kolorem sąsiada (bez ciemnych/jasnych obwódek przy filtrowaniu).
+    # Atlas: tło dopełnione kolorem sąsiada (bez ciemnych/jasnych obwódek przy filtrowaniu). Półprzezroczysty brzeg
+    # rysunku po wycięciu tła jest jasny (biała obwódka na krawędzi bryły), więc też go zastępujemy wnętrzem.
     a = np.asarray(atlas).astype(np.float32)
-    pusto = a[..., 3] < 8
+    pusto = ~pelne
     _, (iy, ix) = ndimage.distance_transform_edt(pusto, return_indices=True)
     a[..., :3] = a[iy, ix, :3]
     a[..., 3] = 255
     return Image.fromarray(a.astype(np.uint8), 'RGBA'), uvs, W
+
+
+# Sektory widoków (kąt normalnej w poziomie, 0° = przód): rysunek z przodu maluje do ±KAT_PRZODU, tył od 180−KAT_TYLU,
+# profile resztę; przejście ±PAS_PRZEJSCIA. Dawniej cos⁴ normalnej: przy 3/4 przód i profil po połowie, a rysunki
+# nie zgadzają się co do piksela — półprzezroczyste „podwójne” nosy, oczy i ręce.
+KAT_PRZODU, KAT_TYLU, PAS_PRZEJSCIA = 62.0, 55.0, 9.0
+# Brzeg rysunku (jasna obwódka po wycięciu tła i ciemny kontur) zastępowany wnętrzem: kontur bryły rysuje shader,
+# a rzut tuż przy krawędzi albo w szczelinie (pacha, między nogami) brał kontur i malował ciemne plamy na bryle.
+ZJEDZ_BRZEG = 5
+
+
+def _sektor_widoku(n, widok):
+    fi = np.degrees(np.arctan2(n[:, 0], n[:, 2]))          # +90° = lewy profil postaci (+x), −90° = prawy
+    a = np.abs(fi)
+
+    def krok(x):
+        t = np.clip(x / PAS_PRZEJSCIA * .5 + .5, 0, 1)
+        return t * t * (3 - 2 * t)
+    przod = krok(KAT_PRZODU - a)
+    tyl = krok(a - (180 - KAT_TYLU))
+    if widok == 'przod':
+        sektor = przod
+    elif widok == 'tyl':
+        sektor = tyl
+    else:
+        bok = np.clip(1 - przod - tyl, 0, 1)
+        sektor = bok * (fi > 0) if widok == 'lewy' else bok * (fi <= 0)
+    # Powierzchnie patrzące w górę (rondo, czubek, ramiona): kierunek w poziomie jest tam przypadkowy, a profil widzi
+    # rondo na krawędzi (sam kontur) — jak dawniej mieszanka widoków według cos⁴ normalnej.
+    wzwyz = np.clip((n[:, 1] - 0.45) / 0.3, 0, 1)
+    wzwyz = wzwyz * wzwyz * (3 - 2 * wzwyz)
+    cos4 = np.clip(n @ KIERUNEK[widok], 0, 1) ** 4
+    suma = sum(np.clip(n @ KIERUNEK[w], 0, 1) ** 4 for w in WIDOKI) + 1e-6
+    return sektor * (1 - wzwyz) + cos4 / suma * wzwyz
+WYGLADZANIE_MASKI = 3      # przejścia między widokami po sąsiedztwie siatki (bez twardych szwów)
+
+
+def _czysta_sylwetka(alfa):
+    """Sylwetka postaci bez śmieci po wycięciu z arkusza (cienkie pionowe kreski na brzegu kadru, okruchy sąsiednich
+    widoków): otwarcie morfologiczne i tylko duże spójne części; szczegóły postaci zostają z oryginału."""
+    otwarta = ndimage.binary_opening(alfa, iterations=3)
+    lab, n = ndimage.label(otwarta)
+    if n == 0:
+        return alfa
+    pola = ndimage.sum(otwarta, lab, range(1, n + 1))
+    duze = np.isin(lab, 1 + np.nonzero(pola >= 0.02 * pola.max())[0])
+    return alfa & ndimage.binary_dilation(duze, iterations=4)
+
+
+def _zakres_wierszy(maska):
+    """Lewa i prawa krawędź sylwetki w każdym wierszu (NaN, gdy wiersz pusty)."""
+    jest = maska.any(1)
+    lewa = np.where(jest, maska.argmax(1), np.nan).astype(np.float64)
+    prawa = np.where(jest, maska.shape[1] - 1 - maska[:, ::-1].argmax(1), np.nan).astype(np.float64)
+    return lewa, prawa + 1
+
+
+def _dopasuj_wiersze(x, y, f, alfa, sigma=2.5):
+    """x (piksele obrazu widoku) przemapowane tak, by w każdym wierszu krawędzie sylwetki bryły trafiły w krawędzie
+    sylwetki rysunku (liniowo między nimi); krawędzie wygładzone w pionie, puste wiersze z sąsiadów."""
+    from PIL import ImageDraw
+    wys, szer = alfa.shape
+    mimg = Image.new('L', (szer, wys), 0)
+    d = ImageDraw.Draw(mimg)
+    for t in f:
+        d.polygon([(x[i], y[i]) for i in t], fill=255)
+    lm, pm = _zakres_wierszy(np.asarray(mimg) > 0)
+    ld, pd = _zakres_wierszy(alfa)
+    r = np.arange(wys)
+
+    def wypelnij(a):
+        ok = ~np.isnan(a)
+        return np.interp(r, r[ok], a[ok]) if ok.any() else np.zeros(wys)
+    lm, pm, ld, pd = (ndimage.gaussian_filter1d(wypelnij(a), sigma, mode='nearest') for a in (lm, pm, ld, pd))
+    w = np.clip(y, 0, wys - 1)
+    Lm, Pm, Ld, Pd = (np.interp(w, r, a) for a in (lm, pm, ld, pd))
+    return Ld + (x - Lm) * (Pd - Ld) / np.maximum(1e-3, Pm - Lm)
+
+
+def _widac_z_widoku(v, f, widok, rzut_px, szer, wys, skala=0.5, tolerancja=0.012):
+    """Czy wierzchołek widać z kamery widoku: z-bufor rzutu ortogonalnego (rozdzielczość skala × obraz widoku)."""
+    d = KIERUNEK[widok]
+    glebia = -(v @ d)                                  # mniejsza = bliżej kamery widoku
+    P = rzut_px * skala
+    W_, H_ = int(szer * skala) + 2, int(wys * skala) + 2
+    zb = np.full((H_, W_), np.inf, np.float32)
+    tri = P[f]
+    tz = glebia[f]
+    for t in range(len(f)):
+        a, b, c = tri[t]
+        x0, x1 = int(max(0, np.floor(min(a[0], b[0], c[0])))), int(min(W_ - 1, np.ceil(max(a[0], b[0], c[0]))))
+        y0, y1 = int(max(0, np.floor(min(a[1], b[1], c[1])))), int(min(H_ - 1, np.ceil(max(a[1], b[1], c[1]))))
+        if x1 < x0 or y1 < y0:
+            continue
+        e = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+        if abs(e) < 1e-9:
+            continue
+        xs, ys = np.meshgrid(np.arange(x0, x1 + 1) + .5, np.arange(y0, y1 + 1) + .5)
+        w0 = ((b[0] - xs) * (c[1] - ys) - (b[1] - ys) * (c[0] - xs)) / e
+        w1 = ((c[0] - xs) * (a[1] - ys) - (c[1] - ys) * (a[0] - xs)) / e
+        w2 = 1 - w0 - w1
+        mk = (w0 >= 0) & (w1 >= 0) & (w2 >= 0)
+        z = w0 * tz[t, 0] + w1 * tz[t, 1] + w2 * tz[t, 2]
+        okno = zb[y0:y1 + 1, x0:x1 + 1]
+        mk &= z < okno
+        okno[mk] = z[mk]
+    # łagodnie przy krawędziach sylwetki: najdalsza głębia z sąsiedztwa 3×3 (tło = widać)
+    zb = ndimage.maximum_filter(np.where(np.isfinite(zb), zb, 1e9), size=3)
+    ix = np.clip(P[:, 0].astype(int), 0, W_ - 1)
+    iy = np.clip(P[:, 1].astype(int), 0, H_ - 1)
+    return glebia <= zb[iy, ix] + tolerancja
+
+
+def _wygladz_po_siatce(x, f, n, razy):
+    """Średnia z sąsiadami (krawędzie trójkątów), razy × — miękkie przejścia masek widoków."""
+    from scipy import sparse
+    i = np.concatenate([f[:, 0], f[:, 1], f[:, 2], f[:, 1], f[:, 2], f[:, 0]])
+    j = np.concatenate([f[:, 1], f[:, 2], f[:, 0], f[:, 0], f[:, 1], f[:, 2]])
+    A = sparse.csr_matrix((np.ones(len(i), np.float32), (i, j)), shape=(n, n))
+    A.data[:] = 1
+    A = A + sparse.identity(n, np.float32, format='csr')
+    A = sparse.diags(1 / np.asarray(A.sum(1)).ravel()) @ A
+    for _ in range(razy):
+        x = A @ x
+    return x
 
 
 def maska_przodu(v, f, rozm=256):
@@ -273,8 +425,9 @@ def wagi(m, poz, info):
 
     def lancuch(maska, segmenty, sigma=0.035):
         d = np.stack([odleglosc(a, b) for a, b, _ in segmenty], 1)
-        w = np.exp(-(d / sigma) ** 2)
-        w /= w.sum(1, keepdims=True) + 1e-9
+        # Względem najbliższego odcinka: daleko od wszystkich kości exp nie znika do zera (wierzchołek bez wag).
+        w = np.exp(-(d ** 2 - (d ** 2).min(1, keepdims=True)) / sigma ** 2)
+        w /= w.sum(1, keepdims=True)
         for j, (_, _, kosc) in enumerate(segmenty):
             W[maska, idx[kosc]] += w[maska, j]
 
@@ -295,7 +448,7 @@ def wagi(m, poz, info):
     # 4 największe wagi
     top = np.argsort(-W, 1)[:, :4]
     tw = np.take_along_axis(W, top, 1)
-    tw /= tw.sum(1, keepdims=True) + 1e-9
+    tw /= np.maximum(tw.sum(1, keepdims=True), 1e-30)
     return top.astype(np.int32), tw.astype(np.float32)
 
 
@@ -315,6 +468,31 @@ def zapisz(sciezka, m, uvs, wagi_widokow, kosci_i, kosci_w, poz):
         o.write(f.tobytes())
         o.write(np.array(RODZIC, np.int32).tobytes())
         o.write(poz.astype(np.float32).tobytes())
+
+
+def wczytaj_mp3d(sciezka):
+    """Odczyt model.bytes (format zapisz()): siatka, kości i wagi skóry — do ponownego kolorowania bez Hunyuan3D."""
+    from types import SimpleNamespace
+    b = Path(sciezka).read_bytes()
+    assert b[:4] == b'MP3D'
+    _, nv, nf, nb = struct.unpack_from('<iiii', b, 4)
+    o = 20
+
+    def czytaj(typ, n, k):
+        nonlocal o
+        a = np.frombuffer(b, typ, n * k, o).reshape(n, k) if k > 1 else np.frombuffer(b, typ, n, o)
+        o += 4 * n * k
+        return a.copy()
+    v = czytaj('<f4', nv, 3).astype(np.float64)
+    nrm = czytaj('<f4', nv, 3).astype(np.float64)
+    for _ in range(4):
+        czytaj('<f4', nv, 2)
+    czytaj('<f4', nv, 4)
+    ki, kw = czytaj('<i4', nv, 4), czytaj('<f4', nv, 4)
+    f = czytaj('<i4', nf, 3)
+    czytaj('<i4', nb, 1)
+    poz = czytaj('<f4', nb, 3)
+    return SimpleNamespace(vertices=v, vertex_normals=nrm, faces=f), ki, kw, poz
 
 
 def _guid(sciezka):
@@ -363,7 +541,7 @@ TextureImporter:
   externalObjects: {{}}
   serializedVersion: 13
   mipmaps:
-    mipMapMode: 0
+    mipMapMode: 1
     enableMipMap: 1
     sRGBTexture: 1
     linearTexture: 0
@@ -451,14 +629,15 @@ TextureImporter:
 
 
 def metadane(out):
-    """.meta Unity ze stałymi GUID: foldery, model.bytes (TextAsset), atlas.png (mipmapy, ASTC 6×6 na telefonie)."""
+    """.meta Unity ze stałymi GUID: foldery, model.bytes (TextAsset), atlas.png (mipmapy Kaisera, ASTC 4×4 na telefonie:
+    przy 6×6 cienkie kreski rysunku na postaci wysokości ok. 200 px rozmywały się)."""
     for folder in (out.parent, out):
         meta = folder.with_name(folder.name + '.meta')
         if not meta.exists():
             meta.write_text(META_FOLDER.format(guid=_guid('folder/' + folder.name)), encoding='utf-8', newline='\n')
     (out / 'model.bytes.meta').write_text(META_BYTES.format(guid=_guid(out.name + '/model.bytes')), encoding='utf-8', newline='\n')
     platformy = ''.join(META_PLATFORMA.format(cel=c, fmt=f, over=o) for c, f, o in
-                        (('DefaultTexturePlatform', -1, 0), ('Standalone', -1, 0), ('Android', 50, 1), ('iOS', 50, 1)))
+                        (('DefaultTexturePlatform', -1, 0), ('Standalone', -1, 0), ('Android', 48, 1), ('iOS', 48, 1)))
     (out / 'atlas.png.meta').write_text(META_ATLAS.format(guid=_guid(out.name + '/atlas.png'), platformy=platformy),
                                         encoding='utf-8', newline='\n')
 
@@ -470,8 +649,18 @@ def main(argv=None):
     p.add_argument('--glb', type=Path)
     p.add_argument('--trojkaty', type=int, default=CEL_TROJKATOW)
     p.add_argument('--wyjscie', type=Path, default=ROOT / 'Assets/Resources/Postacie3D')
+    p.add_argument('--tylko-kolor', action='store_true',
+                   help='przelicz tylko kolor widoków (UV, wagi widoków, atlas) istniejącego model.bytes; siatka, kości i wagi skóry bez zmian')
     a = p.parse_args(argv)
     kat = a.koncepty / a.id
+    if a.tylko_kolor:
+        out = a.wyjscie / a.id
+        m, ki, kw, poz = wczytaj_mp3d(out / 'model.bytes')
+        atlas, uvs, W = atlas_i_uv(m, kat)
+        zapisz(out / 'model.bytes', m, uvs, W, ki, kw, poz)
+        atlas.save(out / 'atlas.png', optimize=True)
+        print(f'{a.id}: kolor przeliczony ({len(m.vertices)} wierzch.)')
+        return 0
     glb = a.glb or kat / 'ksztalt.glb'
     if not glb.exists():
         print('Hunyuan3D-2: kształt z', kat / 'przod.png')

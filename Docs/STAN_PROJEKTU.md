@@ -1,5 +1,68 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 22.10.2026 (noc) — postacie 3D ostrzejsze: kontur bez przebić, twarze spod kapelusza (gałąź `claude/project-thread-l2bohk` → PR #14)
+
+- Właściciel: postacie w grze „rozmazane”. Przyczyny w kadrze gry (Halina ok. 200 px): kontur odwróconą bryłą
+  przebijał przez drobne fałdy siatki (ciemne kreski na sukience, fartuchu i kapeluszu) i kładł gruby pas pod rondem
+  na oczy (twarze Haliny i Zdzisława schowane), a mipmapy pudełkowe zmiękczały cienkie kreski rysunku.
+- `MapaPostac3D.shader`: kontur tylko poza sylwetką (stencil, bit 128 ustawiany przez bryłę). Atlasy postaci:
+  mipmapy filtrem Kaisera, na telefonie ASTC 4×4 zamiast 6×6 (na urządzeniu nie sprawdzone; ok. +3 MB na atlas).
+  Te same ustawienia w szablonie `.meta` w `Tools/Postacie3D/model3d.py`.
+- Sprawdzony i odrzucony wariant: rzut rysunku na bryłę pod kątem kamery mapy (15°) — rondo dostawało po bokach
+  kolor skóry, a widoki 3/4 bardziej się rozjeżdżały.
+- Zostaje: przy obrocie 3/4 twarz składa się z widoku z przodu i z profilu (4 widoki konceptu), więc bywa niewyraźna.
+- Lokalnie (batchmode): EditMode 334 PASS / 0 FAIL / 83 SKIP, PlayMode 6/6 PASS. Porównanie przed/po:
+  portrety 3 postaci × 8 stron w skali gry i zbliżenie z kadru gry (pliki lokalne `Logs/portrety`, `Logs/zrzuty-dla-wlasciciela`).
+
+## 22.10.2026 (wieczór) — mijanie postaci 3D bez poślizgu stóp, test spotkania (gałąź `claude/project-thread-l2bohk` → PR #14)
+
+- Przegląd w Unity (EditMode) 324 startów spotkania Haliny i Basi (siatka `det.py`, 10 s, 30 kl./s) na trasach
+  sprzed i po PR #15 pokazał dwa rzadkie przypadki poślizgu mimo poprawki 224e93c (17,6% i 6,4% podparcia):
+  - `MapaNpc.UnikajSasiadow`: na progu 1,5 odstępu cel odsunięcia przeskakiwał między mijaniem bokiem a odsunięciem
+    od sąsiada (przeciwne strony), gdy para stała na granicy; postać obracała się krokami w miejscu przy 0,3 j/s po
+    gruncie. Teraz przejście płynne od 1,5 do 1 odstępu.
+  - Odsunięcie i marsz po trasie razem przekraczały tempo nóg (0,5 j/s przy 0,38 j/s marszu). `MaxOdsunieciaGruntu`
+    (połowa tempa nóg, w krokach w miejscu mniej) i `SkalaPredkosci(…, zajete)`: trasa dostaje resztę.
+  - Po poprawkach 0 z 324 startów > 3% na obu wersjach tras (wcześniej 1/324; bez odsunięcia po gruncie 36–39/324).
+- Test EditMode `MapaNpcRuchTests.SpotkaniePostaci3DBezPoslizguPodpartejStopy`: 5 startów względem miejsca, w którym
+  trasy są najbliżej (przetrwa przesunięcie tras przez planer). Bez odsunięcia po gruncie 5/5 FAIL (19–58%), bez
+  limitu sumy 1 FAIL na trasach po #15 (6,4%). Lustro `Tools/Postacie3D/podglad/sasiedzi` zaktualizowane.
+- Lokalnie (DESKTOP-OHQ9D7S, Unity 6000.6.6f1, batchmode na worktree): EditMode 417 / 334 PASS / 0 FAIL / 83 SKIP,
+  PlayMode 6/6 PASS, poślizg w `SzkieletIChodMieszkancow` 0,00000 j. u trzech postaci. Lokalne scalenie #15 do #14
+  (bez pushu): te same testy PASS. CI na runnerze BOK-016 czeka (runner offline); scalenie #15 → #14 → `postacie-styl`
+  po zielonym CI i zgodzie (`Docs/Handoff/postacie3d-chod-2026-10-22.md`).
+
+## 22.10.2026 (po południu) — postacie 3D: stopa stoi w każdym kierunku marszu (gałąź `claude/project-thread-l2bohk` → PR #14)
+
+- Chód (`MapaPostac3D`): stopy w układzie ziemi, więc podparta stoi w kadrze także w marszu w pionie kadru, na zakręcie
+  i przy obrocie (lustro offline: 0% drogi w podparciu wszędzie; wcześniej w pionie ~36%, w starym modelu 19–75%).
+  Obrót krokami w miejscu (jedna stopa naraz), marsz rusza po obrocie do 40°, przenoszona stopa omija podpartą.
+- `MapaNpc`: wolniej w pionie kadru (`SkalaPredkosci`: tempo po gruncie ≤ 1,55× naturalnego) i na ciasnych zakrętach
+  drogi (`ZakretDrogi`, obrót ≤ 60°/s); czeka z ruszeniem, aż postać się obróci (`GotowoscDoMarszu`).
+- PlayMode: poślizg ≤ 3% w każdym podparciu w marszu, nogi się nie krzyżują; powitanie 3D = stopy stoją; wagi skóry
+  normalizowane przy wczytaniu (Halina miała wierzchołki z sumą wag 0,68 → pomiar 1,69 j. wzrostu).
+- Długie klatki (zacięcie, obciążony komputer): nogi w podkrokach po najwyżej 1/30 s, więc przy klatce do 0,33 s
+  stopa dalej stoi, a biodra zostają w zakresie spaceru (wcześniej PlayMode na obciążonym runnerze: biodro -88…145°).
+  Nowy test EditMode `MapaPostac3DChodTests` (30 kl./s z zacięciami, trzy postacie).
+- Mijanie sąsiadów (`MapaNpc`): postać 3D odsuwa się 0,16 j/s po gruncie, nie w kadrze (w pionie kadru było 0,62 j/s
+  po ziemi i stopa wychodziła poza zasięg nogi — FAIL poślizgu w CI, gdy trasy Haliny i Basi się spotkały). Lustro
+  z sąsiadami: `Tools/Postacie3D/podglad/sasiedzi`. Stan i kolejne kroki: `Docs/Handoff/postacie3d-chod-2026-10-22.md`.
+- Sprawdzone offline (`Tools/Postacie3D/podglad/poslizg.py`, `kadry.py`), kompilacja offline bez nowych błędów;
+  Unity PlayMode — runner CI. Dowody: `Docs/Evidence/Postacie3D-2026-10-22/` (`poslizg-stopy.txt`, `chod-*.jpg`).
+
+## 22.10.2026 — postacie 3D: wygląd przy obrocie, chód bez poślizgu stóp, skala (gałąź `claude/project-thread-l2bohk` → PR #13)
+
+- Wygląd: koniec „podwójnych” twarzy, rąk i nóg przy obrocie 3/4 i białej obwódki — kolor widoków przeliczony
+  (`Tools/Postacie3D/model3d.py --tylko-kolor`: sylwetka rysunku dopasowana do bryły, widoczność z-buforem, sektory widoków);
+  siatka, kości i wagi skóry bez zmian.
+- Chód (`MapaPostac3D`): podparta stopa stoi w miejscu (stopy liczone wprost, IK nóg, biodra jak odwrócone wahadło);
+  poślizg w marszu w bok ~10% → 0% drogi w podparciu, w pionie kadru ~63% → ~36% (limit tempa nóg 1,6×; dokończone w PR #14).
+- Skala: FAIL PlayMode z 21.10 był błędem pomiaru (`Renderer.bounds` skóry z pudełek kości); `GraniceBryly()` skinuje
+  wierzchołki; poprawiona kolejność obrotów przy skalowaniu. Nowe kontrole: korelacja nóg, poślizg podpartej stopy.
+- Sprawdzone offline: podgląd i lustro animacji (`Tools/Postacie3D/podglad/`), kompilacja offline bez nowych błędów
+  (4 stare: brak pakietu 2D Animation w referencjach offline). Unity EditMode/PlayMode — runner CI (PR z etykietą playmode).
+  Dowody: `Docs/Evidence/Postacie3D-2026-10-22/`. Nadal do oceny przez właściciela: wersja A vs B postaci (koncepty B niewdrożone).
+
 ## 21.10.2026 (noc) — Claude: postacie w stylu mapy (Basia, Halina, Zdzisław)
 
 - Gałąź `claude/postacie-styl` (od PR #12), PR do `codex/p1-2026-10-20`. Nie scalono, czeka na ocenę Kacpra.

@@ -56,6 +56,51 @@ public class MapaNpcRuchTests
     static Vector2[] Wektory(string tekst) => Regex.Matches(tekst, @"\{x: ([-.\d]+), y: ([-.\d]+)\}")
         .Cast<Match>().Select(m => new Vector2(float.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture), float.Parse(m.Groups[2].Value, CultureInfo.InvariantCulture))).ToArray();
 
+    // NPC z postacią 3D (MapaPostac3D, jak MapaNpc.Zbuduj) i wysokością ze sceny; bez odsunięcia i postoju na starcie.
+    Component Npc3D(string nazwa)
+    {
+        var tekst = File.ReadAllText(Path.Combine(Application.dataPath, "Scenes/Mapa/MapaOgrodu.unity"));
+        var w = Regex.Match(tekst, @"\r?\n  wzor: ""?" + Regex.Escape(nazwa) + @"""?\r?\n  trasa:\r?\n.*?  wysokosc: ([-.\d]+)", RegexOptions.Singleline);
+        Assert.That(w.Success, Is.True, "wysokość NPC musi pochodzić z aktualnej sceny");
+        float wysokosc = float.Parse(w.Groups[1].Value, CultureInfo.InvariantCulture);
+        var n = Npc(nazwa, wysokosc, 0f, 1, Vector2.zero);
+        var typ3D = AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("Ember.Mapa.MapaPostac3D")).First(t => t != null);
+        var p = (Component)typ3D.GetMethod("Zbuduj").Invoke(null, new object[] { nazwa, n.transform, wysokosc });
+        Assert.That(p, Is.Not.Null, $"{nazwa}: brak modelu 3D w Resources/Postacie3D");
+        Ustaw(n, "<Postac3D>k__BackingField", p); Ustaw(n, "<Postac>k__BackingField", p.transform);
+        return n;
+    }
+
+    // Start NPC 3D na łuku s (przyciętym do trasy) w kierunku `kierunek`, stopy postaci w tym miejscu.
+    static void Start3D(Component n, float s, int kierunek)
+    {
+        s = Mathf.Clamp(s, 0f, Pole<float[]>(n, "dlug").Last());
+        Ustaw(n, "s", s); Ustaw(n, "kierunek", kierunek); Ustaw(n, "poz", (Vector3)Punkt(n, s));
+        Ustaw(n, "kierunekTrasy", Typ.GetMethod("KierunekDrogi", Prywatne).Invoke(n, null));
+        var p = Pole<Component>(n, "<Postac3D>k__BackingField");
+        p.GetType().GetMethod("UstawPozycje").Invoke(p, new object[] { Punkt(n, s) });
+    }
+
+    // Łuki, na których wygładzone trasy dwóch NPC są najbliżej: siatka 300 × 300 jak w det.py, więc starty testu
+    // i lustra są te same, a spotkanie zostaje w teście, gdy planer przesunie trasy.
+    static (float, float) NajblizszeMiejsceTras(Component a, Component b)
+    {
+        const int N = 300;
+        float la = Pole<float[]>(a, "dlug").Last(), lb = Pole<float[]>(b, "dlug").Last();
+        var pb = Enumerable.Range(0, N).Select(j => Punkt(b, lb * j / (N - 1))).ToArray();
+        float best = float.MaxValue, sa = 0f, sb = 0f;
+        for (int i = 0; i < N; i++)
+        {
+            var pa = Punkt(a, la * i / (N - 1));
+            for (int j = 0; j < N; j++)
+            {
+                float d = (pa - pb[j]).sqrMagnitude;
+                if (d < best) { best = d; sa = la * i / (N - 1); sb = lb * j / (N - 1); }
+            }
+        }
+        return (sa, sb);
+    }
+
     void Sasiedzi(params Component[] npc)
     {
         var tablica = Array.CreateInstance(Typ, npc.Length);
@@ -150,5 +195,42 @@ public class MapaNpcRuchTests
             Assert.That(Vector2.Distance(Pole<Vector3>(h, "poz"), Pole<Vector3>(b, "poz")), Is.GreaterThanOrEqualTo(.27f * .55f - .0001f));
         }
         Assert.That(maxH, Is.GreaterThan(2.8f)); Assert.That(minB, Is.LessThan(.2f));
+    }
+
+    // Spotkanie Haliny i Basi z postaciami 3D (FAIL SzkieletIChodMieszkancow w CI na 7376fee, gdy trasy się spotkały).
+    // Odsunięcie od sąsiada 0,16 j/s w kadrze dawało w pionie kadru 0,62 j/s po gruncie: kroki w miejscu nie nadążały
+    // i podparta stopa wychodziła poza zasięg nogi (poprawka 224e93c), a odsunięcie razem z marszem po trasie
+    // przekraczało tempo nóg (MaxOdsunieciaGruntu, SkalaPredkosci z odsunięciem). Starty jako odległość na łuku od
+    // miejsca, w którym trasy są najbliżej (siatka det.py; na trasach 16cc374 Halina 7,569, Basia 1,006), wybrane
+    // z przeglądu 324 startów: poślizg w 1–2 s na trasach sprzed i po PR #15. Bez odsunięcia po gruncie pierwsze
+    // cztery 25–52% podparcia (trasy 16cc374); ostatni bez limitu sumy 6,4% (trasy po PR #15). Ze wszystkimi
+    // poprawkami 0 w 324 startach na obu wersjach tras.
+    [TestCase(.9f, 1, -.6f, 1)]
+    [TestCase(1.2f, 1, -.9f, 1)]
+    [TestCase(.9f, 1, -.9f, 1)]
+    [TestCase(1.2f, -1, -.9f, -1)]
+    [TestCase(.9f, 1, -1.2f, 1)]
+    public void SpotkaniePostaci3DBezPoslizguPodpartejStopy(float odH, int kH, float odB, int kB)
+    {
+        var h = Npc3D("Pani Halina");
+        var b = Npc3D("Basia");
+        var (sH, sB) = NajblizszeMiejsceTras(h, b);
+        Start3D(h, sH + odH, kH); Start3D(b, sB + odB, kB);
+        TestContext.WriteLine($"Trasy najbliżej: Halina s={sH:F3}, Basia s={sB:F3}");
+        Sasiedzi(h, b);
+        for (int klatka = 0; klatka < 30 * 10; klatka++) { Krok(h, 1f / 30f); Krok(b, 1f / 30f); }
+        int podparcia = 0;
+        foreach (var n in new[] { h, b })
+        {
+            var p = Pole<Component>(n, "<Postac3D>k__BackingField");
+            T Czytaj<T>(string nazwa) => (T)p.GetType().GetProperty(nazwa).GetValue(p);
+            float poslizg = Czytaj<float>("PoslizgStopy"), podparcie = Czytaj<float>("DlugoscPodparcia");
+            podparcia += Czytaj<int>("CzystePodparcia");
+            string opis = $"{Pole<string>(n, "wzor")}: poślizg {poslizg:F5} j. ({poslizg / podparcie:P1} podparcia {podparcie:F3} j.) "
+                + $"w {Czytaj<int>("CzystePodparcia")} podparciach; najgorszy przesuw: {Czytaj<string>("OpisPoslizgu")}";
+            TestContext.WriteLine(opis);
+            Assert.That(poslizg, Is.LessThanOrEqualTo(podparcie * .03f), opis);   // próg odbioru PlayMode (MapaScenariuszPostacie3D)
+        }
+        Assert.That(podparcia, Is.GreaterThan(10), "postacie muszą iść, a nie tylko stać przy sobie");
     }
 }

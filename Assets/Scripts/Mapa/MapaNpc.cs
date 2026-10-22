@@ -67,6 +67,7 @@ namespace Ember.Mapa
         MapaNpc[] sasiedzi = new MapaNpc[0];
         int priorytet;
         Vector2 kierunekTrasy = Vector2.right, odsuniecie;
+        float witanie;
         Transform lewaGrafika, prawaGrafika;
         MapaNpcSzkielet szkielet;
         Vector3 lewaPoz, prawaPoz;
@@ -378,8 +379,8 @@ namespace Ember.Mapa
             foreach (Transform c in t) UstawWarstwe(c, w);
         }
 
-        // Wzrost postaci w świecie z granic jej sprite'ów (kontrola skali w MapaScenariusz).
-        public float ZmierzonaWysokosc => Postac3D && Postac3D.Obraz ? Postac3D.Obraz.bounds.size.y : Postac ? Granice(Postac).size.y : 0f;
+        // Wzrost postaci w świecie z granic jej sprite'ów albo wierzchołków bryły 3D (kontrola skali w MapaScenariusz).
+        public float ZmierzonaWysokosc => Postac3D && Postac3D.Obraz ? Postac3D.GraniceBryly().size.y : Postac ? Granice(Postac).size.y : 0f;
 
         static Bounds Granice(Transform t)
         {
@@ -411,6 +412,7 @@ namespace Ember.Mapa
             Idzie = false;
             v = 0f;
             postoj = Mathf.Max(2.5f, czasPowitania);
+            witanie = postoj;
             float dx = punktGracza.x - poz.x;
             if (Mathf.Abs(dx) > 0.01f) zwrotCel = Mathf.Sign(dx);
             if (anim && maChod) anim.SetBool("Walking", false);
@@ -424,11 +426,25 @@ namespace Ember.Mapa
             return d.sqrMagnitude > 0.000001f ? d.normalized : kierunekTrasy;
         }
 
+        // Najostrzejszy zakręt drogi do 0,2 j. przed postacią, w stopniach obrotu postaci 3D (w układzie ziemi, KatKierunku)
+        // na jednostkę drogi w kadrze. Zakręt w głąb kadru jest na ziemi do 4× ciaśniejszy niż w kadrze.
+        float ZakretDrogi()
+        {
+            float kat = MapaPostac3D.KatKierunku(kierunekTrasy), max = 0f;
+            for (int i = 1; i <= 4; i++)
+            {
+                float d = i * 0.05f;
+                Vector2 r = Punkt(s + kierunek * (d + 0.06f)) - Punkt(s + kierunek * (d - 0.06f));
+                if (r.sqrMagnitude > 1e-10f) max = Mathf.Max(max, Mathf.Abs(Mathf.DeltaAngle(kat, MapaPostac3D.KatKierunku(r))) / d);
+            }
+            return max;
+        }
+
         float UnikajSasiadow(out Vector2 bok)
         {
             bok = Vector2.zero;
             float tempo = 1f;
-            float bliskiDystans = float.PositiveInfinity;
+            float bliskiDystans = float.PositiveInfinity, odstepBliskiego = 0f;
             Vector2 odBliskiego = Vector2.zero;
             foreach (var n in sasiedzi)
             {
@@ -440,6 +456,7 @@ namespace Ember.Mapa
                 if (d < odstep * 1.5f && d < bliskiDystans && d > 0.00001f)
                 {
                     bliskiDystans = d;
+                    odstepBliskiego = odstep;
                     odBliskiego = -delta / d;
                 }
                 float zgodnosc = Vector2.Dot(kierunekTrasy, n.kierunekTrasy);
@@ -466,7 +483,11 @@ namespace Ember.Mapa
                 // symetrycznie wzdłuż tras. Mały skręt zachowuje stronę zwykłego mijania.
                 if (Mathf.Abs(Vector2.Dot(odBliskiego, lewo)) < 0.01f)
                     odBliskiego = (odBliskiego + lewo * 0.25f).normalized;
-                bok = odBliskiego * (wysokosc * 0.36f);
+                // Od 1,5 do 1 odstępu cel przechodzi płynnie z mijania bokiem w odsunięcie od sąsiada. Przełączenie na
+                // progu (22.10.2026) przerzucało cel między przeciwnymi stronami, gdy para stała na granicy: postać 3D
+                // obracała się krokami w miejscu, jadąc 0,3 j/s po gruncie, i podparta stopa wychodziła poza zasięg nogi.
+                float waga = Mathf.Clamp01((odstepBliskiego * 1.5f - bliskiDystans) / (odstepBliskiego * 0.5f));
+                bok = Vector2.Lerp(bok, odBliskiego * (wysokosc * 0.36f), waga);
             }
             bok = Vector2.ClampMagnitude(bok, wysokosc * 0.36f);
             return tempo;
@@ -495,9 +516,28 @@ namespace Ember.Mapa
             Vector2 poprzedniaPoz = poz;
             kierunekTrasy = KierunekDrogi();
             float tempo = UnikajSasiadow(out var bok);
-            odsuniecie = Vector2.MoveTowards(odsuniecie, bok, dt * 0.16f);
+            // Witająca gracza postać stoi: nie odsuwa się od sąsiada (postać 3D dreptałaby w bok, płaska jechałaby).
+            // Postać 3D odsuwa się z prędkością 0,16 j/s po gruncie (w pionie kadru 3,9× wolniej): 0,16 j/s w pionie kadru
+            // to 0,62 j/s po ziemi, 2,6× naturalnego tempa — kroki w miejscu nie nadążały i podparta stopa wychodziła poza
+            // zasięg nogi (poślizg w PlayMode, gdy trasy Haliny i Basi się spotykają; Tools/Postacie3D/podglad/sasiedzi).
+            // Najwyżej połowa tempa, za którym nadążą stopy (MaxOdsunieciaGruntu), a marsz po trasie dostaje resztę.
+            float dryf = 0f;
+            if (witanie > 0f) witanie -= dt;
+            else if (!Postac3D) odsuniecie = Vector2.MoveTowards(odsuniecie, bok, dt * 0.16f);
+            else
+            {
+                odsuniecie = Vector2.MoveTowards(odsuniecie, bok,
+                    dt * Mathf.Min(0.16f, Postac3D.MaxOdsunieciaGruntu) / MapaPostac3D.WspolczynnikGruntu(bok - odsuniecie));
+                Vector2 przesuw = odsuniecie - poprzednieOdsuniecie;
+                dryf = przesuw.magnitude * MapaPostac3D.WspolczynnikGruntu(przesuw) / dt;
+            }
             float pred = PredkoscChodu;
+            // Postać 3D: w głąb kadru wolniej (stopy nadążają po gruncie, SkalaPredkosci), a po zwrocie trasy rusza
+            // dopiero zwrócona w jej stronę (najpierw obrót krokami w miejscu, GotowoscDoMarszu).
+            if (Postac3D) pred *= Postac3D.SkalaPredkosci(kierunekTrasy, pred, dryf);
             float przysp = pred / 0.35f;   // ~0,35 s do pełnej prędkości i do zatrzymania
+            if (Postac3D)
+                pred = Mathf.Min(pred, MapaPostac3D.MaxObrotWMarszu / Mathf.Max(1e-3f, ZakretDrogi())) * Postac3D.GotowoscDoMarszu(kierunekTrasy);
             if (postoj > 0f)
             {
                 postoj -= dt;
@@ -548,7 +588,7 @@ namespace Ember.Mapa
             {
                 // Bryła sama obraca się w kierunku marszu (pełne koło) i animuje kroki; stopy w poz.
                 Postac3D.UstawPozycje(poz);
-                Postac3D.Animuj(v, (Vector2)poz - poprzedniaPoz, dt);
+                Postac3D.Animuj(v, (Vector2)poz - poprzedniaPoz, dt, postoj > 0f ? Vector2.zero : kierunekTrasy);
             }
             else
             {

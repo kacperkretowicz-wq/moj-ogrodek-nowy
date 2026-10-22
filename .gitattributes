@@ -69,3 +69,7 @@ Docs/Evidence/Skala-2026-10-21/*.jpg -filter binary
 Assets/Resources/MapaPostacie/*.png -filter binary
 Docs/Evidence/Postacie-2026-10-21/*.jpg -filter binary
 *.glb filter=lfs diff=lfs merge=lfs -text
+# Dowody postaci 3D 22.10.2026 (podgląd offline, Tools/Postacie3D/podglad): małe JPG poza LFS.
+Docs/Evidence/Postacie3D-2026-10-22/*.jpg -filter binary
+# Atlasy postaci 3D (Tools/Postacie3D/model3d.py): poza LFS jak atlas UI — środowisko chmurowe nie może wysyłać do lfs.github.com.
+Assets/Resources/Postacie3D/*/atlas.png -filter binary
