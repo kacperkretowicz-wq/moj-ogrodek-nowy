@@ -1,0 +1,194 @@
+{
+ "halina": {
+  "full": {
+   "H_px": 124,
+   "speed_px_s": 101.04,
+   "dlugoscKroku_px": 42.81,
+   "legLen_px": 19.03,
+   "pelvisDrop_px": [
+    1.12,
+    2.11
+   ],
+   "frames": 299,
+   "bothFeetAirborneFrac": 0.375,
+   "doubleSupportFrac": 0.171,
+   "legL": {
+    "stanceFrac": 0.415,
+    "earlyLiftsPerSec": 4.0,
+    "kneeBendDeg": [
+     0.0,
+     81.2
+    ],
+    "restStraightness": 0.999
+   },
+   "legR": {
+    "stanceFrac": 0.381,
+    "earlyLiftsPerSec": 4.0,
+    "kneeBendDeg": [
+     2.7,
+     82.7
+    ],
+    "restStraightness": 0.9938
+   }
+  },
+  "halfSpeed": {
+   "H_px": 124,
+   "speed_px_s": 50.52,
+   "dlugoscKroku_px": 42.81,
+   "legLen_px": 19.03,
+   "pelvisDrop_px": [
+    1.12,
+    2.11
+   ],
+   "frames": 299,
+   "bothFeetAirborneFrac": 0.017,
+   "doubleSupportFrac": 0.157,
+   "legL": {
+    "stanceFrac": 0.579,
+    "earlyLiftsPerSec": 3.0,
+    "kneeBendDeg": [
+     0.0,
+     79.8
+    ],
+    "restStraightness": 0.999
+   },
+   "legR": {
+    "stanceFrac": 0.562,
+    "earlyLiftsPerSec": 2.6,
+    "kneeBendDeg": [
+     1.1,
+     84.2
+    ],
+    "restStraightness": 0.9938
+   }
+  }
+ },
+ "basia": {
+  "full": {
+   "H_px": 124,
+   "speed_px_s": 109.12,
+   "dlugoscKroku_px": 58.5,
+   "legLen_px": 26.0,
+   "pelvisDrop_px": [
+    1.12,
+    2.11
+   ],
+   "frames": 299,
+   "bothFeetAirborneFrac": 0.298,
+   "doubleSupportFrac": 0.211,
+   "legL": {
+    "stanceFrac": 0.428,
+    "earlyLiftsPerSec": 3.8,
+    "kneeBendDeg": [
+     3.9,
+     68.4
+    ],
+    "restStraightness": 1.0
+   },
+   "legR": {
+    "stanceFrac": 0.485,
+    "earlyLiftsPerSec": 3.4,
+    "kneeBendDeg": [
+     4.2,
+     71.0
+    ],
+    "restStraightness": 0.9966
+   }
+  },
+  "halfSpeed": {
+   "H_px": 124,
+   "speed_px_s": 54.56,
+   "dlugoscKroku_px": 58.5,
+   "legLen_px": 26.0,
+   "pelvisDrop_px": [
+    1.12,
+    2.11
+   ],
+   "frames": 299,
+   "bothFeetAirborneFrac": 0.114,
+   "doubleSupportFrac": 0.381,
+   "legL": {
+    "stanceFrac": 0.612,
+    "earlyLiftsPerSec": 2.6,
+    "kneeBendDeg": [
+     3.9,
+     70.3
+    ],
+    "restStraightness": 1.0
+   },
+   "legR": {
+    "stanceFrac": 0.656,
+    "earlyLiftsPerSec": 2.4,
+    "kneeBendDeg": [
+     4.1,
+     71.4
+    ],
+    "restStraightness": 0.9966
+   }
+  }
+ },
+ "zdzislaw": {
+  "full": {
+   "H_px": 124,
+   "speed_px_s": 97.43,
+   "dlugoscKroku_px": 62.0,
+   "legLen_px": 31.26,
+   "pelvisDrop_px": [
+    1.12,
+    2.11
+   ],
+   "frames": 299,
+   "bothFeetAirborneFrac": 0.328,
+   "doubleSupportFrac": 0.177,
+   "legL": {
+    "stanceFrac": 0.431,
+    "earlyLiftsPerSec": 4.0,
+    "kneeBendDeg": [
+     10.5,
+     63.8
+    ],
+    "restStraightness": 0.9891
+   },
+   "legR": {
+    "stanceFrac": 0.418,
+    "earlyLiftsPerSec": 3.8,
+    "kneeBendDeg": [
+     3.5,
+     60.3
+    ],
+    "restStraightness": 1.0
+   }
+  },
+  "halfSpeed": {
+   "H_px": 124,
+   "speed_px_s": 48.71,
+   "dlugoscKroku_px": 62.0,
+   "legLen_px": 31.26,
+   "pelvisDrop_px": [
+    1.12,
+    2.11
+   ],
+   "frames": 299,
+   "bothFeetAirborneFrac": 0.217,
+   "doubleSupportFrac": 0.381,
+   "legL": {
+    "stanceFrac": 0.532,
+    "earlyLiftsPerSec": 3.0,
+    "kneeBendDeg": [
+     10.5,
+     64.6
+    ],
+    "restStraightness": 0.9891
+   },
+   "legR": {
+    "stanceFrac": 0.632,
+    "earlyLiftsPerSec": 2.4,
+    "kneeBendDeg": [
+     3.5,
+     63.7
+    ],
+    "restStraightness": 1.0
+   }
+  }
+ }
+}

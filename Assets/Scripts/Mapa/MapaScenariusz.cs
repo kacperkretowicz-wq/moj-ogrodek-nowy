@@ -12,12 +12,14 @@ namespace Ember.Mapa
     // Wykonuje akcje przez te same ścieżki co dotyk (MapaGra.ObsluzDotyk / Akcja / Kup),
     // zapisuje kadry z HUD i wynik JSON. Nie dotyka zapisu gracza: test ustawia profil walidacyjny.
     [DefaultExecutionOrder(1000)]
-    public sealed class MapaScenariusz : MonoBehaviour
+    public sealed partial class MapaScenariusz : MonoBehaviour
     {
         public string katalog = "Docs/Evidence/Mapa/play";
         public int szerokosc = 1080, wysokosc = 2340;
 
         public bool Gotowe { get; private set; }
+        public bool TylkoNagrody { get; set; }
+        public bool TylkoNpc { get; set; }
         public bool Sukces { get; private set; }
         public string Raport => raport.ToString();
         readonly StringBuilder raport = new StringBuilder();
@@ -92,6 +94,8 @@ namespace Ember.Mapa
             // -mapaPlayDir: nowy katalog kadrów, bez nadpisywania wcześniejszych dowodów.
             var argumentyKatalogu = System.Environment.GetCommandLineArgs();
             for (int i = 0; i + 1 < argumentyKatalogu.Length; i++) if (argumentyKatalogu[i] == "-mapaPlayDir") katalog = argumentyKatalogu[i + 1];
+            if (TylkoNagrody) katalog = Path.Combine(katalog, "nagrody");
+            if (TylkoNpc) katalog = Path.Combine(katalog, "szkielety-npc");
             Directory.CreateDirectory(katalog);
             float limit = Time.realtimeSinceStartup + 40f;
             while ((!MapaGra.Instancja || !MapaGra.Instancja.Gotowa) && Time.realtimeSinceStartup < limit) yield return null;
@@ -114,6 +118,18 @@ namespace Ember.Mapa
                 c.sortingOrder = 32000 + Mathf.Clamp(c.sortingOrder, 0, 700);
             }
             kam.UstawOgrod(true);
+            if (TylkoNpc)
+            {
+                yield return SprawdzSzkieletyNpc(kam, cam);
+                Koniec();
+                yield break;
+            }
+            if (TylkoNagrody)
+            {
+                yield return SprawdzNagrodyP1(gra, g, cam);
+                Koniec();
+                yield break;
+            }
             raport.AppendLine($"skala {gra.Skala:F3}, rabaty {g.beds.Length}, monety {g.state.coins}, stopień {g.WisdomLevel}");
             Sprawdz(gra.Wyglad && gra.Wyglad.Podmienione >= 12 && gra.Ui("stragan") && gra.Ui("arkusz"),
                 "Wyglad R04/R01: zestaw UI podpiety, podmienione grafiki HUD i paneli: " + (gra.Wyglad ? gra.Wyglad.Podmienione : 0)
@@ -136,6 +152,13 @@ namespace Ember.Mapa
             for (int i = 0; i < 6; i++) pustyStart &= !g.state.plants[i].planted;
             Sprawdz(pustyStart, "Nowy profil mapy zaczyna z szescioma pustymi rabatami");
             Sprawdz(!g.LoadedProfile, "Pierwszy start uzywa nowego, izolowanego profilu");
+            string[] szybkiStart = { "tulip", "daisy", "tulip", "radish", "pansy", "daisy" };
+            for (int i = 0; i < szybkiStart.Length; i++)
+                Sprawdz(g.state.plants[i].species == szybkiStart[i] && g.CanGrowSpecies(szybkiStart[i]),
+                    "Start mapy: pusta rabatka " + i + " ma dozwolony szybki gatunek " + szybkiStart[i]);
+            // B8: nowy profil gracza losuje seed plonów i próśb; profil walidacyjny testu zostaje przy stałym.
+            Sprawdz(GardenSaveRepository.ValidationRun && g.state.seed == 31051987u,
+                "Profil walidacyjny zachowuje stały seed 31051987 (nowy profil gracza losuje własny): " + g.state.seed);
             var pierwszyZapis = new GardenSaveRepository(g.SaveProfilePath).Load();
             bool pustyZapis = pierwszyZapis != null && pierwszyZapis.plants.Length == 6;
             if (pustyZapis) foreach (var roslina in pierwszyZapis.plants) pustyZapis &= !roslina.planted && roslina.growth == 0f;
@@ -146,6 +169,7 @@ namespace Ember.Mapa
             Sprawdz(g.state.plants[1].species == NativeGarden.TutorialGiftSpecies && gra.WskazanyCel == "rabata-1",
                 "Kronika wskazuje najpierw stokrotke (prezent 25 s), nie roze 5 h: " + gra.WskazanyCel);
             SprawdzRegulePodlewania(g);
+            SprawdzNapraweCzasuIKrolika(g);
 
             // Sprawdzamy dane faktycznie wyslane do GPU, takze po przygaszeniu miejsc.
             var koloryKep = new Dictionary<string, Color32>();
@@ -198,6 +222,8 @@ namespace Ember.Mapa
             var audio = gra.Dzwieki;
             if (audio) audio.SetHapticsEnabled(true);
             int impulsyPrzedSadzeniem = audio ? audio.HapticRequests : 0;
+            var sadzenie = gra.GetComponent<MapaSadzenie>();
+            int sadzeniaPrzed = sadzenie ? sadzenie.LiczbaSadzen : -1;
             Stuknij(kam, ekranRabaty);
             Stuknij(kam, ekranRabaty);
             int monetyPoSadzeniu = g.state.coins;
@@ -211,10 +237,7 @@ namespace Ember.Mapa
             Sprawdz(g.state.plants[1].gift && g.state.tutorialGift && zapisPrezentu != null && zapisPrezentu.tutorialGift && zapisPrezentu.plants[1].gift,
                 "Pierwsza stokrotka nowego profilu jest jednorazowym prezentem zapisanym od razu na dysku");
             czasPrezentu = Time.time;
-            yield return new WaitForSeconds(0.1f);
-            Sprawdz(r1.LiczbaPopowRoslin == 1 && r1.SkalaPopuRosliny(0) > 1.02f,
-                "Pierwsze rzeczywiste sadzenie uruchamia jeden widoczny pop roslin");
-            yield return new WaitForSeconds(0.5f);
+            yield return SprawdzAnimacjeSadzenia(sadzenie, r1, sadzeniaPrzed, cam);
             Sprawdz(Mathf.Abs(cam.orthographicSize - zoomPrzedSadzeniem) < 0.001f,
                 "Szybkie tapy rabaty nie przechwytuja akcji do zoomu kamery");
             Sprawdz(!r1.PopRoslinTrwa && Mathf.Abs(r1.SkalaPopuRosliny(0) - 1f) < 0.001f,
@@ -232,6 +255,8 @@ namespace Ember.Mapa
             Sprawdz(g.SelectedBed == 0, "Dotyk rabaty wybiera ją w NativeGarden");
             yield return new WaitForSeconds(0.8f);
             Sprawdz(r0.rosliny[0].sprite && r0.rosliny[0].sprite.name.EndsWith("-weak"), "Sucha roślina pokazuje sprite -weak gatunku (" + r0.rosliny[0].sprite?.name + ")");
+            Sprawdz(r0.WysokoscRosliny(0) < 0.96f, "Susza obniża rzeczywistą wysokość rośliny");
+            int odzyciaPrzed = r0.LiczbaOdzycRoslin, popyPrzedWoda = r0.LiczbaPopowRoslin;
             Kadr(cam, "02-sucha-rabata-i-dymek");
 
             // Drugi dotyk: podlewanie (konewka z animacją, krople, rozbryzg).
@@ -239,7 +264,10 @@ namespace Ember.Mapa
             int akcjePrzedPodlaniem = gra.WykonaneAkcje;
             gra.ObsluzDotyk(r0.Srodek);
             for (int i = 0; i < 10; i++) gra.Akcja();
-            yield return new WaitForSeconds(0.55f);
+            float maxWysokoscOdzycia = 0f, koniecProbekOdzycia = Time.time + 0.55f;
+            while (Time.time < koniecProbekOdzycia) { maxWysokoscOdzycia = Mathf.Max(maxWysokoscOdzycia, r0.WysokoscRosliny(0)); yield return null; }
+            Sprawdz(r0.LiczbaOdzycRoslin == odzyciaPrzed + 1 && maxWysokoscOdzycia > 1.008f,
+                $"Jedno rzeczywiste podlanie odżywia roślinę ze sprężyną (impulsy {r0.LiczbaOdzycRoslin - odzyciaPrzed}, max wysokości {maxWysokoscOdzycia:F4})");
             Kadr(cam, "03-podlewanie");
             limit = Time.realtimeSinceStartup + 6f;
             while (g.IsWorking && Time.realtimeSinceStartup < limit) yield return null;
@@ -248,6 +276,8 @@ namespace Ember.Mapa
                 "Szybkie tapy podczas podlewania nie powielaja akcji ani przyrostu wody");
             yield return new WaitForSeconds(0.6f);
             Sprawdz(r0.rosliny[0].sprite && !r0.rosliny[0].sprite.name.EndsWith("-weak"), "Po podlaniu roślina wraca do fazy wzrostu");
+            Sprawdz(!r0.OdzycieRoslinTrwa && Mathf.Abs(r0.WysokoscRosliny(0) - 1f) < .001f && r0.LiczbaPopowRoslin == popyPrzedWoda,
+                "Odżycie kończy się w bazie; powrót z -weak nie udaje kolejnego wzrostu");
             Kadr(cam, "04-po-podlaniu");
 
             float katPrzed = r0.KatRosliny(0);
@@ -267,19 +297,61 @@ namespace Ember.Mapa
             Sprawdz(g.state.plants[0].moisture <= rule.moistureMax, $"Odsączanie po przelaniu: wilgotność {g.state.plants[0].moisture:F0} ≤ {rule.moistureMax}");
 
             // Dojrzała roślina → „Zbierz” (lot plonu i monet przez NativeGarden).
-            g.state.plants[0].growth = 1f; g.state.plants[0].moisture = 50f;
+            int przenikaniaPrzed = r0.LiczbaPrzenikanFaz, odmowyPrzed = r0.LiczbaPominietychPrzenikan;
+            g.state.plants[0].growth = 1f; g.state.plants[0].moisture = 8f;
+            g.SelectBed(0);
+            int podlaniaGotowej = g.state.plants[0].watered, punktyGotowej = g.TotalWisdomPoints, akcjeGotowej = g.CompletedActions;
+            int kronikaWoda = g.story.TaskProgress(1);
+            Sprawdz(!g.waterButton.interactable && g.harvestButton.interactable && gra.NapisNadRabata(0) == "Zbierz",
+                "Dojrzala sucha roslina: HUD blokuje Podlej, dymek proponuje Zbierz");
+            g.WaterSelected();
+            g.waterButton.onClick.Invoke();
+            Sprawdz(!g.IsWorking && g.state.plants[0].watered == podlaniaGotowej && g.TotalWisdomPoints == punktyGotowej
+                && g.CompletedActions == akcjeGotowej && g.story.TaskProgress(1) == kronikaWoda
+                && g.statusLabel.text.Contains("Roślina jest gotowa do zbioru"),
+                "Zablokowane podlewanie dojrzalej rosliny nie zmienia punktow, Kroniki ani licznika akcji");
+            g.state.plants[0].moisture = 100f;
+            Sprawdz(gra.NapisNadRabata(0) == "Zbierz", "Zbierz ma priorytet rowniez przed Odsacz na dojrzalej mokrej rabacie");
+            g.state.plants[0].moisture = 50f;
             g.RefreshBedVisual(0);
             yield return new WaitForSeconds(0.1f);
-            Sprawdz(r0.SkalaPopuRosliny(0) > 1.02f, "Zmiana fazy wzrostu daje widoczny pop rosliny");
+            bool ukryteFazy = true;
+            foreach (var obrazFazy in r0.rosliny) if (obrazFazy && !obrazFazy.forceRenderingOff) ukryteFazy = false;
+            Sprawdz(r0.PrzenikanieFazTrwa && r0.PostepPrzenikania > 0f && r0.PostepPrzenikania < 1f
+                && r0.ObrazPrzenikania && r0.ObrazPrzenikania.enabled && ukryteFazy
+                && r0.LiczbaPrzenikanFaz == przenikaniaPrzed + 1 && r0.LiczbaPominietychPrzenikan == odmowyPrzed,
+                "Zmiana fazy używa faktycznego przenikania bez fallbacku: " + r0.PowodPominieciaPrzenikania);
+            Sprawdz(r0.SkalaPopuRosliny(0) > 1.02f && r0.SkalaPopuRosliny(0) <= 1.041f, "Przenikaniu towarzyszy lekki wzrost do 4 procent");
             Kadr(cam, "05a-pop-fazy");
             yield return new WaitForSeconds(0.5f);
-            Sprawdz(Mathf.Abs(r0.SkalaPopuRosliny(0) - 1f) < 0.001f, "Pop wraca do skali bazowej");
+            Sprawdz(!r0.PrzenikanieFazTrwa && Mathf.Abs(r0.SkalaPopuRosliny(0) - 1f) < 0.001f, "Przenikanie kończy się poniżej sekundy i wraca do skali bazowej");
             Kadr(cam, "05-dojrzala");
+            float gotowoscDo = Time.time + 6.2f, sklonMaks = 0f, blikMaks = 0f;
+            bool neutralnaGotowosc = false;
+            while (Time.time < gotowoscDo)
+            {
+                sklonMaks = Mathf.Max(sklonMaks, Mathf.Abs(r0.SklonGotowosci));
+                blikMaks = Mathf.Max(blikMaks, r0.SilaBlikuGotowosci);
+                if (!r0.PrzenikanieFazTrwa && r0.SilaBlikuGotowosci == 0f)
+                {
+                    bool widoczne = true;
+                    foreach (var roslinaGotowa in r0.rosliny) if (roslinaGotowa && roslinaGotowa.forceRenderingOff) widoczne = false;
+                    neutralnaGotowosc |= widoczne;
+                }
+                yield return null;
+            }
+            Sprawdz(sklonMaks > .8f && sklonMaks <= 1.201f && blikMaks > .6f && blikMaks <= 1f && neutralnaGotowosc,
+                "Dojrzała roślina delikatnie kiwa i błyska, a między sygnałami przywraca źródłowe renderery");
             int zbiory = g.state.harvests;
             int akcjePrzedZbiorem = gra.WykonaneAkcje;
+            var lotPlonu = g.HarvestPresentation;
+            int dostawyPrzed = lotPlonu ? lotPlonu.Arrivals : -1;
+            long plonyDostarczonePrzed = lotPlonu ? lotPlonu.ArrivedAmount : -1;
             gra.ObsluzDotyk(r0.Srodek);
             for (int i = 0; i < 10; i++) gra.Akcja();
             yield return new WaitForSeconds(0.35f);
+            Sprawdz(lotPlonu && lotPlonu.ActiveCount == 1 && lotPlonu.Capacity == 1 && lotPlonu.Flight.gameObject.activeInHierarchy,
+                "Zbiór używa jednej ogrzanej reprezentatywnej ikony plonu");
             Kadr(cam, "06-zbior");
             Sprawdz(g.state.harvests == zbiory + 1, "Zbiór liczy się w stanie gry");
             Sprawdz(!g.state.plants[0].planted, "Seria 10 szybkich stukniec nie sadzi automatycznie po zbiorze");
@@ -287,20 +359,31 @@ namespace Ember.Mapa
                 && Mathf.Abs(r0.SkalaPopuRosliny(0) - 1f) < 0.001f, "Zbior jest jedna akcja i resetuje skale ukrytych roslin");
             Sprawdz(gra.WskazanyCel == "koszyk", "Po pierwszym zbiorze, przed pierwsza sprzedaza, wskazanie prowadzi przez Koszyk na stragan: " + gra.WskazanyCel);
             yield return new WaitForSeconds(1.2f);
+            var dokPlonow = gra.Wyglad ? gra.Wyglad.DokAktywny : null;
+            var celPlonow = dokPlonow ? dokPlonow.CelPlonow : null;
+            var kanwaCelu = celPlonow ? celPlonow.GetComponentInParent<Canvas>().rootCanvas : null;
+            var ekranCelu = celPlonow ? RectTransformUtility.WorldToScreenPoint(kanwaCelu.renderMode == RenderMode.ScreenSpaceOverlay ? null : kanwaCelu.worldCamera, celPlonow.position) : Vector2.zero;
+            Sprawdz(lotPlonu && dokPlonow && celPlonow && lotPlonu.Target == celPlonow && lotPlonu.Arrivals == dostawyPrzed + 1
+                && lotPlonu.ArrivedAmount == plonyDostarczonePrzed + g.LastHarvest.count && Vector2.Distance(lotPlonu.LastArrivalScreen, ekranCelu) < 2f
+                && dokPlonow.OstatniePlony == g.LastHarvest.count && lotPlonu.ActiveCount == 0,
+                "Plon trafia w rzeczywistą ikonę Spiżarni w doku, suma +n zgadza się z paragonem zbioru");
             yield return SprawdzStragan(gra, g, cam);
+            SprawdzSadzenieZapasu(gra, g);
+            yield return SprawdzSeriePlonow(gra, g);
+            yield return SprawdzWylaczenieDoku(gra, g);
 
             // Pusta rabata → „Posadź” (nasiona/monety jak w NativeGarden).
             if (!g.state.plants[0].planted)
             {
                 // B10.3: dymek pokazuje cenę paczki, którą kupi sadzenie, a bez monet powód zamiast „Posadź”.
-                string gat0 = g.state.plants[0].species;
-                int cena0 = g.SeedCount(gat0) > 0 ? 0 : g.beds[0].rule.seedPrice, zapasMonet = g.state.coins;
+                string gat0 = g.PlantingSpecies(0), nazwa0 = g.RuleForSpecies(gat0)?.name;
+                int cena0 = g.PlantingCost(0), zapasMonet = g.state.coins;
                 g.state.coins = Mathf.Max(0, cena0 - 1);
                 string bezMonet = gra.NapisNadRabata(0);
                 g.state.coins = Mathf.Max(zapasMonet, 200);
                 string zMonetami = gra.NapisNadRabata(0);
-                Sprawdz(!g.CanGrowSpecies(gat0) || (cena0 > 0 ? bezMonet == "Brak monet · " + cena0 && zMonetami == "Posadź · " + cena0
-                        : bezMonet == "Posadź" && zMonetami == "Posadź"),
+                Sprawdz(cena0 < 0 ? bezMonet == "Niedostępne" && zMonetami == "Niedostępne" : (cena0 > 0 ? bezMonet == "Brak monet · " + cena0 && zMonetami == "Posadź: " + nazwa0 + " · " + cena0
+                        : bezMonet == "Posadź: " + nazwa0 && zMonetami == "Posadź: " + nazwa0),
                     $"Dymek nad pustą rabatą: cena paczki albo powód ({bezMonet} / {zMonetami})");
                 gra.ObsluzDotyk(r0.Srodek);
                 Sprawdz(g.state.plants[0].planted && g.state.plants[0].growth == 0f, "Sadzenie na pustej rabacie");
@@ -403,6 +486,7 @@ namespace Ember.Mapa
                 var prosba = g.neighborOrders ? g.neighborOrders.Current : null;
                 Sprawdz(prosba != null && prosba.count > 0 && !string.IsNullOrWhiteSpace(prosba.itemId),
                     "Rozmowa Haliny pokazuje prawidlowa prosbe z niepustym gatunkiem");
+                SprawdzWymianeHaliny(g);
                 bool poprawneIdZasobow = true;
                 foreach (var zasob in g.state.stock) poprawneIdZasobow &= zasob != null && !string.IsNullOrWhiteSpace(zasob.species);
                 Sprawdz(poprawneIdZasobow, "Odczyt prosby Haliny nie dopisuje pustego gatunku do zasobow");
@@ -424,6 +508,22 @@ namespace Ember.Mapa
                 bool krolik = zycie && zycie.Krolik && zycie.Krolik.gameObject.activeSelf && gra.ObsluzDotyk(zycie.Krolik.position + Vector3.up * 0.06f);
                 yield return new WaitForSeconds(1.2f);
                 Sprawdz(krolik && g.state.coins == monety + 12, $"Królik z deszczu na mapie: dotyk daje prezent (+{g.state.coins - monety})");
+                double odebrano = g.state.lastGuestAtMs;
+                int obserwacje = g.CompletedActions;
+                g.ClaimGuest();
+                g.ToggleWeather(); g.ToggleWeather();
+                Sprawdz(g.state.coins == monety + 12 && g.CompletedActions == obserwacje && !g.visitor.gameObject.activeSelf,
+                    "Powtorny dotyk i przelaczanie deszczu nie daja drugiego prezentu krolika");
+                var zapisKrolika = new GardenSaveRepository(g.SaveProfilePath).Load();
+                Sprawdz(odebrano > 0 && zapisKrolika != null && zapisKrolika.lastGuestAtMs == odebrano,
+                    "Czas odebrania krolika zostaje w zapisie zamiast siatki UTC");
+                // Przesuwamy tylko kontrolowany czas odbioru; deszcz trwa bez przelaczania.
+                g.state.lastGuestAtMs = System.DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() - GardenCultivationRules.GuestCooldownMs;
+                yield return new WaitForSeconds(5.2f);
+                Sprawdz(g.IsRaining && g.visitor.gameObject.activeSelf && zycie.Krolik.gameObject.activeSelf,
+                    "Krolik wraca po pelnych dwoch godzinach odbioru podczas trwajacego deszczu");
+                // Dalszy scenariusz zachowuje prawdziwy czas pierwszego odbioru.
+                g.state.lastGuestAtMs = odebrano;
             }
             g.ToggleWeather();
 
@@ -542,12 +642,42 @@ namespace Ember.Mapa
             }
             Application.targetFrameRate = limitFps;
             QualitySettings.vSyncCount = vsync;
+            yield return SprawdzBudzetAktywnychEfektow(gra, g, kam);
             yield return AudytProporcji(gra, g, root, kam, cam);
 
             // Leśna polana pod zdjęciem (tabliczka 13, Rabaty 13–14). Pary kupowane po kolei tą samą ścieżką
             // co dotyk „Kup” (MapaGra.Kup); stopień 13 i monety ustawione w profilu walidacyjnym.
             var miejsca = new Dictionary<string, MapaMiejsce>();
             foreach (var m in FindObjectsByType<MapaMiejsce>(FindObjectsSortMode.None)) miejsca[m.id] = m;
+            foreach (string id in new[] { "m05", "m08", "m09", "m12" })
+            {
+                miejsca.TryGetValue(id, out var nieczynne);
+                int monetyMiejsca = g.state.coins, akcjeMiejsca = gra.WykonaneAkcje;
+                if (nieczynne) root.Pokaz(nieczynne);
+                Sprawdz(nieczynne && nieczynne.Stan == MapaStan.Wkrotce && nieczynne.Nastepna == null
+                    && !root.PrzyciskKupna.gameObject.activeSelf && !gra.Kup(nieczynne, out _)
+                    && g.state.coins == monetyMiejsca && gra.WykonaneAkcje == akcjeMiejsca,
+                    id + ": Wkrótce bez przycisku Kup i bez pobierania monet");
+                root.Pokaz(null);
+            }
+            miejsca.TryGetValue("m10", out var poleBukietow);
+            var liczba7 = poleBukietow && poleBukietow.tabliczka ? poleBukietow.tabliczka.GetComponentInChildren<TextMesh>(true) : null;
+            Sprawdz(poleBukietow && poleBukietow.stopien == 7 && poleBukietow.Nastepna != null && poleBukietow.Nastepna.stopien == 7
+                && poleBukietow.tabliczka.sprite == poleBukietow.tabliczkaBezLiczby && liczba7 && liczba7.text == "7" && liczba7.gameObject.activeSelf,
+                "Rabaty 11–12: bramka 7, własna pusta tabliczka i widoczny napis 7 zamiast rastra 10");
+            if (poleBukietow && poleBukietow.tabliczka)
+            {
+                kam.PokazPunkt(poleBukietow.tabliczka.bounds.center, 1.6f);
+                yield return new WaitForSeconds(0.6f);
+                var obraz7 = liczba7 ? liczba7.GetComponent<Renderer>() : null;
+                Sprawdz(obraz7 && obraz7.enabled && obraz7.bounds.size.y > 0f
+                    && obraz7.bounds.size.y < poleBukietow.tabliczka.bounds.size.y,
+                    "Cyfra 7 ma rzeczywistą geometrię mniejszą od tabliczki i włączony renderer");
+                Kadr(cam, "12a-tabliczka-stopien-7");
+            }
+            miejsca.TryGetValue("m15", out var oranzeria);
+            Sprawdz(oranzeria && oranzeria.Nastepna != null && oranzeria.Nastepna.id == "para-16" && oranzeria.Stan != MapaStan.Wkrotce,
+                "Oranżeria zachowuje działającą ofertę Rabat 15–16 bez kupowanych szklarni");
             miejsca.TryGetValue("m13", out var m13);
             Sprawdz(m13 && m13.tabliczka && gra.Rabata(12) && gra.Rabata(13) && !gra.Rabata(12).Aktywna,
                 "Leśna polana: tabliczka 13 i Rabaty 13–14 na mapie (" + (m13 ? m13.Etykieta() : "brak") + ")");
@@ -585,6 +715,15 @@ namespace Ember.Mapa
                 Sprawdz(g.beds.Length == 14 && r12.Aktywna && gra.Rabata(13).Aktywna && g.beds[12].soil == r12.ziemia && g.beds[13].soil == gra.Rabata(13).ziemia,
                     $"Zakup Rabat 13–14: rabaty {g.beds.Length}, ziemia gry na polanie");
                 Sprawdz(m13.Stan == MapaStan.Odblokowane, "Polana po zakupie: " + m13.Etykieta());
+                Sprawdz(poleBukietow && poleBukietow.Stan == MapaStan.Odblokowane && liczba7 && !liczba7.gameObject.activeSelf
+                    && poleBukietow.tabliczka.sprite == poleBukietow.tabliczkaBezLiczby && poleBukietow.tabliczka.transform.Find("Odblokowane"),
+                    "Zakup Rabat 11–12 zastępuje napis 7 odznaką Odblokowane");
+                if (poleBukietow && poleBukietow.tabliczka)
+                {
+                    kam.PokazPunkt(poleBukietow.tabliczka.bounds.center, 1.6f);
+                    yield return new WaitForSeconds(0.6f);
+                    Kadr(cam, "12b-tabliczka-odblokowana");
+                }
                 // Kropka (już ukryta) i znak „Odblokowane” z atlasu UI, w świecie tej wielkości co dawne tekstury 48 px.
                 var kropkaM13 = m13.transform.Find("Znacznik dostępności");
                 var znakM13 = m13.tabliczka.transform.Find("Odblokowane");
@@ -613,8 +752,17 @@ namespace Ember.Mapa
             Sprawdz(m09 && !gra.Kup(m09, out _) && g.state.coins == monetyPrzedBlokada && gra.WykonaneAkcje == akcjePrzedBlokada,
                 "Bezposredni zakup m09 bez calego m05 odrzuca wymagania bez zmiany ekonomii");
             miejsca.TryGetValue("m05", out var m05);
-            var oferta05 = m05 ? m05.Nastepna : null;
-            Sprawdz(m05 && gra.Kup(m05, out _), "Zakup budynku trafia do mapUnlocks");
+            var oferta05 = m05 && m05.oferty.Length > 0 ? m05.oferty[0] : null;
+            Sprawdz(m05 && m05.Stan == MapaStan.Wkrotce && m05.Nastepna == null && !gra.Kup(m05, out _)
+                && g.state.coins == monetyPrzedBlokada && gra.WykonaneAkcje == akcjePrzedBlokada,
+                "Tunel bez funkcji: Wkrótce i odrzucony zakup bez zmiany monet ani liczby akcji");
+            // Dawny zapis mógł kupić tunel. Zachowujemy jego wpis przy wczytaniu, bez nowej płatności.
+            if (oferta05 != null)
+            {
+                var dawneMiejsca = new List<string>(g.state.mapUnlocks ?? System.Array.Empty<string>());
+                if (!dawneMiejsca.Contains(oferta05.id)) dawneMiejsca.Add(oferta05.id);
+                g.state.mapUnlocks = dawneMiejsca.ToArray();
+            }
             g.RefreshState();
             float wiekPrezentu = czasPrezentu >= 0f ? Time.time - czasPrezentu : -1f;
             Sprawdz(wiekPrezentu > 0f && wiekPrezentu < 120f && (g.state.plants[1].growth >= 1f || g.state.plants[1].cycles > 0),
@@ -835,6 +983,12 @@ namespace Ember.Mapa
             var audio = gra.Dzwieki; var g = gra.Ogrod;
             Sprawdz(audio && audio.voices != null && audio.voices.Length == 4, "Audio korzysta z czterech istniejacych glosow");
             if (!audio) yield break;
+            foreach (var clip in new[] { audio.plantClip, audio.harvestClip, audio.unlockClip })
+            {
+                bool pcmOk = GardenAudioSignal.ShortEffect(clip, out string pcmEvidence);
+                Sprawdz(pcmOk, "Pełny sygnał nowych SFX: " + pcmEvidence);
+            }
+            yield return SprawdzTloDzwiekowe(audio, g);
             bool dzwiekPrzed = audio.SoundEnabled, haptykaPrzed = audio.HapticsEnabled;
             int monetyPrzed = g.state.coins;
             try
@@ -1000,14 +1154,17 @@ namespace Ember.Mapa
                     "Film sadzenia zawiera jedna realna akcje i jeden pop rabaty");
 
                 MapaMiejsce miejsce = null;
-                // m05 ma juz kupiony tunel, wiec nastepna oferta lowiska jest darmowa.
-                // m08: niekupiona parcela-2, stopien 8, cena 900; fixture po reloadzie ma stopien 13.
-                foreach (var m in FindObjectsByType<MapaMiejsce>(FindObjectsSortMode.None)) if (m.id == "m08") miejsce = m;
+                // Realna działająca oferta: Rabaty 15–16 w m15, przy kupionych 14 rabatach.
+                // Budynki/parcelę pokazujemy jako Wkrótce, więc film nie kupuje już pustej obietnicy m08.
+                g.state.wisdom = Mathf.Max(g.state.wisdom, 2070);
+                g.state.coins = Mathf.Max(g.state.coins, 1000);
+                g.RefreshState();
+                foreach (var m in FindObjectsByType<MapaMiejsce>(FindObjectsSortMode.None)) if (m.id == "m15") miejsce = m;
                 root.OdswiezMiejsca();
                 var przyciskKup = root.PrzyciskKupna;
                 bool platnaOferta = miejsce && miejsce.Stan == MapaStan.DoKupienia && miejsce.Nastepna != null
                     && miejsce.Nastepna.monety > 0 && przyciskKup;
-                Sprawdz(platnaOferta, "Film panelu ma dostepna prawdziwa platna oferte m08 i przycisk Kup");
+                Sprawdz(platnaOferta, "Film panelu ma dostępną prawdziwą ofertę Rabat 15–16 i przycisk Kup");
                 if (platnaOferta)
                 {
                     int monetyPrzed = g.state.coins, koszt = miejsce.Nastepna.monety;
@@ -1017,7 +1174,7 @@ namespace Ember.Mapa
                     // CPU world bounds nie uwzgledniaja deformacji shadera; kamera ich nie zmienia.
                     // Pobierz baze po uspokojeniu poprzednich animacji, przed zakupem.
                     Bounds tabliczkaPrzedZakupem = miejsce.tabliczka.bounds;
-                    yield return Nagraj(cam, katalogFilmu, "04-panel-zakup", new[] { "0-9: mapa bez panelu", "10: wejscie panelu m08, parcela-2", "36: rzeczywisty przycisk Kup, cena " + koszt + ", lot 6 monet", "75: wyjscie panelu", "76-89: koniec animacji" },
+                    yield return Nagraj(cam, katalogFilmu, "04-panel-zakup", new[] { "0-9: mapa bez panelu", "10: wejście panelu m15, Rabaty 15–16", "36: rzeczywisty przycisk Kup, cena " + koszt + ", lot 6 monet", "75: wyjscie panelu", "76-89: koniec animacji" },
                         klatka =>
                         {
                             if (klatka == 10) root.Pokaz(miejsce);
@@ -1027,9 +1184,9 @@ namespace Ember.Mapa
                                 Sprawdz(root.AktywneMonetyZakupu == 6 && root.OstatniaPrezentowanaCena == koszt
                                     && g.state.coins == monetyPrzed - koszt && gra.WykonaneAkcje == akcjePrzed + 1,
                                     "Film platnego zakupu: jeden rzeczywisty zakup, jedna oplata i 6 aktywnych monet prezentacyjnych");
-                                Sprawdz(miejsce.Stan == MapaStan.Odblokowane && miejsce.tabliczkaBezLiczby
-                                    && miejsce.tabliczka.sprite == miejsce.tabliczkaBezLiczby,
-                                    "Zakup m08 wybiera wlasna tabliczke bez liczby, zamiast wariantu tab1");
+                                Sprawdz(g.beds.Length == 16 && miejsce.Stan == MapaStan.Wkrotce && miejsce.Nastepna == null
+                                    && !przyciskKup.gameObject.activeSelf,
+                                    "Zakup pary działa; sama oranżeria zostaje Wkrótce bez kolejnego Kup");
                             }
                             else if (klatka == 75) root.Pokaz(null);
                         });
@@ -1038,7 +1195,7 @@ namespace Ember.Mapa
                     var tabliczkaPoZakupie = miejsce.tabliczka.bounds;
                     Sprawdz((tabliczkaPoZakupie.center - tabliczkaPrzedZakupem.center).sqrMagnitude < 0.00000001f
                         && (tabliczkaPoZakupie.size - tabliczkaPrzedZakupem.size).sqrMagnitude < 0.00000001f,
-                        "Po animacji zakupu m08 tabliczka zachowuje world bounds oryginalu");
+                        "Po animacji zakupu m15 tabliczka zachowuje world bounds oryginału");
                 }
                 root.Pokaz(null); kam.UstawOgrod(true);
             }
@@ -1399,45 +1556,107 @@ namespace Ember.Mapa
             dotyk.enabled = true;
         }
 
+        IEnumerator SprawdzAnimacjeSadzenia(MapaSadzenie sadzenie, MapaRabata rabata, int przed, Camera cam)
+        {
+            int poprzedniFps = Time.captureFramerate;
+            try
+            {
+                // Stały krok tylko na czas sampli: zapis PNG nie przesuwa fazy następnej próbki.
+                Time.captureFramerate = 60;
+                for (int i = 0; i < 6; i++) yield return null;
+                Vector2 lopatkaPrzed = sadzenie ? sadzenie.PozycjaLopatki : Vector2.zero;
+                Sprawdz(sadzenie && sadzenie.Trwa && sadzenie.LopatkaWidoczna && sadzenie.LiczbaSadzen == przed + 1
+                    && rabata.KielekUkryty && rabata.rosliny[0].enabled && rabata.rosliny[0].color.a < .001f && rabata.LiczbaPopowRoslin == 0,
+                    "Sadzenie: jedna łopatka, kiełek ukryty do kontaktu nasiona, bez przedwczesnego popu");
+                Kadr(cam, "01g-sadzenie-lopatka");
+                for (int i = 0; i < 15; i++) yield return null;
+                Vector2 nasionoPrzed = sadzenie ? sadzenie.PozycjaNasiona : Vector2.zero;
+                Sprawdz(sadzenie && sadzenie.NasionoWidoczne && Vector2.Distance(lopatkaPrzed, sadzenie.PozycjaLopatki) > 1f
+                    && rabata.rosliny[0].color.a < .001f, "Sadzenie: rzeczywista łopatka zmienia pozycję, nasiono spada przed kiełkiem"
+                    + (sadzenie ? " (łopatka " + lopatkaPrzed + " -> " + sadzenie.PozycjaLopatki + ", nasiono widoczne " + sadzenie.NasionoWidoczne
+                    + ", wiek " + sadzenie.Wiek.ToString("0.000") + ", dt " + Time.deltaTime.ToString("0.0000") + ", alfa kiełka " + rabata.rosliny[0].color.a.ToString("0.000") + ")" : ""));
+                for (int i = 0; i < 5; i++) yield return null;
+                Sprawdz(sadzenie && sadzenie.NasionoWidoczne && sadzenie.PozycjaNasiona.y < nasionoPrzed.y - 1f,
+                    "Sadzenie: rzeczywista grafika nasiona opada do ziemi"
+                    + (sadzenie ? " (nasiono " + nasionoPrzed + " -> " + sadzenie.PozycjaNasiona + ", widoczne " + sadzenie.NasionoWidoczne + ", wiek " + sadzenie.Wiek.ToString("0.000") + ")" : ""));
+                Kadr(cam, "01h-sadzenie-nasiono");
+                for (int i = 0; i < 9; i++) yield return null;
+                Sprawdz(!rabata.KielekUkryty && rabata.rosliny[0].color.a > .99f && rabata.LiczbaPopowRoslin == 1 && rabata.SkalaPopuRosliny(0) > 1.02f,
+                    "Po kontakcie nasiona pojawia się jeden sprężysty kiełek");
+                Kadr(cam, "01i-sadzenie-kielek");
+                for (int i = 0; i < 28; i++) yield return null;
+                Sprawdz(sadzenie && !sadzenie.Trwa && !sadzenie.LopatkaWidoczna && !sadzenie.NasionoWidoczne
+                    && !rabata.PopRoslinTrwa && Mathf.Abs(rabata.SkalaPopuRosliny(0) - 1f) < .001f,
+                    "Po sekundzie sadzenie kończy narzędzie i pop, bez pozostawionej grafiki");
+            }
+            finally { Time.captureFramerate = poprzedniFps; }
+        }
+
         IEnumerator SprawdzNogiNpc(Camera cam)
         {
             var npc = FindObjectsByType<MapaNpc>(FindObjectsSortMode.None);
             Sprawdz(npc.Length == 3, "Mapa ma trzy autonomiczne postacie");
             var kroki = new int[npc.Length];
+            var klatkiChodu = new int[npc.Length];
+            var poczatek = new Vector2[npc.Length];
+            for (int i = 0; i < npc.Length; i++) { poczatek[i] = npc[i].PozycjaPodstawy; raport.AppendLine("NPC przed chodem: " + npc[i].DiagnostykaRuchu()); }
             var minL = new float[npc.Length]; var maxL = new float[npc.Length];
             var minP = new float[npc.Length]; var maxP = new float[npc.Length];
+            var podpora = new int[npc.Length]; var zmianyPodpory = new int[npc.Length];
             bool przeciwne = true;
-            float limit = Time.realtimeSinceStartup + 12f;
-            while (Time.realtimeSinceStartup < limit)
+            float poczatekGry = Time.time, poczatekRzeczywisty = Time.realtimeSinceStartup, sumaDelta = 0f;
+            while (Time.realtimeSinceStartup - poczatekRzeczywisty < 12f)
             {
                 // Odczytujemy Transform po poprzednim LateUpdate; WaitForEndOfFrame
                 // nie jest obslugiwane przez uruchomienia Edytora w batchmode.
                 yield return null;
+                sumaDelta += Time.deltaTime;
                 bool gotowe = true;
                 for (int i = 0; i < npc.Length; i++)
                 {
                     var n = npc[i];
+                    if (n.Idzie) klatkiChodu[i]++;
                     if (n.Idzie && n.MaRuchNog)
                     {
                         float l = n.KatLewejNogi, p = n.KatPrawejNogi;
                         minL[i] = Mathf.Min(minL[i], l); maxL[i] = Mathf.Max(maxL[i], l);
                         minP[i] = Mathf.Min(minP[i], p); maxP[i] = Mathf.Max(maxP[i], p);
-                        przeciwne &= Mathf.Abs(l + p) < 0.05f;
+                        if (n.Szkielet && n.Szkielet.Gotowy)
+                        {
+                            var s = n.Szkielet;
+                            int teraz = s.UdzialChodu > .98f && !n.Obraca
+                                ? s.LewaStopaPodparta && !s.PrawaStopaPodparta ? 1 : s.PrawaStopaPodparta && !s.LewaStopaPodparta ? -1 : 0 : 0;
+                            if (teraz != 0)
+                            {
+                                if (podpora[i] != 0 && podpora[i] != teraz) zmianyPodpory[i]++;
+                                podpora[i] = teraz;
+                            }
+                        }
+                        else przeciwne &= Mathf.Abs(l + p) < 0.05f;
                         kroki[i]++;
                     }
                     gotowe &= kroki[i] >= 10 && maxL[i] - minL[i] > 1f && maxP[i] - minP[i] > 1f;
+                    if (n.Szkielet && n.Szkielet.Gotowy) gotowe &= zmianyPodpory[i] >= 2;
                 }
                 if (gotowe) break;
             }
+            raport.AppendLine($"Czas obserwacji nóg NPC: gra={Time.time - poczatekGry:F3} s, delta={sumaDelta:F3} s, rzeczywisty={Time.realtimeSinceStartup - poczatekRzeczywisty:F3} s, timeScale={Time.timeScale:F3}");
             for (int i = 0; i < npc.Length; i++)
             {
                 var n = npc[i];
+                raport.AppendLine($"NPC po chodzie: {n.DiagnostykaRuchu()}, klatki Idzie={klatkiChodu[i]}, przesunięcie={Vector2.Distance(poczatek[i], n.PozycjaPodstawy):F5}");
                 Sprawdz(n.Postac && n.MaRuchNog && kroki[i] >= 10 && maxL[i] - minL[i] > 1f && maxP[i] - minP[i] > 1f,
                     $"{n.wzor}: obie nogi pracuja podczas chodu ({kroki[i]} klatek, zakresy {maxL[i] - minL[i]:F2}/{maxP[i] - minP[i]:F2} stopni)");
+                if (n.Szkielet && n.Szkielet.Gotowy)
+                    Sprawdz(zmianyPodpory[i] >= 2, n.wzor + ": szkielet co najmniej dwukrotnie naprzemiennie przenosi podparcie między stopami");
                 n.Przywitaj(n.PozycjaPodstawy + Vector2.left);
             }
-            Sprawdz(przeciwne, "Nogi NPC poruszaja sie w przeciwfazie");
+            Sprawdz(przeciwne, "Stare rigi bez SpriteSkin zachowują przeciwfazę kątów nóg");
             yield return new WaitForSeconds(0.3f);
+            // Szkielet nie ściąga stóp do pozy w 0,3 s (to był poślizg): kończy krok i dostawia stopy,
+            // a podparte stoją. Czekamy na pozę spoczynkową najwyżej 1,5 s; próg kątów bez zmian.
+            float dostawianie = Time.realtimeSinceStartup + 1.5f;
+            while (Time.realtimeSinceStartup < dostawianie && System.Array.Exists(npc, n => n.Szkielet && n.Szkielet.NogiAktywne)) yield return null;
             foreach (var n in npc)
             {
                 Sprawdz(!n.Idzie && n.KierunekPatrzenia == -1 && Mathf.Abs(n.KatLewejNogi) < 0.01f && Mathf.Abs(n.KatPrawejNogi) < 0.01f,
@@ -1596,6 +1815,7 @@ namespace Ember.Mapa
                         st.Zamknij();
                     }
                     else Sprawdz(false, $"Proporcje {k.nazwa}: stragan sie nie otworzyl");
+                    yield return SprawdzCelPlonow(gra, g, k.nazwa);
                     string linia = $"{k.nazwa}: przyciski {przyciski}, poza ekranem/safe {poza}, najmniejszy cel {minDp:F0} dp ({najmniejszy}), "
                         + $"tekstow {teksty}, najmniejszy tekst {minTekst:F1} dp ({tekstMin}), mapa {widok.width:F2}x{widok.height:F2} w granicach: {wGranicach}";
                     opis.AppendLine(linia);
@@ -1623,6 +1843,211 @@ namespace Ember.Mapa
             yield return new WaitForSeconds(0.4f);
         }
 
+        IEnumerator SprawdzBudzetAktywnychEfektow(MapaGra gra, NativeGarden g, MapaKamera kam)
+        {
+            string zapis = JsonUtility.ToJson(g.state);
+            int wybrana = g.SelectedBed, fps = Application.targetFrameRate, vsync = QualitySettings.vSyncCount;
+            var sadzenie = gra.GetComponent<MapaSadzenie>();
+            Application.targetFrameRate = -1;
+            QualitySettings.vSyncCount = 0;
+            try
+            {
+                foreach (bool ogrod in new[] { true, false })
+                {
+                    g.state = JsonUtility.FromJson<UnityGardenSave>(zapis);
+                    g.state.coins = Mathf.Max(1000, g.state.coins);
+                    for (int i = 0; i < 3; i++)
+                    {
+                        g.state.plants[i].planted = i != 1;
+                        g.state.plants[i].gift = false;
+                        g.state.plants[i].growth = i == 2 ? 1f : .3f;
+                        g.state.plants[i].moisture = i == 0 ? Mathf.Max(0f, g.beds[i].rule.moistureMin - 10f) : 50f;
+                    }
+                    g.RefreshState();
+                    if (ogrod) kam.UstawOgrod(true); else kam.UstawMape(true);
+                    for (int i = 0; i < 10; i++) yield return null;
+                    using (var draw = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Draw Calls Count"))
+                    {
+                        g.SelectBed(0); g.WaterSelected();
+                        g.SelectBed(2); g.HarvestSelected();
+                        g.SelectBed(1); g.HarvestSelected();
+                        long maks = 0, min = long.MaxValue;
+                        int narzedzie = 0, plon = 0, odzycie = 0;
+                        float start = Time.realtimeSinceStartup;
+                        for (int i = 0; i < 180; i++)
+                        {
+                            yield return null;
+                            maks = System.Math.Max(maks, draw.LastValue);
+                            min = System.Math.Min(min, draw.LastValue);
+                            if (sadzenie && sadzenie.Trwa) narzedzie++;
+                            if (g.ActiveHarvestFlights > 0) plon++;
+                            if (gra.Rabata(0).OdzycieRoslinTrwa) odzycie++;
+                        }
+                        float ms = (Time.realtimeSinceStartup - start) * 1000f / 180f;
+                        string kadr = ogrod ? "Ogród" : "Mapa";
+                        Sprawdz(narzedzie > 0 && plon > 0 && odzycie > 0,
+                            $"Pomiar aktywnych efektów {kadr}: sadzenie {narzedzie}, lot {plon}, odżycie {odzycie} klatek");
+                        Sprawdz(min > 0 && maks <= (ogrod ? 69d : 121d) * 1.15d,
+                            $"Budżet aktywnych efektów {kadr}: max {maks} draw calls; te same progi +15%");
+                        Sprawdz(ms > 0f && ms <= (ogrod ? 15.04f : 20.99f) * 1.15f,
+                            $"Budżet aktywnych efektów {kadr}: {ms:F3} ms/klatkę, 180 próbek bez limitu FPS");
+                    }
+                    while (g.IsWorking) yield return null;
+                }
+            }
+            finally
+            {
+                if (g.HarvestPresentation) g.HarvestPresentation.Cancel();
+                g.state = JsonUtility.FromJson<UnityGardenSave>(zapis); g.RefreshState(); g.SelectBed(wybrana);
+                Application.targetFrameRate = fps; QualitySettings.vSyncCount = vsync;
+                kam.UstawOgrod(true);
+            }
+        }
+
+        IEnumerator SprawdzCelPlonow(MapaGra gra, NativeGarden g, string proporcje)
+        {
+            var lot = g.HarvestPresentation;
+            if (!lot) { Sprawdz(false, "Brak lotu plonu dla " + proporcje); yield break; }
+            string zapis = JsonUtility.ToJson(g.state); int wybrana = g.SelectedBed;
+            try
+            {
+                lot.Cancel();
+                g.state.plants[2].planted = true; g.state.plants[2].growth = 1f; g.state.plants[2].moisture = 50f; g.state.plants[2].gift = false;
+                g.RefreshState();
+                int dostawy = lot.Arrivals;
+                g.SelectBed(2); g.HarvestSelected();
+                yield return new WaitForSecondsRealtime(1.05f);
+                var cel = gra.Wyglad.DokAktywny.CelPlonow;
+                var kanwa = cel.GetComponentInParent<Canvas>().rootCanvas;
+                Vector2 punkt = RectTransformUtility.WorldToScreenPoint(kanwa.renderMode == RenderMode.ScreenSpaceOverlay ? null : kanwa.worldCamera, cel.position);
+                Sprawdz(lot.Arrivals == dostawy + 1 && Vector2.Distance(lot.LastArrivalScreen, punkt) < 2f,
+                    $"Proporcje {proporcje}: plon kończy lot na ikonie Spiżarni z błędem poniżej 2 px");
+            }
+            finally { lot.Cancel(); g.state = JsonUtility.FromJson<UnityGardenSave>(zapis); g.RefreshState(); g.SelectBed(wybrana); }
+        }
+
+        IEnumerator SprawdzSeriePlonow(MapaGra gra, NativeGarden g)
+        {
+            var lot = g.HarvestPresentation;
+            if (!lot) { Sprawdz(false, "Pula lotu plonów istnieje"); yield break; }
+            string poprzedni = JsonUtility.ToJson(g.state);
+            int wybrana = g.SelectedBed;
+            bool wlaczony = lot.enabled;
+            lot.Cancel();
+            try
+            {
+                foreach (int i in new[] { 0, 2, 4 }) { g.state.plants[i].planted = true; g.state.plants[i].growth = 1f; g.state.plants[i].moisture = 50f; g.state.plants[i].gift = false; }
+                g.RefreshState();
+                long dostarczone = lot.ArrivedAmount;
+                int dostawy = lot.Arrivals;
+                g.SelectBed(0); g.HarvestSelected(); int pierwsze = g.LastHarvest.count;
+                g.SelectBed(2); g.HarvestSelected(); int drugie = g.LastHarvest.count;
+                int monety = g.state.coins;
+                string zapas = JsonUtility.ToJson(new UnityGardenSave { stock = g.state.stock });
+                Sprawdz(lot.ActiveCount == 1 && lot.Capacity == 1, "Dwa rzeczywiste zbiory współdzielą jedną ikonę bez powiększenia puli");
+                yield return new WaitForSeconds(1.1f);
+                var dok = gra.Wyglad ? gra.Wyglad.DokAktywny : null;
+                Sprawdz(lot.Arrivals == dostawy + 1 && lot.ArrivedAmount == dostarczone + pierwsze + drugie && dok && dok.OstatniePlony == pierwsze + drugie
+                    && g.state.coins == monety && JsonUtility.ToJson(new UnityGardenSave { stock = g.state.stock }) == zapas,
+                    "Lot sumuje prawdziwe plony obu rabat w +n i nie zmienia monet ani zapasów");
+                g.SelectBed(4); g.HarvestSelected();
+                zapas = JsonUtility.ToJson(new UnityGardenSave { stock = g.state.stock }); monety = g.state.coins;
+                Sprawdz(lot.ActiveCount == 1, "Kolejny zbiór ponownie wykorzystuje tę samą ikonę");
+                lot.enabled = false;
+                yield return null;
+                Sprawdz(lot.ActiveCount == 0 && !lot.Flight.gameObject.activeSelf && g.state.coins == monety
+                    && JsonUtility.ToJson(new UnityGardenSave { stock = g.state.stock }) == zapas,
+                    "Wyłączenie lotu ukrywa prezentację bez utraty zebranego plonu lub ponownej wypłaty");
+            }
+            finally { lot.Cancel(); lot.enabled = wlaczony; g.state = JsonUtility.FromJson<UnityGardenSave>(poprzedni); g.RefreshState(); g.SelectBed(wybrana); }
+        }
+
+        IEnumerator SprawdzWylaczenieDoku(MapaGra gra, NativeGarden g)
+        {
+            var lot = g.HarvestPresentation;
+            var dok = gra.Wyglad ? gra.Wyglad.DokAktywny : null;
+            if (!lot || !dok) { Sprawdz(false, "Lot i dok istnieją dla próby wyłączenia celu"); yield break; }
+            string zapis = JsonUtility.ToJson(g.state); int wybrana = g.SelectedBed; bool wlaczony = dok.enabled;
+            try
+            {
+                lot.Cancel();
+                g.state.plants[2].planted = true; g.state.plants[2].growth = 1f; g.state.plants[2].moisture = 50f;
+                g.RefreshState(); g.SelectBed(2); g.HarvestSelected();
+                int dostawy = dok.PrzyjeciaPlonow, monety = g.state.coins;
+                string zapas = JsonUtility.ToJson(new UnityGardenSave { stock = g.state.stock });
+                dok.enabled = false;
+                yield return new WaitForSecondsRealtime(1.05f);
+                Sprawdz(!lot.Target && lot.ActiveCount == 0 && dok.PrzyjeciaPlonow == dostawy && !dok.PulsPlonowTrwa
+                    && g.state.coins == monety && JsonUtility.ToJson(new UnityGardenSave { stock = g.state.stock }) == zapas,
+                    "Wyłączenie doku odłącza callback; nie zostawia +n ani nie zmienia zebranego zapasu");
+                dok.enabled = true;
+                Sprawdz(lot.Target == dok.CelPlonow, "Włączenie doku ponownie podpina rzeczywistą ikonę jako cel");
+                g.state.plants[2].planted = true; g.state.plants[2].growth = 1f; g.state.plants[2].moisture = 50f;
+                g.RefreshState(); g.HarvestSelected();
+                yield return new WaitForSecondsRealtime(1.05f);
+                Sprawdz(dok.PrzyjeciaPlonow == dostawy + 1, "Po włączeniu doku kolejny zbiór znów otrzymuje jedno +n");
+            }
+            finally { lot.Cancel(); dok.enabled = wlaczony; g.state = JsonUtility.FromJson<UnityGardenSave>(zapis); g.RefreshState(); g.SelectBed(wybrana); }
+        }
+
+        void SprawdzSadzenieZapasu(MapaGra gra, NativeGarden g)
+        {
+            string poprzedni = JsonUtility.ToJson(g.state);
+            int wybrana = g.SelectedBed;
+            try
+            {
+                foreach (var zapas in g.state.stock) zapas.seeds = 0;
+                g.state.plants[0].planted = false; g.state.plants[0].growth = 0;
+                g.state.coins = 0; g.RefreshState(); g.SelectBed(0);
+                Sprawdz(g.ChangeSelectedSpecies("tulip"), "Test zapasu wybiera tulipan na pustej rabacie");
+                g.AddSeeds("tulip", 1); g.AddSeeds("radish", 1); g.RefreshState();
+                Sprawdz(g.PlantingSpecies(0) == "tulip" && g.PlantingCost(0) == 0 && gra.NapisNadRabata(0).Contains(g.RuleForSpecies("tulip").name),
+                    "Posadz zapowiada gatunek rabaty z zapasu bez zakupu i bez monet");
+                g.HarvestSelected();
+                Sprawdz(g.state.plants[0].planted && g.state.plants[0].species == "tulip" && g.SeedCount("tulip") == 0 && g.SeedCount("radish") == 1 && g.state.coins == 0,
+                    "Posadz zuzywa najpierw tulipan rabaty i zachowuje inne kupione nasiona");
+                g.state.plants[0].planted = false; g.state.plants[0].growth = 0; g.RefreshState();
+                Sprawdz(g.PlantingSpecies(0) == "radish" && g.PlantingCost(0) == 0 && gra.NapisNadRabata(0).Contains(g.RuleForSpecies("radish").name),
+                    "Bez zapasu tulipana dymek zapowiada kupiona rzodkiewke");
+                g.HarvestSelected();
+                var zapis = new GardenSaveRepository(g.SaveProfilePath).Load();
+                Sprawdz(g.state.plants[0].planted && g.state.plants[0].species == "radish" && g.SeedCount("radish") == 0 && g.state.coins == 0
+                    && zapis != null && zapis.plants[0].planted && zapis.plants[0].species == "radish" && zapis.coins == 0,
+                    "Posadz sadzi inny zapas bez dodatkowej oplaty i zapisuje prawdziwy gatunek");
+            }
+            finally { g.state = JsonUtility.FromJson<UnityGardenSave>(poprzedni); g.RefreshState(); g.SelectBed(wybrana); }
+        }
+
+        void SprawdzWymianeHaliny(NativeGarden g)
+        {
+            var prosby = g.neighborOrders;
+            string poprzednie = JsonUtility.ToJson(prosby.Orders);
+            int monety = g.state.coins, punkty = g.TotalWisdomPoints;
+            try
+            {
+                g.state.neighborOrders.nextSwapAtMs = 0;
+                double teraz = System.DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+                var nowa = prosby.Swap(teraz);
+                double termin = g.state.neighborOrders.nextSwapAtMs;
+                int seq = g.state.neighborOrders.seq;
+                Sprawdz(nowa != null && termin == teraz + GardenNeighborOrders.SwapCooldownMs && g.state.coins == monety && g.TotalWisdomPoints == punkty,
+                    "Pierwsza wymiana Haliny jest bezplatna i zapisuje 30 minut oczekiwania");
+                Sprawdz(prosby.Swap(teraz + 1) == null && prosby.Swap(termin - 1) == null && g.state.neighborOrders.seq == seq && prosby.Current.id == nowa.id,
+                    "Bezposrednie ponowienie wymiany przed terminem nie losuje nowej prosby");
+                g.ShowTab(4); g.journal.Refresh();
+                Sprawdz(!g.journal.swapButton.interactable && g.journal.swapButton.GetComponentInChildren<UnityEngine.UI.Text>().text.Contains("Wymiana za"),
+                    "Panel Haliny pokazuje czas do nastepnej bezplatnej wymiany i blokuje przycisk");
+                var zapis = new GardenSaveRepository(g.SaveProfilePath).Load();
+                Sprawdz(zapis != null && zapis.neighborOrders.nextSwapAtMs == termin && zapis.neighborOrders.seq == seq,
+                    "Oczekiwanie na wymiane prosby Haliny przetrwa odczyt zapisu");
+                var kolejna = prosby.Swap(termin);
+                Sprawdz(kolejna != null && kolejna.id == seq + 1 && g.state.neighborOrders.nextSwapAtMs == termin + GardenNeighborOrders.SwapCooldownMs
+                    && g.state.coins == monety && g.TotalWisdomPoints == punkty,
+                    "Dokladnie po 30 minutach mozna wymienic jedna prosbe bez oplaty ani dodatkowych punktow");
+            }
+            finally { g.state.neighborOrders = JsonUtility.FromJson<GardenNeighborOrderState>(poprzednie); g.RefreshState(); g.CloseSheet(); }
+        }
+
         // B1/B2: dla każdego gatunku podpowiedź „Podlej” od świeżego sadzenia nie przelewa ponad maksimum
         // (chyba że ziemia jest sucha), a po odsączeniu nie wraca w pętli Podlej↔Odsącz.
         void SprawdzRegulePodlewania(NativeGarden g)
@@ -1647,6 +2072,45 @@ namespace Ember.Mapa
                     zle.Add(rule.id + " petla Podlej-Odsacz");
             }
             Sprawdz(gatunki >= 20 && zle.Count == 0, $"Regula podlewania: {gatunki} gatunkow bez przelania z podpowiedzi i bez petli ({string.Join(", ", zle)})");
+        }
+
+        void SprawdzNapraweCzasuIKrolika(NativeGarden g)
+        {
+            double teraz = System.DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            var maly = GardenCultivationRules.PlanAdvance(teraz + 600000, teraz);
+            var duzy = GardenCultivationRules.PlanAdvance(teraz + 600001, teraz);
+            Sprawdz(!maly.repairFutureClock && maly.steps == 0 && duzy.repairFutureClock && duzy.steps == 0,
+                "Zegar: dokladnie 10 minut czeka, ponad 10 minut naprawia bez nagrody wzrostu");
+            var proba = JsonUtility.FromJson<UnityGardenSave>(JsonUtility.ToJson(g.state));
+            double przyszlosc = teraz + 660000;
+            proba.clock.lastSimAtMs = proba.clock.lastSeenAtMs = przyszlosc;
+            proba.wellReadyAtMs = przyszlosc + 60000;
+            proba.lastGuestAtMs = przyszlosc - 60000;
+            proba.weatherHistory = new GardenWeatherHistory();
+            proba.plants[0].planted = true; proba.plants[0].growth = .4f; proba.plants[0].moisture = 40f;
+            proba.plants[0].plantedAtMs = przyszlosc;
+            GardenCultivationClock.Observe(proba, przyszlosc, przyszlosc + 10000, GardenCultivationClock.FallbackWeather);
+            var naprawa = GardenCultivationClock.Advance(proba, g.RuleForSpecies, teraz);
+            Sprawdz(naprawa.clockRepaired && naprawa.steps == 0 && proba.clock.lastSimAtMs == teraz
+                && proba.plants[0].growth == .4f && proba.plants[0].moisture == 40f && proba.plants[0].plantedAtMs == teraz
+                && proba.wellReadyAtMs == teraz + 60000 && proba.lastGuestAtMs == teraz - 60000
+                && proba.weatherHistory.intervals.Length == 0,
+                "Naprawa zegara przesuwa studnie, odbior krolika i date sadzenia bez wzrostu ani przyszlej pogody");
+            var dalej = GardenCultivationClock.Advance(proba, g.RuleForSpecies, teraz + 5000);
+            Sprawdz(dalej.steps == 1 && proba.plants[0].growth > .4f, "Po naprawie ogrod rosnie od nastepnego kroku 5 s");
+            double granica = System.Math.Floor(teraz / GardenCultivationRules.GuestCooldownMs) * GardenCultivationRules.GuestCooldownMs;
+            double odbior = granica - 60000;
+            Sprawdz(GardenCultivationRules.GuestAvailable(0, teraz) && !GardenCultivationRules.GuestAvailable(odbior, granica)
+                && !GardenCultivationRules.GuestAvailable(odbior, odbior + GardenCultivationRules.GuestCooldownMs - 1)
+                && GardenCultivationRules.GuestAvailable(odbior, odbior + GardenCultivationRules.GuestCooldownMs),
+                "Krolik: nowy profil od razu, kolejne nagrody po pelnych 2 h (11:59/12:00 zablokowane)");
+            proba.lastGuestAtMs = 0; proba.rainRewardWindow = (long)(granica / GardenCultivationRules.GuestCooldownMs) - 1;
+            GardenCultivationClock.Ensure(proba, granica + 60000);
+            GardenCultivationClock.Ensure(proba, granica + 120000);
+            var odczyt = JsonUtility.FromJson<UnityGardenSave>(JsonUtility.ToJson(proba));
+            Sprawdz(odczyt.lastGuestAtMs == granica && odczyt.rainRewardWindow == -1
+                && !GardenCultivationRules.GuestAvailable(odczyt.lastGuestAtMs, granica + 60000),
+                "Stary zapis okna krolika migruje raz konserwatywnie i zachowuje nowy czas w JSON");
         }
 
         // Etap 4 T13 + T14: pierwsza sprzedaz odbywa sie na straganie Basi, nie bezimiennym „sprzedaj wszystko”.
@@ -1730,6 +2194,12 @@ namespace Ember.Mapa
             Sprawdz(!st.MaWybor, "Po sprzedazy wybor partii znika - kolejna sprzedaz wymaga nowego wyboru");
             yield return new WaitForSeconds(0.25f);
             Kadr(cam, "06e-stragan-po-sprzedazy");
+            // Kontrolowany dodatkowy plon zapewnia druga transakcje takze po minimalnym zbiorze.
+            g.AddProducts(oferta.selection.species, 2);
+            gra.OtworzStragan(); // to samo otwarte okno nie rozpoczyna nowej wizyty
+            st.PokazZakladke(false);
+            st.PokazZakladke(true);
+            Sprawdz(g.state.stall.served == 1, "Samo otwarcie i przelaczanie Kup/Sprzedaj nie nalicza klientow");
             if (st.LiczbaKart > 0)
             {
                 yield return new WaitForSeconds(0.3f);
@@ -1738,9 +2208,21 @@ namespace Ember.Mapa
                 int m2 = g.state.coins;
                 st.PrzyciskSprzedaj.onClick.Invoke();
                 yield return null;
-                Sprawdz(druga.Valid && g.state.coins == m2 + druga.total && st.OstatniaUdana && !st.OstatniaPierwsza && g.state.stall.served == 2,
-                    $"Druga sprzedaz: zwykla transakcja +{druga.total} monet, bez drugiej nagrody pierwszej sprzedazy");
+                Sprawdz(druga.Valid && g.state.coins == m2 + druga.total && st.OstatniaUdana && !st.OstatniaPierwsza && g.state.stall.served == 1,
+                    $"Druga sprzedaz w tej samej wizycie: +{druga.total} monet, jedna klientka i jedna pierwsza sprzedaz");
             }
+            else Sprawdz(false, "Druga partia jest dostepna w tej samej wizycie");
+            st.Zamknij();
+            g.AddProducts(oferta.selection.species, 1);
+            gra.OtworzStragan();
+            // Strażnik podwójnego dotyku straganu trwa 0,45 s także po zamknięciu okna.
+            yield return new WaitForSeconds(0.5f);
+            if (st.LiczbaKart > 0) st.Karta(0).onClick.Invoke();
+            var trzecia = st.Oferta;
+            int monetyTrzeciej = g.state.coins;
+            st.PrzyciskSprzedaj.onClick.Invoke();
+            Sprawdz(trzecia.Valid && st.OstatniaUdana && g.state.coins == monetyTrzeciej + trzecia.total && g.state.stall.served == 2 && !st.OstatniaPierwsza,
+                $"Zamkniecie i nowe otwarcie straganu: kolejna udana sprzedaz liczy nowa klientke i placi pelna kwote (oferta={trzecia.Valid}, sprzedaż={st.OstatniaUdana}, monety={g.state.coins}/{monetyTrzeciej + trzecia.total}, klienci={g.state.stall.served})");
             st.Zamknij();
             yield return null;
             yield return null;
@@ -1757,7 +2239,11 @@ namespace Ember.Mapa
                 var kam = FindAnyObjectByType<MapaKamera>();
                 kam.PokazPunkt(basia.Postac.position, 1.6f);
                 yield return new WaitForSeconds(0.5f);
-                bool trafiona = dotyk.Obsluz((Vector2)basia.Postac.position + Vector2.up * 0.1f);
+                var punktBasi = (Vector2)basia.Postac.position + Vector2.up * 0.1f;
+                foreach (var n in FindObjectsByType<MapaNpc>(FindObjectsSortMode.None))
+                    raport.AppendLine($"NPC przy dotyku Basi: {n.DiagnostykaRuchu()}, trafienie={n.Zawiera(punktBasi)}, punkt={punktBasi.ToString("F5")}");
+                Sprawdz(dotyk.TrafionaPostac(punktBasi) == basia, "Nakładający się dotyk wybiera Basię przy jej środku, niezależnie od kolejności NPC");
+                bool trafiona = dotyk.Obsluz(punktBasi);
                 yield return new WaitForSeconds(0.3f);
                 Sprawdz(trafiona && st.Otwarty && st.Klient == GardenStall.FirstCustomer, "Dotyk Basi na mapie otwiera jej stragan");
                 Kadr(cam, "06f-stragan-z-mapy");
@@ -1801,9 +2287,9 @@ namespace Ember.Mapa
             st.PrzyciskZamknij.onClick.Invoke();
             yield return null;
             Sprawdz(!st.Otwarty, "Koralowe X zamyka stragan");
-            // B7: nasiona innego gatunku niż wybrana rabata — po zamknięciu straganu podpowiedź o Spiżarni i „Zmień”.
+            // B7: nasiona innego gatunku niż wybrana rabata — „Posadź” użyje dozwolonego zapasu.
             if (regula != null && gat != g.state.plants[g.SelectedBed].species)
-                Sprawdz(g.statusLabel.text.Contains("Spiżarni") && g.statusLabel.text.Contains("Zmień"),
+                Sprawdz(g.statusLabel.text.Contains("Spiżarni") && g.statusLabel.text.Contains("Posadź"),
                     "Po zakupie nasion innego gatunku podpowiedz, jak ich uzyc: " + g.statusLabel.text);
             g.state.coins = Mathf.Max(g.state.coins, monetyZapas);
             gra.ZglosAktywnosc();
@@ -1921,6 +2407,7 @@ namespace Ember.Mapa
             var a1 = w.PasekZadania;
             Sprawdz(a1 && a1.Naglowek.StartsWith("KRONIKA") && !string.IsNullOrEmpty(a1.Tresc) && a1.Rozeta && a1.Rozeta.sprite,
                 "A1: pasek zadania z rozetą: " + (a1 ? a1.Naglowek + " | " + a1.Tresc + " | " + a1.Licznik : "brak"));
+            yield return SprawdzKronikeWkrotce(g, a1);
             var b1 = w.KartaRabatki;
             Sprawdz(b1 && b1.Nazwa == g.beds[g.SelectedBed].rule.name && !string.IsNullOrEmpty(b1.Stan),
                 "B1: karta rabatki: " + (b1 ? b1.Nazwa + " | " + b1.Stan + $" | wilgotność {b1.Wilgotnosc:F2}" : "brak"));
@@ -1951,7 +2438,95 @@ namespace Ember.Mapa
             yield return new WaitForSeconds(0.3f);
         }
 
+        // B1: rozdział z zadaniem, którego ta wersja nie liczy (tu ozdoby z T26), pokazuje „ciąg dalszy wkrótce”
+        // w HUD i na karcie zadania, bez wyjątku i bez nagrody. Próba na kopii księgi; stan Kroniki wraca z kopii.
+        IEnumerator SprawdzKronikeWkrotce(NativeGarden g, MapaPasekZadania a1)
+        {
+            var ksiega = g.story ? g.story.book : null;
+            var rozdzial = g.story ? g.story.Current : null;
+            Sprawdz(rozdzial != null && !g.story.Waiting && System.Array.TrueForAll(ksiega.chapters, r => System.Array.TrueForAll(r.tasks, GardenStory.Supported)),
+                "B1: Kronika 1.0 liczy każde zadanie (" + (rozdzial != null ? rozdzial.title : "brak rozdziału") + ")");
+            if (rozdzial == null || !a1 || !g.journal || !g.journal.progressHint) yield break;
+            string stan = JsonUtility.ToJson(g.state.story);
+            int monety = g.state.coins;
+            // Nowe obiekty tylko dla bieżącego rozdziału: prawdziwa księga (asset) zostaje nietknięta.
+            var proba = ScriptableObject.CreateInstance<GardenStoryBook>();
+            proba.chapters = (GardenStoryChapter[])ksiega.chapters.Clone();
+            var zadania = (GardenStoryTask[])rozdzial.tasks.Clone();
+            zadania[0] = new GardenStoryTask { kind = "decor", icon = "decor", count = 2, stateCheck = true, text = "Postaw 2 ozdoby w ogrodzie" };
+            proba.chapters[g.state.story.chapter] = new GardenStoryChapter { id = rozdzial.id, title = rozdzial.title, teller = rozdzial.teller,
+                letter = rozdzial.letter, tasks = zadania, reward = rozdzial.reward };
+            g.story.book = proba;
+            g.story.Record("decor", 5);
+            g.journal.Refresh();
+            yield return null;
+            Sprawdz(g.story.Waiting && !g.story.CanClaim && !g.story.Claim() && g.state.coins == monety
+                && g.journal.progressHint.text == GardenStory.ComingSoonHint && a1.Tresc == "Ciąg dalszy wkrótce" && a1.Licznik == "",
+                "B1: zadanie spoza tej wersji → „" + g.journal.progressHint.text + "”, karta: " + a1.Tresc);
+            g.story.book = ksiega;
+            g.state.story = JsonUtility.FromJson<GardenStoryState>(stan);
+            Destroy(proba);
+            g.journal.Refresh();
+            yield return null;
+            Sprawdz(!g.story.Waiting && g.journal.progressHint.text != GardenStory.ComingSoonHint && a1.Tresc != "Ciąg dalszy wkrótce"
+                && JsonUtility.ToJson(g.state.story) == stan, "B1: po próbie wraca prawdziwa Kronika: " + a1.Tresc);
+        }
+
         // Kapsuła Ustawień w pasku (19.10): otwiera okienko, przełączniki zmieniają i zapisują preferencje, X zamyka.
+        bool PrzesunSuwak(UnityEngine.UI.Slider suwak, float wartosc)
+        {
+            if (!suwak || !suwak.handleRect || !UnityEngine.EventSystems.EventSystem.current) return false;
+            Canvas.ForceUpdateCanvases();
+            var zakres = suwak.handleRect.parent as RectTransform;
+            var canvas = suwak.GetComponentInParent<Canvas>().rootCanvas;
+            var punkt = zakres.TransformPoint(new Vector3(Mathf.Lerp(zakres.rect.xMin, zakres.rect.xMax, wartosc), zakres.rect.center.y));
+            Vector2 ekranowy = RectTransformUtility.WorldToScreenPoint(canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera, punkt);
+            var pointer = new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current) { position = ekranowy, pressPosition = ekranowy, button = UnityEngine.EventSystems.PointerEventData.InputButton.Left };
+            var hits = new List<UnityEngine.EventSystems.RaycastResult>();
+            UnityEngine.EventSystems.EventSystem.current.RaycastAll(pointer, hits);
+            if (hits.Count == 0 || hits[0].gameObject.GetComponentInParent<UnityEngine.UI.Slider>() != suwak) return false;
+            pointer.pointerPressRaycast = pointer.pointerCurrentRaycast = hits[0];
+            UnityEngine.EventSystems.ExecuteEvents.Execute(suwak.gameObject, pointer, UnityEngine.EventSystems.ExecuteEvents.initializePotentialDrag);
+            UnityEngine.EventSystems.ExecuteEvents.Execute(suwak.gameObject, pointer, UnityEngine.EventSystems.ExecuteEvents.pointerDownHandler);
+            UnityEngine.EventSystems.ExecuteEvents.Execute(suwak.gameObject, pointer, UnityEngine.EventSystems.ExecuteEvents.dragHandler);
+            UnityEngine.EventSystems.ExecuteEvents.Execute(suwak.gameObject, pointer, UnityEngine.EventSystems.ExecuteEvents.pointerUpHandler);
+            return Mathf.Abs(suwak.value - wartosc) < .04f;
+        }
+
+        IEnumerator SprawdzTloDzwiekowe(GardenAudioFeedback audio, NativeGarden g)
+        {
+            float muzyka = audio.MusicVolume, ogrod = audio.AmbientVolume;
+            bool deszcz = g.IsRaining;
+            var tlo = audio.Background;
+            Sprawdz(tlo && tlo.VoiceCount == 3 && tlo.Music && tlo.Garden && tlo.Rain && tlo.Music.clip && tlo.Garden.clip && tlo.Rain.clip
+                && tlo.Music.loop && tlo.Garden.loop && tlo.Rain.loop, "Tło ma trzy rzeczywiste zapętlone klipy poza czterema głosami efektów");
+            if (!tlo) yield break;
+            var muzykaZrodlo = tlo.Music; var ogrodZrodlo = tlo.Garden; var deszczZrodlo = tlo.Rain;
+            try
+            {
+                audio.SetMusicVolume(.5f); audio.SetAmbientVolume(.5f);
+                yield return new WaitForSeconds(.2f);
+                tlo.SetSuspended(true); yield return null;
+                Sprawdz(tlo.PlayingVoices == 0, "Pauza zatrzymuje wszystkie pętle tła");
+                tlo.SetSuspended(false);
+                yield return new WaitForSeconds(.2f);
+                Sprawdz(tlo.PlayingVoices > 0 && tlo.Music == muzykaZrodlo && tlo.Garden == ogrodZrodlo && tlo.Rain == deszczZrodlo,
+                    "Powrót wznawia istniejące źródła bez powiększenia puli");
+                audio.SetMusicVolume(0f);
+                Sprawdz(!tlo.Music.isPlaying && audio.AmbientVolume == .5f, "Zero muzyki zatrzymuje tylko jej źródło");
+                audio.SetAmbientVolume(0f);
+                Sprawdz(!tlo.Garden.isPlaying && !tlo.Rain.isPlaying, "Zero ogrodu zatrzymuje ptaki i deszcz");
+                audio.SetMusicVolume(.5f); audio.SetAmbientVolume(.5f);
+                g.ToggleWeather();
+                yield return new WaitForSeconds(.3f);
+                Sprawdz(tlo.RainBlend > .01f && tlo.RainBlend < .99f, "Zmiana prawdziwej pogody płynnie miesza ptaki z deszczem");
+                yield return new WaitForSeconds(2.1f);
+                Sprawdz(Mathf.Abs(tlo.RainBlend - (g.IsRaining ? 1f : 0f)) < .001f && tlo.VoiceCount == 3,
+                    "Po dwóch sekundach tło osiąga właściwą pogodę w stałej puli");
+            }
+            finally { tlo.SetSuspended(false); audio.SetMusicVolume(muzyka); audio.SetAmbientVolume(ogrod); if (g.IsRaining != deszcz) g.ToggleWeather(); }
+        }
+
         IEnumerator SprawdzUstawienia(MapaGra gra, Camera cam, GardenAudioFeedback audio)
         {
             yield return SprawdzDok(gra, cam);
@@ -1972,6 +2547,23 @@ namespace Ember.Mapa
             Sprawdz(audio.HapticsEnabled != wibracje, "Przelacznik Wibracje zmienia haptyke");
             yield return null;
             Kadr(cam, "10d-ustawienia-wylaczone");
+            float muzyka = audio.MusicVolume, ogrod = audio.AmbientVolume;
+            bool bateria = audio.BatterySaver;
+            int fps = Application.targetFrameRate;
+            try
+            {
+                bool efekty = audio.SoundEnabled, haptyka = audio.HapticsEnabled;
+                Sprawdz(PrzesunSuwak(u.SuwakMuzyki, .2f) && PrzesunSuwak(u.SuwakOgrodu, .7f)
+                    && Mathf.Abs(audio.MusicVolume - .2f) < .04f && Mathf.Abs(audio.AmbientVolume - .7f) < .04f
+                    && audio.SoundEnabled == efekty && audio.HapticsEnabled == haptyka,
+                    "Rzeczywisty raycast i przeciąganie suwaków zmieniają tylko muzykę i ogród");
+                u.PrzyciskBaterii.onClick.Invoke();
+                Sprawdz(audio.BatterySaver != bateria && Application.targetFrameRate == (audio.BatterySaver ? 30 : 60)
+                    && PlayerPrefs.GetInt(audio.BatteryPreference) == (audio.BatterySaver ? 1 : 0),
+                    "Tryb baterii zapisuje żądane 30 lub 60 klatek na sekundę");
+                Kadr(cam, "10e-ustawienia-muzyka-ogrod-bateria");
+            }
+            finally { audio.SetMusicVolume(muzyka); audio.SetAmbientVolume(ogrod); audio.SetBatterySaver(bateria); Application.targetFrameRate = fps; }
             audio.SetSoundEnabled(dzwiek); audio.SetHapticsEnabled(wibracje);
             u.Zamknij();
             yield return new WaitForSeconds(0.35f);

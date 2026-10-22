@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="8" result="Passed" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-20 09:46:23Z" end-time="2026-10-20 09:46:27Z" duration="4,0204414">
+  <test-suite type="TestSuite" id="1000" name="Mój Ogródek — Unity Prototype" fullname="Mój Ogródek — Unity Prototype" runstate="Runnable" testcasecount="316" result="Passed" start-time="2026-10-20 09:46:23Z" end-time="2026-10-20 09:46:27Z" duration="4.020441" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1412" name="Ogrodek.Editor.Tests.dll" fullname="C:/Users/kretowicz_k/Documents/Codex/2026-10-20/pol-2/work/moj-ogrodek-baseline/Library/ScriptAssemblies/Ogrodek.Editor.Tests.dll" runstate="Runnable" testcasecount="81" result="Passed" start-time="2026-10-20 09:46:23Z" end-time="2026-10-20 09:46:27Z" duration="4.001013" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="2708" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestFixture" id="1350" name="MapaNpcRuchTests" fullname="MapaNpcRuchTests" classname="MapaNpcRuchTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-10-20 09:46:23Z" end-time="2026-10-20 09:46:27Z" duration="3.994291" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="ParameterizedMethod" id="1354" name="ParaZatrzymanaWCIWznawiaObieTrasyBezWejsciaWSasiada" fullname="MapaNpcRuchTests.ParaZatrzymanaWCIWznawiaObieTrasyBezWejsciaWSasiada" classname="MapaNpcRuchTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-20 09:46:23Z" end-time="2026-10-20 09:46:24Z" duration="0.891483" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1351" name="ParaZatrzymanaWCIWznawiaObieTrasyBezWejsciaWSasiada(30,False)" fullname="MapaNpcRuchTests.ParaZatrzymanaWCIWznawiaObieTrasyBezWejsciaWSasiada(30,False)" methodname="ParaZatrzymanaWCIWznawiaObieTrasyBezWejsciaWSasiada" classname="MapaNpcRuchTests" runstate="Runnable" seed="256590573" result="Passed" start-time="2026-10-20 09:46:23Z" end-time="2026-10-20 09:46:23Z" duration="0.314497" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1352" name="ParaZatrzymanaWCIWznawiaObieTrasyBezWejsciaWSasiada(60,False)" fullname="MapaNpcRuchTests.ParaZatrzymanaWCIWznawiaObieTrasyBezWejsciaWSasiada(60,False)" methodname="ParaZatrzymanaWCIWznawiaObieTrasyBezWejsciaWSasiada" classname="MapaNpcRuchTests" runstate="Runnable" seed="882963006" result="Passed" start-time="2026-10-20 09:46:23Z" end-time="2026-10-20 09:46:23Z" duration="0.280739" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1353" name="ParaZatrzymanaWCIWznawiaObieTrasyBezWejsciaWSasiada(30,True)" fullname="MapaNpcRuchTests.ParaZatrzymanaWCIWznawiaObieTrasyBezWejsciaWSasiada(30,True)" methodname="ParaZatrzymanaWCIWznawiaObieTrasyBezWejsciaWSasiada" classname="MapaNpcRuchTests" runstate="Runnable" seed="1933917885" result="Passed" start-time="2026-10-20 09:46:23Z" end-time="2026-10-20 09:46:24Z" duration="0.275127" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+        </test-suite>
+        <test-suite type="ParameterizedMethod" id="1358" name="PoMinieciuNpcWielokrotniePrzechodzaObaKonceTras" fullname="MapaNpcRuchTests.PoMinieciuNpcWielokrotniePrzechodzaObaKonceTras" classname="MapaNpcRuchTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-20 09:46:24Z" end-time="2026-10-20 09:46:26Z" duration="2.582144" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1355" name="PoMinieciuNpcWielokrotniePrzechodzaObaKonceTras(0,False)" fullname="MapaNpcRuchTests.PoMinieciuNpcWielokrotniePrzechodzaObaKonceTras(0,False)" methodname="PoMinieciuNpcWielokrotniePrzechodzaObaKonceTras" classname="MapaNpcRuchTests" runstate="Runnable" seed="447857836" result="Passed" start-time="2026-10-20 09:46:24Z" end-time="2026-10-20 09:46:25Z" duration="0.859197" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1356" name="PoMinieciuNpcWielokrotniePrzechodzaObaKonceTras(12,True)" fullname="MapaNpcRuchTests.PoMinieciuNpcWielokrotniePrzechodzaObaKonceTras(12,True)" methodname="PoMinieciuNpcWielokrotniePrzechodzaObaKonceTras" classname="MapaNpcRuchTests" runstate="Runnable" seed="1606871660" result="Passed" start-time="2026-10-20 09:46:25Z" end-time="2026-10-20 09:46:25Z" duration="0.864746" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1357" name="PoMinieciuNpcWielokrotniePrzechodzaObaKonceTras(31051987,False)" fullname="MapaNpcRuchTests.PoMinieciuNpcWielokrotniePrzechodzaObaKonceTras(31051987,False)" methodname="PoMinieciuNpcWielokrotniePrzechodzaObaKonceTras" classname="MapaNpcRuchTests" runstate="Runnable" seed="415814450" result="Passed" start-time="2026-10-20 09:46:25Z" end-time="2026-10-20 09:46:26Z" duration="0.853836" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+        </test-suite>
+        <test-suite type="ParameterizedMethod" id="1361" name="WspollinioweSpotkanieNaProstejWybieraBokIPrzepuszczaObiePostacie" fullname="MapaNpcRuchTests.WspollinioweSpotkanieNaProstejWybieraBokIPrzepuszczaObiePostacie" classname="MapaNpcRuchTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-20 09:46:26Z" end-time="2026-10-20 09:46:27Z" duration="0.507755" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1359" name="WspollinioweSpotkanieNaProstejWybieraBokIPrzepuszczaObiePostacie(30)" fullname="MapaNpcRuchTests.WspollinioweSpotkanieNaProstejWybieraBokIPrzepuszczaObiePostacie(30)" methodname="WspollinioweSpotkanieNaProstejWybieraBokIPrzepuszczaObiePostacie" classname="MapaNpcRuchTests" runstate="Runnable" seed="927525476" result="Passed" start-time="2026-10-20 09:46:26Z" end-time="2026-10-20 09:46:27Z" duration="0.246365" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1360" name="WspollinioweSpotkanieNaProstejWybieraBokIPrzepuszczaObiePostacie(60)" fullname="MapaNpcRuchTests.WspollinioweSpotkanieNaProstejWybieraBokIPrzepuszczaObiePostacie(60)" methodname="WspollinioweSpotkanieNaProstejWybieraBokIPrzepuszczaObiePostacie" classname="MapaNpcRuchTests" runstate="Runnable" seed="1476135394" result="Passed" start-time="2026-10-20 09:46:27Z" end-time="2026-10-20 09:46:27Z" duration="0.258813" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+            <output><![CDATA[Saving results to: C:/Users/kretowicz_k/AppData/LocalLow/Ember Isles/Mój Ogródek — Unity Prototype\TestResults.xml
+]]></output>
+          </test-case>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

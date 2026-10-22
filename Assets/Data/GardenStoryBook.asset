@@ -69,53 +69,53 @@ MonoBehaviour:
   - id: garden_friends
     title: "Ogr\xF3d pe\u0142en go\u015Bci"
     teller: Pani Halina
-    letter: "Zauwa\u017Cy\u0142a\u015B motyle nad rabat\u0105? Gdzie kwiaty, tam \u017Cycie. Postaw co\u015B, co przyci\u0105ga wzrok, i przyjrzyj si\u0119, kto przylatuje."
+    letter: "Zauwa\u017Cy\u0142a\u015B, kto zagl\u0105da do ogrodu? Gdzie kwiaty, tam \u017Cycie. Pu\u015B\u0107 deszcz nad rabatkami i wypatruj kr\xF3lika pod krzakiem. A jak znajdziesz chwil\u0119, zbierz dla mnie kilka kwiatk\xF3w \u2014 mam do Ciebie ma\u0142\u0105 pro\u015Bb\u0119."
     tasks:
-    - kind: decor
-      text: Postaw 2 ozdoby w ogrodzie
-      icon: decor
-      count: 2
-      stateCheck: 1
+    - kind: order
+      text: "Spe\u0142nij 1 pro\u015Bb\u0119 Pani Haliny"
+      icon: basket
+      count: 1
+      stateCheck: 0
     - kind: observe
-      text: "Przyjrzyj si\u0119 2 go\u015Bciom ogrodu"
+      text: "Wypatrz kr\xF3lika w deszczu"
       icon: guest
-      count: 2
+      count: 1
       stateCheck: 0
     - kind: species
-      text: "Miej 6 gatunk\xF3w w Zielniku"
+      text: Miej 4 gatunki w Zielniku
       icon: album
-      count: 6
+      count: 4
       stateCheck: 1
     reward:
       coins: 120
       wisdom: 30
       dew: 1
-      text: Kropla Rosy i monety na nowe ozdoby
+      text: Kropla Rosy i monety na nowe nasiona
   - id: first_animals
-    title: "Gdacze na podw\xF3rku"
+    title: "Bukiet dla s\u0105siadki"
     teller: Pani Halina
-    letter: "W ogrodzie powinno co\u015B gdaka\u0107 albo chrupa\u0107 marchewk\u0119. Przygarnij zwierz\u0105tko i karm je regularnie \u2014 odwdzi\u0119czy si\u0119 towarzystwem i jajkami."
+    letter: "M\xF3wi\u0105, \u017Ce kwiaty najpi\u0119kniej wygl\u0105daj\u0105 w cudzym wazonie. U\u0142\xF3\u017C bukiet z w\u0142asnych kwiat\xF3w i przynie\u015B go do mnie. A potem pom\xF3\u017C mi jeszcze z pro\u015Bbami \u2014 nogi ju\u017C nie te, a kwiat\xF3w w domu nigdy do\u015B\u0107."
     tasks:
-    - kind: animals
-      text: "Przygarnij 1 zwierz\u0105tko"
-      icon: chicken
+    - kind: bouquet
+      text: "U\u0142\xF3\u017C 1 bukiet"
+      icon: bouquet
       count: 1
-      stateCheck: 1
-    - kind: feed
-      text: "Nakarm zwierz\u0105tka 4 razy"
-      icon: bowl
-      count: 4
+      stateCheck: 0
+    - kind: gift
+      text: Podaruj Pani Halinie 1 bukiet
+      icon: gift
+      count: 1
       stateCheck: 0
     - kind: order
-      text: "Oddaj 1 zam\xF3wienie s\u0105siadce"
+      text: "Spe\u0142nij 2 pro\u015Bby Pani Haliny"
       icon: basket
-      count: 1
+      count: 2
       stateCheck: 0
     reward:
       coins: 150
       wisdom: 35
       dew: 0
-      text: "Zaufanie s\u0105siadek i monety na opiek\u0119 nad zwierz\u0119tami"
+      text: "Zaufanie s\u0105siadki i monety na nowe nasiona"
   - id: stall_opens
     title: Stragan przy furtce
     teller: Pani Halina
@@ -144,18 +144,18 @@ MonoBehaviour:
   - id: kitchen_smells
     title: "Pachnie w ca\u0142ej chatce"
     teller: Pani Halina
-    letter: "Plony to nie tylko bukiety. Zr\xF3b konfitur\u0119 albo napar \u2014 zim\u0105 b\u0119dziesz mi dzi\u0119kowa\u0107. Przepis mojej mamy masz w kuchni."
+    letter: "Plony to nie tylko bukiety. Posiej zio\u0142a i warzywa, a p\u0119czki powie\u015B w kuchni \u2014 zim\u0105 b\u0119dziesz mi dzi\u0119kowa\u0107, kiedy ca\u0142a chatka zapachnie latem. Mama zawsze m\xF3wi\u0142a, \u017Ce ogr\xF3d poznaje si\u0119 po zapachu."
     tasks:
-    - kind: cook
-      text: Przygotuj 2 przetwory w kuchni
-      icon: jar
-      count: 2
-      stateCheck: 0
-    - kind: cellar
-      text: "Odstaw 1 s\u0142oik do piwniczki"
-      icon: jar
-      count: 1
+    - kind: species
+      text: "Miej 8 gatunk\xF3w w Zielniku"
+      icon: album
+      count: 8
       stateCheck: 1
+    - kind: harvest
+      text: "Zbierz 30 plon\xF3w"
+      icon: scissors
+      count: 30
+      stateCheck: 0
     - kind: wisdom
       text: "Osi\u0105gnij 6. stopie\u0144 M\u0105dro\u015Bci"
       icon: star
@@ -165,46 +165,46 @@ MonoBehaviour:
       coins: 260
       wisdom: 55
       dew: 0
-      text: "Monety i do\u015Bwiadczenie po pierwszych przetworach"
+      text: "Monety i do\u015Bwiadczenie po pierwszych zio\u0142ach"
   - id: around_valley
-    title: "Za furtk\u0119, w dolin\u0119"
+    title: "Go\u015Bcie z doliny"
     teller: Pani Halina
-    letter: "Nie sied\u017A ci\u0105gle za p\u0142otem! W brzozowym lasku rosn\u0105 rzeczy, kt\xF3rych nie kupisz. Wybierz si\u0119 na spacer z koszykiem, a w drodze powrotnej zajrzyj na targ."
+    letter: "Nie sied\u017A ci\u0105gle za p\u0142otem! Ludzie z doliny pytaj\u0105 o Twoje kwiaty i warzywa. Wystaw plony na straganie, obs\u0142u\u017C go\u015Bci ze wsi, a w deszczowy dzie\u0144 znowu wypatruj kr\xF3lika."
     tasks:
-    - kind: trip
-      text: "Wr\xF3\u0107 z 2 wypraw po okolicy"
-      icon: basket
+    - kind: serve
+      text: "Obs\u0142u\u017C 8 klient\xF3w przy straganie"
+      icon: stall
+      count: 8
+      stateCheck: 0
+    - kind: sell
+      text: "Zar\xF3b 600 monet"
+      icon: coin
+      count: 600
+      stateCheck: 0
+    - kind: observe
+      text: "Wypatrz kr\xF3lika w deszczu 2 razy"
+      icon: guest
       count: 2
       stateCheck: 0
-    - kind: market
-      text: "Zr\xF3b 1 zakup na targu"
-      icon: shop
-      count: 1
-      stateCheck: 0
-    - kind: journal
-      text: Odbierz 3 kartek Dziennika
-      icon: album
-      count: 3
-      stateCheck: 1
     reward:
       coins: 300
       wisdom: 60
       dew: 1
-      text: "Monety, M\u0105dro\u015B\u0107 i Kropla Rosy po wyprawie"
+      text: "Monety, M\u0105dro\u015B\u0107 i Kropla Rosy po dniu na straganie"
   - id: house_grows
-    title: "Dom si\u0119 rozrasta"
+    title: "Ogr\xF3d si\u0119 rozrasta"
     teller: Pani Halina
-    letter: "Chatka jest przytulna, ale ganek si\u0119 chwieje. Odn\xF3w dom \u2014 zima idzie, a Ty zas\u0142ugujesz na ciep\u0142y k\u0105t i miejsce na przetwory."
+    letter: "Chatka jest przytulna, ale ogr\xF3d a\u017C prosi si\u0119 o wi\u0119cej miejsca. Za\u0142\xF3\u017C nowe rabatki i obsiej je czym\u015B nowym \u2014 zima idzie, a z wi\u0119kszego ogrodu \u0142atwiej przetrwa\u0107."
     tasks:
-    - kind: house
-      text: "Odn\xF3w dom do poziomu 2"
-      icon: house
-      count: 2
+    - kind: plots
+      text: Miej 12 rabatek w gruncie
+      icon: seed
+      count: 12
       stateCheck: 1
-    - kind: decor
-      text: "Postaw 5 ozd\xF3b w ogrodzie"
-      icon: decor
-      count: 5
+    - kind: species
+      text: "Miej 10 gatunk\xF3w w Zielniku"
+      icon: album
+      count: 10
       stateCheck: 1
     - kind: sell
       text: "Zar\xF3b 900 monet"
@@ -215,22 +215,22 @@ MonoBehaviour:
       coins: 380
       wisdom: 70
       dew: 0
-      text: "Monety na dalsz\u0105 rozbudow\u0119 domu"
+      text: "Monety na dalsz\u0105 rozbudow\u0119 ogrodu"
   - id: under_glass
     title: "Pod szk\u0142em"
     teller: Pani Halina
-    letter: "Storczyki i cytryny nie przetrwaj\u0105 naszej zimy w gruncie. Postaw tunel albo szklarni\u0119 \u2014 zobaczysz, jak to zmienia ogr\xF3d."
+    letter: "Z ka\u017Cdej rabatki zasusz naj\u0142adniejszy kwiat w starej ksi\u0105\u017Cce \u2014 potem oprawimy wszystkie pod szk\u0142em. Niech Zielnik poka\u017Ce, co wyros\u0142o w Twoim ogrodzie \u2014 i ile si\u0119 przy tym nauczy\u0142a\u015B."
     tasks:
-    - kind: greenhouse
-      text: "Postaw szklarni\u0119 (poziom 1)"
-      icon: greenhouse
-      count: 1
-      stateCheck: 1
     - kind: species
-      text: "Miej 20 gatunk\xF3w w Zielniku"
+      text: "Miej 12 gatunk\xF3w w Zielniku"
       icon: album
-      count: 20
+      count: 12
       stateCheck: 1
+    - kind: bouquet
+      text: "U\u0142\xF3\u017C 3 bukiety"
+      icon: bouquet
+      count: 3
+      stateCheck: 0
     - kind: wisdom
       text: "Osi\u0105gnij 9. stopie\u0144 M\u0105dro\u015Bci"
       icon: star
@@ -240,46 +240,46 @@ MonoBehaviour:
       coins: 450
       wisdom: 90
       dew: 2
-      text: Monety i Krople Rosy na szklarniowe uprawy
+      text: Monety i Krople Rosy na dalsze uprawy
   - id: orchard_years
-    title: Sad na lata
+    title: "Przyja\u017A\u0144 na lata"
     teller: Pani Halina
-    letter: "Drzewo sadzi si\u0119 nie dla siebie, tylko dla wnuk\xF3w. Posad\u017A kilka starych odmian przy p\u0142ocie \u2014 za par\u0119 lat b\u0119d\u0105 rodzi\u0107 jab\u0142ka jak pi\u0119\u015Bci."
+    letter: "Drzewo sadzi si\u0119 nie dla siebie, tylko dla wnuk\xF3w \u2014 a kwiaty dla s\u0105siad\xF3w. Pomagaj mi dalej, a ja roznios\u0119 Twoje bukiety po ca\u0142ej wsi. Za par\u0119 lat ca\u0142a dolina b\u0119dzie pami\u0119ta\u0107 Tw\xF3j ogr\xF3d."
     tasks:
-    - kind: orchard
-      text: "Posad\u017A 3 drzewa w sadzie"
-      icon: orchard
-      count: 3
-      stateCheck: 1
-    - kind: exhibition
-      text: Zorganizuj 1 kiermasz
-      icon: trophy
-      count: 1
-      stateCheck: 0
-    - kind: cook
-      text: "Przygotuj 6 przetwor\xF3w w kuchni"
-      icon: jar
+    - kind: order
+      text: "Spe\u0142nij 6 pr\xF3\u015Bb Pani Haliny"
+      icon: basket
       count: 6
+      stateCheck: 0
+    - kind: gift
+      text: Podaruj Pani Halinie 3 bukiety
+      icon: gift
+      count: 3
+      stateCheck: 0
+    - kind: harvest
+      text: "Zbierz 80 plon\xF3w"
+      icon: scissors
+      count: 80
       stateCheck: 0
     reward:
       coins: 520
       wisdom: 110
       dew: 0
-      text: Monety na kolejne drzewa w sadzie
+      text: "Monety i wdzi\u0119czno\u015B\u0107 s\u0105siadki"
   - id: more_land
     title: "\u0141\u0105ka s\u0105siadki"
     teller: Pani Halina
     letter: "Mam propozycj\u0119: pas \u0142\u0105ki za Twoim p\u0142otem i tak zarasta. We\u017A go, obsiej \u2014 b\u0119dzie z niego wi\u0119cej po\u017Cytku ni\u017C ze mnie kosiarki."
     tasks:
-    - kind: land
-      text: "Dokup ziemi\u0119 (parcela 2)"
-      icon: land
-      count: 2
-      stateCheck: 1
     - kind: plots
-      text: Miej 28 rabatek w gruncie
+      text: Miej 16 rabatek w gruncie
       icon: seed
-      count: 28
+      count: 16
+      stateCheck: 1
+    - kind: species
+      text: "Miej 14 gatunk\xF3w w Zielniku"
+      icon: album
+      count: 14
       stateCheck: 1
     - kind: serve
       text: "Obs\u0142u\u017C 20 klient\xF3w przy straganie"
@@ -294,23 +294,23 @@ MonoBehaviour:
   - id: whole_valley
     title: "Ca\u0142a dolina"
     teller: Pani Halina
-    letter: "Ludzie przyje\u017Cd\u017Caj\u0105 ju\u017C z miasteczka, \u017Ceby zobaczy\u0107 Tw\xF3j ogr\xF3d. We\u017A pole przy strumieniu i zagajnik \u2014 niech ta dolina wreszcie ma gospodyni\u0119 z prawdziwego zdarzenia."
+    letter: "Ludzie przyje\u017Cd\u017Caj\u0105 ju\u017C z miasteczka, \u017Ceby zobaczy\u0107 Tw\xF3j ogr\xF3d. Niech ca\u0142a dolina wie, \u017Ce ma wreszcie gospodyni\u0119 z prawdziwego zdarzenia. A mnie, staruszce, ju\u017C nigdy nie zabraknie kwiat\xF3w."
     tasks:
-    - kind: land
-      text: "Dokup ziemi\u0119 (parcela 4)"
-      icon: land
-      count: 4
-      stateCheck: 1
-    - kind: extension
-      text: "Dobuduj 2 cz\u0119\u015Bci domu"
-      icon: house
-      count: 2
-      stateCheck: 1
-    - kind: exhibition
-      text: Zorganizuj 5 kiermaszy
-      icon: trophy
-      count: 5
+    - kind: order
+      text: "Spe\u0142nij 12 pr\xF3\u015Bb Pani Haliny"
+      icon: basket
+      count: 12
       stateCheck: 0
+    - kind: sell
+      text: "Zar\xF3b 3000 monet"
+      icon: coin
+      count: 3000
+      stateCheck: 0
+    - kind: wisdom
+      text: "Osi\u0105gnij 15. stopie\u0144 M\u0105dro\u015Bci"
+      icon: star
+      count: 15
+      stateCheck: 1
     reward:
       coins: 900
       wisdom: 200
@@ -319,27 +319,22 @@ MonoBehaviour:
   - id: famous_garden
     title: "Ogr\xF3d, o kt\xF3rym si\u0119 m\xF3wi"
     teller: Pani Halina
-    letter: "Przyszed\u0142 list z miasteczka: chc\u0105 wpisa\u0107 Tw\xF3j ogr\xF3d do przewodnika. Poka\u017C im pe\u0142en Zielnik, dom z wie\u017Cyczk\u0105 i spi\u017Carni\u0119, kt\xF3ra ugo\u015Bci p\xF3\u0142 doliny."
+    letter: "Przyszed\u0142 list z miasteczka: chc\u0105 wpisa\u0107 Tw\xF3j ogr\xF3d do przewodnika. Poka\u017C im pe\u0142en Zielnik, bukiety, o kt\xF3rych m\xF3wi p\xF3\u0142 doliny, i stragan, przy kt\xF3rym nikt nie czeka."
     tasks:
     - kind: species
-      text: "Miej 45 gatunk\xF3w w Zielniku"
+      text: "Miej 18 gatunk\xF3w w Zielniku"
       icon: album
-      count: 45
+      count: 18
       stateCheck: 1
-    - kind: extension
-      text: "Dobuduj 4 cz\u0119\u015Bci domu"
-      icon: house
-      count: 4
-      stateCheck: 1
-    - kind: journal
-      text: Odbierz 20 kartek Dziennika
-      icon: album
-      count: 20
-      stateCheck: 1
-    - kind: trip
-      text: "Wr\xF3\u0107 z 20 wypraw po okolicy"
-      icon: basket
-      count: 20
+    - kind: bouquet
+      text: "U\u0142\xF3\u017C 10 bukiet\xF3w"
+      icon: bouquet
+      count: 10
+      stateCheck: 0
+    - kind: serve
+      text: "Obs\u0142u\u017C 40 klient\xF3w przy straganie"
+      icon: stall
+      count: 40
       stateCheck: 0
     reward:
       coins: 1500
@@ -349,27 +344,27 @@ MonoBehaviour:
   - id: seasons_round
     title: "Cztery pory, jeden ogr\xF3d"
     teller: Pani Halina
-    letter: "Najtrudniejsze jest to, czego nie wida\u0107: wytrwa\u0107 rok przy jednym ogrodzie. Doczekaj wszystkich p\xF3r roku, a nie b\u0119d\u0119 mia\u0142a Ci\u0119 ju\u017C czego uczy\u0107."
+    letter: "Najtrudniejsze jest to, czego nie wida\u0107: wytrwa\u0107 przy jednym ogrodzie przez wszystkie pory roku. Zbierz w Zielniku wszystko, co ro\u015Bnie w naszej dolinie, a nie b\u0119d\u0119 mia\u0142a Ci\u0119 ju\u017C czego uczy\u0107."
     tasks:
     - kind: wisdom
-      text: "Osi\u0105gnij 30. stopie\u0144 M\u0105dro\u015Bci"
+      text: "Osi\u0105gnij 20. stopie\u0144 M\u0105dro\u015Bci"
       icon: star
-      count: 30
+      count: 20
       stateCheck: 1
     - kind: species
-      text: "Miej 64 gatunk\xF3w w Zielniku"
+      text: "Miej 20 gatunk\xF3w w Zielniku"
       icon: album
-      count: 64
+      count: 20
       stateCheck: 1
-    - kind: dew
-      text: Zbierz 30 Kropli Rosy
-      icon: dew
-      count: 30
-      stateCheck: 1
-    - kind: market
-      text: "Zr\xF3b 25 zakup\xF3w na targu"
-      icon: shop
-      count: 25
+    - kind: harvest
+      text: "Zbierz 200 plon\xF3w"
+      icon: scissors
+      count: 200
+      stateCheck: 0
+    - kind: observe
+      text: "Wypatrz kr\xF3lika w deszczu 3 razy"
+      icon: guest
+      count: 3
       stateCheck: 0
     reward:
       coins: 3000

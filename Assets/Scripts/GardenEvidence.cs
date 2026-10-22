@@ -38,7 +38,7 @@ public class GardenEvidence : MonoBehaviour
   garden.SelectBed(3);Vector3 disabledScale=garden.harvestButton.transform.localScale;
   UnityEngine.EventSystems.ExecuteEvents.Execute(garden.harvestButton.gameObject,press,UnityEngine.EventSystems.ExecuteEvents.pointerDownHandler);
   yield return new WaitForSeconds(.15f);Check(Vector3.Distance(garden.harvestButton.transform.localScale,disabledScale)<.001f,"disabled button ignores press feedback");
-  garden.SelectBed(0);
+  garden.state.plants[0].growth=.5f;garden.SelectBed(0);
   var butterfly=FindAnyObjectByType<GardenButterfly>();
   Check(butterfly!=null&&butterfly.animator.runtimeAnimatorController!=null,"butterfly prefab uses native Animator");
   float wingMin=1,wingMax=0;for(float t=0;t<.32f;t+=Time.deltaTime){float wing=butterfly.parts[0].transform.localScale.x;wingMin=Mathf.Min(wingMin,wing);wingMax=Mathf.Max(wingMax,wing);yield return null;}
@@ -55,7 +55,7 @@ public class GardenEvidence : MonoBehaviour
   yield return new WaitForSeconds(1);garden.waterButton.onClick.Invoke();
   float actionDeadline=Time.time+12;while(garden.IsWorking&&Time.time<actionDeadline)yield return null;Check(!garden.IsWorking,"watering action completes including return walk");Check(Vector3.Distance(garden.halina.position,halinaPosition)<.01f,"Halina returns to her original home after watering");Check(sawWater,"Water animator state and handheld prop run during watering");
   Check(garden.state.water==23,"water button consumes exactly one water");Check(garden.state.halinaRoseWatered,"watering rose completes chronicle request");Check(JsonUtility.FromJson<UnityGardenSave>(JsonUtility.ToJson(garden.state)).halinaRoseWatered,"chronicle progress survives save serialization");Check(impacts.ImpactCount==beforeWaterImpacts+10,"each watering droplet triggers one soil impact");Check(impacts.ActiveCount==0,"watering impacts return to pool after work cycle");Check(Mathf.Abs(garden.state.plants[0].moisture-54)<.1f,"watering adds original 30 moisture");
-  garden.harvestButton.onClick.Invoke();Check(GameObject.Find("Plon do koszyka")!=null,"harvest creates visible reward sprite after bed clears");Check(garden.state.plants[0].inventory==2,"original rose yield reaches inventory");Check(!garden.state.plants[0].planted,"harvest clears planted bed");
+  garden.state.plants[0].growth=1;garden.RefreshState();garden.harvestButton.onClick.Invoke();Check(GameObject.Find("Plon do koszyka")!=null,"harvest creates visible reward sprite after bed clears");Check(garden.state.plants[0].inventory==2,"original rose yield reaches inventory");Check(!garden.state.plants[0].planted,"harvest clears planted bed");
   yield return new WaitForSeconds(.5f);garden.sellButton.onClick.Invoke();Check(garden.state.coins==152,"rose sale uses original 16 x 2 price");
   yield return new WaitForSeconds(1.3f);Check(garden.ActiveRewardFlights==0,"all coin flights settle");Check(garden.coinsLabel.text=="152","counter settles to ledger");garden.weatherButton.onClick.Invoke();
   yield return new WaitForSeconds(1.2f);Check(garden.IsRaining&&garden.visitor.gameObject.activeSelf,"rain activates animated visitor");Check(butterfly.IsSheltered&&butterfly.parts[2].color.a<.01f,"butterfly retreats and fades during rain");Check(butterfly.VisitCount>0,"butterfly visited a flowering bed before rain");Check(impacts.ImpactCount>beforeWaterImpacts+10&&impacts.ActiveCount>0,"rain produces live soil impacts");Check(impacts.GetComponentsInChildren<GardenWaterSplash>(true).Length==12,"impact pool remains bounded at twelve effects");garden.ClaimGuest();garden.ClaimGuest();Check(garden.state.coins==164,"visitor reward cannot be claimed twice");
@@ -66,7 +66,7 @@ public class GardenEvidence : MonoBehaviour
   Check(garden.state.plants[3].planted&&Mathf.Approximately(garden.state.plants[3].growth,.45f),"lavender regrows from original 45 percent without rebuying seeds");
   yield return new WaitForSeconds(1.2f);Check(GameObject.Find("Plon do koszyka")==null,"harvest sprites finish and clean up");
   garden.ToggleWeather();garden.ToggleWeather();yield return new WaitForSeconds(.2f);int before= garden.state.coins;
-  garden.ClaimGuest();Check(garden.state.coins==before+12,"new rainy visit is claimable after previous visitor leaves");
+  garden.ClaimGuest();Check(garden.state.coins==before,"weather toggle cannot reset rabbit cooldown");garden.state.lastGuestAtMs=System.DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()-GardenCultivationRules.GuestCooldownMs;garden.ToggleWeather();garden.ToggleWeather();garden.ClaimGuest();Check(garden.state.coins==before+12,"new rabbit reward is available after a full two-hour cooldown");
   Vector3 guestStart=garden.visitor.position;yield return new WaitForSeconds(.3f);Check(garden.visitor.position.x>guestStart.x+.2f,"guest departure motion is not overwritten by idle hopping");
   yield return new WaitForSeconds(1);Check(!garden.visitor.gameObject.activeSelf,"rewarded guest leaves scene");
   var pulse=garden.coinsLabel.GetComponent<GardenCounterPulse>();int previousArrivals=pulse.ArrivalCount;

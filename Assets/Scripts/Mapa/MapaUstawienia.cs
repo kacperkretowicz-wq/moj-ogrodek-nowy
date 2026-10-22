@@ -13,6 +13,9 @@ namespace Ember.Mapa
         public bool Otwarte => oslona && oslona.gameObject.activeSelf;
         public Button PrzyciskDzwieku { get; private set; }
         public Button PrzyciskWibracji { get; private set; }
+        public Button PrzyciskBaterii { get; private set; }
+        public Slider SuwakMuzyki { get; private set; }
+        public Slider SuwakOgrodu { get; private set; }
         public Image Oslona { get; private set; }
 
         MapaGra gra;
@@ -20,7 +23,7 @@ namespace Ember.Mapa
         Canvas kanwaOkna;
         CanvasGroup grupa;
         MapaTloOkna tloOkna;
-        Text napisDzwieku, napisWibracji;
+        Text napisDzwieku, napisWibracji, napisBaterii, napisMuzyki, napisOgrodu;
         float postep;
         bool otwarte;
 
@@ -45,7 +48,7 @@ namespace Ember.Mapa
             Obraz("Ikona", rt, gra.Ui("ikona_ustawienia"), Vector2.zero, rozmiar * 0.66f);
             MapaStrefaDotyku.Dodaj(rt);
 
-            // Okienko: przyciemnienie (dotyk zamyka), arkusz R04, nagłówek-kafel, dwie pigułki stanu, koralowe X.
+            // Existing R04 sheet, palette and atlas. Five independent presentation controls.
             oslona = new GameObject("Ustawienia · osłona", typeof(RectTransform), typeof(Image), typeof(Button)).transform as RectTransform;
             oslona.SetParent(warstwaOkna, false);
             oslona.anchorMin = Vector2.zero; oslona.anchorMax = Vector2.one;
@@ -60,23 +63,31 @@ namespace Ember.Mapa
             oslona.gameObject.AddComponent<GraphicRaycaster>();
             tloOkna = MapaTloOkna.Dodaj(Oslona, gra.kamera ? gra.kamera.GetComponent<Camera>() : null);
 
-            okno = Obraz("Ustawienia · okno", oslona, gra.Ui("arkusz"), new Vector2(0, 40), new Vector2(420, 300)).rectTransform;
+            okno = Obraz("Ustawienia · okno", oslona, gra.Ui("arkusz"), new Vector2(0, 16), new Vector2(420, 660)).rectTransform;
             okno.GetComponent<Image>().type = Image.Type.Sliced;
             okno.gameObject.AddComponent<MapaSkalaObramowania>().Ustaw(true);
             okno.GetComponent<Image>().raycastTarget = true;   // dotyk w okno nie zamyka
             grupa = okno.gameObject.AddComponent<CanvasGroup>();
 
-            var naglowek = Obraz("Nagłówek", okno, gra.Ui("kafel"), new Vector2(0, 98), new Vector2(260, 64));
+            var naglowek = Obraz("Nagłówek", okno, gra.Ui("kafel"), new Vector2(0, 270), new Vector2(260, 64));
             naglowek.type = Image.Type.Sliced;
             naglowek.gameObject.AddComponent<MapaSkalaObramowania>().Ustaw(true);
             Napis("Tytuł", naglowek.rectTransform, "Ustawienia", 30);
 
-            PrzyciskDzwieku = Pigulka("Dźwięk", okno, new Vector2(0, 14), out napisDzwieku);
+            PrzyciskDzwieku = Pigulka("Efekty", okno, new Vector2(0, 180), out napisDzwieku);
             PrzyciskDzwieku.onClick.AddListener(() => { gra.Dzwieki?.ToggleSound(); Odswiez(); });
-            PrzyciskWibracji = Pigulka("Wibracje", okno, new Vector2(0, -72), out napisWibracji);
+            PrzyciskWibracji = Pigulka("Wibracje", okno, new Vector2(0, 94), out napisWibracji);
             PrzyciskWibracji.onClick.AddListener(() => { gra.Dzwieki?.ToggleHaptics(); Odswiez(); });
 
-            var x = Obraz("Zamknij", okno, gra.Ui("zamknij"), new Vector2(196, 136), new Vector2(72, 72));
+            SuwakMuzyki = Suwak("Muzyka", new Vector2(0, -24), out napisMuzyki);
+            SuwakMuzyki.onValueChanged.AddListener(v => { gra.Dzwieki?.SetMusicVolume(v); OdswiezProcent(napisMuzyki,"Muzyka",v); });
+            SuwakOgrodu = Suwak("Odgłosy ogrodu", new Vector2(0, -144), out napisOgrodu);
+            SuwakOgrodu.onValueChanged.AddListener(v => { gra.Dzwieki?.SetAmbientVolume(v); OdswiezProcent(napisOgrodu,"Odgłosy ogrodu",v); });
+            PrzyciskBaterii = Pigulka("Oszczędzanie baterii", okno, new Vector2(0, -256), out napisBaterii);
+            napisBaterii.fontSize = 23;
+            PrzyciskBaterii.onClick.AddListener(() => { if (gra.Dzwieki) gra.Dzwieki.SetBatterySaver(!gra.Dzwieki.BatterySaver); Odswiez(); });
+
+            var x = Obraz("Zamknij", okno, gra.Ui("zamknij"), new Vector2(196, 314), new Vector2(76, 76));
             x.preserveAspect = true;
             var bx = x.gameObject.AddComponent<Button>();
             bx.targetGraphic = x;
@@ -100,7 +111,38 @@ namespace Ember.Mapa
             var obwodka = napis.gameObject.AddComponent<Outline>();
             obwodka.effectColor = MapaWyglad.ObwodkaZielona;
             obwodka.effectDistance = new Vector2(1.5f, -1.5f);
+            MapaStrefaDotyku.Dodaj(img.rectTransform);
             return b;
+        }
+
+        Slider Suwak(string nazwa, Vector2 pozycja, out Text etykieta)
+        {
+            // Full row and handle: >=48 dp in the 540-wide HUD. The painted rail
+            // is decorative; dragging works throughout the complete 76-unit row.
+            var pole = Obraz(nazwa + " · suwak", okno, gra.Ui("kafel"), pozycja, new Vector2(320, 76));
+            pole.type = Image.Type.Sliced;
+            pole.color = new Color(1f, 1f, 1f, 0.01f);
+            pole.raycastTarget = true;
+            var opis = Obraz(nazwa + " · opis", okno, null, pozycja + Vector2.up * 56, new Vector2(352, 36));
+            opis.color = Color.clear;
+            etykieta = Napis("Napis", opis.rectTransform, nazwa, 24);
+            var rail = Obraz("Tor", pole.rectTransform, gra.Ui("kafel"), Vector2.zero, new Vector2(284, 18));
+            rail.type = Image.Type.Sliced;
+            var area = new GameObject("Zakres", typeof(RectTransform)).transform as RectTransform;
+            area.SetParent(pole.rectTransform,false);
+            area.anchorMin = area.anchorMax = area.pivot = Vector2.one * .5f;
+            area.sizeDelta = new Vector2(244, 76);
+            var fill = Obraz("Głośność", area, gra.Ui("przycisk_zielony"), Vector2.zero, new Vector2(0, 18));
+            fill.type = Image.Type.Sliced;
+            var uchwyt = Obraz("Uchwyt", area, gra.Ui("kapsula_okragla"), Vector2.zero, new Vector2(76, 76));
+            var s = pole.gameObject.AddComponent<Slider>();
+            s.minValue = 0f; s.maxValue = 1f;
+            s.fillRect = fill.rectTransform;
+            s.handleRect = uchwyt.rectTransform;
+            s.targetGraphic = uchwyt;
+            s.direction = Slider.Direction.LeftToRight;
+            s.navigation = new Navigation { mode = Navigation.Mode.None };
+            return s;
         }
 
         Image Obraz(string nazwa, RectTransform rodzic, Sprite s, Vector2 pozycja, Vector2 rozmiar)
@@ -139,8 +181,18 @@ namespace Ember.Mapa
         {
             var a = gra ? gra.Dzwieki : null;
             bool dzwiek = !a || a.SoundEnabled, wibracje = !a || a.HapticsEnabled;
-            Stan(PrzyciskDzwieku, napisDzwieku, "Dźwięk", dzwiek ? "włączony" : "wyłączony", dzwiek);
+            Stan(PrzyciskDzwieku, napisDzwieku, "Efekty", dzwiek ? "włączone" : "wyłączone", dzwiek);
             Stan(PrzyciskWibracji, napisWibracji, "Wibracje", wibracje ? "włączone" : "wyłączone", wibracje);
+            if (SuwakMuzyki) SuwakMuzyki.SetValueWithoutNotify(a ? a.MusicVolume : .5f);
+            if (SuwakOgrodu) SuwakOgrodu.SetValueWithoutNotify(a ? a.AmbientVolume : .5f);
+            OdswiezProcent(napisMuzyki,"Muzyka",a ? a.MusicVolume : .5f);
+            OdswiezProcent(napisOgrodu,"Odgłosy ogrodu",a ? a.AmbientVolume : .5f);
+            bool oszczedzanie = a && a.BatterySaver;
+            Stan(PrzyciskBaterii,napisBaterii,"Bateria",oszczedzanie ? "oszczędnie · 30 kl./s" : "płynnie · 60 kl./s",oszczedzanie);
+        }
+
+        static void OdswiezProcent(Text t,string nazwa,float value) {
+            if (t) t.text = nazwa + ": " + Mathf.RoundToInt(value * 100f) + "%";
         }
 
         void Stan(Button b, Text napis, string co, string stan, bool wl)

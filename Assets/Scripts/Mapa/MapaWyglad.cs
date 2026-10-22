@@ -176,6 +176,13 @@ namespace Ember.Mapa
                 if (wskaznik && gra.Ui("strzalka")) { MapaWskazowka.Zastosuj(gra, (RectTransform)wskaznik); if (wskaznik.TryGetComponent(out Graphic w)) zrobione.Add(w); }
                 else if (wskaznik) Tlo(wskaznik.GetComponent<Graphic>(), "przycisk_zloty", false);
             }
+            var reakcjeNagrody = g.GetComponent<GardenActionReactions>();
+            gra.Nagroda = Komponent<MapaNagroda>(gameObject);
+            gra.Nagroda.Zbuduj(gra, g, () =>
+                (reakcjeNagrody && reakcjeNagrody.ActiveCount > 0)
+                // MapaGra attaches the planting presenter after Zastosuj. Resolve it lazily.
+                || (gra.TryGetComponent<MapaSadzenie>(out var sadzenieNagrody) && sadzenieNagrody.Trwa) || g.ActiveHarvestFlights > 0
+                || (Ustawienia && Ustawienia.Otwarte) || (OknoUrzadz && OknoUrzadz.Otwarte));
             Czcionki();
             // Cele dotyku HUD >= 48 dp także na wąskich ekranach (przezroczyste strefy, wygląd bez zmian).
             int strefy = 0;

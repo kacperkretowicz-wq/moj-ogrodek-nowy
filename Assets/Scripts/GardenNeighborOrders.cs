@@ -17,6 +17,7 @@ public sealed class GardenNeighborOrderState
 {
     public GardenNeighborOrder current;
     public int done, seq;
+    public double nextSwapAtMs;
     // Gifts are owned inventory entries. Placement has not been migrated yet.
     public string[] giftIds = Array.Empty<string>();
 }
@@ -34,6 +35,10 @@ public sealed class GardenNeighborOrders : MonoBehaviour
     public string LastGift { get; private set; }
 
     public const int GiftEvery = 3;
+    public const double SwapCooldownMs = 30 * 60000.0;
+    public static double SwapWaitMs(GardenNeighborOrderState orders,double nowMs)=>Math.Max(0,(orders?.nextSwapAtMs??0)-nowMs);
+    public bool CanSwap(double nowMs=-1){Ensure();return Ready&&SwapWaitMs(garden.state.neighborOrders,nowMs<0?NowMs():nowMs)==0;}
+    public double SwapRemainingMs=>Ready?SwapWaitMs(garden.state.neighborOrders,NowMs()):0;
     static readonly string[] Gifts = { "can", "planter", "lantern", "feeder" };
     static readonly string[] Wishes = {
         "na stół dla wnuków", "do wazonu w kuchni", "dla koleżanki z klubu",
@@ -108,11 +113,16 @@ public sealed class GardenNeighborOrders : MonoBehaviour
     public GardenNeighborOrder Swap(double nowMs = -1)
     {
         Ensure();
+        if(!Ready)return null;
+        nowMs=nowMs<0?NowMs():nowMs;
+        if(!GardenCultivationClock.ValidTimestamp(nowMs)||nowMs>GardenCultivationClock.MaxTimestampMs-SwapCooldownMs)return null;
+        if(!CanSwap(nowMs)){garden.Status("Następną prośbę Haliny wymienisz bezpłatnie po upływie 30 minut od poprzedniej wymiany.");return null;}
         var next = New(nowMs);
         if (next == null) return null;
+        garden.state.neighborOrders.nextSwapAtMs=nowMs+SwapCooldownMs;
         LastGift = null;
         garden.RefreshState();
-        garden.Status("Nowa prośba Haliny. Możesz ją wymienić bez kosztu i kary.");
+        garden.Status("Halina ma inną prośbę. Kolejna bezpłatna wymiana za 30 minut.");
         Changed?.Invoke();
         return next;
     }

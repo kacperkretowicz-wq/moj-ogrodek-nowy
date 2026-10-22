@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-20 10:23:39Z" end-time="2026-10-20 10:25:27Z" duration="107,9928729">
+  <test-suite type="TestSuite" id="1014" name="Mój Ogródek — Unity Prototype" fullname="Mój Ogródek — Unity Prototype" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-10-20 10:23:39Z" end-time="2026-10-20 10:25:27Z" duration="107.992873" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1011" name="Ogrodek.Play.Tests.dll" fullname="C:/Users/kretowicz_k/Documents/Codex/2026-10-20/pol-2/work/moj-ogrodek-baseline/Library/ScriptAssemblies/Ogrodek.Play.Tests.dll" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-10-20 10:23:39Z" end-time="2026-10-20 10:25:27Z" duration="107.974840" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="27572" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1006" name="P1EfektyAtrybucjaTests" fullname="P1EfektyAtrybucjaTests" classname="P1EfektyAtrybucjaTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-20 10:23:39Z" end-time="2026-10-20 10:25:27Z" duration="107.958848" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1007" name="AtrybucjaAktywnychEfektow" fullname="P1EfektyAtrybucjaTests.AtrybucjaAktywnychEfektow" methodname="AtrybucjaAktywnychEfektow" classname="P1EfektyAtrybucjaTests" runstate="Runnable" seed="532141700" result="Passed" start-time="2026-10-20 10:23:39Z" end-time="2026-10-20 10:25:27Z" duration="107.920738" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="Timeout" value="240000" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+ATTRIBUTION Ogrod mask=0: draw min=70 max=74 mean=72,200; plant=0, harvest=0, revival=0, water=0
+ATTRIBUTION Ogrod-settled mask=0: draw min=70 max=75 mean=72,300
+ATTRIBUTION Ogrod mask=1: draw min=67 max=73 mean=71,178; plant=72, harvest=0, revival=0, water=0
+ATTRIBUTION Ogrod-settled mask=1: draw min=68 max=70 mean=69,056
+ATTRIBUTION Ogrod mask=2: draw min=63 max=68 mean=65,067; plant=0, harvest=82, revival=0, water=0
+ATTRIBUTION Ogrod-settled mask=2: draw min=63 max=65 mean=63,611
+ATTRIBUTION Ogrod mask=4: draw min=70 max=85 mean=76,272; plant=0, harvest=0, revival=85, water=180
+ATTRIBUTION Ogrod-settled mask=4: draw min=73 max=76 mean=73,794
+ATTRIBUTION Ogrod mask=3: draw min=69 max=75 mean=73,167; plant=108, harvest=134, revival=0, water=0
+ATTRIBUTION Ogrod-settled mask=3: draw min=68 max=71 mean=69,156
+ATTRIBUTION Ogrod mask=5: draw min=73 max=87 mean=79,294; plant=57, harvest=0, revival=48, water=138
+ATTRIBUTION Ogrod-settled mask=5: draw min=71 max=72 mean=71,244
+ATTRIBUTION Ogrod mask=6: draw min=69 max=79 mean=73,028; plant=0, harvest=123, revival=85, water=180
+ATTRIBUTION Ogrod-settled mask=6: draw min=61 max=67 mean=64,572
+ATTRIBUTION Ogrod mask=7: draw min=63 max=72 mean=68,894; plant=90, harvest=113, revival=76, water=180
+ATTRIBUTION Ogrod-settled mask=7: draw min=58 max=60 mean=58,256
+ATTRIBUTION Ogrod mask=0: draw min=62 max=64 mean=63,211; plant=0, harvest=0, revival=0, water=0
+ATTRIBUTION Ogrod-settled mask=0: draw min=62 max=66 mean=63,517
+ATTRIBUTION Mapa mask=0: draw min=129 max=133 mean=130,589; plant=0, harvest=0, revival=0, water=0
+ATTRIBUTION Mapa-settled mask=0: draw min=130 max=135 mean=131,783
+ATTRIBUTION Mapa mask=1: draw min=132 max=137 mean=134,533; plant=49, harvest=0, revival=0, water=0
+ATTRIBUTION Mapa-settled mask=1: draw min=129 max=133 mean=130,739
+ATTRIBUTION Mapa mask=2: draw min=118 max=125 mean=121,467; plant=0, harvest=83, revival=0, water=0
+ATTRIBUTION Mapa-settled mask=2: draw min=118 max=121 mean=119,111
+ATTRIBUTION Mapa mask=4: draw min=129 max=140 mean=133,311; plant=0, harvest=0, revival=51, water=109
+ATTRIBUTION Mapa-settled mask=4: draw min=132 max=135 mean=133,150
+ATTRIBUTION Mapa mask=3: draw min=124 max=132 mean=128,211; plant=62, harvest=78, revival=0, water=0
+ATTRIBUTION Mapa-settled mask=3: draw min=121 max=124 mean=122,422
+ATTRIBUTION Mapa mask=5: draw min=133 max=144 mean=136,406; plant=73, harvest=0, revival=64, water=135
+ATTRIBUTION Mapa-settled mask=5: draw min=131 max=136 mean=133,106
+ATTRIBUTION Mapa mask=6: draw min=122 max=136 mean=126,911; plant=0, harvest=79, revival=54, water=126
+ATTRIBUTION Mapa-settled mask=6: draw min=121 max=125 mean=123,656
+ATTRIBUTION Mapa mask=7: draw min=125 max=136 mean=129,756; plant=54, harvest=71, revival=44, water=104
+ATTRIBUTION Mapa-settled mask=7: draw min=122 max=124 mean=122,956
+ATTRIBUTION Mapa mask=0: draw min=129 max=132 mean=130,050; plant=0, harvest=0, revival=0, water=0
+ATTRIBUTION Mapa-settled mask=0: draw min=128 max=133 mean=130,056
+Saving results to: C:/Users/kretowicz_k/AppData/LocalLow/Ember Isles/Mój Ogródek — Unity Prototype\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -75,7 +75,7 @@
       "rodzaj": "para",
       "system": "rabaty",
       "nazwa": "Rabaty 11–12",
-      "stopien": 10,
+      "stopien": 7,
       "monety": 120,
       "materialy": {
         "deski": 0,
@@ -92,7 +92,7 @@
       "status_liczb": "cena: plan r.3.3; stopień: T24",
       "w2": "R11+L1",
       "tabliczka": {
-        "Locked": "2 grządki · od stopnia 10",
+        "Locked": "2 grządki · od stopnia 7",
         "Soon": "Wkrótce",
         "Buyable": "2 grządki · 120"
       }
