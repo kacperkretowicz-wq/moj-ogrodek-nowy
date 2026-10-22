@@ -1028,6 +1028,444 @@
    "tryb": "podloze",
    "powod": "QA 2026-10-18: płat drogi/trawy między roślinami, nie korona; przegląd alfa i kontekstu źródła."
   },
+  "drzewo-lisciaste-121": {
+   "box": [
+    589,
+    339,
+    650,
+    373
+   ],
+   "tryb": "podloze",
+   "powod": "QA 2026-10-22: sam cień i płat trawy przy trasie NPC (zaslony_tras.py), bez korony; w sprite przykrywał postać idącą za nim, w podłożu zostaje tym samym pikselem zdjęcia."
+  },
+  "drzewo-lisciaste-125": {
+   "box": [
+    531,
+    357,
+    577,
+    416
+   ],
+   "tryb": "podloze",
+   "powod": "QA 2026-10-22: sam cień i płat trawy przy trasie NPC (zaslony_tras.py), bez korony; w sprite przykrywał postać idącą za nim, w podłożu zostaje tym samym pikselem zdjęcia."
+  },
+  "drzewo-lisciaste-135": {
+   "box": [
+    477,
+    383,
+    572,
+    420
+   ],
+   "tryb": "podloze",
+   "powod": "QA 2026-10-22: sam cień i płat trawy przy trasie NPC (zaslony_tras.py), bez korony; w sprite przykrywał postać idącą za nim, w podłożu zostaje tym samym pikselem zdjęcia."
+  },
+  "drzewo-lisciaste-153": {
+   "box": [
+    440,
+    454,
+    484,
+    485
+   ],
+   "tryb": "podloze",
+   "powod": "QA 2026-10-22: sam cień i płat trawy przy trasie NPC (zaslony_tras.py), bez korony; w sprite przykrywał postać idącą za nim, w podłożu zostaje tym samym pikselem zdjęcia."
+  },
+  "drzewo-lisciaste-192": {
+   "box": [
+    220,
+    581,
+    288,
+    644
+   ],
+   "tryb": "podloze",
+   "powod": "QA 2026-10-22: sam cień i płat trawy przy trasie NPC (zaslony_tras.py), bez korony; w sprite przykrywał postać idącą za nim, w podłożu zostaje tym samym pikselem zdjęcia."
+  },
+  "drzewo-lisciaste-108": {
+   "box": [
+    529,
+    302,
+    589,
+    332
+   ],
+   "tryb": "kontur",
+   "powod": "QA 2026-10-22: kontur stopy słupka płotu i końca żerdzi; cień i trawa wokół (przy trasie NPC) oddane podłożu, stopa z konturu.",
+   "podstawa": [
+    574.24,
+    329
+   ],
+   "polys": [
+    [
+     [
+      579.7,
+      318.0
+     ],
+     [
+      578.0,
+      326.7
+     ],
+     [
+      577.7,
+      327.0
+     ],
+     [
+      576.7,
+      327.7
+     ],
+     [
+      574.7,
+      328.3
+     ],
+     [
+      573.7,
+      328.3
+     ],
+     [
+      572.7,
+      328.0
+     ],
+     [
+      571.3,
+      327.3
+     ],
+     [
+      570.0,
+      326.3
+     ],
+     [
+      569.7,
+      325.7
+     ],
+     [
+      565.3,
+      316.7
+     ],
+     [
+      565.3,
+      316.0
+     ],
+     [
+      577.7,
+      316.0
+     ],
+     [
+      579.7,
+      317.3
+     ]
+    ],
+    [
+     [
+      587.3,
+      318.7
+     ],
+     [
+      581.7,
+      318.7
+     ],
+     [
+      581.0,
+      318.3
+     ],
+     [
+      581.0,
+      317.3
+     ],
+     [
+      581.7,
+      317.0
+     ],
+     [
+      586.7,
+      317.0
+     ],
+     [
+      587.3,
+      318.0
+     ]
+    ]
+   ]
+  },
+  "drzewo-lisciaste-146": {
+   "box": [
+    457,
+    420,
+    500,
+    470
+   ],
+   "tryb": "kontur",
+   "powod": "QA 2026-10-22: kontur słupka płotu z czapką i żerdzią; cień u stopy i pas brzegu trawy (przy trasie NPC) oddane podłożu, stopa z konturu (było 470 — brzeg trawy).",
+   "podstawa": [
+    472.79,
+    459
+   ],
+   "polys": [
+    [
+     [
+      476.7,
+      437.7
+     ],
+     [
+      476.3,
+      457.0
+     ],
+     [
+      476.0,
+      457.7
+     ],
+     [
+      475.7,
+      458.0
+     ],
+     [
+      474.3,
+      458.3
+     ],
+     [
+      472.3,
+      458.7
+     ],
+     [
+      471.3,
+      458.7
+     ],
+     [
+      470.7,
+      458.3
+     ],
+     [
+      470.0,
+      457.7
+     ],
+     [
+      464.0,
+      445.7
+     ],
+     [
+      464.0,
+      435.7
+     ],
+     [
+      469.3,
+      431.0
+     ],
+     [
+      476.7,
+      431.0
+     ]
+    ]
+   ]
+  },
+  "drzewo-lisciaste-154": {
+   "box": [
+    134,
+    456,
+    185,
+    484
+   ],
+   "tryb": "kontur",
+   "powod": "QA 2026-10-22: kontur słupka przy ławce; cień i trawa wokół jego stopy (przy trasie NPC) oddane podłożu, stopa z konturu.",
+   "podstawa": [
+    165.51,
+    479
+   ],
+   "polys": [
+    [
+     [
+      169.7,
+      461.7
+     ],
+     [
+      169.3,
+      476.7
+     ],
+     [
+      168.3,
+      477.7
+     ],
+     [
+      167.0,
+      478.3
+     ],
+     [
+      166.0,
+      478.7
+     ],
+     [
+      163.3,
+      478.7
+     ],
+     [
+      162.7,
+      478.3
+     ],
+     [
+      162.3,
+      477.0
+     ],
+     [
+      158.0,
+      459.3
+     ],
+     [
+      158.0,
+      457.0
+     ],
+     [
+      160.0,
+      456.0
+     ],
+     [
+      167.7,
+      456.0
+     ],
+     [
+      169.7,
+      457.0
+     ]
+    ]
+   ]
+  },
+  "drzewo-lisciaste-175": {
+   "box": [
+    279,
+    524,
+    372,
+    564
+   ],
+   "tryb": "kontur",
+   "powod": "QA 2026-10-22: kontur małego krzaka; cień pod świerkiem i pas brzegu trawy (przy trasie NPC) oddane podłożu, stopa z konturu (było 564 — brzeg trawy).",
+   "podstawa": [
+    362.09,
+    533
+   ],
+   "polys": [
+    [
+     [
+      368.3,
+      529.0
+     ],
+     [
+      364.7,
+      531.7
+     ],
+     [
+      364.0,
+      532.0
+     ],
+     [
+      361.7,
+      532.7
+     ],
+     [
+      361.0,
+      532.7
+     ],
+     [
+      357.3,
+      528.0
+     ],
+     [
+      357.3,
+      527.3
+     ],
+     [
+      363.0,
+      526.0
+     ],
+     [
+      367.3,
+      525.0
+     ],
+     [
+      368.0,
+      525.0
+     ],
+     [
+      368.3,
+      528.0
+     ]
+    ]
+   ]
+  },
+  "drzewo-lisciaste-236": {
+   "box": [
+    281,
+    769,
+    343,
+    817
+   ],
+   "tryb": "kontur",
+   "powod": "QA 2026-10-22: kontury krzaka i wiadra przy szopie oraz kija przy płocie; cień i trawa pod nimi (przy trasie NPC) oddane podłożu, stopa z konturu (było 817 — pas cienia).",
+   "podstawa": [
+    291.86,
+    793
+   ],
+   "polys": [
+    [
+     [
+      291.8,
+      776.1
+     ],
+     [
+      295.6,
+      769.0
+     ],
+     [
+      303.1,
+      769.4
+     ],
+     [
+      303.1,
+      776.5
+     ],
+     [
+      299.3,
+      781.5
+     ],
+     [
+      296.4,
+      781.5
+     ]
+    ],
+    [
+     [
+      297.7,
+      782.3
+     ],
+     [
+      302.2,
+      783.6
+     ],
+     [
+      302.2,
+      787.8
+     ],
+     [
+      300.2,
+      791.5
+     ],
+     [
+      298.1,
+      790.2
+     ]
+    ],
+    [
+     [
+      281.8,
+      774.0
+     ],
+     [
+      285.0,
+      774.3
+     ],
+     [
+      291.0,
+      792.0
+     ],
+     [
+      289.1,
+      793.0
+     ]
+    ]
+   ]
+  },
   "drzewo-lisciaste-006": {
    "box": [
     213,

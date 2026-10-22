@@ -17,6 +17,7 @@ from scipy import ndimage
 from skimage.graph import route_through_array
 import sylwetka074
 import sylwetki
+import wyciecia
 
 from common import OBRAZ, SCALE, ART, EVIDENCE, TOOLS, WORK, ensure, load_json, save_json
 
@@ -27,8 +28,9 @@ def swiat(x, y):
     return [round((x - W / 2) / 100.0, 4), round((H / 2 - y) / 100.0, 4)]
 
 
-# Sylwetka postaci w pikselach zdjęcia 1x: szerokość ±7, wysokość 26 nad stopami (MapaNpc.wysokosc ≈ 0,26).
-SYLWETKA = (15, 27)
+# Sylwetka postaci w pikselach zdjęcia 1x: szerokość ±8, wysokość 42 nad stopami
+# (MapaSkala.WzrostPostaciWGrze ≈ 0,42 j. od 21.10.2026; wcześniej 0,26 j. → (15, 27), A* nie widział zasłony głowy).
+SYLWETKA = (17, 43)
 
 
 def zaslony(meta):
@@ -140,7 +142,7 @@ def main():
     # Środkiem drogi taniej niż przy krawędzi; poza drogą bardzo drogo.
     koszt = np.where(sciezka, 1.0 + 4.0 / (1.0 + dist), 400.0).astype(np.float64)
     # Zasłonięta sylwetka: od 15% coraz drożej (postać „znika pod teksturą”), pełna zasłona ≈ zejście ze ścieżki.
-    zas = zaslony(sylwetki.metadane(sylwetka074.metadane(load_json(WORK / 'obiekty_seg.json'))))
+    zas = zaslony(wyciecia.metadane(sylwetki.metadane(sylwetka074.metadane(load_json(WORK / 'obiekty_seg.json')))))
     koszt += 450.0 * np.clip(zas - 0.15, 0, 1) ** 1.2
 
     kominy = []

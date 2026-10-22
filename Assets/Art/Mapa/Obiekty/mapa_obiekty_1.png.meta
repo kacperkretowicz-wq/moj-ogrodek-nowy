@@ -78,9 +78,6 @@ TextureImporter:
       213: 9217511960652185522
     second: tunel-foliowy
   - first:
-      213: 4521812239385095138
-    second: rabata-8
-  - first:
       213: 951589925770357280
     second: plot-15c
   - first:
@@ -99,32 +96,17 @@ TextureImporter:
       213: 8191663016505081307
     second: plot-1a
   - first:
-      213: -235004740116367104
-    second: drzewo-lisciaste-314
-  - first:
-      213: -5288989907523523356
-    second: drzewo-lisciaste-317
-  - first:
       213: -5791778976495427962
     second: drzewo-lisciaste-319
   - first:
-      213: 5971083832252317361
-    second: drzewo-lisciaste-321
-  - first:
       213: -6742855119221891333
     second: drzewo-lisciaste-323
-  - first:
-      213: -1689174682423523458
-    second: drzewo-lisciaste-326
   - first:
       213: 1867407254557099918
     second: krzew-kwitnacy-015
   - first:
       213: 580620140099194380
     second: drzewo-lisciaste-328
-  - first:
-      213: 5469410740270026131
-    second: drzewo-lisciaste-330
   - first:
       213: 7357818388072635667
     second: drzewo-lisciaste-331
@@ -843,7 +825,7 @@ TextureImporter:
       name: drogowskaz-sw
       rect:
         serializedVersion: 2
-        x: 3582
+        x: 3123
         y: 2874
         width: 163
         height: 179
@@ -953,7 +935,7 @@ TextureImporter:
       name: drogowskaz-e
       rect:
         serializedVersion: 2
-        x: 3341
+        x: 3015
         y: 3076
         width: 180
         height: 194
@@ -1063,8 +1045,8 @@ TextureImporter:
       name: drogowskaz-nw
       rect:
         serializedVersion: 2
-        x: 716
-        y: 2677
+        x: 232
+        y: 2678
         width: 157
         height: 176
       alignment: 9
@@ -1107,8 +1089,8 @@ TextureImporter:
       name: rabata-16
       rect:
         serializedVersion: 2
-        x: 303
-        y: 2347
+        x: 3719
+        y: 2520
         width: 246
         height: 150
       alignment: 9
@@ -1129,8 +1111,8 @@ TextureImporter:
       name: donice-15b
       rect:
         serializedVersion: 2
-        x: 686
-        y: 2349
+        x: 133
+        y: 2351
         width: 120
         height: 148
       alignment: 9
@@ -1151,7 +1133,7 @@ TextureImporter:
       name: kamien-s
       rect:
         serializedVersion: 2
-        x: 3753
+        x: 3294
         y: 2875
         width: 235
         height: 178
@@ -1173,8 +1155,8 @@ TextureImporter:
       name: rabata-15
       rect:
         serializedVersion: 2
-        x: 2411
-        y: 2356
+        x: 1743
+        y: 2358
         width: 243
         height: 141
       alignment: 9
@@ -1217,8 +1199,8 @@ TextureImporter:
       name: donice-15a
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1969
+        x: 3172
+        y: 2109
         width: 150
         height: 95
       alignment: 9
@@ -1239,8 +1221,8 @@ TextureImporter:
       name: kamienie-sw
       rect:
         serializedVersion: 2
-        x: 1737
-        y: 2209
+        x: 981
+        y: 2215
         width: 190
         height: 128
       alignment: 9
@@ -1261,8 +1243,8 @@ TextureImporter:
       name: kamien-sw2
       rect:
         serializedVersion: 2
-        x: 3680
-        y: 2004
+        x: 2774
+        y: 2019
         width: 87
         height: 60
       alignment: 9
@@ -1283,7 +1265,7 @@ TextureImporter:
       name: rabata-9
       rect:
         serializedVersion: 2
-        x: 2690
+        x: 2231
         y: 2873
         width: 333
         height: 180
@@ -1327,8 +1309,8 @@ TextureImporter:
       name: lodka
       rect:
         serializedVersion: 2
-        x: 2068
-        y: 2512
+        x: 1391
+        y: 2513
         width: 244
         height: 157
       alignment: 9
@@ -1349,8 +1331,8 @@ TextureImporter:
       name: wiadro
       rect:
         serializedVersion: 2
-        x: 3649
-        y: 1998
+        x: 4060
+        y: 2788
         width: 23
         height: 66
       alignment: 9
@@ -1390,33 +1372,11 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: rabata-8
-      rect:
-        serializedVersion: 2
-        x: 973
-        y: 3066
-        width: 318
-        height: 204
-      alignment: 9
-      pivot: {x: 0.371981, y: 0.014706}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ee7127277225307d6470d4407ca0ee5c
-      internalID: 4521812239385095138
-      vertices: []
-      indices:
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: plot-15c
       rect:
         serializedVersion: 2
-        x: 748
-        y: 2508
+        x: 194
+        y: 2509
         width: 154
         height: 161
       alignment: 9
@@ -1459,7 +1419,7 @@ TextureImporter:
       name: plot-15b
       rect:
         serializedVersion: 2
-        x: 1781
+        x: 1455
         y: 3068
         width: 268
         height: 202
@@ -1503,7 +1463,7 @@ TextureImporter:
       name: pomost
       rect:
         serializedVersion: 2
-        x: 411
+        x: 119
         y: 2864
         width: 282
         height: 189
@@ -1544,55 +1504,11 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: drzewo-lisciaste-314
-      rect:
-        serializedVersion: 2
-        x: 1985
-        y: 2871
-        width: 159
-        height: 182
-      alignment: 9
-      pivot: {x: 0.127358, y: 0.010989}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2943b030a5d9c33f1c5a84178f887c49
-      internalID: -235004740116367104
-      vertices: []
-      indices:
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: drzewo-lisciaste-317
-      rect:
-        serializedVersion: 2
-        x: 1632
-        y: 2511
-        width: 212
-        height: 158
-      alignment: 9
-      pivot: {x: 0.335189, y: 0.018987}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d8bcff11fc7b7f2b4960b58ff85f55e4
-      internalID: -5288989907523523356
-      vertices: []
-      indices:
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: drzewo-lisciaste-319
       rect:
         serializedVersion: 2
-        x: 2842
-        y: 2358
+        x: 2174
+        y: 2360
         width: 104
         height: 139
       alignment: 9
@@ -1610,33 +1526,11 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: drzewo-lisciaste-321
-      rect:
-        serializedVersion: 2
-        x: 3612
-        y: 2359
-        width: 94
-        height: 138
-      alignment: 9
-      pivot: {x: 0.784362, y: 0.021739}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 53239e91937895187547854add15d485
-      internalID: 5971083832252317361
-      vertices: []
-      indices:
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: drzewo-lisciaste-323
       rect:
         serializedVersion: 2
-        x: 2272
-        y: 2212
+        x: 1516
+        y: 2218
         width: 214
         height: 125
       alignment: 9
@@ -1654,33 +1548,11 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: drzewo-lisciaste-326
-      rect:
-        serializedVersion: 2
-        x: 859
-        y: 1973
-        width: 98
-        height: 91
-      alignment: 9
-      pivot: {x: 0.54449, y: 0.010989}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d9ba186fa66bf5229003c2476154fef9
-      internalID: -1689174682423523458
-      vertices: []
-      indices:
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: krzew-kwitnacy-015
       rect:
         serializedVersion: 2
-        x: 2253
-        y: 1984
+        x: 1292
+        y: 1999
         width: 144
         height: 80
       alignment: 9
@@ -1701,7 +1573,7 @@ TextureImporter:
       name: drzewo-lisciaste-328
       rect:
         serializedVersion: 2
-        x: 701
+        x: 409
         y: 2864
         width: 193
         height: 189
@@ -1720,33 +1592,11 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: drzewo-lisciaste-330
-      rect:
-        serializedVersion: 2
-        x: 238
-        y: 1922
-        width: 35
-        height: 39
-      alignment: 9
-      pivot: {x: 0.595429, y: 0.076923}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a7f95d0857ca8fda665b0d5bbe649090
-      internalID: 5469410740270026131
-      vertices: []
-      indices:
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: drzewo-lisciaste-331
       rect:
         serializedVersion: 2
-        x: 3916
-        y: 2097
+        x: 3057
+        y: 2109
         width: 107
         height: 95
       alignment: 9
@@ -1789,8 +1639,8 @@ TextureImporter:
       name: drzewo-lisciaste-332
       rect:
         serializedVersion: 2
-        x: 4013
-        y: 2419
+        x: 1760
+        y: 2001
         width: 78
         height: 78
       alignment: 9
@@ -1811,8 +1661,8 @@ TextureImporter:
       name: krzew-kwitnacy-016
       rect:
         serializedVersion: 2
-        x: 2839
-        y: 2092
+        x: 1980
+        y: 2104
         width: 139
         height: 100
       alignment: 9
@@ -1833,8 +1683,8 @@ TextureImporter:
       name: drzewo-lisciaste-333
       rect:
         serializedVersion: 2
-        x: 281
-        y: 1923
+        x: 3411
+        y: 2041
         width: 32
         height: 38
       alignment: 9
@@ -1855,8 +1705,8 @@ TextureImporter:
       name: krzew-kwitnacy-017
       rect:
         serializedVersion: 2
-        x: 1043
-        y: 2509
+        x: 489
+        y: 2510
         width: 224
         height: 160
       alignment: 9
@@ -1877,8 +1727,8 @@ TextureImporter:
       name: drzewo-lisciaste-334
       rect:
         serializedVersion: 2
-        x: 2263
-        y: 2085
+        x: 1404
+        y: 2097
         width: 132
         height: 107
       alignment: 9
@@ -1899,8 +1749,8 @@ TextureImporter:
       name: trzcina-016
       rect:
         serializedVersion: 2
-        x: 1134
-        y: 2351
+        x: 466
+        y: 2353
         width: 118
         height: 146
       alignment: 9
@@ -1921,8 +1771,8 @@ TextureImporter:
       name: drzewo-lisciaste-335
       rect:
         serializedVersion: 2
-        x: 1055
-        y: 1974
+        x: 94
+        y: 1989
         width: 135
         height: 90
       alignment: 9
@@ -1943,8 +1793,8 @@ TextureImporter:
       name: drzewo-lisciaste-336
       rect:
         serializedVersion: 2
-        x: 587
-        y: 1932
+        x: 3717
+        y: 2050
         width: 48
         height: 29
       alignment: 9
@@ -1965,8 +1815,8 @@ TextureImporter:
       name: drzewo-lisciaste-337
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2677
+        x: 3537
+        y: 2877
         width: 243
         height: 176
       alignment: 9
@@ -1987,8 +1837,8 @@ TextureImporter:
       name: drzewo-lisciaste-338
       rect:
         serializedVersion: 2
-        x: 731
-        y: 2075
+        x: 3835
+        y: 2226
         width: 238
         height: 117
       alignment: 9
@@ -2009,7 +1859,7 @@ TextureImporter:
       name: drzewo-iglaste-113
       rect:
         serializedVersion: 2
-        x: 296
+        x: 4
         y: 2862
         width: 107
         height: 191
@@ -2053,8 +1903,8 @@ TextureImporter:
       name: drzewo-iglaste-115
       rect:
         serializedVersion: 2
-        x: 3556
-        y: 2215
+        x: 2700
+        y: 2221
         width: 118
         height: 122
       alignment: 9
@@ -2075,8 +1925,8 @@ TextureImporter:
       name: drzewo-lisciaste-339
       rect:
         serializedVersion: 2
-        x: 1554
-        y: 2209
+        x: 798
+        y: 2215
         width: 175
         height: 128
       alignment: 9
@@ -2097,7 +1947,7 @@ TextureImporter:
       name: drzewo-iglaste-116
       rect:
         serializedVersion: 2
-        x: 1299
+        x: 973
         y: 3067
         width: 212
         height: 203
@@ -2141,8 +1991,8 @@ TextureImporter:
       name: drzewo-iglaste-118
       rect:
         serializedVersion: 2
-        x: 929
-        y: 2350
+        x: 261
+        y: 2352
         width: 197
         height: 147
       alignment: 9
@@ -2163,8 +2013,8 @@ TextureImporter:
       name: drzewo-lisciaste-340
       rect:
         serializedVersion: 2
-        x: 2494
-        y: 2212
+        x: 3999
+        y: 2374
         width: 92
         height: 125
       alignment: 9
@@ -2185,8 +2035,8 @@ TextureImporter:
       name: drzewo-lisciaste-341
       rect:
         serializedVersion: 2
-        x: 1683
-        y: 2682
+        x: 1199
+        y: 2683
         width: 116
         height: 171
       alignment: 9
@@ -2207,8 +2057,8 @@ TextureImporter:
       name: drzewo-lisciaste-342
       rect:
         serializedVersion: 2
-        x: 2155
-        y: 1981
+        x: 1194
+        y: 1996
         width: 90
         height: 83
       alignment: 9
@@ -2273,8 +2123,8 @@ TextureImporter:
       name: drzewo-lisciaste-345
       rect:
         serializedVersion: 2
-        x: 261
-        y: 1971
+        x: 3429
+        y: 2111
         width: 207
         height: 93
       alignment: 9
@@ -2295,8 +2145,8 @@ TextureImporter:
       name: drzewo-iglaste-119
       rect:
         serializedVersion: 2
-        x: 2042
-        y: 2684
+        x: 1558
+        y: 2685
         width: 268
         height: 169
       alignment: 9
@@ -2339,8 +2189,8 @@ TextureImporter:
       name: drzewo-lisciaste-346
       rect:
         serializedVersion: 2
-        x: 3901
-        y: 2010
+        x: 2995
+        y: 2025
         width: 119
         height: 54
       alignment: 9
@@ -2361,8 +2211,8 @@ TextureImporter:
       name: drzewo-lisciaste-347
       rect:
         serializedVersion: 2
-        x: 2181
-        y: 2356
+        x: 1513
+        y: 2358
         width: 222
         height: 141
       alignment: 9
@@ -2383,8 +2233,8 @@ TextureImporter:
       name: trzcina-018
       rect:
         serializedVersion: 2
-        x: 1860
-        y: 2355
+        x: 1192
+        y: 2357
         width: 202
         height: 142
       alignment: 9
@@ -2405,8 +2255,8 @@ TextureImporter:
       name: drzewo-iglaste-121
       rect:
         serializedVersion: 2
-        x: 3714
-        y: 2360
+        x: 2944
+        y: 2362
         width: 111
         height: 137
       alignment: 9
@@ -2427,8 +2277,8 @@ TextureImporter:
       name: drzewo-lisciaste-348
       rect:
         serializedVersion: 2
-        x: 3766
-        y: 2516
+        x: 3089
+        y: 2517
         width: 211
         height: 153
       alignment: 9
@@ -2449,8 +2299,8 @@ TextureImporter:
       name: drzewo-lisciaste-349
       rect:
         serializedVersion: 2
-        x: 2986
-        y: 2092
+        x: 2127
+        y: 2104
         width: 128
         height: 100
       alignment: 9
@@ -2471,8 +2321,8 @@ TextureImporter:
       name: drzewo-iglaste-122
       rect:
         serializedVersion: 2
-        x: 3992
-        y: 2691
+        x: 3953
+        y: 2692
         width: 99
         height: 162
       alignment: 9
@@ -2537,8 +2387,8 @@ TextureImporter:
       name: drzewo-lisciaste-351
       rect:
         serializedVersion: 2
-        x: 2954
-        y: 2358
+        x: 2286
+        y: 2360
         width: 143
         height: 139
       alignment: 9
@@ -2559,8 +2409,8 @@ TextureImporter:
       name: drzewo-lisciaste-352
       rect:
         serializedVersion: 2
-        x: 1148
-        y: 2078
+        x: 289
+        y: 2090
         width: 240
         height: 114
       alignment: 9
@@ -2581,8 +2431,8 @@ TextureImporter:
       name: drzewo-lisciaste-353
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2345
+        x: 3308
+        y: 2518
         width: 137
         height: 152
       alignment: 9
@@ -2603,8 +2453,8 @@ TextureImporter:
       name: drzewo-lisciaste-354
       rect:
         serializedVersion: 2
-        x: 1260
-        y: 2352
+        x: 592
+        y: 2354
         width: 149
         height: 145
       alignment: 9
@@ -2625,8 +2475,8 @@ TextureImporter:
       name: drzewo-lisciaste-355
       rect:
         serializedVersion: 2
-        x: 2781
-        y: 2685
+        x: 2188
+        y: 2686
         width: 245
         height: 168
       alignment: 9
@@ -2647,8 +2497,8 @@ TextureImporter:
       name: drzewo-lisciaste-356
       rect:
         serializedVersion: 2
-        x: 1862
-        y: 2083
+        x: 1003
+        y: 2095
         width: 133
         height: 109
       alignment: 9
@@ -2669,7 +2519,7 @@ TextureImporter:
       name: drzewo-lisciaste-357
       rect:
         serializedVersion: 2
-        x: 3003
+        x: 2677
         y: 3074
         width: 204
         height: 196
@@ -2691,8 +2541,8 @@ TextureImporter:
       name: krzew-kwitnacy-018
       rect:
         serializedVersion: 2
-        x: 3854
-        y: 2007
+        x: 2948
+        y: 2022
         width: 39
         height: 57
       alignment: 9
@@ -2713,8 +2563,8 @@ TextureImporter:
       name: drzewo-iglaste-124
       rect:
         serializedVersion: 2
-        x: 2070
-        y: 2355
+        x: 1402
+        y: 2357
         width: 103
         height: 142
       alignment: 9
@@ -2735,8 +2585,8 @@ TextureImporter:
       name: drzewo-lisciaste-358
       rect:
         serializedVersion: 2
-        x: 232
-        y: 2074
+        x: 3336
+        y: 2225
         width: 145
         height: 118
       alignment: 9
@@ -2757,8 +2607,8 @@ TextureImporter:
       name: drzewo-lisciaste-359
       rect:
         serializedVersion: 2
-        x: 50
-        y: 1910
+        x: 3223
+        y: 2028
         width: 90
         height: 51
       alignment: 9
@@ -2779,8 +2629,8 @@ TextureImporter:
       name: drzewo-iglaste-125
       rect:
         serializedVersion: 2
-        x: 2812
-        y: 2515
+        x: 2135
+        y: 2516
         width: 175
         height: 154
       alignment: 9
@@ -2801,8 +2651,8 @@ TextureImporter:
       name: drzewo-lisciaste-360
       rect:
         serializedVersion: 2
-        x: 148
-        y: 1916
+        x: 3321
+        y: 2034
         width: 35
         height: 45
       alignment: 9
@@ -2823,8 +2673,8 @@ TextureImporter:
       name: drzewo-lisciaste-361
       rect:
         serializedVersion: 2
-        x: 3034
-        y: 2686
+        x: 2441
+        y: 2687
         width: 294
         height: 167
       alignment: 9
@@ -2867,8 +2717,8 @@ TextureImporter:
       name: krzew-kwitnacy-019
       rect:
         serializedVersion: 2
-        x: 2594
-        y: 2212
+        x: 1738
+        y: 2218
         width: 143
         height: 125
       alignment: 9
@@ -2889,8 +2739,8 @@ TextureImporter:
       name: drzewo-lisciaste-364
       rect:
         serializedVersion: 2
-        x: 3122
-        y: 2092
+        x: 2263
+        y: 2104
         width: 205
         height: 100
       alignment: 9
@@ -2911,8 +2761,8 @@ TextureImporter:
       name: drzewo-lisciaste-365
       rect:
         serializedVersion: 2
-        x: 3296
-        y: 2214
+        x: 2440
+        y: 2220
         width: 155
         height: 123
       alignment: 9
@@ -2933,8 +2783,8 @@ TextureImporter:
       name: drzewo-iglaste-126
       rect:
         serializedVersion: 2
-        x: 2995
-        y: 2515
+        x: 2318
+        y: 2516
         width: 94
         height: 154
       alignment: 9
@@ -2955,7 +2805,7 @@ TextureImporter:
       name: drzewo-iglaste-127
       rect:
         serializedVersion: 2
-        x: 1519
+        x: 1193
         y: 3067
         width: 254
         height: 203
@@ -2977,8 +2827,8 @@ TextureImporter:
       name: drzewo-lisciaste-366
       rect:
         serializedVersion: 2
-        x: 2662
-        y: 2357
+        x: 1994
+        y: 2359
         width: 172
         height: 140
       alignment: 9
@@ -2999,8 +2849,8 @@ TextureImporter:
       name: drzewo-lisciaste-367
       rect:
         serializedVersion: 2
-        x: 3449
-        y: 2095
+        x: 2590
+        y: 2107
         width: 151
         height: 97
       alignment: 9
@@ -3021,8 +2871,8 @@ TextureImporter:
       name: drzewo-lisciaste-368
       rect:
         serializedVersion: 2
-        x: 4028
-        y: 2010
+        x: 3122
+        y: 2025
         width: 47
         height: 54
       alignment: 9
@@ -3043,8 +2893,8 @@ TextureImporter:
       name: drzewo-lisciaste-369
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2861
+        x: 3697
+        y: 3078
         width: 284
         height: 192
       alignment: 9
@@ -3065,8 +2915,8 @@ TextureImporter:
       name: drzewo-lisciaste-370
       rect:
         serializedVersion: 2
-        x: 4031
-        y: 2114
+        x: 4027
+        y: 2126
         width: 36
         height: 78
       alignment: 9
@@ -3109,8 +2959,8 @@ TextureImporter:
       name: drzewo-lisciaste-371
       rect:
         serializedVersion: 2
-        x: 2320
-        y: 2512
+        x: 1643
+        y: 2513
         width: 142
         height: 157
       alignment: 9
@@ -3131,8 +2981,8 @@ TextureImporter:
       name: drzewo-lisciaste-372
       rect:
         serializedVersion: 2
-        x: 2405
-        y: 1984
+        x: 1444
+        y: 1999
         width: 122
         height: 80
       alignment: 9
@@ -3153,7 +3003,7 @@ TextureImporter:
       name: drzewo-lisciaste-373
       rect:
         serializedVersion: 2
-        x: 2706
+        x: 2380
         y: 3069
         width: 289
         height: 201
@@ -3175,8 +3025,8 @@ TextureImporter:
       name: krzew-kwitnacy-020
       rect:
         serializedVersion: 2
-        x: 385
-        y: 2074
+        x: 3489
+        y: 2225
         width: 158
         height: 118
       alignment: 9
@@ -3197,8 +3047,8 @@ TextureImporter:
       name: drzewo-iglaste-129
       rect:
         serializedVersion: 2
-        x: 1275
-        y: 2509
+        x: 721
+        y: 2510
         width: 130
         height: 160
       alignment: 9
@@ -3219,8 +3069,8 @@ TextureImporter:
       name: drzewo-iglaste-130
       rect:
         serializedVersion: 2
-        x: 3336
-        y: 2686
+        x: 2743
+        y: 2687
         width: 121
         height: 167
       alignment: 9
@@ -3241,8 +3091,8 @@ TextureImporter:
       name: drzewo-iglaste-131
       rect:
         serializedVersion: 2
-        x: 3097
-        y: 2515
+        x: 2420
+        y: 2516
         width: 200
         height: 154
       alignment: 9
@@ -3263,8 +3113,8 @@ TextureImporter:
       name: drzewo-iglaste-132
       rect:
         serializedVersion: 2
-        x: 881
-        y: 2678
+        x: 397
+        y: 2679
         width: 199
         height: 175
       alignment: 9
@@ -3285,8 +3135,8 @@ TextureImporter:
       name: drzewo-iglaste-133
       rect:
         serializedVersion: 2
-        x: 760
-        y: 2206
+        x: 4
+        y: 2212
         width: 106
         height: 131
       alignment: 9
@@ -3329,7 +3179,7 @@ TextureImporter:
       name: drzewo-lisciaste-374
       rect:
         serializedVersion: 2
-        x: 2152
+        x: 1693
         y: 2871
         width: 230
         height: 182
@@ -3373,8 +3223,8 @@ TextureImporter:
       name: drzewo-lisciaste-376
       rect:
         serializedVersion: 2
-        x: 2902
-        y: 2213
+        x: 2046
+        y: 2219
         width: 169
         height: 124
       alignment: 9
@@ -3395,8 +3245,8 @@ TextureImporter:
       name: drzewo-lisciaste-377
       rect:
         serializedVersion: 2
-        x: 1417
-        y: 2353
+        x: 749
+        y: 2355
         width: 206
         height: 144
       alignment: 9
@@ -3417,8 +3267,8 @@ TextureImporter:
       name: drzewo-lisciaste-378
       rect:
         serializedVersion: 2
-        x: 255
-        y: 2677
+        x: 3788
+        y: 2877
         width: 225
         height: 176
       alignment: 9
@@ -3461,8 +3311,8 @@ TextureImporter:
       name: drzewo-lisciaste-379
       rect:
         serializedVersion: 2
-        x: 3775
-        y: 2004
+        x: 2869
+        y: 2019
         width: 71
         height: 60
       alignment: 9
@@ -3483,8 +3333,8 @@ TextureImporter:
       name: drzewo-lisciaste-380
       rect:
         serializedVersion: 2
-        x: 1981
-        y: 1979
+        x: 1020
+        y: 1994
         width: 166
         height: 85
       alignment: 9
@@ -3505,8 +3355,8 @@ TextureImporter:
       name: drzewo-lisciaste-381
       rect:
         serializedVersion: 2
-        x: 1852
-        y: 2511
+        x: 1175
+        y: 2512
         width: 208
         height: 158
       alignment: 9
@@ -3527,8 +3377,8 @@ TextureImporter:
       name: drzewo-lisciaste-382
       rect:
         serializedVersion: 2
-        x: 456
-        y: 1928
+        x: 3586
+        y: 2046
         width: 33
         height: 33
       alignment: 9
@@ -3571,8 +3421,8 @@ TextureImporter:
       name: drzewo-iglaste-137
       rect:
         serializedVersion: 2
-        x: 4023
-        y: 3190
+        x: 4021
+        y: 2973
         width: 68
         height: 80
       alignment: 9
@@ -3593,8 +3443,8 @@ TextureImporter:
       name: drzewo-lisciaste-383
       rect:
         serializedVersion: 2
-        x: 3833
-        y: 2360
+        x: 3063
+        y: 2362
         width: 172
         height: 137
       alignment: 9
@@ -3637,7 +3487,7 @@ TextureImporter:
       name: drzewo-lisciaste-384
       rect:
         serializedVersion: 2
-        x: 902
+        x: 610
         y: 2865
         width: 205
         height: 188
@@ -3747,7 +3597,7 @@ TextureImporter:
       name: drzewo-iglaste-140
       rect:
         serializedVersion: 2
-        x: 1115
+        x: 823
         y: 2865
         width: 160
         height: 188
@@ -3769,8 +3619,8 @@ TextureImporter:
       name: drzewo-lisciaste-388
       rect:
         serializedVersion: 2
-        x: 1298
-        y: 1976
+        x: 337
+        y: 1991
         width: 106
         height: 88
       alignment: 9
@@ -3791,8 +3641,8 @@ TextureImporter:
       name: drzewo-lisciaste-389
       rect:
         serializedVersion: 2
-        x: 557
-        y: 2349
+        x: 4
+        y: 2351
         width: 121
         height: 148
       alignment: 9
@@ -3813,7 +3663,7 @@ TextureImporter:
       name: drzewo-lisciaste-390
       rect:
         serializedVersion: 2
-        x: 1449
+        x: 1157
         y: 2866
         width: 220
         height: 187
@@ -3835,8 +3685,8 @@ TextureImporter:
       name: drzewo-lisciaste-391
       rect:
         serializedVersion: 2
-        x: 149
-        y: 2345
+        x: 3453
+        y: 2518
         width: 146
         height: 152
       alignment: 9
@@ -3857,7 +3707,7 @@ TextureImporter:
       name: drzewo-lisciaste-392
       rect:
         serializedVersion: 2
-        x: 2057
+        x: 1731
         y: 3068
         width: 178
         height: 202
@@ -3879,8 +3729,8 @@ TextureImporter:
       name: drzewo-iglaste-141
       rect:
         serializedVersion: 2
-        x: 390
-        y: 2506
+        x: 3785
+        y: 2691
         width: 160
         height: 163
       alignment: 9
@@ -3923,8 +3773,8 @@ TextureImporter:
       name: drzewo-lisciaste-393
       rect:
         serializedVersion: 2
-        x: 2745
-        y: 2212
+        x: 1889
+        y: 2218
         width: 149
         height: 125
       alignment: 9
@@ -3945,8 +3795,8 @@ TextureImporter:
       name: drzewo-lisciaste-394
       rect:
         serializedVersion: 2
-        x: 423
-        y: 1927
+        x: 3553
+        y: 2045
         width: 25
         height: 34
       alignment: 9
@@ -3989,8 +3839,8 @@ TextureImporter:
       name: drzewo-lisciaste-396
       rect:
         serializedVersion: 2
-        x: 497
-        y: 1929
+        x: 3627
+        y: 2047
         width: 38
         height: 32
       alignment: 9
@@ -4011,8 +3861,8 @@ TextureImporter:
       name: drzewo-lisciaste-397
       rect:
         serializedVersion: 2
-        x: 162
-        y: 1970
+        x: 3330
+        y: 2110
         width: 91
         height: 94
       alignment: 9
@@ -4033,7 +3883,7 @@ TextureImporter:
       name: drzewo-iglaste-143
       rect:
         serializedVersion: 2
-        x: 2243
+        x: 1917
         y: 3068
         width: 118
         height: 202
@@ -4055,8 +3905,8 @@ TextureImporter:
       name: drzewo-lisciaste-398
       rect:
         serializedVersion: 2
-        x: 3985
-        y: 2518
+        x: 3607
+        y: 2519
         width: 104
         height: 151
       alignment: 9
@@ -4077,8 +3927,8 @@ TextureImporter:
       name: drzewo-lisciaste-399
       rect:
         serializedVersion: 2
-        x: 3608
-        y: 2095
+        x: 2749
+        y: 2107
         width: 156
         height: 97
       alignment: 9
@@ -4099,8 +3949,8 @@ TextureImporter:
       name: drzewo-lisciaste-400
       rect:
         serializedVersion: 2
-        x: 874
-        y: 2207
+        x: 118
+        y: 2213
         width: 203
         height: 130
       alignment: 9
@@ -4121,8 +3971,8 @@ TextureImporter:
       name: drzewo-lisciaste-401
       rect:
         serializedVersion: 2
-        x: 362
-        y: 1926
+        x: 3492
+        y: 2044
         width: 53
         height: 35
       alignment: 9
@@ -4143,8 +3993,8 @@ TextureImporter:
       name: drzewo-lisciaste-402
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1908
+        x: 3177
+        y: 2026
         width: 38
         height: 53
       alignment: 9
@@ -4165,8 +4015,8 @@ TextureImporter:
       name: drzewo-lisciaste-403
       rect:
         serializedVersion: 2
-        x: 1935
-        y: 2210
+        x: 1179
+        y: 2216
         width: 155
         height: 127
       alignment: 9
@@ -4187,8 +4037,8 @@ TextureImporter:
       name: drzewo-lisciaste-404
       rect:
         serializedVersion: 2
-        x: 321
-        y: 1925
+        x: 3451
+        y: 2043
         width: 33
         height: 36
       alignment: 9
@@ -4209,8 +4059,8 @@ TextureImporter:
       name: drzewo-lisciaste-405
       rect:
         serializedVersion: 2
-        x: 1403
-        y: 2208
+        x: 647
+        y: 2214
         width: 143
         height: 129
       alignment: 9
@@ -4231,8 +4081,8 @@ TextureImporter:
       name: drzewo-iglaste-144
       rect:
         serializedVersion: 2
-        x: 558
-        y: 2506
+        x: 4
+        y: 2507
         width: 182
         height: 163
       alignment: 9
@@ -4253,8 +4103,8 @@ TextureImporter:
       name: drzewo-lisciaste-406
       rect:
         serializedVersion: 2
-        x: 977
-        y: 2076
+        x: 118
+        y: 2088
         width: 163
         height: 116
       alignment: 9
@@ -4275,8 +4125,8 @@ TextureImporter:
       name: drzewo-lisciaste-407
       rect:
         serializedVersion: 2
-        x: 3305
-        y: 2515
+        x: 2628
+        y: 2516
         width: 230
         height: 154
       alignment: 9
@@ -4297,8 +4147,8 @@ TextureImporter:
       name: drzewo-iglaste-145
       rect:
         serializedVersion: 2
-        x: 3543
-        y: 2515
+        x: 2866
+        y: 2516
         width: 215
         height: 154
       alignment: 9
@@ -4319,8 +4169,8 @@ TextureImporter:
       name: drzewo-lisciaste-408
       rect:
         serializedVersion: 2
-        x: 3459
-        y: 2214
+        x: 2603
+        y: 2220
         width: 89
         height: 123
       alignment: 9
@@ -4341,8 +4191,8 @@ TextureImporter:
       name: drzewo-lisciaste-409
       rect:
         serializedVersion: 2
-        x: 965
-        y: 1973
+        x: 4
+        y: 1988
         width: 82
         height: 91
       alignment: 9
@@ -4363,8 +4213,8 @@ TextureImporter:
       name: drzewo-lisciaste-410
       rect:
         serializedVersion: 2
-        x: 3996
-        y: 2893
+        x: 859
+        y: 2510
         width: 89
         height: 160
       alignment: 9
@@ -4385,7 +4235,7 @@ TextureImporter:
       name: drzewo-iglaste-146
       rect:
         serializedVersion: 2
-        x: 2369
+        x: 2043
         y: 3068
         width: 154
         height: 202
@@ -4407,8 +4257,8 @@ TextureImporter:
       name: drzewo-lisciaste-411
       rect:
         serializedVersion: 2
-        x: 3045
-        y: 1988
+        x: 2170
+        y: 2003
         width: 190
         height: 76
       alignment: 9
@@ -4429,8 +4279,8 @@ TextureImporter:
       name: drzewo-lisciaste-412
       rect:
         serializedVersion: 2
-        x: 1661
-        y: 2082
+        x: 802
+        y: 2094
         width: 193
         height: 110
       alignment: 9
@@ -4451,8 +4301,8 @@ TextureImporter:
       name: drzewo-lisciaste-413
       rect:
         serializedVersion: 2
-        x: 543
-        y: 1931
+        x: 3673
+        y: 2049
         width: 36
         height: 30
       alignment: 9
@@ -4473,8 +4323,8 @@ TextureImporter:
       name: drzewo-iglaste-147
       rect:
         serializedVersion: 2
-        x: 2318
-        y: 2684
+        x: 3989
+        y: 3101
         width: 101
         height: 169
       alignment: 9
@@ -4495,8 +4345,8 @@ TextureImporter:
       name: drzewo-lisciaste-414
       rect:
         serializedVersion: 2
-        x: 488
-        y: 2677
+        x: 4
+        y: 2678
         width: 220
         height: 176
       alignment: 9
@@ -4517,7 +4367,7 @@ TextureImporter:
       name: drzewo-iglaste-148
       rect:
         serializedVersion: 2
-        x: 2531
+        x: 2205
         y: 3068
         width: 167
         height: 202
@@ -4539,8 +4389,8 @@ TextureImporter:
       name: drzewo-lisciaste-415
       rect:
         serializedVersion: 2
-        x: 643
-        y: 1932
+        x: 3773
+        y: 2050
         width: 45
         height: 29
       alignment: 9
@@ -4561,8 +4411,8 @@ TextureImporter:
       name: drzewo-lisciaste-416
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2200
+        x: 3243
+        y: 2362
         width: 84
         height: 137
       alignment: 9
@@ -4583,7 +4433,7 @@ TextureImporter:
       name: drzewo-iglaste-149
       rect:
         serializedVersion: 2
-        x: 3529
+        x: 3203
         y: 3077
         width: 185
         height: 193
@@ -4605,8 +4455,8 @@ TextureImporter:
       name: drzewo-lisciaste-417
       rect:
         serializedVersion: 2
-        x: 3804
-        y: 2687
+        x: 3211
+        y: 2688
         width: 180
         height: 166
       alignment: 9
@@ -4627,8 +4477,8 @@ TextureImporter:
       name: drzewo-lisciaste-418
       rect:
         serializedVersion: 2
-        x: 96
-        y: 2200
+        x: 3335
+        y: 2362
         width: 308
         height: 137
       alignment: 9
@@ -4649,8 +4499,8 @@ TextureImporter:
       name: drzewo-lisciaste-419
       rect:
         serializedVersion: 2
-        x: 3079
-        y: 2213
+        x: 2223
+        y: 2219
         width: 209
         height: 124
       alignment: 9
@@ -4671,8 +4521,8 @@ TextureImporter:
       name: drzewo-lisciaste-420
       rect:
         serializedVersion: 2
-        x: 2003
-        y: 2083
+        x: 1144
+        y: 2095
         width: 134
         height: 109
       alignment: 9
@@ -4693,8 +4543,8 @@ TextureImporter:
       name: drzewo-lisciaste-421
       rect:
         serializedVersion: 2
-        x: 2535
-        y: 1984
+        x: 1574
+        y: 1999
         width: 178
         height: 80
       alignment: 9
@@ -4715,8 +4565,8 @@ TextureImporter:
       name: drzewo-iglaste-150
       rect:
         serializedVersion: 2
-        x: 2470
-        y: 2512
+        x: 1793
+        y: 2513
         width: 154
         height: 157
       alignment: 9
@@ -4737,8 +4587,8 @@ TextureImporter:
       name: drzewo-lisciaste-422
       rect:
         serializedVersion: 2
-        x: 1198
-        y: 1974
+        x: 237
+        y: 1989
         width: 92
         height: 90
       alignment: 9
@@ -4759,7 +4609,7 @@ TextureImporter:
       name: drzewo-lisciaste-423
       rect:
         serializedVersion: 2
-        x: 1677
+        x: 1385
         y: 2870
         width: 300
         height: 183
@@ -4781,8 +4631,8 @@ TextureImporter:
       name: drzewo-lisciaste-424
       rect:
         serializedVersion: 2
-        x: 2721
-        y: 1986
+        x: 1846
+        y: 2001
         width: 165
         height: 78
       alignment: 9
@@ -4825,8 +4675,8 @@ TextureImporter:
       name: drzewo-iglaste-152
       rect:
         serializedVersion: 2
-        x: 1413
-        y: 2509
+        x: 956
+        y: 2510
         width: 211
         height: 160
       alignment: 9
@@ -4847,8 +4697,8 @@ TextureImporter:
       name: drzewo-lisciaste-425
       rect:
         serializedVersion: 2
-        x: 1262
-        y: 2680
+        x: 778
+        y: 2681
         width: 167
         height: 173
       alignment: 9
@@ -4869,8 +4719,8 @@ TextureImporter:
       name: drzewo-iglaste-153
       rect:
         serializedVersion: 2
-        x: 1807
-        y: 2683
+        x: 1323
+        y: 2684
         width: 227
         height: 170
       alignment: 9
@@ -4891,7 +4741,7 @@ TextureImporter:
       name: drzewo-iglaste-154
       rect:
         serializedVersion: 2
-        x: 3215
+        x: 2889
         y: 3076
         width: 118
         height: 194
@@ -4913,7 +4763,7 @@ TextureImporter:
       name: drzewo-lisciaste-426
       rect:
         serializedVersion: 2
-        x: 3031
+        x: 2572
         y: 2874
         width: 317
         height: 179
@@ -4935,8 +4785,8 @@ TextureImporter:
       name: drzewo-lisciaste-427
       rect:
         serializedVersion: 2
-        x: 191
-        y: 1919
+        x: 3364
+        y: 2037
         width: 39
         height: 42
       alignment: 9
@@ -4957,8 +4807,8 @@ TextureImporter:
       name: drzewo-lisciaste-428
       rect:
         serializedVersion: 2
-        x: 2145
-        y: 2084
+        x: 1286
+        y: 2096
         width: 110
         height: 108
       alignment: 9
@@ -4979,8 +4829,8 @@ TextureImporter:
       name: drzewo-iglaste-155
       rect:
         serializedVersion: 2
-        x: 3964
-        y: 2220
+        x: 4
+        y: 2087
         width: 106
         height: 117
       alignment: 9
@@ -5001,8 +4851,8 @@ TextureImporter:
       name: drzewo-lisciaste-429
       rect:
         serializedVersion: 2
-        x: 476
-        y: 1971
+        x: 3644
+        y: 2111
         width: 165
         height: 93
       alignment: 9
@@ -5023,7 +4873,7 @@ TextureImporter:
       name: drzewo-iglaste-156
       rect:
         serializedVersion: 2
-        x: 1283
+        x: 991
         y: 2865
         width: 158
         height: 188
@@ -5045,8 +4895,8 @@ TextureImporter:
       name: drzewo-lisciaste-430
       rect:
         serializedVersion: 2
-        x: 2506
-        y: 2088
+        x: 1647
+        y: 2100
         width: 139
         height: 104
       alignment: 9
@@ -5067,8 +4917,8 @@ TextureImporter:
       name: drzewo-iglaste-157
       rect:
         serializedVersion: 2
-        x: 412
-        y: 2201
+        x: 3651
+        y: 2363
         width: 136
         height: 136
       alignment: 9
@@ -5089,8 +4939,8 @@ TextureImporter:
       name: drzewo-iglaste-158
       rect:
         serializedVersion: 2
-        x: 814
-        y: 2349
+        x: 3973
+        y: 2522
         width: 107
         height: 148
       alignment: 9
@@ -5111,7 +4961,7 @@ TextureImporter:
       name: drzewo-lisciaste-431
       rect:
         serializedVersion: 2
-        x: 3722
+        x: 3396
         y: 3077
         width: 293
         height: 193
@@ -5133,8 +4983,8 @@ TextureImporter:
       name: drzewo-iglaste-159
       rect:
         serializedVersion: 2
-        x: 1412
-        y: 1976
+        x: 451
+        y: 1991
         width: 193
         height: 88
       alignment: 9
@@ -5177,8 +5027,8 @@ TextureImporter:
       name: drzewo-iglaste-161
       rect:
         serializedVersion: 2
-        x: 3105
-        y: 2358
+        x: 2437
+        y: 2360
         width: 101
         height: 139
       alignment: 9
@@ -5199,8 +5049,8 @@ TextureImporter:
       name: drzewo-iglaste-162
       rect:
         serializedVersion: 2
-        x: 3214
-        y: 2358
+        x: 2546
+        y: 2360
         width: 239
         height: 139
       alignment: 9
@@ -5221,8 +5071,8 @@ TextureImporter:
       name: drzewo-iglaste-163
       rect:
         serializedVersion: 2
-        x: 3682
-        y: 2216
+        x: 2826
+        y: 2222
         width: 163
         height: 121
       alignment: 9
@@ -5243,8 +5093,8 @@ TextureImporter:
       name: drzewo-iglaste-164
       rect:
         serializedVersion: 2
-        x: 1085
-        y: 2207
+        x: 329
+        y: 2213
         width: 169
         height: 130
       alignment: 9
@@ -5265,8 +5115,8 @@ TextureImporter:
       name: drzewo-lisciaste-432
       rect:
         serializedVersion: 2
-        x: 2427
-        y: 2684
+        x: 1834
+        y: 2685
         width: 217
         height: 169
       alignment: 9
@@ -5287,8 +5137,8 @@ TextureImporter:
       name: drzewo-iglaste-165
       rect:
         serializedVersion: 2
-        x: 3853
-        y: 2216
+        x: 2997
+        y: 2222
         width: 103
         height: 121
       alignment: 9
@@ -5309,8 +5159,8 @@ TextureImporter:
       name: drzewo-iglaste-166
       rect:
         serializedVersion: 2
-        x: 1631
-        y: 2354
+        x: 963
+        y: 2356
         width: 221
         height: 143
       alignment: 9
@@ -5331,8 +5181,8 @@ TextureImporter:
       name: drzewo-iglaste-167
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2505
+        x: 3399
+        y: 2690
         width: 173
         height: 164
       alignment: 9
@@ -5375,8 +5225,8 @@ TextureImporter:
       name: drzewo-lisciaste-434
       rect:
         serializedVersion: 2
-        x: 1088
-        y: 2678
+        x: 604
+        y: 2679
         width: 166
         height: 175
       alignment: 9
@@ -5397,8 +5247,8 @@ TextureImporter:
       name: drzewo-iglaste-169
       rect:
         serializedVersion: 2
-        x: 3461
-        y: 2358
+        x: 2793
+        y: 2360
         width: 143
         height: 139
       alignment: 9
@@ -5419,8 +5269,8 @@ TextureImporter:
       name: drzewo-iglaste-170
       rect:
         serializedVersion: 2
-        x: 2652
-        y: 2684
+        x: 2059
+        y: 2685
         width: 121
         height: 169
       alignment: 9
@@ -5441,8 +5291,8 @@ TextureImporter:
       name: drzewo-iglaste-171
       rect:
         serializedVersion: 2
-        x: 1437
-        y: 2681
+        x: 953
+        y: 2682
         width: 238
         height: 172
       alignment: 9
@@ -5463,7 +5313,7 @@ TextureImporter:
       name: drzewo-lisciaste-435
       rect:
         serializedVersion: 2
-        x: 2390
+        x: 1931
         y: 2871
         width: 292
         height: 182
@@ -5485,7 +5335,7 @@ TextureImporter:
       name: drzewo-iglaste-172
       rect:
         serializedVersion: 2
-        x: 3356
+        x: 2897
         y: 2874
         width: 218
         height: 179
@@ -5507,8 +5357,8 @@ TextureImporter:
       name: drzewo-iglaste-173
       rect:
         serializedVersion: 2
-        x: 3465
-        y: 2686
+        x: 2872
+        y: 2687
         width: 331
         height: 167
       alignment: 9
@@ -5529,8 +5379,8 @@ TextureImporter:
       name: drzewo-iglaste-174
       rect:
         serializedVersion: 2
-        x: 185
-        y: 2505
+        x: 3580
+        y: 2690
         width: 197
         height: 164
       alignment: 9
@@ -5551,8 +5401,8 @@ TextureImporter:
       name: drzewo-iglaste-175
       rect:
         serializedVersion: 2
-        x: 910
-        y: 2508
+        x: 356
+        y: 2509
         width: 125
         height: 161
       alignment: 9
@@ -5573,8 +5423,8 @@ TextureImporter:
       name: drzewo-iglaste-176
       rect:
         serializedVersion: 2
-        x: 551
-        y: 2074
+        x: 3655
+        y: 2225
         width: 172
         height: 118
       alignment: 9
@@ -5595,8 +5445,8 @@ TextureImporter:
       name: drzewo-lisciaste-436
       rect:
         serializedVersion: 2
-        x: 2632
-        y: 2514
+        x: 1955
+        y: 2515
         width: 172
         height: 155
       alignment: 9
@@ -5617,8 +5467,8 @@ TextureImporter:
       name: drzewo-lisciaste-437
       rect:
         serializedVersion: 2
-        x: 1262
-        y: 2207
+        x: 506
+        y: 2213
         width: 133
         height: 130
       alignment: 9
@@ -5639,8 +5489,8 @@ TextureImporter:
       name: drzewo-lisciaste-438
       rect:
         serializedVersion: 2
-        x: 3243
-        y: 1988
+        x: 2368
+        y: 2003
         width: 94
         height: 76
       alignment: 9
@@ -5661,8 +5511,8 @@ TextureImporter:
       name: drzewo-lisciaste-439
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2072
+        x: 3108
+        y: 2223
         width: 220
         height: 120
       alignment: 9
@@ -5683,8 +5533,8 @@ TextureImporter:
       name: drzewo-iglaste-177
       rect:
         serializedVersion: 2
-        x: 556
-        y: 2203
+        x: 3795
+        y: 2365
         width: 196
         height: 134
       alignment: 9
@@ -5705,8 +5555,8 @@ TextureImporter:
       name: drzewo-iglaste-178
       rect:
         serializedVersion: 2
-        x: 2403
-        y: 2086
+        x: 1544
+        y: 2098
         width: 95
         height: 106
       alignment: 9
@@ -5727,8 +5577,8 @@ TextureImporter:
       name: drzewo-lisciaste-440
       rect:
         serializedVersion: 2
-        x: 2098
-        y: 2211
+        x: 1342
+        y: 2217
         width: 166
         height: 126
       alignment: 9
@@ -5749,8 +5599,8 @@ TextureImporter:
       name: drzewo-iglaste-179
       rect:
         serializedVersion: 2
-        x: 1396
-        y: 2079
+        x: 537
+        y: 2091
         width: 257
         height: 113
       alignment: 9
@@ -5771,8 +5621,8 @@ TextureImporter:
       name: drzewo-iglaste-180
       rect:
         serializedVersion: 2
-        x: 2653
-        y: 2088
+        x: 1794
+        y: 2100
         width: 178
         height: 104
       alignment: 9
@@ -5815,8 +5665,8 @@ TextureImporter:
       name: drzewo-lisciaste-442
       rect:
         serializedVersion: 2
-        x: 3335
-        y: 2094
+        x: 2476
+        y: 2106
         width: 106
         height: 98
       alignment: 9
@@ -5837,8 +5687,8 @@ TextureImporter:
       name: drzewo-lisciaste-443
       rect:
         serializedVersion: 2
-        x: 3772
-        y: 2096
+        x: 2913
+        y: 2108
         width: 136
         height: 96
       alignment: 9
@@ -5859,8 +5709,8 @@ TextureImporter:
       name: drzewo-iglaste-181
       rect:
         serializedVersion: 2
-        x: 649
-        y: 1972
+        x: 3817
+        y: 2112
         width: 202
         height: 92
       alignment: 9
@@ -5881,8 +5731,8 @@ TextureImporter:
       name: drzewo-lisciaste-444
       rect:
         serializedVersion: 2
-        x: 1613
-        y: 1977
+        x: 652
+        y: 1992
         width: 156
         height: 87
       alignment: 9
@@ -5903,8 +5753,8 @@ TextureImporter:
       name: drzewo-lisciaste-445
       rect:
         serializedVersion: 2
-        x: 1777
-        y: 1978
+        x: 816
+        y: 1993
         width: 196
         height: 86
       alignment: 9
@@ -5925,8 +5775,8 @@ TextureImporter:
       name: drzewo-lisciaste-446
       rect:
         serializedVersion: 2
-        x: 2894
-        y: 1987
+        x: 2019
+        y: 2002
         width: 143
         height: 77
       alignment: 9
@@ -5947,8 +5797,8 @@ TextureImporter:
       name: drzewo-lisciaste-447
       rect:
         serializedVersion: 2
-        x: 3345
-        y: 1993
+        x: 2470
+        y: 2008
         width: 170
         height: 71
       alignment: 9
@@ -5969,8 +5819,8 @@ TextureImporter:
       name: drzewo-lisciaste-448
       rect:
         serializedVersion: 2
-        x: 3523
-        y: 1996
+        x: 2648
+        y: 2011
         width: 118
         height: 68
       alignment: 9
@@ -6076,14 +5926,9 @@ TextureImporter:
       drzewo-iglaste-179: -1311233753186995629
       drzewo-iglaste-180: -780448310983206858
       drzewo-iglaste-181: -4541712363606943451
-      drzewo-lisciaste-314: -235004740116367104
-      drzewo-lisciaste-317: -5288989907523523356
       drzewo-lisciaste-319: -5791778976495427962
-      drzewo-lisciaste-321: 5971083832252317361
       drzewo-lisciaste-323: -6742855119221891333
-      drzewo-lisciaste-326: -1689174682423523458
       drzewo-lisciaste-328: 580620140099194380
-      drzewo-lisciaste-330: 5469410740270026131
       drzewo-lisciaste-331: 7357818388072635667
       drzewo-lisciaste-332: -4526433636726925878
       drzewo-lisciaste-333: 1706407775259858985
@@ -6219,7 +6064,6 @@ TextureImporter:
       rabata-10: 9172287988775767024
       rabata-15: -8263282362788981618
       rabata-16: -1226528052339820460
-      rabata-8: 4521812239385095138
       rabata-9: -4433222606076662422
       tab-1: 4327590330110159381
       tab-10: -2342440209277597176

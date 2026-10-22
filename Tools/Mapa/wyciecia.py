@@ -60,6 +60,15 @@ def podobne_do_podloza(img, Lz, znane_trawa, znane_droga, meta, skala, tylko_dro
     return wynik > prog
 
 
+def metadane(meta, reguly=None):
+    """Stopa z reguły QA (pole „podstawa”, piksele zdjęcia 1x): obiekt po ręcznym konturze sortuje się po stopie
+    tego, co zostało w sprite'cie, a nie po najniższym wierszu segmentu (np. pasie cienia oddanym podłożu)."""
+    if reguly is None:
+        reguly = load_json(TOOLS / 'obiekty.json').get('wyciecia_qa', {})
+    stopy = {i: list(r['podstawa']) for i, r in reguly.items() if 'podstawa' in r}
+    return [dict(o, podstawa=stopy[o['id']]) if o['id'] in stopy else o for o in meta]
+
+
 def dopracuj(img, Lz, meta, skala, gmask, reguly=None, z_raportem=False):
     """Czyści maski i opcjonalnie zwraca ślad decyzji dla QA.
 

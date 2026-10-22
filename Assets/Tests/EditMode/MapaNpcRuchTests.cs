@@ -75,7 +75,9 @@ public class MapaNpcRuchTests
     [TestCase(30, true)]
     public void ParaZatrzymanaWCIWznawiaObieTrasyBezWejsciaWSasiada(int fps, bool odwrotnaKolejnosc)
     {
-        var h = Npc("Pani Halina", .27f, 8.496880f, 1, new Vector2(.010047f, .091520f));
+        // Styk z CI w tym samym miejscu mapy (±0,001 j.); po przesunięciu tras planerem z sylwetką 0,42 j.
+        // (22.10.2026) trasa Haliny jest o 0,05 j. krótsza, więc łuk 8,496880 → 8,447488.
+        var h = Npc("Pani Halina", .27f, 8.447488f, 1, new Vector2(.010047f, .091520f));
         var b = Npc("Basia", .25f, .000512f, 1, new Vector2(.040412f, -.080417f));
         Sasiedzi(h, b);
         Assert.That(Vector2.Distance(Pole<Vector3>(h, "poz"), Pole<Vector3>(b, "poz")), Is.EqualTo(.148504f).Within(.0001f), "odtwarza styk z logu CI");
@@ -101,7 +103,7 @@ public class MapaNpcRuchTests
     public void PoMinieciuNpcWielokrotniePrzechodzaObaKonceTras(int seed, bool odwrotnie)
     {
         UnityEngine.Random.InitState(seed);
-        var h = Npc("Pani Halina", .27f, 8.496880f, 1, new Vector2(.010047f, .091520f));
+        var h = Npc("Pani Halina", .27f, 8.447488f, 1, new Vector2(.010047f, .091520f));
         var b = Npc("Basia", .25f, .000512f, 1, new Vector2(.040412f, -.080417f));
         Sasiedzi(h, b);
         var npc = new[] { h, b };

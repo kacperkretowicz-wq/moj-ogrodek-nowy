@@ -129,6 +129,28 @@ class QaCutoutTests(unittest.TestCase):
         self.assertEqual(clean[7, 7], 0)
         qa.cleaning_decisions(labels, clean, metadata, trace)
 
+    def test_contour_rule_moves_sort_foot_from_removed_shadow_to_kept_object(self):
+        metadata = [{'id': 'post', 'podstawa': [10.0, 40]}, {'id': 'other', 'podstawa': [5.0, 20]}]
+        rule = {'post': {'box': [0, 0, 20, 40], 'tryb': 'kontur', 'podstawa': [12.5, 31],
+                         'polys': [[[8, 10], [16, 10], [16, 31], [8, 31]]]}}
+        result = qa.wyciecia.metadane(metadata, reguly=rule)
+        self.assertEqual(result[0]['podstawa'], [12.5, 31])
+        self.assertEqual(result[1]['podstawa'], [5.0, 20])
+        self.assertEqual(metadata[0]['podstawa'], [10.0, 40])
+
+    def test_production_shadow_contours_keep_their_foot_inside_the_contour(self):
+        rules = qa.load_json(qa.TOOLS / 'obiekty.json')['wyciecia_qa']
+        for identifier, rule in rules.items():
+            if 'podstawa' not in rule:
+                continue
+            with self.subTest(identifier=identifier):
+                self.assertEqual(rule['tryb'], 'kontur')
+                x, y = rule['podstawa']
+                points = np.concatenate([np.array(p, np.float64) for p in rule['polys']])
+                self.assertTrue(points[:, 0].min() <= x <= points[:, 0].max())
+                self.assertLessEqual(abs(y - points[:, 1].max()), 1.0)
+                self.assertLess(y, rule['box'][3] + 1)
+
     def test_half_alpha_halo_is_excluded_and_intentional_green_is_not_flagged(self):
         rgba = np.full((12, 12, 4), (30, 170, 70, 128), np.uint8)
         rgba[3:9, 3:9, 3] = 255
