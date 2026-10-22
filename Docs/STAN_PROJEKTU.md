@@ -1,5 +1,13 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 22.10.2026 (wieczór) — postacie nie wchodzą pod cienie obiektów (gałąź `claude/project-thread-ei3ffx` → PR #15, do #14)
+
+- 5 płatów cienia i trawy oddanych podłożu, 5 konturów obiektów z poprawioną stopą sortowania (`wyciecia_qa`, pole
+  `podstawa`), planer tras liczy zasłonę dla postaci 0,42 j. (`zycie.SYLWETKA`). Zasłony tras: Halina 4 → 0, Basia 5 → 0.
+- `mapa_uklad.json` m10 `stopien` 7 (jak scena i `obiekty.json` od decyzji P0). CI EditMode zielone na `b210189`.
+- Praca przerwana na prośbę właściciela. Nie zrobione: analiza pierwszych 5 minut gry i „rytm dnia”. Przekazanie i
+  instrukcja: `Docs/Handoff/PRZEKAZANIE_2026-10-22_CIENIE_I_DALEJ.md`, rozpoznanie kodu: `LOGIKA_ROZPOZNANIE_2026-10-22.md`.
+
 ## 22.10.2026 (po południu) — postacie 3D: stopa stoi w każdym kierunku marszu (gałąź `claude/project-thread-l2bohk` → PR #14)
 
 - Chód (`MapaPostac3D`): stopy w układzie ziemi, więc podparta stoi w kadrze także w marszu w pionie kadru, na zakręcie

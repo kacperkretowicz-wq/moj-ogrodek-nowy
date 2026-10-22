@@ -130,7 +130,7 @@
    "id": "m10",
    "nazwa": "Pole kwiatów na bukiety",
    "opis": "Rabaty 11–12 przy polu kwiatów.",
-   "stopien": 10,
+   "stopien": 7,
    "monety": 120,
    "katalog": [
     "para-12"
