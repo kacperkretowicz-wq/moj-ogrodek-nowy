@@ -122,6 +122,7 @@ public sealed class GardenSaveRepository
         if(data.wisdom<0||data.carePoints<0||data.harvests<0)throw new FormatException("Invalid wisdom or harvest counters.");
         if(!GardenCultivationClock.ValidTimestamp(data.lastGuestAtMs))throw new FormatException("Invalid guest reward timestamp.");
         if(data.neighborOrders!=null&&!GardenCultivationClock.ValidTimestamp(data.neighborOrders.nextSwapAtMs))throw new FormatException("Invalid neighbor order swap deadline.");
+        if(!GardenCultivationClock.ValidTimestamp(data.lastDailyGiftAtMs))throw new FormatException("Invalid daily gift timestamp.");
         if(data.schema>=5)
         {
             if(data.progression==null||!data.progression.initialized||data.progression.celebrated<1||data.progression.celebrated>100||data.progression.harvestedSpecies==null)
@@ -154,7 +155,7 @@ public sealed class GardenSaveRepository
             if (plant.cycleId < 0 || plant.watered < 0 || !GardenCultivationClock.Finite(plant.stress) || plant.stress < 0 ||
                 !GardenCultivationClock.Finite(plant.stressTotal) || plant.stressTotal < 0 ||
                 !GardenCultivationClock.Finite(plant.rainMm) || plant.rainMm < 0 ||
-                !GardenCultivationClock.ValidTimestamp(plant.plantedAtMs) ||
+                !GardenCultivationClock.ValidTimestamp(plant.plantedAtMs) || !GardenCultivationClock.ValidTimestamp(plant.readyAtMs) ||
                 plant.cycleId > 0 && !cycleIds.Add(plant.cycleId) || plant.careTracked && plant.cycleId == 0)
                 throw new FormatException("Invalid crop care history or cycle identifier.");
         }

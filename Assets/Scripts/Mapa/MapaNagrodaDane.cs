@@ -17,8 +17,11 @@ namespace Ember.Mapa
     {
         public readonly string RozdzialId,Tytul;
         public readonly int OdStopnia,Stopien,Monety,Madrosc,Rosa;
+        // Numer prezentu dnia (GardenDailyGiftReceipt.number); 0 — nie prezent.
+        public readonly int PrezentNr;
         readonly string[] gatunki,nasiona;
         public bool Rozdzial => !string.IsNullOrEmpty(RozdzialId);
+        public bool Prezent => PrezentNr>0;
         public bool Awans => Stopien>OdStopnia;
         public int Gatunki => gatunki.Length;
         public int Nasiona => nasiona.Length;
@@ -26,12 +29,19 @@ namespace Ember.Mapa
         public string Nasiono(int i)=>i>=0&&i<nasiona.Length?nasiona[i]:null;
         public readonly string Klucz;
 
-        MapaNagrodaDane(string id,string title,int from,int level,int coins,int wisdom,int dew,string[] species,string[] seeds)
+        MapaNagrodaDane(string id,string title,int from,int level,int coins,int wisdom,int dew,string[] species,string[] seeds,int gift=0)
         {
-            RozdzialId=id??"";Tytul=title??"";OdStopnia=from;Stopien=level;Monety=coins;Madrosc=wisdom;Rosa=dew;
+            RozdzialId=id??"";Tytul=title??"";OdStopnia=from;Stopien=level;Monety=coins;Madrosc=wisdom;Rosa=dew;PrezentNr=Math.Max(0,gift);
             gatunki=species==null?Array.Empty<string>():(string[])species.Clone();
             nasiona=seeds==null?Array.Empty<string>():(string[])seeds.Clone();
-            Klucz=Rozdzial?"rozdzial:"+RozdzialId:"postep:"+from+":"+level+":"+coins+":"+string.Join(",",gatunki)+":"+string.Join(",",nasiona);
+            Klucz=Rozdzial?"rozdzial:"+RozdzialId:Prezent?"prezent:"+PrezentNr:"postep:"+from+":"+level+":"+coins+":"+string.Join(",",gatunki)+":"+string.Join(",",nasiona);
+        }
+        // Prezent dnia ma własną kartę (tytuł i powitanie), więc nie łączy się z pokazem postępu.
+        public static MapaNagrodaDane PrezentDnia(GardenDailyGiftReceipt gift)
+        {
+            if(gift==null||gift.number<=0)return null;
+            var seeds=new string[string.IsNullOrEmpty(gift.species)?0:gift.seeds];for(int i=0;i<seeds.Length;i++)seeds[i]=gift.species;
+            return new MapaNagrodaDane(null,null,0,0,gift.coins,0,0,null,seeds,gift.number);
         }
         public static MapaNagrodaDane Postep(GardenProgressionChange change)
         {
@@ -44,7 +54,7 @@ namespace Ember.Mapa
         public static MapaNagrodaDane Polacz(MapaNagrodaDane a,MapaNagrodaDane b)
         {
             if(a==null)return b;if(b==null)return a;
-            if(a.Rozdzial||b.Rozdzial)throw new ArgumentException("Rozdziały zachowują osobne tytuły.");
+            if(a.Rozdzial||b.Rozdzial||a.Prezent||b.Prezent)throw new ArgumentException("Rozdziały i prezenty dnia zachowują osobne karty.");
             var species=new List<string>(a.gatunki);foreach(string id in b.gatunki)if(!species.Contains(id))species.Add(id);
             var seeds=new string[a.nasiona.Length+b.nasiona.Length];Array.Copy(a.nasiona,seeds,a.nasiona.Length);Array.Copy(b.nasiona,0,seeds,a.nasiona.Length,b.nasiona.Length);
             return new MapaNagrodaDane(null,null,Math.Min(a.OdStopnia,b.OdStopnia),Math.Max(a.Stopien,b.Stopien),Suma(a.Monety,b.Monety),0,0,species.ToArray(),seeds);
@@ -67,8 +77,8 @@ namespace Ember.Mapa
             if(dane==null)return false;
             for(int i=0;i<klucze.Length;i++)if(klucze[i]==dane.Klucz)return false;
             klucze[nastepnyKlucz++%Zapamietane]=dane.Klucz;
-            if(!dane.Rozdzial)
-                for(int i=0;i<Liczba;i++)if(!kolejka[i].Rozdzial){kolejka[i]=MapaNagrodaDane.Polacz(kolejka[i],dane);return true;}
+            if(!dane.Rozdzial&&!dane.Prezent)
+                for(int i=0;i<Liczba;i++)if(!kolejka[i].Rozdzial&&!kolejka[i].Prezent){kolejka[i]=MapaNagrodaDane.Polacz(kolejka[i],dane);return true;}
             if(Liczba==Pojemnosc){Pominiete++;return false;}
             int indeks=Liczba;
             if(dane.Rozdzial){indeks=0;while(indeks<Liczba&&kolejka[indeks].Rozdzial)indeks++;}

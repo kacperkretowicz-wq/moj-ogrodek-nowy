@@ -247,7 +247,14 @@ namespace Ember.Mapa
             Gotowa = true;
             Podlaczono?.Invoke();
             ZmianaStanu?.Invoke();
+            sprawdzPrezent = ogrod.LoadedProfile;
         }
+
+        // Rytm dnia: prezent dnia przy powrocie do ogrodu — wczytany profil albo wznowienie aplikacji, nigdy w pierwszej
+        // sesji nowego gracza (GardenDailyGift: od rozdziału 1 Kroniki, co 20 h). Odbiór w Update, po OnApplicationPause
+        // wszystkich komponentów (MapaNagroda w tle odrzuca pokazy); karta czeka, aż gracz skończy akcję.
+        bool sprawdzPrezent;
+        void OnApplicationPause(bool pauza) { if (!pauza && Gotowa) sprawdzPrezent = true; }
 
         static GardenBed Kopia(GardenBed b) => new GardenBed { root = b.root, soil = b.soil, flowers = b.flowers, phases = b.phases, rule = b.rule };
 
@@ -1019,6 +1026,7 @@ namespace Ember.Mapa
             var g = Ogrod;
             if (Input.touchCount > 0 || Input.GetMouseButton(0) || Input.anyKeyDown || Input.mouseScrollDelta.sqrMagnitude > 0f) ZglosAktywnosc();
             else bezczynnosc += Time.unscaledDeltaTime;
+            if (sprawdzPrezent && !g.IsWorking) { sprawdzPrezent = false; if (g.ClaimDailyGift() != null) ZmianaStanu?.Invoke(); }
             // B7: po powrocie ze straganu przypomnij, że „Posadź” używa dozwolonych nasion ze Spiżarni.
             if (kupioneNasiona != null && !StraganOtwarty)
             {

@@ -90,8 +90,13 @@ public static class GardenCultivationClock
                 save.lastGuestAtMs = Math.Max(0, save.lastGuestAtMs - plan.aheadMs);
             if (save.neighborOrders != null && save.neighborOrders.nextSwapAtMs > nowMs && Finite(save.neighborOrders.nextSwapAtMs))
                 save.neighborOrders.nextSwapAtMs = Math.Max(nowMs, save.neighborOrders.nextSwapAtMs - plan.aheadMs);
+            if (save.lastDailyGiftAtMs > 0 && Finite(save.lastDailyGiftAtMs))
+                save.lastDailyGiftAtMs = Math.Max(0, save.lastDailyGiftAtMs - plan.aheadMs);
             foreach (var plant in save.plants)
+            {
                 if (plant.plantedAtMs > nowMs && Finite(plant.plantedAtMs)) plant.plantedAtMs = Math.Max(nowMs, plant.plantedAtMs - plan.aheadMs);
+                if (plant.readyAtMs > nowMs && Finite(plant.readyAtMs)) plant.readyAtMs = Math.Max(nowMs, plant.readyAtMs - plan.aheadMs);
+            }
             // These local observations belong to the erroneous future; they must not
             // become weather for the current period after repairing the anchor.
             var kept = new List<GardenWeatherInterval>();
@@ -119,7 +124,9 @@ public static class GardenCultivationClock
             for (int i = 0; i < save.plants.Length; i++)
             {
                 var plant = save.plants[i];
-                if (!plant.planted) continue;
+                // Dojrzała roślina czeka na zbiór bez schnięcia i stresu. Podlać jej nie można, więc spadek jakości przy
+                // czekaniu był karą bez wyjścia; gatunek „cozy” nagradza powrót (świeży plon), a nie karze nieobecności.
+                if (!plant.planted || plant.growth >= 1) continue;
                 var rule = rules[i];
                 plant.moisture = (float)GardenCultivationRules.StepMoisture(plant.moisture, rule.dryRate, sample, hour, hours).moisture;
                 plant.rainMm += sample.rain * hours;
@@ -133,7 +140,8 @@ public static class GardenCultivationClock
                 float before = plant.growth;
                 // Jednorazowy prezent samouczka (T13) rośnie 25 s; zwykła roślina — czas gatunku.
                 plant.growth = (float)GardenCultivationRules.GrowthAfterStep(before, GardenCultivationRules.GrowMinutes(rule.growMinutes, plant.gift), hours, rate);
-                if (before < 1 && plant.growth >= 1) ready++;
+                // Chwila dojrzenia w czasie symulacji (koniec kroku), więc po długiej nieobecności świeży plon już minął.
+                if (before < 1 && plant.growth >= 1) { ready++; plant.readyAtMs = time + GardenCultivationRules.StepMs; }
             }
             time += GardenCultivationRules.StepMs;
         }

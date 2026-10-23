@@ -33,7 +33,7 @@ public static class GardenPlantingRules
         for(int i=0;i<save.plants.Length;i++)
         {
             var plant=save.plants[i]??(save.plants[i]=new GardenPlantState());
-            plant.planted=false;plant.growth=0;plant.gift=false;
+            plant.planted=false;plant.growth=0;plant.gift=false;plant.readyAtMs=0;
             if(i<start.Length)plant.species=start[i];
         }
         var unlocked=new List<string>(save.unlockedSpecies==null||save.unlockedSpecies.Length==0?new[]{"rose","daisy","sunflower","lavender","pansy","tulip"}:save.unlockedSpecies);

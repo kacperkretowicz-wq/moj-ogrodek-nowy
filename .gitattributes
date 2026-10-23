@@ -75,3 +75,5 @@ Docs/Evidence/Postacie3D-2026-10-22/*.jpg -filter binary
 Assets/Resources/Postacie3D/*/atlas.png -filter binary
 # Pierwsze minuty gry (bot według wskazówek, 23.10.2026): zestawienie przed/po poza LFS jak inne dowody.
 Docs/Evidence/PierwszeMinuty-2026-10-23/*.jpg -filter binary
+# Rytm dnia (prezent dnia, świeży plon, 23.10.2026): kadr karty z MapaScenariusz poza LFS.
+Docs/Evidence/RytmDnia-2026-10-23/*.jpg -filter binary

@@ -1,5 +1,23 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 23.10.2026 (rano) — rytm dnia: świeży plon, dojrzała roślina bez kary, prezent dnia (gałąź `claude/pierwsze-5-minut`)
+
+- Raport i liczby: `Docs/Analiza/RYTM_DNIA_2026-10-23.md`, symulacja `Docs/Analiza/rytm_dnia_symulacja.py`.
+- **Dojrzała roślina czeka bez schnięcia i stresu** (`GardenCultivationClock.Advance`): podlać jej nie można, więc
+  spadek jakości przy czekaniu był karą bez wyjścia. Gracz raz na dobę: +32% monet w 7 dni.
+- **Świeży plon**: zbiór do 2 h po dojrzeniu o stopień lepszy, uprawy od 60 min (`GardenCultivationRules.FreshHarvest`,
+  pole `GardenPlantState.readyAtMs` z czasu symulacji). Karta rabatki „Świeży plon · 1 h 40 min”. Gracz aktywny
+  +0,4–2,5% monet, wizyty co 1 h +18%; wariant dla wszystkich gatunków (+16–20% u aktywnego) odrzucony.
+- **Prezent dnia** (`GardenDailyGift`): przy powrocie do ogrodu, od rozdziału 1 Kroniki, co 20 h od odbioru, bez serii:
+  20–65 monet (15 + 5 × stopień do 10) i 2 paczki nasion gatunku najczęstszego na rabatach (obcy gatunek zajmował
+  rabaty: −14,5%). Karta „Prezent na dziś” w `MapaNagroda`. Pola addytywne `lastDailyGiftAtMs`, `dailyGifts`, schema 5.
+- Testy: EditMode `RytmDniaTests` (9), PlayMode `MapaScenariusz.SprawdzRytmDnia` (prezent, zapis, karta, świeża róża
+  fine → grand, po 3 h fine → fine). Lokalnie (BOK-016, Unity 6000.6.5f1): EditMode 422 / 339 PASS / 0 FAIL / 83 SKIP
+  (przed: 413 / 330 / 0 / 83), PlayMode 7 PASS / 1 SKIP, scenariusz mapy `WYNIK: PASS`. Kadr i linie kontroli:
+  `Docs/Evidence/RytmDnia-2026-10-23/`. Kontrola stoi po budżetach klatek: ~2 s czekania na kartę przesuwało NPC,
+  a postać w kadrze ogrodu dawała 81–83 draw calls w pomiarze aktywnych efektów (limit 79; baza 76, po przeniesieniu 77).
+- Nie zrobione z rytmu dnia: tablica 3 próśb mieszkańców (osobny krok, nowe UI „Okolicy”).
+
 ## 23.10.2026 (noc) — pierwsze 5 minut gry: samouczek bez przerw (gałąź `claude/pierwsze-5-minut` → PR do #15)
 
 - Bot `MapaPierwszeMinuty` gra 5 minut na świeżym profilu według wskazówek samouczka (prawdziwy czas, reakcja 1,5 s).

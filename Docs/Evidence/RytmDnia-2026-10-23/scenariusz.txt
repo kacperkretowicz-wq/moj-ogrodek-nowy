@@ -1,0 +1,9 @@
+PASS Budżet aktywnych efektów Ogród: max 77 draw calls; te same progi +15%
+PASS Prezent dnia: +65 monet, nasiona radish x2, czas odbioru w zapisie
+PASS Drugi prezent dnia dopiero po 20 h od odbioru
+PASS Odbior prezentu dnia przetrwa odczyt zapisu
+PASS Prezent dnia czeka na swoja karte w MapaNagroda
+PASS Karta „Prezent na dzis” z paczkami nasion (2)
+PASS Swiezy plon: roza zebrana minute po dojrzeniu fine -> grand, karta: 119 min
+PASS Po 3 h od dojrzenia zwykly plon bez kary: fine -> fine
+WYNIK: PASS
