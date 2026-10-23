@@ -4,7 +4,7 @@
     "projectRoot": "/workspace/wt-tools-depth",
     "baselinePath": "/workspace/wt-tools-depth/Assets/Editor/Quality/DepthRule/depth-baseline.json",
     "summary": {
-        "codeCount": 74,
+        "codeCount": 75,
         "yamlCount": 319,
         "newViolationCount": 0
     },
@@ -578,6 +578,16 @@
             "normalizedExpression": "sortingOrder=najwyzej+1",
             "classification": "Inne",
             "key": "code|Assets/Scripts/Mapa/MapaOknoInfo.cs|sortingOrder=najwyzej+1"
+        },
+        {
+            "path": "Assets/Scripts/Mapa/MapaPierwszeMinuty.cs",
+            "line": 68,
+            "property": "sortingOrder",
+            "assignmentOperator": "=",
+            "expression": "32000 + Mathf.Clamp(c.sortingOrder, 0, 700)",
+            "normalizedExpression": "sortingOrder=32000+Mathf.Clamp(c.sortingOrder,0,700)",
+            "classification": "Inne",
+            "key": "code|Assets/Scripts/Mapa/MapaPierwszeMinuty.cs|sortingOrder=32000+Mathf.Clamp(c.sortingOrder,0,700)"
         },
         {
             "path": "Assets/Scripts/Mapa/MapaPowrot.cs",

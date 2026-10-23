@@ -69,4 +69,23 @@ public class StartINasionaTests
         Assert.That(Pole(save,"tutorialGift"),Is.False,"prezent stokrotki przyznaje dopiero prawdziwe sadzenie");
         }
     }
+
+    // Bot pierwszych minut (23.10.2026): rozdział 1 Kroniki chce 2 zbiorów, a z jednym prezentem drugi plon był po 12 min.
+    [Test]
+    public void DwiePierwszeStokrotkiPrzedZbioremSaPrezentemSamouczka()
+    {
+        var reguly=Typ("GardenPlantingRules");
+        bool Prezent(object s,string species)=>(bool)reguly.GetMethod("IsTutorialGift").Invoke(null,new[]{s,species});
+        void Uzyj(object s)=>reguly.GetMethod("UseTutorialGift").Invoke(null,new[]{s});
+        var save=Nowy("UnityGardenSave");
+        Assert.That(Prezent(save,"radish"),Is.False,"prezentem jest tylko stokrotka");
+        Assert.That(Prezent(save,"daisy"),Is.True);Uzyj(save);
+        Assert.That(Prezent(save,"daisy"),Is.True,"druga stokrotka startu mapy też rośnie 25 s");Uzyj(save);
+        Assert.That(Prezent(save,"daisy"),Is.False,"trzecia już nie");
+        Assert.That(Pole(save,"tutorialGifts"),Is.EqualTo(2));Assert.That(Pole(save,"tutorialGift"),Is.True);
+        Assert.That(Prezent(Nowy("UnityGardenSave",("harvests",1)),"daisy"),Is.False,"po pierwszym zbiorze bez prezentu");
+        var stary=Nowy("UnityGardenSave",("tutorialGift",true));
+        Assert.That(Prezent(stary,"daisy"),Is.True,"stary zapis z samą flagą liczy się jako jeden prezent");Uzyj(stary);
+        Assert.That(Pole(stary,"tutorialGifts"),Is.EqualTo(2));Assert.That(Prezent(stary,"daisy"),Is.False);
+    }
 }

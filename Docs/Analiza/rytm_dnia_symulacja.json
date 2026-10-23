@@ -1,0 +1,314 @@
+{
+ "samouczek, reakcja 20 s, 4 h": {
+  "przed": {
+   "monety": 1376,
+   "stopien": 10,
+   "zbiory": 110,
+   "rabaty": 12,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 1357,
+   "swieze": 0,
+   "prezenty": 0
+  },
+  "bez kary": {
+   "monety": 1376,
+   "stopien": 10,
+   "zbiory": 110,
+   "rabaty": 12,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 1357,
+   "swieze": 0,
+   "prezenty": 0
+  },
+  "świeży≥60": {
+   "monety": 1411,
+   "stopien": 10,
+   "zbiory": 110,
+   "rabaty": 12,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 1392,
+   "swieze": 4,
+   "prezenty": 0
+  },
+  "świeży": {
+   "monety": 1655,
+   "stopien": 10,
+   "zbiory": 110,
+   "rabaty": 12,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 1636,
+   "swieze": 110,
+   "prezenty": 0
+  },
+  "świeży≥60 + prezent": {
+   "monety": 1445,
+   "stopien": 10,
+   "zbiory": 102,
+   "rabaty": 12,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 1465,
+   "swieze": 4,
+   "prezenty": 1
+  }
+ },
+ "sprytny, reakcja 20 s, 4 h": {
+  "przed": {
+   "monety": 4148,
+   "stopien": 10,
+   "zbiory": 208,
+   "rabaty": 12,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 3942,
+   "swieze": 0,
+   "prezenty": 0
+  },
+  "bez kary": {
+   "monety": 4148,
+   "stopien": 10,
+   "zbiory": 208,
+   "rabaty": 12,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 3942,
+   "swieze": 0,
+   "prezenty": 0
+  },
+  "świeży≥60": {
+   "monety": 4163,
+   "stopien": 10,
+   "zbiory": 208,
+   "rabaty": 12,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 3957,
+   "swieze": 2,
+   "prezenty": 0
+  },
+  "świeży": {
+   "monety": 4833,
+   "stopien": 10,
+   "zbiory": 208,
+   "rabaty": 12,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 4627,
+   "swieze": 208,
+   "prezenty": 0
+  },
+  "świeży≥60 + prezent": {
+   "monety": 4219,
+   "stopien": 10,
+   "zbiory": 209,
+   "rabaty": 12,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 3969,
+   "swieze": 2,
+   "prezenty": 1
+  }
+ },
+ "wizyty co 1 h, 24 h": {
+  "przed": {
+   "monety": 9219,
+   "stopien": 11,
+   "zbiory": 243,
+   "rabaty": 12,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 9044,
+   "swieze": 0,
+   "prezenty": 0
+  },
+  "bez kary": {
+   "monety": 9212,
+   "stopien": 11,
+   "zbiory": 242,
+   "rabaty": 12,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 9037,
+   "swieze": 0,
+   "prezenty": 0
+  },
+  "świeży≥60": {
+   "monety": 10842,
+   "stopien": 11,
+   "zbiory": 242,
+   "rabaty": 12,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 10667,
+   "swieze": 235,
+   "prezenty": 0
+  },
+  "świeży": {
+   "monety": 10876,
+   "stopien": 11,
+   "zbiory": 242,
+   "rabaty": 12,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 10701,
+   "swieze": 242,
+   "prezenty": 0
+  },
+  "świeży≥60 + prezent": {
+   "monety": 10983,
+   "stopien": 11,
+   "zbiory": 242,
+   "rabaty": 12,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 10689,
+   "swieze": 235,
+   "prezenty": 2
+  }
+ },
+ "wizyty co 3 h, 48 h": {
+  "przed": {
+   "monety": 7493,
+   "stopien": 11,
+   "zbiory": 171,
+   "rabaty": 12,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 7402,
+   "swieze": 0,
+   "prezenty": 0
+  },
+  "bez kary": {
+   "monety": 7438,
+   "stopien": 10,
+   "zbiory": 171,
+   "rabaty": 12,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 7402,
+   "swieze": 0,
+   "prezenty": 0
+  },
+  "świeży≥60": {
+   "monety": 7882,
+   "stopien": 10,
+   "zbiory": 171,
+   "rabaty": 12,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 7846,
+   "swieze": 48,
+   "prezenty": 0
+  },
+  "świeży": {
+   "monety": 7882,
+   "stopien": 10,
+   "zbiory": 171,
+   "rabaty": 12,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 7846,
+   "swieze": 48,
+   "prezenty": 0
+  },
+  "świeży≥60 + prezent": {
+   "monety": 8050,
+   "stopien": 10,
+   "zbiory": 171,
+   "rabaty": 12,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 7845,
+   "swieze": 48,
+   "prezenty": 3
+  }
+ },
+ "wizyty co 8 h (noc), 72 h": {
+  "przed": {
+   "monety": 9508,
+   "stopien": 10,
+   "zbiory": 92,
+   "rabaty": 12,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 9538,
+   "swieze": 0,
+   "prezenty": 0
+  },
+  "bez kary": {
+   "monety": 8981,
+   "stopien": 10,
+   "zbiory": 87,
+   "rabaty": 12,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 9011,
+   "swieze": 0,
+   "prezenty": 0
+  },
+  "świeży≥60": {
+   "monety": 9368,
+   "stopien": 10,
+   "zbiory": 87,
+   "rabaty": 12,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 9398,
+   "swieze": 14,
+   "prezenty": 0
+  },
+  "świeży": {
+   "monety": 9368,
+   "stopien": 10,
+   "zbiory": 87,
+   "rabaty": 12,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 9398,
+   "swieze": 14,
+   "prezenty": 0
+  },
+  "świeży≥60 + prezent": {
+   "monety": 9783,
+   "stopien": 10,
+   "zbiory": 87,
+   "rabaty": 12,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 9593,
+   "swieze": 16,
+   "prezenty": 3
+  }
+ },
+ "wizyty co 24 h, 7 dni": {
+  "przed": {
+   "monety": 5221,
+   "stopien": 9,
+   "zbiory": 68,
+   "rabaty": 12,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 5301,
+   "swieze": 0,
+   "prezenty": 0
+  },
+  "bez kary": {
+   "monety": 6909,
+   "stopien": 9,
+   "zbiory": 68,
+   "rabaty": 12,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 6989,
+   "swieze": 0,
+   "prezenty": 0
+  },
+  "świeży≥60": {
+   "monety": 6909,
+   "stopien": 9,
+   "zbiory": 68,
+   "rabaty": 12,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 6989,
+   "swieze": 0,
+   "prezenty": 0
+  },
+  "świeży": {
+   "monety": 6909,
+   "stopien": 9,
+   "zbiory": 68,
+   "rabaty": 12,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 6989,
+   "swieze": 0,
+   "prezenty": 0
+  },
+  "świeży≥60 + prezent": {
+   "monety": 7396,
+   "stopien": 9,
+   "zbiory": 68,
+   "rabaty": 12,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 7091,
+   "swieze": 0,
+   "prezenty": 6
+  }
+ }
+}

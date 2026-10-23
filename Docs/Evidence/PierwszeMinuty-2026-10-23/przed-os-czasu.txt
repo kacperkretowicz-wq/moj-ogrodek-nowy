@@ -1,0 +1,78 @@
+   0.0 s | monety  120 | zbiory  0 | start: monety 120, rabaty 6, stopień 1, nowy profil True
+   0.0 s | monety  120 | zbiory  0 | komunikat: Dotknij rabatki. Kronika prowadzi przez ogród.
+   0.0 s | monety  120 | zbiory  0 | Kronika: Pierwsza wiosna
+   0.0 s | monety  120 | zbiory  0 | zadania: Posadź 3 rośliny 0/3, Podlej 4 razy 0/4, Zbierz 2 plony 0/2
+   0.0 s | monety  120 | zbiory  0 | wskazanie: brak
+   0.6 s | monety  120 | zbiory  0 | wskazanie: rabata-1
+   2.2 s | monety  120 | zbiory  0 | gracz: rabata 1 „Posadź: Stokrotka”
+   3.4 s | monety  120 | zbiory  0 | komunikat: Posadzono: Stokrotka — prezent od Haliny, zakwitnie za chwilę. Podlej ją!
+   3.4 s | monety  120 | zbiory  0 | zadania: Posadź 3 rośliny 1/3, Podlej 4 razy 0/4, Zbierz 2 plony 0/2
+   3.4 s | monety  120 | zbiory  0 | PIERWSZE: pierwsze sadzenie
+   3.6 s | monety  120 | zbiory  0 | wskazanie: rabata-3
+   5.2 s | monety  120 | zbiory  0 | gracz: rabata 3 „Posadź: Rzodkiewka · 4”
+   6.3 s | monety  116 | zbiory  0 | komunikat: Posadzono: Rzodkiewka.
+   6.3 s | monety  116 | zbiory  0 | zadania: Posadź 3 rośliny 2/3, Podlej 4 razy 0/4, Zbierz 2 plony 0/2
+   6.3 s | monety  116 | zbiory  0 | wskazanie: rabata-5
+   7.9 s | monety  116 | zbiory  0 | gracz: rabata 5 „Posadź: Stokrotka”
+   9.1 s | monety  116 | zbiory  0 | komunikat: Posadzono: Stokrotka.
+   9.1 s | monety  116 | zbiory  0 | zadania: Posadź 3 rośliny 3/3, Podlej 4 razy 0/4, Zbierz 2 plony 0/2
+   9.1 s | monety  116 | zbiory  0 | wskazanie: rabata-1
+  10.8 s | monety  116 | zbiory  0 | gracz: rabata 1 „Podlej”
+  12.0 s | monety  116 | zbiory  0 | komunikat: Podlewasz: Stokrotka.
+  12.0 s | monety  116 | zbiory  0 | zadania: Posadź 3 rośliny 3/3, Podlej 4 razy 1/4, Zbierz 2 plony 0/2
+  12.0 s | monety  116 | zbiory  0 | wskazanie: brak
+  12.8 s | monety  116 | zbiory  0 | komunikat: Rabatka podlana. Wilgotność +30.
+  12.8 s | monety  116 | zbiory  0 | wskazanie: rabata-3
+  14.4 s | monety  116 | zbiory  0 | gracz: rabata 3 „Podlej”
+  15.6 s | monety  116 | zbiory  0 | komunikat: Podlewasz: Rzodkiewka.
+  15.6 s | monety  116 | zbiory  0 | zadania: Posadź 3 rośliny 3/3, Podlej 4 razy 2/4, Zbierz 2 plony 0/2
+  15.6 s | monety  116 | zbiory  0 | wskazanie: brak
+  16.4 s | monety  116 | zbiory  0 | komunikat: Rabatka podlana. Wilgotność +30.
+  16.4 s | monety  116 | zbiory  0 | wskazanie: rabata-5
+  18.1 s | monety  116 | zbiory  0 | gracz: rabata 5 „Podlej”
+  19.3 s | monety  116 | zbiory  0 | komunikat: Podlewasz: Stokrotka.
+  19.3 s | monety  116 | zbiory  0 | zadania: Posadź 3 rośliny 3/3, Podlej 4 razy 3/4, Zbierz 2 plony 0/2
+  19.3 s | monety  116 | zbiory  0 | wskazanie: brak
+  20.1 s | monety  116 | zbiory  0 | komunikat: Rabatka podlana. Wilgotność +30.
+  29.4 s | monety  116 | zbiory  0 | bez wskazówki gracz robi to, co widać: rabata 0 „Posadź: Tulipan · 8”
+  30.3 s | monety  108 | zbiory  0 | czekanie 10 s bez wskazówki i bez akcji na rabatach
+  30.6 s | monety  108 | zbiory  0 | komunikat: Posadzono: Tulipan.
+  30.6 s | monety  108 | zbiory  0 | wskazanie: rabata-0
+  32.3 s | monety  108 | zbiory  0 | gracz: rabata 0 „Podlej”
+  33.5 s | monety  108 | zbiory  0 | komunikat: Podlewasz: Tulipan.
+  33.5 s | monety  108 | zbiory  0 | zadania: Posadź 3 rośliny 3/3, Podlej 4 razy 4/4, Zbierz 2 plony 0/2
+  33.5 s | monety  108 | zbiory  0 | wskazanie: brak
+  34.0 s | monety  108 | zbiory  0 | komunikat: Rabatka podlana. Wilgotność +30.
+  38.0 s | monety  108 | zbiory  0 | wskazanie: rabata-1
+  39.6 s | monety  108 | zbiory  0 | gracz: rabata 1 „Zbierz”
+  40.8 s | monety  108 | zbiory  1 | komunikat: Zebrano: Stokrotka ×1 · zwykły plon · 4 monet/szt.
+  40.8 s | monety  108 | zbiory  1 | zadania: Posadź 3 rośliny 3/3, Podlej 4 razy 4/4, Zbierz 2 plony 1/2
+  40.8 s | monety  108 | zbiory  1 | PIERWSZE: pierwszy zbiór
+  40.9 s | monety  108 | zbiory  1 | wskazanie: koszyk
+  42.5 s | monety  108 | zbiory  1 | gracz: Koszyk
+  43.2 s | monety  108 | zbiory  1 | wskazanie: sprzedaj
+  44.8 s | monety  108 | zbiory  1 | gracz: „Na stragan”
+  45.5 s | monety  108 | zbiory  1 | PIERWSZE: stragan otwarty
+  45.7 s | monety  108 | zbiory  1 | wskazanie: stragan-sprzedaj
+  47.2 s | monety  108 | zbiory  1 | gracz: „Sprzedaj · 4”
+  47.9 s | monety  112 | zbiory  1 | komunikat: Pierwsza sprzedaż: +4 monety! Następny krok: Rabaty 7–8 za 40 monet — dotknij tabliczki ze strzałką.
+  47.9 s | monety  112 | zbiory  1 | PIERWSZE: pierwsza sprzedaż
+  48.0 s | monety  112 | zbiory  1 | wskazanie: brak
+  58.3 s | monety  112 | zbiory  1 | bez wskazówki gracz robi to, co widać: rabata 1 „Posadź: Stokrotka”
+  59.2 s | monety  112 | zbiory  1 | czekanie 11 s bez wskazówki i bez akcji na rabatach
+  59.5 s | monety  112 | zbiory  1 | komunikat: Podlewasz: Stokrotka.
+  60.3 s | monety  112 | zbiory  1 | komunikat: Rabatka podlana. Wilgotność +30.
+  69.3 s | monety  112 | zbiory  1 | bez wskazówki gracz robi to, co widać: rabata 2 „Posadź: Tulipan · 8”
+  70.2 s | monety  104 | zbiory  1 | czekanie 10 s bez wskazówki i bez akcji na rabatach
+  70.5 s | monety  104 | zbiory  1 | komunikat: Posadzono: Tulipan.
+  74.4 s | monety  104 | zbiory  1 | bez wskazówki gracz robi to, co widać: rabata 2 „Podlej”
+  75.6 s | monety  104 | zbiory  1 | komunikat: Podlewasz: Tulipan.
+  76.1 s | monety  104 | zbiory  1 | komunikat: Rabatka podlana. Wilgotność +30.
+  85.4 s | monety  104 | zbiory  1 | bez wskazówki gracz robi to, co widać: rabata 4 „Posadź: Bratek · 10”
+  86.4 s | monety  104 | zbiory  1 | czekanie 10 s bez wskazówki i bez akcji na rabatach
+  86.6 s | monety  104 | zbiory  1 | komunikat: Posadzono: Bratek. / Awans: stopień 2 · +10 monet / Prezent: Bazylia Wołowa · 1 sadzonka
+  86.6 s | monety  104 | zbiory  1 | PIERWSZE: stopień 2
+  90.4 s | monety  104 | zbiory  1 | bez wskazówki gracz robi to, co widać: rabata 4 „Podlej”
+  91.6 s | monety  104 | zbiory  1 | komunikat: Podlewasz: Bratek.
+  91.8 s | monety  104 | zbiory  1 | komunikat: Rabatka podlana. Wilgotność +30.
+ 300.3 s | monety  104 | zbiory  1 | czekanie 208 s bez wskazówki i bez akcji na rabatach

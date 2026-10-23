@@ -228,7 +228,7 @@ public static class GardenHarvestState
     public static void Begin(UnityGardenSave save, GardenPlantState plant, double nowMs, bool regrow = false)
     {
         plant.cycleId = Allocate(save); plant.plantedAtMs = nowMs; plant.careTracked = true;
-        plant.stress = plant.stressTotal = plant.rainMm = 0; plant.stressKind = null; plant.watered = 0;
+        plant.stress = plant.stressTotal = plant.rainMm = plant.readyAtMs = 0; plant.stressKind = null; plant.watered = 0;
         plant.weak = false;
         // Source perennial reset clears weakness, but does not clear nibbled/hardened.
         if (!regrow) plant.nibbled = plant.hardened = false;

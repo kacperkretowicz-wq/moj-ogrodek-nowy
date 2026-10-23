@@ -21,6 +21,15 @@ public static class GardenCultivationRules
         Finite(nowMs) && nowMs >= 0 && Finite(lastGuestAtMs) && lastGuestAtMs >= 0 &&
         (lastGuestAtMs == 0 || nowMs - lastGuestAtMs >= GuestCooldownMs);
 
+    // Świeży plon (rytm dnia): zbiór najwyżej 2 h po dojrzeniu podnosi jakość o stopień, tylko w uprawach od 60 min, bo
+    // krótkie gatunki i tak zbiera się w tej samej sesji (Docs/Analiza/rytm_dnia_symulacja.py: gracz aktywny +0,4–2,5%
+    // monet, wizyty co 1 h +18%). readyAtMs == 0 (stary zapis, autorska scena) to brak premii, nigdy kara.
+    public const double FreshWindowMs = 2 * 3600000.0, FreshMinGrowMinutes = 60;
+    public static bool FreshHarvest(double readyAtMs, double harvestedAtMs, double growMinutes) =>
+        Finite(readyAtMs) && readyAtMs > 0 && Finite(harvestedAtMs) && Finite(growMinutes) &&
+        growMinutes >= FreshMinGrowMinutes && harvestedAtMs - readyAtMs <= FreshWindowMs;
+    public static string HigherQuality(string quality) => quality == "weak" ? "plain" : quality == "plain" ? "fine" : quality == "fine" ? "grand" : quality;
+
     public readonly struct Weather
     {
         public readonly double temp, rain, wind, cloud;
@@ -154,7 +163,7 @@ public static class GardenCultivationRules
         int count = rng.Int(yieldMin, yieldMax);
         if (weak || nibbled) count = Math.Max(1, count - 1);
         string quality = weak ? "weak" : stressTotal > tolerance / 2 ? "plain" : QualityForRoll(stressTotal, rng.Next(), potassium);
-        if (hardened) quality = quality == "weak" ? "plain" : quality == "plain" ? "fine" : quality == "fine" ? "grand" : quality;
+        if (hardened) quality = HigherQuality(quality);
         return new HarvestResult(count, quality);
     }
 

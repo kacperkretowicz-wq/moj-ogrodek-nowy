@@ -1,0 +1,19 @@
+PASS Budżet aktywnych efektów Ogród: max 77 draw calls; te same progi +15%
+PASS Prezent dnia: +65 monet, nasiona radish x2, czas odbioru w zapisie
+PASS Drugi prezent dnia dopiero po 20 h od odbioru
+PASS Odbior prezentu dnia przetrwa odczyt zapisu
+PASS Prezent dnia czeka na swoja karte w MapaNagroda
+PASS Karta „Prezent na dzis” z paczkami nasion (2)
+PASS Swiezy plon: roza zebrana minute po dojrzeniu fine -> grand, karta: 119 min
+PASS Po 3 h od dojrzenia zwykly plon bez kary: fine -> fine
+WYNIK: PASS
+PASS Tablica prosb zamknieta przed rozdzialem 3: tylko Halina
+PASS Basia prosi o 4 x daisy za 31 monet (cena x1,8)
+PASS Zdzislaw prosi o 2 x rose (jedna z 3 najdluzszych upraw) za 130 monet
+PASS Prosba Haliny i kolejnosc jej losowania bez zmian po otwarciu tablicy
+PASS Wymiana prosby Basi: bezplatna raz na 30 min, osobno od Haliny
+PASS Oddanie kwiatow Basi placi raz 56 monet, nowa prosba zachowuje termin wymiany
+PASS Prosby Basi i Zdzislawa przetrwaja odczyt zapisu
+PASS Okolica: zakladki Halina, Basia, Zdzislaw od rozdzialu 3
+PASS Zakladka Zdzislawa pokazuje jego prosbe: 2 × Płatki różane
+PASS Zakladka Haliny wraca do jej prosby

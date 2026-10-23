@@ -1,0 +1,10 @@
+Pierwsze 300 s nowego gracza (bot według wskazówek samouczka, reakcja 1.5 s)
+     3.4 s  pierwsze sadzenie
+    40.8 s  pierwszy zbiór
+    45.5 s  stragan otwarty
+    47.9 s  pierwsza sprzedaż
+    86.6 s  stopień 2
+  —        Rabaty 7–8 kupione: nie w tym czasie
+Czekanie bez wskazówki i bez akcji na rabatach: 254 s (85%), najdłużej 208 s
+Akcje: rabata ×8, bez wskazówki: Posadź ×4, koszyk ×1, sprzedaj ×1, stragan-sprzedaj ×1, bez wskazówki: Podlej ×2
+Koniec: monety 104, zbiory 1, rabaty 6, stopień 2, Kronika: Pierwsza wiosna (Posadź 3 rośliny 3/3, Podlej 4 razy 4/4, Zbierz 2 plony 1/2)

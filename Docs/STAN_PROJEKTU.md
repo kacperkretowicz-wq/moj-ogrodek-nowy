@@ -1,5 +1,53 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 23.10.2026 (przed południem) — tablica 3 próśb: Halina, Basia, Zdzisław (gałąź `claude/pierwsze-5-minut`, PR #18)
+
+- Raport: `Docs/Analiza/TABLICA_PROSB_2026-10-23.md`, symulacja `Docs/Analiza/tablica_prosb_symulacja.py`.
+- Od rozdziału 3 Kroniki zakładki Halina · Basia · Zdzisław w „Okolicy” (`MapaTablicaProsb`, karta i przyciski
+  `GardenJournalView` bez zmian w scenie T02). Basia 4–6 kwiatów (× 1,8 + 2), Zdzisław 1–2 z trzech najdłuższych upraw
+  (× 2,5 + 5); Halina i kolejność jej próśb bez zmian. Osobna wymiana co 30 min, +15 Mądrości, „order” w Kronice.
+  Dotyk Zdzisława otwiera jego prośbę. Zapis addytywny (`neighborOrders.others`), schema 5.
+- Symulacja: gracz oddający to, co ma: 0…+4% monet; goniący prośby sadzeniem: −4…−15% (jego wybór). Mnożniki
+  podniesione z 1,4 / 2,0, bo stragan płaci za wyborny plon 1,7 × ceny.
+- Testy (lokalnie, BOK-016): EditMode `RytmDniaTests` +3 (425 / 342 PASS / 0 FAIL / 83 SKIP), PlayMode 7 PASS / 1 SKIP,
+  scenariusz `WYNIK: PASS` z `SprawdzTabliceProsb` (10 kontroli). Kadr: `Docs/Evidence/RytmDnia-2026-10-23/tablica-prosb.jpg`.
+
+## 23.10.2026 (rano) — rytm dnia: świeży plon, dojrzała roślina bez kary, prezent dnia (gałąź `claude/pierwsze-5-minut`)
+
+- Raport i liczby: `Docs/Analiza/RYTM_DNIA_2026-10-23.md`, symulacja `Docs/Analiza/rytm_dnia_symulacja.py`.
+- **Dojrzała roślina czeka bez schnięcia i stresu** (`GardenCultivationClock.Advance`): podlać jej nie można, więc
+  spadek jakości przy czekaniu był karą bez wyjścia. Gracz raz na dobę: +32% monet w 7 dni.
+- **Świeży plon**: zbiór do 2 h po dojrzeniu o stopień lepszy, uprawy od 60 min (`GardenCultivationRules.FreshHarvest`,
+  pole `GardenPlantState.readyAtMs` z czasu symulacji). Karta rabatki „Świeży plon · 1 h 40 min”. Gracz aktywny
+  +0,4–2,5% monet, wizyty co 1 h +18%; wariant dla wszystkich gatunków (+16–20% u aktywnego) odrzucony.
+- **Prezent dnia** (`GardenDailyGift`): przy powrocie do ogrodu, od rozdziału 1 Kroniki, co 20 h od odbioru, bez serii:
+  20–65 monet (15 + 5 × stopień do 10) i 2 paczki nasion gatunku najczęstszego na rabatach (obcy gatunek zajmował
+  rabaty: −14,5%). Karta „Prezent na dziś” w `MapaNagroda`. Pola addytywne `lastDailyGiftAtMs`, `dailyGifts`, schema 5.
+- Testy: EditMode `RytmDniaTests` (9), PlayMode `MapaScenariusz.SprawdzRytmDnia` (prezent, zapis, karta, świeża róża
+  fine → grand, po 3 h fine → fine). Lokalnie (BOK-016, Unity 6000.6.5f1): EditMode 422 / 339 PASS / 0 FAIL / 83 SKIP
+  (przed: 413 / 330 / 0 / 83), PlayMode 7 PASS / 1 SKIP, scenariusz mapy `WYNIK: PASS`. Kadr i linie kontroli:
+  `Docs/Evidence/RytmDnia-2026-10-23/`. Kontrola stoi po budżetach klatek: ~2 s czekania na kartę przesuwało NPC,
+  a postać w kadrze ogrodu dawała 81–83 draw calls w pomiarze aktywnych efektów (limit 79; baza 76, po przeniesieniu 77).
+- Nie zrobione z rytmu dnia: tablica 3 próśb mieszkańców (osobny krok, nowe UI „Okolicy”).
+
+## 23.10.2026 (noc) — pierwsze 5 minut gry: samouczek bez przerw (gałąź `claude/pierwsze-5-minut` → PR do #15)
+
+- Bot `MapaPierwszeMinuty` gra 5 minut na świeżym profilu według wskazówek samouczka (prawdziwy czas, reakcja 1,5 s).
+  Raport: `Docs/Analiza/PIERWSZE_5_MINUT_2026-10-23.md`, dowody: `Docs/Evidence/PierwszeMinuty-2026-10-23/`.
+- Przed: do pierwszej sprzedaży (48 s) wzorowo, potem stragan otwarty bez wskazówki, Rabaty 7–8 i rozdział 1 Kroniki
+  nie w 5 min, 85% czasu bez nic do zrobienia. Po: Rabaty 7–8 w 54 s, rozdział 1 odebrany w 61 s, czekanie 69%
+  (rośliny po prezencie rosną 12+ min) z komunikatem, kiedy najbliższy zbiór.
+- `MapaGra`: × straganu po sprzedaży wszystkiego, podlewanie i zbiór Kroniki prowadzą przez sadzenie, gdy nie ma czego
+  podlać, odbiór rozdziału (rozeta → „Odbierz nagrodę” → „Do ogrodu”), komunikat o najbliższym zbiorze.
+- Dwie prezentowe stokrotki (25 s) przed pierwszym zbiorem (`GardenPlantingRules.TutorialGiftCount`, pole zapisu
+  `tutorialGifts` addytywnie). Symulacja `Docs/Analiza/pierwsze_minuty_prezent.py`: rozdział 1 w 0,7 zamiast 12,3 min,
+  po 4 h +1,4% monet, dalsze rozdziały bez zmian.
+- Testy: EditMode `StartINasionaTests.DwiePierwszeStokrotkiPrzedZbioremSaPrezentemSamouczka`, PlayMode
+  `MapaPierwszeMinutyTests.PierwszaMinutaBezPrzerwyWeWskazowkach` (75 s), kontrola × straganu w `MapaScenariusz`.
+  Lokalnie (DESKTOP-OHQ9D7S, Unity 6000.6.6f1): EditMode 330 PASS / 0 FAIL / 83 SKIP, PlayMode 7 PASS / 1 SKIP
+  (bot 5-minutowy jest Explicit).
+- Do decyzji właściciela: krótki gatunek startowy (2–5 min) na pierwszą godzinę — zmiana ekonomii, nie wdrożona.
+
 ## 22.10.2026 (wieczór) — postacie nie wchodzą pod cienie obiektów (gałąź `claude/project-thread-ei3ffx` → PR #15, do #14)
 
 - 5 płatów cienia i trawy oddanych podłożu, 5 konturów obiektów z poprawioną stopą sortowania (`wyciecia_qa`, pole

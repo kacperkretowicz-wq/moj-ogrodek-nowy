@@ -47,30 +47,31 @@ public class GardenJournalView : MonoBehaviour
             claimButton.interactable=garden.story!=null&&garden.story.CanClaim;
         }
         if(ActiveTab==4&&garden.neighborOrders!=null){
-            var order=garden.neighborOrders.Current;
-            heading.text="Pani Halina · sąsiadka";
-            letter.text="Kwiaty dla sąsiadki.\nWybierz chwilę, która Ci pasuje.\nProśbę możesz wymienić.";
+            // Tablica próśb: ta sama karta pokazuje prośbę wybranego mieszkańca (Selected; bez mapy zawsze Halina).
+            var orders=garden.neighborOrders;int slot=orders.Selected;var order=orders.SlotOrder(slot);
+            heading.text=GardenNeighborOrders.Heading(slot);
+            letter.text=GardenNeighborOrders.Letter(slot);
             if(order!=null){
-                orderTitle.text=order.count+" × "+garden.neighborOrders.ItemName();
-                orderDetail.text=order.wish+"\nW koszyku: "+garden.neighborOrders.Have()+"/"+order.count;
+                orderTitle.text=order.count+" × "+orders.ItemNameFor(slot);
+                orderDetail.text=order.wish+"\nW koszyku: "+orders.HaveFor(slot)+"/"+order.count;
                 orderReward.text="Nagroda: "+order.reward+" monet";
-                fulfillButton.interactable=garden.neighborOrders.CanFulfill();
+                fulfillButton.interactable=orders.CanFulfillSlot(slot);
             }
             RefreshSwap();
         }
     }
     public void OpenBasket(){garden.ShowTab(1);}
     public void Claim(){if(garden.story.Claim())garden.Status("Halina dziękuje. Otrzymujesz nagrodę za rozdział.");Refresh();}
-    public void Fulfill(){if(garden.neighborOrders.Fulfill()){garden.halinaAnimator?.SetTrigger("Greet");garden.Status("Przekazano kwiaty sąsiadce. Dziękuje za pomoc.");}Refresh();}
+    public void Fulfill(){int slot=garden.neighborOrders.Selected;if(garden.neighborOrders.FulfillSlot(slot)&&slot==0){garden.halinaAnimator?.SetTrigger("Greet");garden.Status("Przekazano kwiaty sąsiadce. Dziękuje za pomoc.");}Refresh();}
     void RefreshSwap()
     {
         if(!swapButton||!garden||!garden.neighborOrders)return;
-        swapSeconds=Mathf.CeilToInt((float)(garden.neighborOrders.SwapRemainingMs/1000));
+        swapSeconds=Mathf.CeilToInt((float)(garden.neighborOrders.SwapRemainingSlotMs(garden.neighborOrders.Selected)/1000));
         swapButton.interactable=swapSeconds==0;
         if(!swapText)swapText=swapButton.GetComponentInChildren<Text>();
         if(swapText)swapText.text=swapSeconds==0?"Wymień bezpłatnie":"Wymiana za "+swapSeconds/60+":"+(swapSeconds%60).ToString("00");
     }
-    void Update(){if(ActiveTab==4&&content&&content.activeInHierarchy&&garden&&garden.neighborOrders&&Mathf.CeilToInt((float)(garden.neighborOrders.SwapRemainingMs/1000))!=swapSeconds)RefreshSwap();}
-    public void Swap(){garden.neighborOrders.Swap();Refresh();}
+    void Update(){if(ActiveTab==4&&content&&content.activeInHierarchy&&garden&&garden.neighborOrders&&Mathf.CeilToInt((float)(garden.neighborOrders.SwapRemainingSlotMs(garden.neighborOrders.Selected)/1000))!=swapSeconds)RefreshSwap();}
+    public void Swap(){garden.neighborOrders.SwapSlot(garden.neighborOrders.Selected);Refresh();}
     public void CloseToGarden(){garden.CloseSheet();}
 }

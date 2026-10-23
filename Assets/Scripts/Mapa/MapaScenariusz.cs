@@ -236,7 +236,7 @@ namespace Ember.Mapa
                 "Dwa tapy kamery sadza, a 10 szybkich tapow przyjmuje tylko jedna akcje");
             var zapisPrezentu = new GardenSaveRepository(g.SaveProfilePath).Load();
             Sprawdz(g.state.plants[1].gift && g.state.tutorialGift && zapisPrezentu != null && zapisPrezentu.tutorialGift && zapisPrezentu.plants[1].gift,
-                "Pierwsza stokrotka nowego profilu jest jednorazowym prezentem zapisanym od razu na dysku");
+                "Pierwsza stokrotka nowego profilu jest prezentem samouczka (25 s) zapisanym od razu na dysku");
             czasPrezentu = Time.time;
             yield return SprawdzAnimacjeSadzenia(sadzenie, r1, sadzeniaPrzed, cam);
             Sprawdz(Mathf.Abs(cam.orthographicSize - zoomPrzedSadzeniem) < 0.001f,
@@ -768,6 +768,10 @@ namespace Ember.Mapa
             float wiekPrezentu = czasPrezentu >= 0f ? Time.time - czasPrezentu : -1f;
             Sprawdz(wiekPrezentu > 0f && wiekPrezentu < 120f && (g.state.plants[1].growth >= 1f || g.state.plants[1].cycles > 0),
                 $"Prezentowa stokrotka dojrzala zywym zegarem w {wiekPrezentu:F0} s od posadzenia (wzrost {g.state.plants[1].growth:F2}; zwykla: 15 min)");
+            // Po budżetach klatek: czekanie na kartę prezentu (ok. 2 s) przesuwa NPC, a postać w kadrze ogrodu zmienia
+            // liczbę draw calls pomiaru aktywnych efektów (75–83 przy limicie 79 na tym samym kodzie).
+            yield return SprawdzRytmDnia(gra, g, cam);
+            yield return SprawdzTabliceProsb(gra, g, cam);
             string sciezkaZapisu = g.SaveProfilePath;
             int zachowaneMonety = g.state.coins, zachowaneZbiory = g.state.harvests;
             int zachowaneSprzedaze = g.state.stall != null ? g.state.stall.served : -1, zachowaneZarobki = g.state.stall != null ? g.state.stall.coinsEarned : -1;
@@ -2110,6 +2114,156 @@ namespace Ember.Mapa
             finally { g.state.neighborOrders = JsonUtility.FromJson<GardenNeighborOrderState>(poprzednie); g.RefreshState(); g.CloseSheet(); }
         }
 
+        // Rytm dnia (23.10.2026): prezent dnia (raz na 20 h, od rozdziału 1, zapis i karta MapaNagroda) i świeży plon
+        // długiej uprawy (róża 5 h: zbiór minutę po dojrzeniu o stopień lepszy, po 3 h zwykły). Na kopii stanu: monety,
+        // nasiona, Kronika i rabata wracają po kontroli, a karty nie zostają w kolejce.
+        IEnumerator SprawdzRytmDnia(MapaGra gra, NativeGarden g, Camera cam)
+        {
+            string poprzedni = JsonUtility.ToJson(g.state);
+            int wybrana = g.SelectedBed;
+            try
+            {
+                double teraz = System.DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+                g.state.story.chapter = Mathf.Max(1, g.state.story.chapter);
+                g.state.lastDailyGiftAtMs = 0;
+                int monety = g.state.coins, karty = gra.Nagroda ? gra.Nagroda.Oczekujace : 0;
+                var prezent = g.TryClaimDailyGift(teraz);
+                Sprawdz(prezent != null && g.state.coins == monety + prezent.coins && prezent.coins == GardenDailyGift.Coins(g.WisdomLevel)
+                    && (prezent.seeds == 0 || g.OwnedSeedCount(prezent.species) >= prezent.seeds) && g.state.lastDailyGiftAtMs == teraz,
+                    $"Prezent dnia: +{prezent?.coins} monet, nasiona {prezent?.species} x{prezent?.seeds}, czas odbioru w zapisie");
+                Sprawdz(g.TryClaimDailyGift(teraz + 60000) == null && g.TryClaimDailyGift(teraz + GardenDailyGift.CooldownMs - 1) == null,
+                    "Drugi prezent dnia dopiero po 20 h od odbioru");
+                var zapis = new GardenSaveRepository(g.SaveProfilePath).Load();
+                Sprawdz(zapis != null && zapis.lastDailyGiftAtMs == teraz && zapis.dailyGifts == g.state.dailyGifts,
+                    "Odbior prezentu dnia przetrwa odczyt zapisu");
+                Sprawdz(gra.Nagroda && gra.Nagroda.Oczekujace + (gra.Nagroda.Widoczna ? 1 : 0) > karty,
+                    "Prezent dnia czeka na swoja karte w MapaNagroda");
+                // Karta po locie monet i chwili spokoju; wcześniejsze karty z kolejki zamykamy.
+                float limit = Time.realtimeSinceStartup + 12f;
+                while (gra.Nagroda && !gra.Nagroda.PokazujePrezent && Time.realtimeSinceStartup < limit)
+                {
+                    if (gra.Nagroda.Widoczna && gra.Nagroda.WiekPokazu > 0.7f) gra.Nagroda.Zamknij();
+                    yield return null;
+                }
+                yield return new WaitForSecondsRealtime(0.9f);
+                Sprawdz(gra.Nagroda && gra.Nagroda.PokazujePrezent && gra.Nagroda.PaczkiWidoczne == Mathf.Min(3, prezent?.seeds ?? 0),
+                    $"Karta „Prezent na dzis” z paczkami nasion ({gra.Nagroda?.PaczkiWidoczne})");
+                Kadr(cam, "12-prezent-dnia");
+
+                int i = -1;
+                for (int k = 0; k < g.beds.Length && k < g.state.plants.Length; k++)
+                    if (gra.Rabata(k) && gra.Rabata(k).Aktywna && k != g.WorkingBed) { i = k; break; }
+                Sprawdz(i >= 0, "Rabata do kontroli swiezego plonu");
+                if (i < 0) yield break;
+                var rule = g.RuleForSpecies("rose");
+                string Zbierz(double dojrzala, out bool swiezy, out double zostalo, out string bazowa)
+                {
+                    var p = g.state.plants[i];
+                    p.planted = false; g.SelectBed(i);
+                    bool zmiana = g.ChangeSelectedSpecies("rose");
+                    p.planted = true; p.growth = 1f; p.gift = p.weak = p.nibbled = p.hardened = false; p.careTracked = true; p.stressTotal = 0;
+                    // Cykl z jakością bazową poniżej „wyborny”, żeby podbicie stopnia było widać (grand zostaje grand).
+                    p.cycleId = 900001;
+                    while (GardenCultivationRules.RollHarvest(g.state.seed, p.cycleId, rule.yieldMin, rule.yieldMax, rule.tolerance, 0).quality == "grand") p.cycleId++;
+                    p.readyAtMs = dojrzala;
+                    bazowa = GardenCultivationRules.RollHarvest(g.state.seed, p.cycleId, rule.yieldMin, rule.yieldMax, rule.tolerance, 0).quality;
+                    zostalo = g.FreshHarvestRemainingMs(i);
+                    g.HarvestSelected();
+                    swiezy = g.LastHarvestFresh;
+                    return zmiana && g.LastHarvest.species == "rose" ? g.LastHarvest.quality : null;
+                }
+                double teraz2 = System.DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+                string jakosc = Zbierz(teraz2 - 60000, out bool swiezy1, out double zostalo1, out string bazowa1);
+                Sprawdz(swiezy1 && bazowa1 != "grand" && jakosc == GardenCultivationRules.HigherQuality(bazowa1) && zostalo1 > GardenCultivationRules.FreshWindowMs - 180000,
+                    $"Swiezy plon: roza zebrana minute po dojrzeniu {bazowa1} -> {jakosc}, karta: {zostalo1 / 60000:0} min");
+                jakosc = Zbierz(teraz2 - 3 * 3600000.0, out bool swiezy2, out double zostalo2, out string bazowa2);
+                Sprawdz(!swiezy2 && jakosc == bazowa2 && zostalo2 < 0, $"Po 3 h od dojrzenia zwykly plon bez kary: {bazowa2} -> {jakosc}");
+            }
+            finally
+            {
+                if (gra.Nagroda) gra.Nagroda.Przerwij();
+                JsonUtility.FromJsonOverwrite(poprzedni, g.state);
+                g.RefreshState(); g.SelectBed(wybrana); g.CloseSheet();
+            }
+        }
+
+        // Tablica 3 próśb (23.10.2026): od rozdziału 3 Basia (4–6 kwiatów) i Zdzisław (1–2 z najdłuższych upraw) obok
+        // Haliny, której prośba i kolejność losowania się nie zmieniają. Wymiana co 30 min osobno, oddanie płaci raz,
+        // zakładki w „Okolicy” przełączają kartę. Na kopii stanu, jak SprawdzWymianeHaliny.
+        IEnumerator SprawdzTabliceProsb(MapaGra gra, NativeGarden g, Camera cam)
+        {
+            string poprzedni = JsonUtility.ToJson(g.state);
+            var prosby = g.neighborOrders;
+            try
+            {
+                double teraz = System.DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+                g.state.story.chapter = Mathf.Min(2, g.state.story.chapter);
+                g.state.neighborOrders.others = System.Array.Empty<GardenNeighborOrder>();
+                g.RefreshState();
+                Sprawdz(!prosby.BoardOpen && prosby.SlotOrder(1) == null && g.state.neighborOrders.others.Length == 0,
+                    "Tablica prosb zamknieta przed rozdzialem 3: tylko Halina");
+                var halina = JsonUtility.ToJson(g.state.neighborOrders.current);
+                int seq = g.state.neighborOrders.seq;
+                g.state.story.chapter = GardenNeighborOrders.BoardChapter;
+                g.RefreshState();
+                var basia = prosby.SlotOrder(1); var zdzislaw = prosby.SlotOrder(2);
+                var kwiaty = new List<PlantRule>();
+                foreach (string id in new[] { "daisy", "pansy", "sunflower", "tulip", "lavender", "rose" })
+                    if (g.CanGrowSpecies(id) && g.RuleForSpecies(id) != null) kwiaty.Add(g.RuleForSpecies(id));
+                kwiaty.Sort((a, b) => b.growMinutes.CompareTo(a.growMinutes));
+                bool dlugi = zdzislaw != null && kwiaty.FindIndex(r => r.id == zdzislaw.itemId) is int miejsce && miejsce >= 0 && miejsce < 3;
+                Sprawdz(basia != null && basia.resident == "basia" && basia.count >= 4 && basia.count <= 6
+                    && basia.reward == (int)System.Math.Floor(System.Math.Max(1, g.RuleForSpecies(basia.itemId).productPrice) * basia.count * GardenNeighborOrders.BasiaRate + .5) + 2,
+                    $"Basia prosi o {basia?.count} x {basia?.itemId} za {basia?.reward} monet (cena x1,8)");
+                Sprawdz(zdzislaw != null && zdzislaw.resident == "zdzislaw" && zdzislaw.count >= 1 && zdzislaw.count <= 2 && dlugi
+                    && zdzislaw.reward == (int)System.Math.Floor(System.Math.Max(1, g.RuleForSpecies(zdzislaw.itemId).productPrice) * zdzislaw.count * GardenNeighborOrders.ZdzislawRate + .5) + 5,
+                    $"Zdzislaw prosi o {zdzislaw?.count} x {zdzislaw?.itemId} (jedna z 3 najdluzszych upraw) za {zdzislaw?.reward} monet");
+                Sprawdz(JsonUtility.ToJson(g.state.neighborOrders.current) == halina && g.state.neighborOrders.seq == seq,
+                    "Prosba Haliny i kolejnosc jej losowania bez zmian po otwarciu tablicy");
+
+                int idBasi = basia.id;
+                var wymiana = prosby.SwapSlot(1, teraz);
+                Sprawdz(wymiana != null && wymiana.id != idBasi && wymiana.nextSwapAtMs == teraz + GardenNeighborOrders.SwapCooldownMs
+                    && prosby.SwapSlot(1, teraz + 1) == null && JsonUtility.ToJson(g.state.neighborOrders.current) == halina,
+                    "Wymiana prosby Basi: bezplatna raz na 30 min, osobno od Haliny");
+                basia = prosby.SlotOrder(1);
+                int monety = g.state.coins, wykonane = g.state.neighborOrders.othersDone;
+                var postep = g.LastProgression;
+                g.AddProducts(basia.itemId, basia.count);
+                bool oddane = prosby.FulfillSlot(1, teraz);
+                // +15 Mądrości może dać awans z premią L×5: liczymy ją osobno.
+                int premia = !ReferenceEquals(g.LastProgression, postep) && g.LastProgression != null ? g.LastProgression.coins : 0;
+                Sprawdz(oddane && g.state.coins == monety + basia.reward + premia && g.state.neighborOrders.othersDone == wykonane + 1
+                    && prosby.SlotOrder(1) != null && prosby.SlotOrder(1).id != basia.id && !prosby.FulfillSlot(1, teraz)
+                    && prosby.SlotOrder(1).nextSwapAtMs == teraz + GardenNeighborOrders.SwapCooldownMs,
+                    $"Oddanie kwiatow Basi placi raz {basia.reward} monet, nowa prosba zachowuje termin wymiany");
+                var zapis = new GardenSaveRepository(g.SaveProfilePath).Load();
+                Sprawdz(zapis != null && zapis.neighborOrders.others.Length == 2 && zapis.neighborOrders.othersDone == wykonane + 1,
+                    "Prosby Basi i Zdzislawa przetrwaja odczyt zapisu");
+
+                g.ShowTab(4);
+                yield return null;
+                var tablica = gra.Tablica;
+                Sprawdz(tablica && tablica.Widoczne && tablica.Zakladka(2), "Okolica: zakladki Halina, Basia, Zdzislaw od rozdzialu 3");
+                if (tablica && tablica.Zakladka(2)) tablica.Zakladka(2).onClick.Invoke();
+                yield return null;
+                Sprawdz(g.journal.heading.text == GardenNeighborOrders.Heading(2) && g.journal.orderTitle.text.Contains(prosby.ItemNameFor(2))
+                    && g.journal.orderReward.text.Contains(prosby.SlotOrder(2).reward.ToString()),
+                    $"Zakladka Zdzislawa pokazuje jego prosbe: {g.journal.orderTitle.text}");
+                Kadr(cam, "13-tablica-prosb");
+                if (tablica && tablica.Zakladka(0)) tablica.Zakladka(0).onClick.Invoke();
+                yield return null;
+                Sprawdz(g.journal.heading.text == GardenNeighborOrders.Heading(0) && prosby.Selected == 0, "Zakladka Haliny wraca do jej prosby");
+            }
+            finally
+            {
+                prosby.Selected = 0;
+                if (gra.Nagroda) gra.Nagroda.Przerwij();
+                JsonUtility.FromJsonOverwrite(poprzedni, g.state);
+                g.RefreshState(); g.CloseSheet();
+            }
+        }
+
         // B1/B2: dla każdego gatunku podpowiedź „Podlej” od świeżego sadzenia nie przelewa ponad maksimum
         // (chyba że ziemia jest sucha), a po odsączeniu nie wraca w pętli Podlej↔Odsącz.
         void SprawdzRegulePodlewania(NativeGarden g)
@@ -2255,6 +2409,12 @@ namespace Ember.Mapa
                 "Nieaktualna oferta (ponowne potwierdzenie tej samej) nie placi drugi raz");
             Sprawdz(!st.MaWybor, "Po sprzedazy wybor partii znika - kolejna sprzedaz wymaga nowego wyboru");
             yield return new WaitForSeconds(0.25f);
+            // Bot pierwszych minut (22.10.2026): po sprzedaży wszystkiego stragan „Spiżarnia jest pusta” milczał, a dalszy
+            // krok (Rabaty 7–8) czekał pod nim. Teraz wskazanie prowadzi do ×.
+            Sprawdz(g.InventoryValue() > 0 || g.state.coins < MapaGra.CenaPierwszejPary
+                || gra.WskazanyCel == "stragan-zamknij" && st.CelWskazowki == (RectTransform)st.PrzyciskZamknij.transform,
+                "Po sprzedazy wszystkich plonow wskazanie prowadzi do × straganu (dalej Rabaty 7-8): " + gra.WskazanyCel
+                + " (plony za " + g.InventoryValue() + " monet)");
             Kadr(cam, "06e-stragan-po-sprzedazy");
             // Kontrolowany dodatkowy plon zapewnia druga transakcje takze po minimalnym zbiorze.
             g.AddProducts(oferta.selection.species, 2);
@@ -2290,7 +2450,8 @@ namespace Ember.Mapa
             yield return null;
             Sprawdz(g.state.coins < MapaGra.CenaPierwszejPary ? gra.WskazanyCel != "stragan-sprzedaj" : gra.WskazanyCel == "m01",
                 "Po pierwszej sprzedazy wskazanie prowadzi do pierwszej rozbudowy (gdy stac): " + gra.WskazanyCel);
-            Sprawdz(!gra.WskaznikUiWidoczny || gra.WskazanyCel == "koszyk", "Etykieta straganu znika po zamknieciu");
+            Sprawdz(!gra.WskaznikUiWidoczny || gra.WskazanyCel == "koszyk" || gra.WskazanyCel == "kronika",
+                "Etykieta straganu znika po zamknieciu (zostaje tylko Koszyk albo odbiór rozdziału Kroniki): " + gra.WskazanyCel);
 
             // Basia zza plotu: dotyk postaci na mapie otwiera stragan.
             MapaNpc basia = null;

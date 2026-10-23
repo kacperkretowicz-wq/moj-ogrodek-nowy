@@ -8,8 +8,8 @@ using UnityEngine.UI;
 
 [Serializable] public class PlantRule { public string id,name,product,sun,family,rarity,group; public float growMinutes,dryRate,moistureMin,moistureMax,tolerance; public int seedPrice,productPrice,yieldMin,yieldMax,unlockHarvests,reqLevel=1,dewPrice; public bool needsGreenhouse,storyOnly; }
 [Serializable] public class RuleCollection { public PlantRule[] rules; }
-[Serializable] public class GardenPlantState { public string species; public bool planted=true; public float growth=1,moisture=40; public int inventory,cycles,seeds,watered; public long cycleId; public double plantedAtMs,stress,stressTotal,rainMm; public string stressKind,color; public bool careTracked,weak,nibbled,hardened,gift; }
-[Serializable] public class UnityGardenSave { public int schema=5,coins=120,water=24,harvests,wellTotalDrawn,carePoints,wisdom,dew; public uint seed=31051987; public long rainRewardWindow=-1,nextPlantCycleId=1; public double wellReadyAtMs,lastGuestAtMs; public bool halinaRoseWatered,tutorialGift; public GardenPlantState[] plants; public GardenStock[] stock; public string[] unlockedSpecies; public GardenStoryState story; public GardenNeighborOrderState neighborOrders; public GardenBouquetState bouquets; public GardenClockState clock; public GardenWeatherHistory weatherHistory; public GardenProgressionState progression; public string[] mapUnlocks; public GardenStallState stall; }
+[Serializable] public class GardenPlantState { public string species; public bool planted=true; public float growth=1,moisture=40; public int inventory,cycles,seeds,watered; public long cycleId; public double plantedAtMs,stress,stressTotal,rainMm,readyAtMs; public string stressKind,color; public bool careTracked,weak,nibbled,hardened,gift; }
+[Serializable] public class UnityGardenSave { public int schema=5,coins=120,water=24,harvests,wellTotalDrawn,carePoints,wisdom,dew,tutorialGifts; public uint seed=31051987; public long rainRewardWindow=-1,nextPlantCycleId=1; public double wellReadyAtMs,lastGuestAtMs; public bool halinaRoseWatered,tutorialGift; public GardenPlantState[] plants; public GardenStock[] stock; public string[] unlockedSpecies; public GardenStoryState story; public GardenNeighborOrderState neighborOrders; public GardenBouquetState bouquets; public GardenClockState clock; public GardenWeatherHistory weatherHistory; public GardenProgressionState progression; public string[] mapUnlocks; public GardenStallState stall; public double lastDailyGiftAtMs; public int dailyGifts; }
 [Serializable] public class GardenBed { public Transform root; public SpriteRenderer soil; public SpriteRenderer[] flowers; public Sprite[] phases; public PlantRule rule; }
 
 public class NativeGarden : MonoBehaviour
@@ -284,8 +284,9 @@ public class NativeGarden : MonoBehaviour
         if(!ConsumeSeed(species)){if(ownedOnly)return false;state.coins-=cost;displayedCoins=Mathf.Max(0,Mathf.Min(state.coins,displayedCoins-cost));}
         p.species=species;beds[SelectedBed].rule=visual.rule;beds[SelectedBed].phases=visual.phases;
         GardenHarvestState.Begin(state,p,NowMs());p.planted=true;p.growth=0;p.moisture=(float)GardenCultivationRules.DefaultPlantMoisture;
-        // T13: pierwsza stokrotka nowego profilu to jednorazowy prezent (25 s zamiast 15 min); flaga zapisana od razu.
-        p.gift=!state.tutorialGift&&state.harvests==0&&p.species==TutorialGiftSpecies;if(p.gift)state.tutorialGift=true;
+        // T13: stokrotki nowego profilu przed pierwszym zbiorem (dwie, GardenPlantingRules.TutorialGiftCount) to prezent
+        // (25 s zamiast 15 min); licznik i flaga zapisane od razu.
+        p.gift=GardenPlantingRules.IsTutorialGift(state,p.species);if(p.gift)GardenPlantingRules.UseTutorialGift(state);
         AddCarePoints(2);story?.Record("plant",1);UpdateBed(SelectedBed);UpdateHud();Save();Status(p.gift?"Posadzono: "+beds[SelectedBed].rule.name+" — prezent od Haliny, zakwitnie za chwilę. Podlej ją!":"Posadzono: "+beds[SelectedBed].rule.name+".");Planted?.Invoke(SelectedBed);return true;
     }
     public void HarvestSelected()
@@ -300,14 +301,39 @@ public class NativeGarden : MonoBehaviour
         double stress=p.careTracked?p.stressTotal:Math.Max(p.stressTotal,rule.tolerance/2.0+1);
         var crop=GardenCultivationRules.RollHarvest(state.seed,p.cycleId,rule.yieldMin,rule.yieldMax,rule.tolerance,stress,p.weak,p.nibbled,false,p.hardened);
         double harvestedAt=NowMs();
-        if(!GardenCropInventory.Add(StockFor(p.species),crop.count,crop.quality,p.color,harvestedAt)){Status("Koszyk tego gatunku jest pełny.");return;}
-        LastHarvest=new GardenHarvestReceipt(p.species,crop.quality,p.color,crop.count,harvestedAt);
-        p.cycles++;p.gift=false;p.growth=rule.family=="perennial"?.45f:0;p.planted=rule.family=="perennial";
+        // Świeży plon: zbiór do 2 h po dojrzeniu (uprawy od 60 min) o stopień lepszy; prezent samouczka bez premii.
+        bool fresh=!p.gift&&GardenCultivationRules.FreshHarvest(p.readyAtMs,harvestedAt,rule.growMinutes);
+        string quality=fresh?GardenCultivationRules.HigherQuality(crop.quality):crop.quality;
+        if(!GardenCropInventory.Add(StockFor(p.species),crop.count,quality,p.color,harvestedAt)){Status("Koszyk tego gatunku jest pełny.");return;}
+        LastHarvest=new GardenHarvestReceipt(p.species,quality,p.color,crop.count,harvestedAt);LastHarvestFresh=fresh;
+        p.cycles++;p.gift=false;p.readyAtMs=0;p.growth=rule.family=="perennial"?.45f:0;p.planted=rule.family=="perennial";
         if(p.planted)GardenHarvestState.Begin(state,p,harvestedAt,true);
         state.harvests++;GardenProgressionRules.RecordHarvest(state,p.species);AddCarePoints(GardenProgressionRules.HarvestPoints(rule.rarity));CompletedActions++;story?.Record("harvest",1);UpdateBed(SelectedBed);
-        int unit=(int)GardenCultivationRules.ItemUnitPrice(rule.productPrice,crop.quality);
-        Status("Zebrano: "+rule.name+" ×"+crop.count+" · "+GardenCropInventory.QualityName(crop.quality)+" plon · "+unit+" monet/szt.");
+        int unit=(int)GardenCultivationRules.ItemUnitPrice(rule.productPrice,quality);
+        Status("Zebrano: "+rule.name+" ×"+crop.count+(fresh?" · świeży plon":"")+" · "+GardenCropInventory.QualityName(quality)+" plon · "+unit+" monet/szt.");
         UpdateHud();Save();Harvested?.Invoke(SelectedBed,crop.count);
+    }
+    public bool LastHarvestFresh {get;private set;}
+    // Ile jeszcze trwa świeży plon dojrzałej rośliny (karta rabatki); -1 — nie dotyczy (rośnie, krótka uprawa, stary zapis).
+    public double FreshHarvestRemainingMs(int index)
+    {
+        if(state?.plants==null||index<0||index>=state.plants.Length||index>=beds.Length)return -1;
+        var p=state.plants[index];var rule=RuleForSpecies(p.species)??beds[index].rule;
+        if(!p.planted||p.growth<1||p.gift||rule==null)return -1;
+        double now=NowMs();if(!GardenCultivationRules.FreshHarvest(p.readyAtMs,now,rule.growMinutes))return -1;
+        return Math.Max(0,p.readyAtMs+GardenCultivationRules.FreshWindowMs-now);
+    }
+    // Rytm dnia: prezent przy powrocie do ogrodu (GardenDailyGift, od rozdziału 1 Kroniki, co 20 h). Monety i nasiona
+    // są w zapisie przed zdarzeniem; MapaNagroda tylko pokazuje kartę.
+    public event Action<GardenDailyGiftReceipt> DailyGiftClaimed;
+    public GardenDailyGiftReceipt ClaimDailyGift(){SettleBeforeAction();return TryClaimDailyGift(NowMs());}
+    public GardenDailyGiftReceipt TryClaimDailyGift(double nowMs)
+    {
+        if(state?.plants==null||busy)return null;EnsureStock();
+        var receipt=GardenDailyGift.Claim(state,nowMs,WisdomLevel,CanGrowSpecies,RuleForSpecies);if(receipt==null)return null;
+        Save();PlayRewardFlights(halina?halina.position:transform.position,receipt.coins);UpdateHud();
+        Status("Prezent na dziś: +"+receipt.coins+" monet"+(receipt.seeds>0?" i nasiona: "+SpeciesName(receipt.species)+" ×"+receipt.seeds:"")+".");
+        DailyGiftClaimed?.Invoke(receipt);return receipt;
     }
     public long InventoryValue(string species=null)
     {

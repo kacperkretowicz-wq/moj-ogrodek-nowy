@@ -12,6 +12,7 @@ namespace Ember.Mapa
         const float Wejscie=.26f,Wyjscie=.16f,Spokoj=1.1f;
         public bool Widoczna=>oslona&&oslona.gameObject.activeSelf;
         public bool BlokujeDotyk=>Widoczna;
+        public bool PokazujePrezent=>Widoczna&&teraz!=null&&teraz.Prezent;
         public bool MaSadzenie=>!string.IsNullOrEmpty(gatunekCta);
         public int Pokazane {get;private set;}
         public int WykonaneSadzenia {get;private set;}
@@ -102,14 +103,17 @@ namespace Ember.Mapa
         {if(!button)return null;var group=button.GetComponent<CanvasGroup>();return group?group:button.gameObject.AddComponent<CanvasGroup>();}
 
         void OnEnable()=>Podepnij();
-        void Podepnij(){if(podpiety||!isActiveAndEnabled||!ogrod)return;ogrod.ProgressionChanged+=Postep;if(historia)historia.Claimed+=Rozdzial;podpiety=true;}
-        void Odepnij(){if(!podpiety)return;if(ogrod)ogrod.ProgressionChanged-=Postep;if(historia)historia.Claimed-=Rozdzial;podpiety=false;}
+        void Podepnij(){if(podpiety||!isActiveAndEnabled||!ogrod)return;ogrod.ProgressionChanged+=Postep;ogrod.DailyGiftClaimed+=Prezent;if(historia)historia.Claimed+=Rozdzial;podpiety=true;}
+        void Odepnij(){if(!podpiety)return;if(ogrod){ogrod.ProgressionChanged-=Postep;ogrod.DailyGiftClaimed-=Prezent;}if(historia)historia.Claimed-=Rozdzial;podpiety=false;}
         void OnDisable(){Odepnij();Przerwij();}
         void OnDestroy(){Odepnij();Przerwij();if(kanwa)Destroy(kanwa.gameObject);}
         void OnApplicationPause(bool pause){wTle=pause;if(pause)Przerwij();}
         void ZgodnoscProfilu(){if(ogrod&&!ReferenceEquals(profil,ogrod.state)){Przerwij();profil=ogrod.state;}}
         void Postep(GardenProgressionChange dane){ZgodnoscProfilu();if(!wTle&&kolejka.Dodaj(MapaNagrodaDane.Postep(dane))){ostatniaKlatka=Time.frameCount;spokoj=0;}}
         void Rozdzial(GardenStoryClaimReceipt dane){ZgodnoscProfilu();if(!wTle&&kolejka.Dodaj(MapaNagrodaDane.Kronika(dane))){ostatniaKlatka=Time.frameCount;spokoj=0;}}
+        void Prezent(GardenDailyGiftReceipt dane){ZgodnoscProfilu();if(!wTle&&kolejka.Dodaj(MapaNagrodaDane.PrezentDnia(dane))){ostatniaKlatka=Time.frameCount;spokoj=0;}}
+        // „Poranny” tylko w tekście: prezent liczy 20 h od odbioru, nie godzinę zegara.
+        static string Powitanie(int godzina)=>godzina<11?"Dzień dobry!":godzina<18?"Miło, że wpadasz!":"Dobry wieczór!";
         bool TrwaAkcja()
         {
             if(wTle||!gra||!ogrod||ogrod.IsWorking||ogrod.ActiveRewardFlights>0||gra.StraganOtwarty||ogrod.sheet&&ogrod.sheet.activeSelf||korzen&&korzen.Wybrane)return true;
@@ -176,7 +180,7 @@ namespace Ember.Mapa
             OstatniRozdzial=dane.RozdzialId;OstatniStopien=dane.Stopien;
             int order=ogrod.hud.sortingOrder;foreach(var c in FindObjectsByType<Canvas>(FindObjectsSortMode.None))if(c!=kanwa&&c.isRootCanvas&&c.isActiveAndEnabled)order=Mathf.Max(order,c.sortingOrder);
             kanwa.sortingOrder=order+1;kanwa.sortingLayerID=ogrod.hud.sortingLayerID;
-            tytul.text=dane.Rozdzial?"Rozdział zakończony":dane.Awans?"Ogród nabiera mądrości":"Nowe odkrycie";
+            tytul.text=dane.Prezent?"Prezent na dziś":dane.Rozdzial?"Rozdział zakończony":dane.Awans?"Ogród nabiera mądrości":"Nowe odkrycie";
             MapaUi.Zmiesc(tytul,tytul.text,48,38,640);
             rozeta.sprite=gra.Ui(dane.Rozdzial?"rozeta_fioletowa":"rozeta_zlota");rozeta.gameObject.SetActive(dane.Rozdzial||dane.Awans);
             stopien.text=dane.Rozdzial?"":dane.Awans?dane.Stopien.ToString():"";stopien.gameObject.SetActive(dane.Awans);
@@ -195,9 +199,10 @@ namespace Ember.Mapa
                 paczki[i].rectTransform.localScale=Vector3.one*.25f;
             }
             for(int i=0;i<Platki;i++){platki[i].gameObject.SetActive(!dane.Rozdzial);var c=platki[i].color;c.a=0;platki[i].color=c;}
-            opisBufor.Clear();if(dane.Rozdzial)opisBufor.Append(dane.Tytul).Append('\n');else if(dane.Awans)opisBufor.Append(dane.OdStopnia+1<dane.Stopien?"Stopnie "+(dane.OdStopnia+1)+"–"+dane.Stopien:"Stopień "+dane.Stopien).Append('\n');
+            opisBufor.Clear();if(dane.Prezent)opisBufor.Append(Powitanie(DateTime.Now.Hour)).Append(" Halina zostawiła koszyczek.\n");else if(dane.Rozdzial)opisBufor.Append(dane.Tytul).Append('\n');else if(dane.Awans)opisBufor.Append(dane.OdStopnia+1<dane.Stopien?"Stopnie "+(dane.OdStopnia+1)+"–"+dane.Stopien:"Stopień "+dane.Stopien).Append('\n');
             if(dane.Monety>0)opisBufor.Append('+').Append(dane.Monety).Append(" monet  ");if(dane.Madrosc>0)opisBufor.Append('+').Append(dane.Madrosc).Append(" Mądrości  ");if(dane.Rosa>0)opisBufor.Append('+').Append(dane.Rosa).Append(" Rosy");
-            if(dane.Nasiona>0){opisBufor.Append("\nOtrzymane nasiona: ");for(int i=0;i<Math.Min(3,dane.Nasiona);i++){if(i>0)opisBufor.Append(", ");opisBufor.Append(ogrod.SpeciesName(dane.Nasiono(i)));}if(dane.Nasiona>3)opisBufor.Append("\nPozostałe paczki: ").Append(dane.Nasiona-3);}
+            if(dane.Prezent&&dane.Nasiona>0)opisBufor.Append("\nNasiona: ").Append(ogrod.SpeciesName(dane.Nasiono(0))).Append(" ×").Append(dane.Nasiona);
+            else if(dane.Nasiona>0){opisBufor.Append("\nOtrzymane nasiona: ");for(int i=0;i<Math.Min(3,dane.Nasiona);i++){if(i>0)opisBufor.Append(", ");opisBufor.Append(ogrod.SpeciesName(dane.Nasiono(i)));}if(dane.Nasiona>3)opisBufor.Append("\nPozostałe paczki: ").Append(dane.Nasiona-3);}
             else if(dane.Gatunki>0){opisBufor.Append("\nOdkryto: ").Append(ogrod.SpeciesName(dane.Gatunek(0)));if(dane.Gatunki>1)opisBufor.Append(" i ").Append(dane.Gatunki-1).Append(" kolejne.");}
             pelnyOpis=opisBufor.ToString();opis.text=pelnyOpis;opis.fontSize=38;
             while(opis.fontSize>27&&opis.preferredHeight>opis.rectTransform.rect.height)opis.fontSize--;
@@ -222,7 +227,7 @@ namespace Ember.Mapa
         {
             string owned=NasionoDoPosadzenia();int bed=PustaRabata();string id=bed>=0?owned:null;
             if(gatunekCta!=id){gatunekCta=id;przyciskTekst.text=id==null?"Do ogrodu":"Posadź teraz";}
-            wskazowka.text=teraz.Rozdzial?"":owned!=null&&bed<0?"Nasiona czekają w Spiżarni na wolną rabatkę.":id!=null?ogrod.SpeciesName(id):teraz.Nasiona>0?"Te nasiona zostały już wykorzystane.":"";
+            wskazowka.text=teraz.Rozdzial?"":owned!=null&&bed<0?"Nasiona czekają w Spiżarni na wolną rabatkę.":id!=null?ogrod.SpeciesName(id):teraz.Prezent?"Kolejny prezent jutro.":teraz.Nasiona>0?"Te nasiona zostały już wykorzystane.":"";
             akcja.interactable=!zamykanie&&!przyjetaAkcja&&wiek>=(teraz.Rozdzial?0.8f:0.65f);
         }
         public void Akcja()

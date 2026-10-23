@@ -107,7 +107,13 @@ namespace Ember.Mapa
             MapaSprawa sprawa;
             string napis;
             if (!p.planted) { napis = "Pusta rabatka"; sprawa = MapaSprawa.Ogrod; }
-            else if (p.growth >= 1f) { napis = "Do zbioru"; sprawa = MapaSprawa.Plony; }
+            else if (p.growth >= 1f)
+            {
+                // Świeży plon (uprawy od 60 min): ile jeszcze zbiór da jakość o stopień lepszą; potem zwykłe „Do zbioru”.
+                double swiezy = g.FreshHarvestRemainingMs(i);
+                napis = swiezy >= 0 ? "Świeży plon · " + CzasSwiezosci(swiezy) : "Do zbioru";
+                sprawa = MapaSprawa.Plony;
+            }
             else if (p.moisture < rule.moistureMin) { napis = "Sucho · podlej"; sprawa = MapaSprawa.Handel; }
             else if (p.moisture > rule.moistureMax) { napis = "Mokro · odsącz"; sprawa = MapaSprawa.Woda; }
             else { napis = "Rośnie · " + Mathf.RoundToInt(p.growth * 100f) + "%"; sprawa = MapaSprawa.Ogrod; }
@@ -170,6 +176,14 @@ namespace Ember.Mapa
                 MapaUi.Miejsce(rt, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(x, 0f), new Vector2(w, 24f));
                 x += w + 6f;
             }
+        }
+
+        // „1 h 40 min”, „2 h”, „25 min” (zaokrąglone w górę do minuty).
+        public static string CzasSwiezosci(double ms)
+        {
+            int minuty = Mathf.Max(1, Mathf.CeilToInt((float)(ms / 60000.0)));
+            int h = minuty / 60, m = minuty % 60;
+            return h == 0 ? m + " min" : m == 0 ? h + " h" : h + " h " + m + " min";
         }
 
         Sprite Paczka(string gatunek)

@@ -1,0 +1,108 @@
+==============================================================================================================
+samouczek, prezenty samouczka: 1
+   1 min | monety    65 | pkt    40 st.  2 | zbiory    1 | rabaty  8 | Pierwsza wiosna: Posadź 3 rośliny 3/3; Podlej 4 razy 4/4; Zbierz 2 plony 1/2
+   2 min | monety    65 | pkt    40 st.  2 | zbiory    1 | rabaty  8 | Pierwsza wiosna: Posadź 3 rośliny 3/3; Podlej 4 razy 4/4; Zbierz 2 plony 1/2
+   3 min | monety    65 | pkt    40 st.  2 | zbiory    1 | rabaty  8 | Pierwsza wiosna: Posadź 3 rośliny 3/3; Podlej 4 razy 4/4; Zbierz 2 plony 1/2
+   5 min | monety    65 | pkt    40 st.  2 | zbiory    1 | rabaty  8 | Pierwsza wiosna: Posadź 3 rośliny 3/3; Podlej 4 razy 4/4; Zbierz 2 plony 1/2
+  10 min | monety    65 | pkt    40 st.  2 | zbiory    1 | rabaty  8 | Pierwsza wiosna: Posadź 3 rośliny 3/3; Podlej 4 razy 4/4; Zbierz 2 plony 1/2
+  15 min | monety   130 | pkt    68 st.  2 | zbiory    2 | rabaty  8 | Bukiet na sprzedaż: Zbierz 4 plony 0/4; Zarób 60 monet 0/60; Miej 8 rabatek w gruncie 8/8
+  30 min | monety   292 | pkt   133 st.  3 | zbiory    7 | rabaty  8 | Ogród pełen gości: Spełnij 1 prośbę Pani Haliny 0/1; Wypatrz królika w deszczu 0/1; Miej 4 gatunki w Zielniku 3/4
+  60 min | monety   373 | pkt   255 st.  5 | zbiory   20 | rabaty 10 | Ogród pełen gości: Spełnij 1 prośbę Pani Haliny 0/1; Wypatrz królika w deszczu 0/1; Miej 4 gatunki w Zielniku 4/4
+ 120 min | monety   593 | pkt   503 st.  7 | zbiory   49 | rabaty 12 | Ogród pełen gości: Spełnij 1 prośbę Pani Haliny 0/1; Wypatrz królika w deszczu 0/1; Miej 4 gatunki w Zielniku 4/4
+ 240 min | monety  1376 | pkt  1017 st. 10 | zbiory  110 | rabaty 12 | Ogród pełen gości: Spełnij 1 prośbę Pani Haliny 0/1; Wypatrz królika w deszczu 0/1; Miej 4 gatunki w Zielniku 4/4
+  Kronika i rabaty:
+       0.7 min  kupiono parę rabat -> 8 rabat (40 monet)
+       0.7 min  awans na stopień 2 (+10 monet)
+      12.3 min  Kronika: odebrano 'Pierwsza wiosna' (+60 monet, +20 Mądrości)
+      15.3 min  awans na stopień 3 (+15 monet)
+      27.0 min  Kronika: odebrano 'Bukiet na sprzedaż' (+90 monet, +25 Mądrości)
+      30.3 min  awans na stopień 4 (+20 monet)
+      30.3 min  kupiono parę rabat -> 10 rabat (80 monet)
+      45.7 min  awans na stopień 5 (+25 monet)
+      62.0 min  awans na stopień 6 (+30 monet)
+      92.0 min  awans na stopień 7 (+35 monet)
+      92.0 min  kupiono parę rabat -> 12 rabat (120 monet)
+     122.7 min  awans na stopień 8 (+40 monet)
+     153.3 min  awans na stopień 9 (+45 monet)
+     199.0 min  awans na stopień 10 (+50 monet)
+==============================================================================================================
+samouczek, prezenty samouczka: 2
+   1 min | monety   130 | pkt    68 st.  2 | zbiory    2 | rabaty  8 | Bukiet na sprzedaż: Zbierz 4 plony 0/4; Zarób 60 monet 0/60; Miej 8 rabatek w gruncie 8/8
+   2 min | monety   130 | pkt    68 st.  2 | zbiory    2 | rabaty  8 | Bukiet na sprzedaż: Zbierz 4 plony 0/4; Zarób 60 monet 0/60; Miej 8 rabatek w gruncie 8/8
+   3 min | monety   130 | pkt    68 st.  2 | zbiory    2 | rabaty  8 | Bukiet na sprzedaż: Zbierz 4 plony 0/4; Zarób 60 monet 0/60; Miej 8 rabatek w gruncie 8/8
+   5 min | monety   130 | pkt    68 st.  2 | zbiory    2 | rabaty  8 | Bukiet na sprzedaż: Zbierz 4 plony 0/4; Zarób 60 monet 0/60; Miej 8 rabatek w gruncie 8/8
+  10 min | monety   130 | pkt    68 st.  2 | zbiory    2 | rabaty  8 | Bukiet na sprzedaż: Zbierz 4 plony 0/4; Zarób 60 monet 0/60; Miej 8 rabatek w gruncie 8/8
+  15 min | monety   150 | pkt    76 st.  3 | zbiory    3 | rabaty  8 | Bukiet na sprzedaż: Zbierz 4 plony 1/4; Zarób 60 monet 9/60; Miej 8 rabatek w gruncie 8/8
+  30 min | monety   250 | pkt   149 st.  4 | zbiory    8 | rabaty 10 | Ogród pełen gości: Spełnij 1 prośbę Pani Haliny 0/1; Wypatrz królika w deszczu 0/1; Miej 4 gatunki w Zielniku 3/4
+  60 min | monety   400 | pkt   271 st.  5 | zbiory   22 | rabaty 10 | Ogród pełen gości: Spełnij 1 prośbę Pani Haliny 0/1; Wypatrz królika w deszczu 0/1; Miej 4 gatunki w Zielniku 4/4
+ 120 min | monety   627 | pkt   527 st.  7 | zbiory   51 | rabaty 12 | Ogród pełen gości: Spełnij 1 prośbę Pani Haliny 0/1; Wypatrz królika w deszczu 0/1; Miej 4 gatunki w Zielniku 4/4
+ 240 min | monety  1396 | pkt  1037 st. 10 | zbiory  111 | rabaty 12 | Ogród pełen gości: Spełnij 1 prośbę Pani Haliny 0/1; Wypatrz królika w deszczu 0/1; Miej 4 gatunki w Zielniku 4/4
+  Kronika i rabaty:
+       0.7 min  awans na stopień 2 (+10 monet)
+       0.7 min  Kronika: odebrano 'Pierwsza wiosna' (+60 monet, +20 Mądrości)
+       0.7 min  kupiono parę rabat -> 8 rabat (40 monet)
+      12.3 min  awans na stopień 3 (+15 monet)
+      27.0 min  Kronika: odebrano 'Bukiet na sprzedaż' (+90 monet, +25 Mądrości)
+      27.0 min  awans na stopień 4 (+20 monet)
+      27.0 min  kupiono parę rabat -> 10 rabat (80 monet)
+      42.3 min  awans na stopień 5 (+25 monet)
+      61.7 min  awans na stopień 6 (+30 monet)
+      91.0 min  awans na stopień 7 (+35 monet)
+      91.0 min  kupiono parę rabat -> 12 rabat (120 monet)
+     121.3 min  awans na stopień 8 (+40 monet)
+     151.7 min  awans na stopień 9 (+45 monet)
+     184.7 min  awans na stopień 10 (+50 monet)
+==============================================================================================================
+sprytny, prezenty samouczka: 1
+   1 min | monety    96 | pkt    24 st.  1 | zbiory    0 | rabaty  6 | Pierwsza wiosna: Posadź 3 rośliny 3/3; Podlej 4 razy 4/4; Zbierz 2 plony 0/2
+   2 min | monety    96 | pkt    24 st.  1 | zbiory    0 | rabaty  6 | Pierwsza wiosna: Posadź 3 rośliny 3/3; Podlej 4 razy 4/4; Zbierz 2 plony 0/2
+   3 min | monety    96 | pkt    24 st.  1 | zbiory    0 | rabaty  6 | Pierwsza wiosna: Posadź 3 rośliny 3/3; Podlej 4 razy 4/4; Zbierz 2 plony 0/2
+   5 min | monety    96 | pkt    24 st.  1 | zbiory    0 | rabaty  6 | Pierwsza wiosna: Posadź 3 rośliny 3/3; Podlej 4 razy 4/4; Zbierz 2 plony 0/2
+  10 min | monety    96 | pkt    24 st.  1 | zbiory    0 | rabaty  6 | Pierwsza wiosna: Posadź 3 rośliny 3/3; Podlej 4 razy 4/4; Zbierz 2 plony 0/2
+  15 min | monety   146 | pkt   100 st.  3 | zbiory    6 | rabaty  8 | Bukiet na sprzedaż: Zbierz 4 plony 0/4; Zarób 60 monet 0/60; Miej 8 rabatek w gruncie 8/8
+  30 min | monety   146 | pkt   100 st.  3 | zbiory    6 | rabaty  8 | Bukiet na sprzedaż: Zbierz 4 plony 0/4; Zarób 60 monet 0/60; Miej 8 rabatek w gruncie 8/8
+  60 min | monety   694 | pkt   251 st.  5 | zbiory   31 | rabaty 10 | Ogród pełen gości: Spełnij 1 prośbę Pani Haliny 0/1; Wypatrz królika w deszczu 0/1; Miej 4 gatunki w Zielniku 3/4
+ 120 min | monety  1604 | pkt   483 st.  7 | zbiory   86 | rabaty 12 | Ogród pełen gości: Spełnij 1 prośbę Pani Haliny 0/1; Wypatrz królika w deszczu 0/1; Miej 4 gatunki w Zielniku 3/4
+ 240 min | monety  4148 | pkt   987 st. 10 | zbiory  208 | rabaty 12 | Ogród pełen gości: Spełnij 1 prośbę Pani Haliny 0/1; Wypatrz królika w deszczu 0/1; Miej 4 gatunki w Zielniku 4/4
+  Kronika i rabaty:
+      12.3 min  awans na stopień 2 (+10 monet)
+      12.3 min  Kronika: odebrano 'Pierwsza wiosna' (+60 monet, +20 Mądrości)
+      12.3 min  kupiono parę rabat -> 8 rabat (40 monet)
+      12.3 min  awans na stopień 3 (+15 monet)
+      30.3 min  Kronika: odebrano 'Bukiet na sprzedaż' (+90 monet, +25 Mądrości)
+      30.3 min  awans na stopień 4 (+20 monet)
+      30.3 min  kupiono parę rabat -> 10 rabat (80 monet)
+      50.3 min  awans na stopień 5 (+25 monet)
+      70.3 min  awans na stopień 6 (+30 monet)
+     100.3 min  awans na stopień 7 (+35 monet)
+     100.3 min  kupiono parę rabat -> 12 rabat (120 monet)
+     130.3 min  awans na stopień 8 (+40 monet)
+     168.3 min  awans na stopień 9 (+45 monet)
+     210.3 min  awans na stopień 10 (+50 monet)
+==============================================================================================================
+sprytny, prezenty samouczka: 2
+   1 min | monety    96 | pkt    24 st.  1 | zbiory    0 | rabaty  6 | Pierwsza wiosna: Posadź 3 rośliny 3/3; Podlej 4 razy 4/4; Zbierz 2 plony 0/2
+   2 min | monety    96 | pkt    24 st.  1 | zbiory    0 | rabaty  6 | Pierwsza wiosna: Posadź 3 rośliny 3/3; Podlej 4 razy 4/4; Zbierz 2 plony 0/2
+   3 min | monety    96 | pkt    24 st.  1 | zbiory    0 | rabaty  6 | Pierwsza wiosna: Posadź 3 rośliny 3/3; Podlej 4 razy 4/4; Zbierz 2 plony 0/2
+   5 min | monety    96 | pkt    24 st.  1 | zbiory    0 | rabaty  6 | Pierwsza wiosna: Posadź 3 rośliny 3/3; Podlej 4 razy 4/4; Zbierz 2 plony 0/2
+  10 min | monety    96 | pkt    24 st.  1 | zbiory    0 | rabaty  6 | Pierwsza wiosna: Posadź 3 rośliny 3/3; Podlej 4 razy 4/4; Zbierz 2 plony 0/2
+  15 min | monety   146 | pkt   100 st.  3 | zbiory    6 | rabaty  8 | Bukiet na sprzedaż: Zbierz 4 plony 0/4; Zarób 60 monet 0/60; Miej 8 rabatek w gruncie 8/8
+  30 min | monety   146 | pkt   100 st.  3 | zbiory    6 | rabaty  8 | Bukiet na sprzedaż: Zbierz 4 plony 0/4; Zarób 60 monet 0/60; Miej 8 rabatek w gruncie 8/8
+  60 min | monety   694 | pkt   251 st.  5 | zbiory   31 | rabaty 10 | Ogród pełen gości: Spełnij 1 prośbę Pani Haliny 0/1; Wypatrz królika w deszczu 0/1; Miej 4 gatunki w Zielniku 3/4
+ 120 min | monety  1604 | pkt   483 st.  7 | zbiory   86 | rabaty 12 | Ogród pełen gości: Spełnij 1 prośbę Pani Haliny 0/1; Wypatrz królika w deszczu 0/1; Miej 4 gatunki w Zielniku 3/4
+ 240 min | monety  4148 | pkt   987 st. 10 | zbiory  208 | rabaty 12 | Ogród pełen gości: Spełnij 1 prośbę Pani Haliny 0/1; Wypatrz królika w deszczu 0/1; Miej 4 gatunki w Zielniku 4/4
+  Kronika i rabaty:
+      12.3 min  awans na stopień 2 (+10 monet)
+      12.3 min  Kronika: odebrano 'Pierwsza wiosna' (+60 monet, +20 Mądrości)
+      12.3 min  kupiono parę rabat -> 8 rabat (40 monet)
+      12.3 min  awans na stopień 3 (+15 monet)
+      30.3 min  Kronika: odebrano 'Bukiet na sprzedaż' (+90 monet, +25 Mądrości)
+      30.3 min  awans na stopień 4 (+20 monet)
+      30.3 min  kupiono parę rabat -> 10 rabat (80 monet)
+      50.3 min  awans na stopień 5 (+25 monet)
+      70.3 min  awans na stopień 6 (+30 monet)
+     100.3 min  awans na stopień 7 (+35 monet)
+     100.3 min  kupiono parę rabat -> 12 rabat (120 monet)
+     130.3 min  awans na stopień 8 (+40 monet)
+     168.3 min  awans na stopień 9 (+45 monet)
+     210.3 min  awans na stopień 10 (+50 monet)
