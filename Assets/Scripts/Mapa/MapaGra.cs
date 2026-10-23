@@ -63,6 +63,7 @@ namespace Ember.Mapa
         public int WykonaneAkcje { get; private set; }
         public MapaStragan Stragan { get; private set; }
         public MapaWyglad Wyglad { get; private set; }
+        public MapaTablicaProsb Tablica { get; private set; }
         public bool PierwszaSprzedaz => Ogrod && Ogrod.state?.stall != null && Ogrod.state.stall.firstSale;
         public bool StraganOtwarty => Stragan && Stragan.Otwarty;
         public MapaNagroda Nagroda { get; set; }
@@ -240,6 +241,8 @@ namespace Ember.Mapa
             // Wygląd HUD i paneli w stylu R04/R01 (sprite'y zestawu UI; scena T02 bez zmian).
             Wyglad = gameObject.AddComponent<MapaWyglad>();
             Wyglad.Zastosuj(this, ogrod);
+            Tablica = gameObject.AddComponent<MapaTablicaProsb>();
+            Tablica.Zbuduj(this, ogrod);
             var sadzenie = GetComponent<MapaSadzenie>();
             if (!sadzenie) sadzenie = gameObject.AddComponent<MapaSadzenie>();
             sadzenie.Podlacz(this);

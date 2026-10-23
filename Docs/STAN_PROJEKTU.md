@@ -1,5 +1,17 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 23.10.2026 (przed południem) — tablica 3 próśb: Halina, Basia, Zdzisław (gałąź `claude/pierwsze-5-minut`, PR #18)
+
+- Raport: `Docs/Analiza/TABLICA_PROSB_2026-10-23.md`, symulacja `Docs/Analiza/tablica_prosb_symulacja.py`.
+- Od rozdziału 3 Kroniki zakładki Halina · Basia · Zdzisław w „Okolicy” (`MapaTablicaProsb`, karta i przyciski
+  `GardenJournalView` bez zmian w scenie T02). Basia 4–6 kwiatów (× 1,8 + 2), Zdzisław 1–2 z trzech najdłuższych upraw
+  (× 2,5 + 5); Halina i kolejność jej próśb bez zmian. Osobna wymiana co 30 min, +15 Mądrości, „order” w Kronice.
+  Dotyk Zdzisława otwiera jego prośbę. Zapis addytywny (`neighborOrders.others`), schema 5.
+- Symulacja: gracz oddający to, co ma: 0…+4% monet; goniący prośby sadzeniem: −4…−15% (jego wybór). Mnożniki
+  podniesione z 1,4 / 2,0, bo stragan płaci za wyborny plon 1,7 × ceny.
+- Testy (lokalnie, BOK-016): EditMode `RytmDniaTests` +3 (425 / 342 PASS / 0 FAIL / 83 SKIP), PlayMode 7 PASS / 1 SKIP,
+  scenariusz `WYNIK: PASS` z `SprawdzTabliceProsb` (10 kontroli). Kadr: `Docs/Evidence/RytmDnia-2026-10-23/tablica-prosb.jpg`.
+
 ## 23.10.2026 (rano) — rytm dnia: świeży plon, dojrzała roślina bez kary, prezent dnia (gałąź `claude/pierwsze-5-minut`)
 
 - Raport i liczby: `Docs/Analiza/RYTM_DNIA_2026-10-23.md`, symulacja `Docs/Analiza/rytm_dnia_symulacja.py`.

@@ -123,6 +123,7 @@ public sealed class GardenSaveRepository
         if(!GardenCultivationClock.ValidTimestamp(data.lastGuestAtMs))throw new FormatException("Invalid guest reward timestamp.");
         if(data.neighborOrders!=null&&!GardenCultivationClock.ValidTimestamp(data.neighborOrders.nextSwapAtMs))throw new FormatException("Invalid neighbor order swap deadline.");
         if(!GardenCultivationClock.ValidTimestamp(data.lastDailyGiftAtMs))throw new FormatException("Invalid daily gift timestamp.");
+        foreach(var order in data.neighborOrders?.others??Array.Empty<GardenNeighborOrder>())if(order!=null&&!GardenCultivationClock.ValidTimestamp(order.nextSwapAtMs))throw new FormatException("Invalid resident request swap deadline.");
         if(data.schema>=5)
         {
             if(data.progression==null||!data.progression.initialized||data.progression.celebrated<1||data.progression.celebrated>100||data.progression.harvestedSpecies==null)

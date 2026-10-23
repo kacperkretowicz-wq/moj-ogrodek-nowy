@@ -1,0 +1,350 @@
+{
+ "samouczek, reakcja 60 s, 4 h": {
+  "tylko Halina": {
+   "monety": 1291,
+   "stopien": 9,
+   "zbiory": 67,
+   "rabaty": 12,
+   "rozdzial": "Bukiet dla sąsiadki",
+   "sprzedane": 1203,
+   "swieze": 10,
+   "prezenty": 1,
+   "prosby": {
+    "halina": 1,
+    "basia": 0,
+    "zdzislaw": 0
+   },
+   "z_prosb": 36,
+   "rozdzial_nr": 4
+  },
+  "tablica 1,4/2,0": {
+   "monety": 1185,
+   "stopien": 8,
+   "zbiory": 56,
+   "rabaty": 12,
+   "rozdzial": "Bukiet dla sąsiadki",
+   "sprzedane": 1108,
+   "swieze": 10,
+   "prezenty": 1,
+   "prosby": {
+    "halina": 1,
+    "basia": 2,
+    "zdzislaw": 0
+   },
+   "z_prosb": 104,
+   "rozdzial_nr": 4
+  },
+  "tablica 1,8/2,5": {
+   "monety": 1204,
+   "stopien": 8,
+   "zbiory": 56,
+   "rabaty": 12,
+   "rozdzial": "Bukiet dla sąsiadki",
+   "sprzedane": 1108,
+   "swieze": 10,
+   "prezenty": 1,
+   "prosby": {
+    "halina": 1,
+    "basia": 2,
+    "zdzislaw": 0
+   },
+   "z_prosb": 123,
+   "rozdzial_nr": 4
+  },
+  "Halina, bez gonienia": {
+   "monety": 1684,
+   "stopien": 10,
+   "zbiory": 93,
+   "rabaty": 12,
+   "rozdzial": "Bukiet dla sąsiadki",
+   "sprzedane": 1405,
+   "swieze": 4,
+   "prezenty": 1,
+   "prosby": {
+    "halina": 4,
+    "basia": 0,
+    "zdzislaw": 0
+   },
+   "z_prosb": 134,
+   "rozdzial_nr": 4
+  },
+  "tablica 1,8/2,5, bez gonienia": {
+   "monety": 1752,
+   "stopien": 11,
+   "zbiory": 97,
+   "rabaty": 12,
+   "rozdzial": "Bukiet dla sąsiadki",
+   "sprzedane": 1355,
+   "swieze": 4,
+   "prezenty": 1,
+   "prosby": {
+    "halina": 4,
+    "basia": 1,
+    "zdzislaw": 0
+   },
+   "z_prosb": 165,
+   "rozdzial_nr": 4
+  }
+ },
+ "wizyty co 1 h, 24 h": {
+  "tylko Halina": {
+   "monety": 10581,
+   "stopien": 11,
+   "zbiory": 223,
+   "rabaty": 12,
+   "rozdzial": "Bukiet dla sąsiadki",
+   "sprzedane": 9933,
+   "swieze": 218,
+   "prezenty": 2,
+   "prosby": {
+    "halina": 3,
+    "basia": 0,
+    "zdzislaw": 0
+   },
+   "z_prosb": 208,
+   "rozdzial_nr": 4
+  },
+  "tablica 1,4/2,0": {
+   "monety": 10592,
+   "stopien": 11,
+   "zbiory": 223,
+   "rabaty": 12,
+   "rozdzial": "Bukiet dla sąsiadki",
+   "sprzedane": 9897,
+   "swieze": 218,
+   "prezenty": 2,
+   "prosby": {
+    "halina": 3,
+    "basia": 0,
+    "zdzislaw": 1
+   },
+   "z_prosb": 255,
+   "rozdzial_nr": 4
+  },
+  "tablica 1,8/2,5": {
+   "monety": 10603,
+   "stopien": 11,
+   "zbiory": 223,
+   "rabaty": 12,
+   "rozdzial": "Bukiet dla sąsiadki",
+   "sprzedane": 9897,
+   "swieze": 218,
+   "prezenty": 2,
+   "prosby": {
+    "halina": 3,
+    "basia": 0,
+    "zdzislaw": 1
+   },
+   "z_prosb": 266,
+   "rozdzial_nr": 4
+  },
+  "Halina, bez gonienia": {
+   "monety": 11115,
+   "stopien": 11,
+   "zbiory": 242,
+   "rabaty": 12,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 10689,
+   "swieze": 235,
+   "prezenty": 2,
+   "prosby": {
+    "halina": 0,
+    "basia": 0,
+    "zdzislaw": 0
+   },
+   "z_prosb": 0,
+   "rozdzial_nr": 3
+  },
+  "tablica 1,8/2,5, bez gonienia": {
+   "monety": 11115,
+   "stopien": 11,
+   "zbiory": 242,
+   "rabaty": 12,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 10689,
+   "swieze": 235,
+   "prezenty": 2,
+   "prosby": {
+    "halina": 0,
+    "basia": 0,
+    "zdzislaw": 0
+   },
+   "z_prosb": 0,
+   "rozdzial_nr": 3
+  }
+ },
+ "wizyty co 3 h, 72 h": {
+  "tylko Halina": {
+   "monety": 12730,
+   "stopien": 13,
+   "zbiory": 258,
+   "rabaty": 14,
+   "rozdzial": "Bukiet dla sąsiadki",
+   "sprzedane": 11954,
+   "swieze": 66,
+   "prezenty": 4,
+   "prosby": {
+    "halina": 7,
+    "basia": 0,
+    "zdzislaw": 0
+   },
+   "z_prosb": 388,
+   "rozdzial_nr": 4
+  },
+  "tablica 1,4/2,0": {
+   "monety": 12048,
+   "stopien": 13,
+   "zbiory": 260,
+   "rabaty": 14,
+   "rozdzial": "Bukiet dla sąsiadki",
+   "sprzedane": 10396,
+   "swieze": 53,
+   "prezenty": 4,
+   "prosby": {
+    "halina": 7,
+    "basia": 4,
+    "zdzislaw": 5
+   },
+   "z_prosb": 1253,
+   "rozdzial_nr": 4
+  },
+  "tablica 1,8/2,5": {
+   "monety": 12274,
+   "stopien": 13,
+   "zbiory": 260,
+   "rabaty": 14,
+   "rozdzial": "Bukiet dla sąsiadki",
+   "sprzedane": 10396,
+   "swieze": 53,
+   "prezenty": 4,
+   "prosby": {
+    "halina": 7,
+    "basia": 4,
+    "zdzislaw": 5
+   },
+   "z_prosb": 1479,
+   "rozdzial_nr": 4
+  },
+  "Halina, bez gonienia": {
+   "monety": 12864,
+   "stopien": 13,
+   "zbiory": 267,
+   "rabaty": 14,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 12244,
+   "swieze": 69,
+   "prezenty": 4,
+   "prosby": {
+    "halina": 1,
+    "basia": 0,
+    "zdzislaw": 0
+   },
+   "z_prosb": 36,
+   "rozdzial_nr": 3
+  },
+  "tablica 1,8/2,5, bez gonienia": {
+   "monety": 12864,
+   "stopien": 13,
+   "zbiory": 267,
+   "rabaty": 14,
+   "rozdzial": "Ogród pełen gości",
+   "sprzedane": 12244,
+   "swieze": 69,
+   "prezenty": 4,
+   "prosby": {
+    "halina": 1,
+    "basia": 0,
+    "zdzislaw": 0
+   },
+   "z_prosb": 36,
+   "rozdzial_nr": 3
+  }
+ },
+ "wizyty co 8 h, 7 dni": {
+  "tylko Halina": {
+   "monety": 24990,
+   "stopien": 15,
+   "zbiory": 227,
+   "rabaty": 16,
+   "rozdzial": "Bukiet dla sąsiadki",
+   "sprzedane": 24162,
+   "swieze": 19,
+   "prezenty": 7,
+   "prosby": {
+    "halina": 5,
+    "basia": 0,
+    "zdzislaw": 0
+   },
+   "z_prosb": 326,
+   "rozdzial_nr": 4
+  },
+  "tablica 1,4/2,0": {
+   "monety": 21168,
+   "stopien": 15,
+   "zbiory": 228,
+   "rabaty": 16,
+   "rozdzial": "Bukiet dla sąsiadki",
+   "sprzedane": 19908,
+   "swieze": 20,
+   "prezenty": 7,
+   "prosby": {
+    "halina": 7,
+    "basia": 1,
+    "zdzislaw": 3
+   },
+   "z_prosb": 754,
+   "rozdzial_nr": 4
+  },
+  "tablica 1,8/2,5": {
+   "monety": 21262,
+   "stopien": 15,
+   "zbiory": 228,
+   "rabaty": 16,
+   "rozdzial": "Bukiet dla sąsiadki",
+   "sprzedane": 19908,
+   "swieze": 20,
+   "prezenty": 7,
+   "prosby": {
+    "halina": 7,
+    "basia": 1,
+    "zdzislaw": 3
+   },
+   "z_prosb": 848,
+   "rozdzial_nr": 4
+  },
+  "Halina, bez gonienia": {
+   "monety": 24902,
+   "stopien": 15,
+   "zbiory": 224,
+   "rabaty": 16,
+   "rozdzial": "Bukiet dla sąsiadki",
+   "sprzedane": 24033,
+   "swieze": 17,
+   "prezenty": 7,
+   "prosby": {
+    "halina": 2,
+    "basia": 0,
+    "zdzislaw": 0
+   },
+   "z_prosb": 172,
+   "rozdzial_nr": 4
+  },
+  "tablica 1,8/2,5, bez gonienia": {
+   "monety": 24939,
+   "stopien": 15,
+   "zbiory": 224,
+   "rabaty": 16,
+   "rozdzial": "Bukiet dla sąsiadki",
+   "sprzedane": 24012,
+   "swieze": 17,
+   "prezenty": 7,
+   "prosby": {
+    "halina": 2,
+    "basia": 0,
+    "zdzislaw": 1
+   },
+   "z_prosb": 230,
+   "rozdzial_nr": 4
+  }
+ }
+}

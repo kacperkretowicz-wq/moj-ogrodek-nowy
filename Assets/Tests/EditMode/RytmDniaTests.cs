@@ -210,6 +210,62 @@ public class RytmDniaTests
             Is.EqualTo("daisy"), "remis 3:3 — pierwszy alfabetycznie");
     }
 
+    // Tablica próśb: prośby Basi i Zdzisława w zapisie (addytywnie), ich terminy wymiany w naprawie zegara i Validate.
+    static object ProsbyZBasia(object zapis, double termin)
+    {
+        var stan = Nowy("GardenNeighborOrderState");
+        var inne = Array.CreateInstance(Typ("GardenNeighborOrder"), 1);
+        inne.SetValue(Nowy("GardenNeighborOrder", ("id", 1), ("itemId", "tulip"), ("count", 5), ("reward", 60), ("resident", "basia"), ("nextSwapAtMs", termin)), 0);
+        Pole(stan, "others", inne);
+        Pole(zapis, "neighborOrders", stan);
+        return ((Array)Pole(stan, "others")).GetValue(0);
+    }
+
+    [Test]
+    public void TablicaProsbStaryZapisBezBasiIZdzislawaToPustaTablica()
+    {
+        var zapis = Zapis(Teraz);
+        ProsbyZBasia(zapis, Teraz);
+        var json = JsonUtility.ToJson(zapis).Replace("\"others\"", "\"othersUsuniete\"");
+        var stan = Pole(JsonUtility.FromJson(json, Typ("UnityGardenSave")), "neighborOrders");
+        var inne = (Array)Pole(stan, "others");
+        Assert.That(inne, Is.Not.Null);
+        Assert.That(inne.Length, Is.EqualTo(0), "stary profil: Ensure dopisze prośby od rozdziału 3");
+        var odczyt = JsonUtility.FromJson(JsonUtility.ToJson(zapis), Typ("UnityGardenSave"));
+        var basia = ((Array)Pole(Pole(odczyt, "neighborOrders"), "others")).GetValue(0);
+        Assert.That(Pole(basia, "resident"), Is.EqualTo("basia"));
+        Assert.That(Pole(basia, "count"), Is.EqualTo(5));
+    }
+
+    [Test]
+    public void NaprawaZegaraPrzesuwaTerminWymianyProsbyBasi()
+    {
+        const double blad = 2 * Godzina;
+        var zapis = Zapis(Teraz + blad);
+        var basia = ProsbyZBasia(zapis, Teraz + blad + 10 * 60000);
+        Statyczna("GardenCultivationClock", "Advance", zapis, Stokrotka(), Teraz, null);
+        Assert.That(Pole(basia, "nextSwapAtMs"), Is.EqualTo(Teraz + 10 * 60000), "zostaje 10 min z 30");
+    }
+
+    [Test]
+    public void UjemnyTerminWymianyProsbyMieszkancaToUszkodzonyZapis()
+    {
+        string katalog = Path.Combine(Path.GetTempPath(), "Ogrodek-Tablica-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(katalog);
+        try
+        {
+            string plik = Path.Combine(katalog, "save.json");
+            var zapis = Zapis(Teraz);
+            ProsbyZBasia(zapis, -5);
+            var repo = Activator.CreateInstance(Typ("GardenSaveRepository"), plik, null);
+            repo.GetType().GetMethod("Write").Invoke(repo, new[] { zapis });
+            var odczyt = Activator.CreateInstance(Typ("GardenSaveRepository"), plik, null);
+            Assert.That(odczyt.GetType().GetMethod("Load").Invoke(odczyt, null), Is.Null);
+            Assert.That(odczyt.GetType().GetProperty("FoundUnreadable").GetValue(odczyt), Is.True);
+        }
+        finally { Directory.Delete(katalog, true); }
+    }
+
     [Test]
     public void KartaPrezentuDniaNieLaczySieZPostepemIPokazujeNasiona()
     {

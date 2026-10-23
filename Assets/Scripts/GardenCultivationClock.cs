@@ -90,6 +90,8 @@ public static class GardenCultivationClock
                 save.lastGuestAtMs = Math.Max(0, save.lastGuestAtMs - plan.aheadMs);
             if (save.neighborOrders != null && save.neighborOrders.nextSwapAtMs > nowMs && Finite(save.neighborOrders.nextSwapAtMs))
                 save.neighborOrders.nextSwapAtMs = Math.Max(nowMs, save.neighborOrders.nextSwapAtMs - plan.aheadMs);
+            foreach (var order in save.neighborOrders?.others ?? Array.Empty<GardenNeighborOrder>())
+                if (order != null && order.nextSwapAtMs > nowMs && Finite(order.nextSwapAtMs)) order.nextSwapAtMs = Math.Max(nowMs, order.nextSwapAtMs - plan.aheadMs);
             if (save.lastDailyGiftAtMs > 0 && Finite(save.lastDailyGiftAtMs))
                 save.lastDailyGiftAtMs = Math.Max(0, save.lastDailyGiftAtMs - plan.aheadMs);
             foreach (var plant in save.plants)

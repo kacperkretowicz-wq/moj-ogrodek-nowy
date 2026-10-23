@@ -142,8 +142,10 @@ namespace Ember.Mapa
                 g?.Dzwieki?.Touch();
                 if (g && g.Gotowa && g.Ogrod)
                 {
-                    if (n.otwieraRozmowe) g.Ogrod.ShowTab(4);
+                    if (n.otwieraRozmowe) { if (g.Ogrod.neighborOrders) g.Ogrod.neighborOrders.Selected = 0; g.Ogrod.ShowTab(4); }
                     else if (n.otwieraStragan) g.OtworzStragan();
+                    // Tablica próśb: Pan Zdzisław od rozdziału 3 otwiera swoją prośbę w „Okolicy”.
+                    else if (n.name.Contains("Zdzis") && g.Ogrod.neighborOrders && g.Ogrod.neighborOrders.BoardOpen) { g.Ogrod.neighborOrders.Selected = 2; g.Ogrod.ShowTab(4); }
                     else if (!string.IsNullOrEmpty(n.powitanie)) g.Ogrod.Status(n.powitanie);
                 }
                 return true;
