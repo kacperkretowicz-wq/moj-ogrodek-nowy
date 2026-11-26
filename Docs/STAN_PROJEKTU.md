@@ -1,5 +1,10 @@
 # STAN PROJEKTU — Mój Ogródek (Unity)
 
+## 26.11.2026 — konfiguracja środowiska chmurowego (`.agents/environment.json`, gałąź `chore/agent-environment`)
+
+- Dodano `.agents/environment.json` do automatycznego przygotowania środowiska chmurowego dla wszystkich sesji: instaluje i inicjalizuje `git-lfs`, pobiera robocze zasoby LFS (`Tools/**`, `Assets/**`, `ArtDirection/**`, `Docs/Plan/**`; bez archiwum `Docs/Evidence/**`), tworzy środowisko Python 3.12 (`$HOME/.venv`) z pakietami z `Tools/Mapa/requirements.txt` oraz dopisuje `PATH` i `PYTHONUTF8=1` w `~/.bashrc`.
+- Sprawdzone w chmurze Linux: dwukrotne uruchomienie komendy z `.agents/environment.json` (idempotentność OK), `Tools/Mapa` 42/42 PASS, `sprawdz_unity.py` PASS, `Docs/Evidence/Mapa/qa/ai` 7/7 PASS, `Tools/SceneLoop` 18/18 PASS, `Tools/SceneLogicLint` 56/56 PASS, `Tools/UnityBatch` 33/33 PASS, `Tools/AutoFixLoop` 78/78 PASS, `Tools/EvidenceCompare` 22/22 PASS, `Tools/GoldenFrame` PASS, `Tools/KorpusWpadek` 9/9 PASS. Testy Unity EditMode/PlayMode nadal uruchamia self-hosted runner Windows w `.github/workflows/ci.yml`.
+
 ## 19.10.2026 (wieczór) — polecany zestaw w grze, cieplejsze kolory, audyt assetów i logiki (gałąź `claude/project-thread-2o3ezr`)
 
 - Decyzja właściciela: polecany zestaw A1 + B1 + C + D1 i D2, czcionki „Polecana”, odrobinę przytulniej i cieplej (kolory jak sprzedawca na straganie). W grze (HUD T02 przerabiany w `MapaWyglad`, scena T02 bez zmian):
